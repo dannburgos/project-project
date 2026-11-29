@@ -1,7 +1,9 @@
-import { QuboBlock } from '@/components/molecules/qubo-block';
 import { QuboChapter } from '@/components/molecules/qubo-chapter';
-import { QuboHead } from '@/components/molecules/qubo-head';
-import { QuboTable } from '@/components/molecules/qubo-table';
+import { QuboOpener } from '@/components/molecules/qubo-opener';
+import { QuboPanel } from '@/components/molecules/qubo-panel';
+import { QuboQuote } from '@/components/molecules/qubo-quote';
+import { QuboStack } from '@/components/molecules/qubo-stack';
+import { QuboBenchmark } from '@/components/molecules/qubo-benchmark';
 import type { QuboResearch as QuboResearchContent } from '@/content/qubo-story.types';
 
 type QuboResearchProps = {
@@ -9,47 +11,48 @@ type QuboResearchProps = {
   research: QuboResearchContent;
 };
 
-// 03 · Research. La comparación con los tres productos del benchmark y la
-// hipótesis que guía las entrevistas.
+// 03 · Research. El titular se queda fijo con el benchmark debajo (un solo
+// cuadro con los logos); al bajar, el cuadro se apaga y en su lugar aparece
+// la hipótesis, pieza por pieza.
 export function QuboResearch({ id, research }: QuboResearchProps) {
   const titleId = `${id}-title`;
+  const { hypothesis, hypothesisLabels } = research;
+  const details = [
+    { label: hypothesisLabels.signal, text: hypothesis.signal },
+    { label: hypothesisLabels.evidence, text: hypothesis.evidence },
+    { label: hypothesisLabels.decision, text: hypothesis.decision }
+  ];
 
   return (
-    <QuboChapter id={id} titleId={titleId} tone="light">
-      <QuboHead head={research.head} titleId={titleId} />
-
-      <div data-qb-reveal>
-        <QuboTable
-          table={research.comparison}
-          label={research.comparisonLabel}
-        />
-      </div>
-
-      <QuboBlock title={research.hypothesesLabel}>
-        <article className="qb-hypothesis">
-          <header className="qb-hypothesis__head">
-            <h4 className="qb-hypothesis__title">
-              {research.hypothesis.title}
-            </h4>
-            <span className="qb-badge">{research.hypothesis.status}</span>
-          </header>
-
-          <dl className="qb-hypothesis__details">
-            <div>
-              <dt>{research.hypothesisLabels.signal}</dt>
-              <dd>{research.hypothesis.signal}</dd>
+    <QuboChapter id={id} titleId={titleId}>
+      <QuboStack>
+        <div className="qb-stack__pin">
+          <QuboOpener head={research.head} titleId={titleId} />
+          <div className="qb-stack__stage">
+            <QuboPanel className="qb-spread qb-spread--snug qb-stack__base">
+              <QuboBenchmark
+                comparison={research.comparison}
+                label={research.comparisonLabel}
+              />
+            </QuboPanel>
+            <div className="qb-stack__front">
+              <QuboQuote
+                label={research.hypothesesLabel}
+                text={hypothesis.title}
+              >
+                <dl className="qb-quote__details">
+                  {details.map(detail => (
+                    <div key={detail.label} className="qb-quote__detail">
+                      <dt>{detail.label}</dt>
+                      <dd>{detail.text}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </QuboQuote>
             </div>
-            <div>
-              <dt>{research.hypothesisLabels.evidence}</dt>
-              <dd>{research.hypothesis.evidence}</dd>
-            </div>
-            <div>
-              <dt>{research.hypothesisLabels.decision}</dt>
-              <dd>{research.hypothesis.decision}</dd>
-            </div>
-          </dl>
-        </article>
-      </QuboBlock>
+          </div>
+        </div>
+      </QuboStack>
     </QuboChapter>
   );
 }

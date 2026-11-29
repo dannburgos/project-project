@@ -1,6 +1,9 @@
 import type { CSSProperties } from 'react';
 
 import { QuboIcon } from '@/components/atoms/qubo-icon';
+import { QuboDsButtons } from '@/components/molecules/qubo-ds-buttons';
+import { QuboDsFeedback } from '@/components/molecules/qubo-ds-feedback';
+import { QuboDsNav } from '@/components/molecules/qubo-ds-nav';
 import type { QuboSystemComponents } from '@/content/qubo-story.types';
 import { cn } from '@/lib/utils';
 
@@ -12,60 +15,23 @@ type QuboDsComponentsProps = {
 // navegación, avisos y estados de pantalla
 export function QuboDsComponents({ components }: QuboDsComponentsProps) {
   const { buttons, fields, cards, navigation, feedback, screens } = components;
-  const steps = Array.from(
-    { length: navigation.stepCount },
-    (_, index) => index + 1
-  );
 
   return (
     <div className="qb-ds">
-      <section className="qb-ds__sheet" data-qb-reveal>
+      <section className="qb-ds__sheet" data-ds-id="buttons" data-qb-reveal>
         <h4 className="qb-ds__title">{buttons.title}</h4>
-        <div className="qb-ds-matrix">
-          <span className="qb-ds-matrix__corner" aria-hidden="true" />
-          {buttons.states.map(state => (
-            <span key={state.id} className="qb-ds-matrix__head">
-              {state.name}
-            </span>
-          ))}
-          {buttons.variants.map(variant => (
-            <div key={variant.id} className="qb-ds-matrix__row">
-              <span className="qb-ds-matrix__head qb-ds-matrix__variant">
-                {variant.name}
-              </span>
-              {buttons.states.map(state => (
-                <span
-                  key={state.id}
-                  className={cn(
-                    'qb-ds-button',
-                    variant.id === 'primary' && 'qb-ds-button--primary',
-                    variant.id === 'secondary' && 'qb-ds-button--secondary',
-                    variant.id === 'ghost' && 'qb-ds-button--ghost',
-                    state.id === 'pressed' && 'qb-ds-button--pressed',
-                    state.id === 'disabled' && 'qb-ds-button--disabled',
-                    state.id === 'loading' && 'qb-ds-button--loading'
-                  )}
-                >
-                  {state.id === 'loading' ? (
-                    <span
-                      className="qb-ds-button__spinner"
-                      aria-hidden="true"
-                    />
-                  ) : (
-                    buttons.label
-                  )}
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
+        <QuboDsButtons buttons={buttons} />
       </section>
 
-      <section className="qb-ds__sheet" data-qb-reveal>
+      <section className="qb-ds__sheet" data-ds-id="fields" data-qb-reveal>
         <h4 className="qb-ds__title">{fields.title}</h4>
         <ul className="qb-ds-fields">
-          {fields.samples.map(sample => (
-            <li key={sample.state} className="qb-ds-field">
+          {fields.samples.map((sample, index) => (
+            <li
+              key={sample.state}
+              className="qb-ds-field"
+              style={{ '--i': index } as CSSProperties}
+            >
               <span className="qb-ds-field__caption">{sample.caption}</span>
               <span className="qb-ds-field__label">{fields.label}</span>
               <span
@@ -77,6 +43,9 @@ export function QuboDsComponents({ components }: QuboDsComponentsProps) {
                 )}
               >
                 {sample.value || fields.placeholder}
+                {sample.state === 'focus' ? (
+                  <span className="qb-ds-field__caret" aria-hidden="true" />
+                ) : null}
               </span>
               <span
                 className={cn(
@@ -91,10 +60,14 @@ export function QuboDsComponents({ components }: QuboDsComponentsProps) {
         </ul>
       </section>
 
-      <section className="qb-ds__sheet qb-ds__sheet--tall" data-qb-reveal>
+      <section
+        className="qb-ds__sheet qb-ds__sheet--tall"
+        data-ds-id="cards"
+        data-qb-reveal
+      >
         <h4 className="qb-ds__title">{cards.title}</h4>
         <div className="qb-ds-cards">
-          <div className="qb-ds-card">
+          <div className="qb-ds-card" style={{ '--i': 0 } as CSSProperties}>
             <p className="qb-ds-card__label">{cards.pulse.label}</p>
             <p className="qb-ds-card__amount">{cards.pulse.amount}</p>
             <div
@@ -106,7 +79,7 @@ export function QuboDsComponents({ components }: QuboDsComponentsProps) {
             />
             <p className="qb-ds-card__note">{cards.pulse.note}</p>
           </div>
-          <div className="qb-ds-card">
+          <div className="qb-ds-card" style={{ '--i': 1 } as CSSProperties}>
             <span className="qb-ds-tag">{cards.offer.tag}</span>
             <dl className="qb-ds-card__rows">
               {cards.offer.rows.map(row => (
@@ -118,7 +91,10 @@ export function QuboDsComponents({ components }: QuboDsComponentsProps) {
             </dl>
             <p className="qb-ds-card__note">{cards.offer.note}</p>
           </div>
-          <div className="qb-ds-card qb-ds-card--row">
+          <div
+            className="qb-ds-card qb-ds-card--row"
+            style={{ '--i': 2 } as CSSProperties}
+          >
             <QuboIcon id="qr" className="qb-ds-card__icon" />
             <span className="qb-ds-card__text">
               <span>{cards.sale.title}</span>
@@ -132,104 +108,29 @@ export function QuboDsComponents({ components }: QuboDsComponentsProps) {
         </div>
       </section>
 
-      <section className="qb-ds__sheet" data-qb-reveal>
+      <section className="qb-ds__sheet" data-ds-id="navigation" data-qb-reveal>
         <h4 className="qb-ds__title">{navigation.title}</h4>
-        <div className="qb-ds-nav">
-          <div className="qb-ds-nav__header">
-            <span className="qb-ds-nav__back">‹ {navigation.back}</span>
-            <span className="qb-ds-nav__title">{navigation.header}</span>
-          </div>
-          <div className="qb-ds-nav__steps">
-            <span className="qb-ds__muted">{navigation.step}</span>
-            <span className="qb-ds-nav__track" aria-hidden="true">
-              {steps.map(step => (
-                <span
-                  key={step}
-                  className={cn(
-                    'qb-ds-nav__step',
-                    step <= navigation.currentStep && 'qb-ds-nav__step--done'
-                  )}
-                />
-              ))}
-            </span>
-          </div>
-          <div className="qb-ds-nav__tabs">
-            {navigation.tabs.map((tab, index) => (
-              <span
-                key={tab.id}
-                className={cn(
-                  'qb-ds-nav__tab',
-                  index === 0 && 'qb-ds-nav__tab--active'
-                )}
-              >
-                <QuboIcon id={tab.id} className="qb-ds-nav__icon" />
-                {tab.name}
-              </span>
-            ))}
-          </div>
-        </div>
+        <QuboDsNav navigation={navigation} />
       </section>
 
-      <section className="qb-ds__sheet" data-qb-reveal>
+      <section className="qb-ds__sheet" data-ds-id="feedback" data-qb-reveal>
         <h4 className="qb-ds__title">{feedback.title}</h4>
-        <ul className="qb-ds-feedback">
-          <li className="qb-ds-feedback__item">
-            <span className="qb-ds-field__caption">
-              {feedback.toast.caption}
-            </span>
-            <span className="qb-ds-toast">{feedback.toast.text}</span>
-          </li>
-          <li className="qb-ds-feedback__item">
-            <span className="qb-ds-field__caption">
-              {feedback.banner.caption}
-            </span>
-            <span className="qb-ds-banner">
-              <span>{feedback.banner.text}</span>
-              <span className="qb-ds-banner__action">
-                {feedback.banner.action}
-              </span>
-            </span>
-          </li>
-          <li className="qb-ds-feedback__item">
-            <span className="qb-ds-field__caption">
-              {feedback.modal.caption}
-            </span>
-            <span className="qb-ds-dialog">
-              <span className="qb-ds-dialog__title">
-                {feedback.modal.title}
-              </span>
-              <span className="qb-ds__muted">{feedback.modal.text}</span>
-              <span className="qb-ds-dialog__actions">
-                <span className="qb-ds-mini qb-ds-mini--ghost">
-                  {feedback.modal.dismiss}
-                </span>
-                <span className="qb-ds-mini">{feedback.modal.confirm}</span>
-              </span>
-            </span>
-          </li>
-          <li className="qb-ds-feedback__item">
-            <span className="qb-ds-field__caption">
-              {feedback.sheet.caption}
-            </span>
-            <span className="qb-ds-dialog qb-ds-dialog--sheet">
-              <span className="qb-ds-dialog__grip" aria-hidden="true" />
-              <span className="qb-ds-dialog__title">
-                {feedback.sheet.title}
-              </span>
-              <span className="qb-ds__muted">{feedback.sheet.text}</span>
-              <span className="qb-ds-mini qb-ds-mini--wide">
-                {feedback.sheet.action}
-              </span>
-            </span>
-          </li>
-        </ul>
+        <QuboDsFeedback feedback={feedback} />
       </section>
 
-      <section className="qb-ds__sheet qb-ds__sheet--full" data-qb-reveal>
+      <section
+        className="qb-ds__sheet qb-ds__sheet--full"
+        data-ds-id="screens"
+        data-qb-reveal
+      >
         <h4 className="qb-ds__title">{screens.title}</h4>
         <ul className="qb-ds-screens">
           {screens.states.map((screen, index) => (
-            <li key={screen.caption} className="qb-ds-screens__item">
+            <li
+              key={screen.caption}
+              className="qb-ds-screens__item"
+              style={{ '--i': index } as CSSProperties}
+            >
               <span className="qb-ds-field__caption">{screen.caption}</span>
               <span className="qb-ds-screen">
                 <span

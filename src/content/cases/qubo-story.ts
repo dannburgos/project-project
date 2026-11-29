@@ -1,22 +1,19 @@
 import type { QuboStory } from '@/content/qubo-story.types';
 
-// Caso Pulso by Qubo Bank. Estructura tomada de armor-bd.com (píldora de
-// navegación, frase grande con cifra, puntos sobre la imagen, funciones
-// numeradas, FAQ) y de later.com/made-you-look (créditos, manifiesto y
-// bloques con etiqueta, título y cita). Los 14 módulos del documento base se
-// reparten en 10 capítulos. Lo que depende de entrevistas aún no hechas se
-// marca «en curso».
+// Caso Pulso by Qubo Bank, en vertical, con la plantilla de
+// later.com/made-you-look: portada con créditos y, por capítulo, panel de
+// marca, contenido y cita. La píldora de navegación viene de armor-bd.com.
 export const quboStory: QuboStory = {
   sections: [
     { id: 'qb-ch-1', number: '01', name: 'Contexto' },
     { id: 'qb-ch-2', number: '02', name: 'Problema' },
     { id: 'qb-ch-3', number: '03', name: 'Research' },
-    { id: 'qb-ch-4', number: '03.1', name: 'Usuario', parentId: 'qb-ch-3' },
-    { id: 'qb-ch-5', number: '04', name: 'Estrategia' },
-    { id: 'qb-ch-6', number: '05', name: 'Arquitectura' },
-    { id: 'qb-ch-7', number: '06', name: 'User flow' },
-    { id: 'qb-ch-8', number: '07', name: 'Sistema' },
-    { id: 'qb-ch-9', number: '08', name: 'Prototipo' }
+    { id: 'qb-ch-4', number: '04', name: 'Usuario' },
+    { id: 'qb-ch-5', number: '05', name: 'Estrategia' },
+    { id: 'qb-ch-6', number: '06', name: 'Arquitectura' },
+    { id: 'qb-ch-7', number: '07', name: 'User flow' },
+    { id: 'qb-ch-8', number: '08', name: 'Sistema' },
+    { id: 'qb-ch-9', number: '09', name: 'Prototipo' }
   ],
 
   labels: {
@@ -29,6 +26,12 @@ export const quboStory: QuboStory = {
     title: 'Pulso',
     byline: 'by Qubo Bank',
     tagline: 'El crédito que late con tu tienda y se adapta a tu caja diaria.',
+    credits: [
+      { label: 'Rol', value: 'Product Designer' },
+      { label: 'Tipo', value: 'Proyecto conceptual · Fintech' },
+      { label: 'Plataforma', value: 'App del comercio' },
+      { label: 'Herramientas', value: 'Figma · Claude' }
+    ],
     visual: {
       label:
         'Imagen principal · celular con el Pulso avanzando (pantalla 7) junto a la tarjeta de la oferta (pantalla 2)'
@@ -40,32 +43,39 @@ export const quboStory: QuboStory = {
       number: '01',
       eyebrow: 'Contexto y oportunidad',
       title:
-        'Ya cobran digital, pero se financian a la antigua. Esa brecha es la oportunidad.'
+        'Los tenderos ya cobran por QR, pero el crédito del banco les sigue quedando lejos.'
     },
-    statement:
-      'El 81,2% de los micronegocios decide no pedir crédito. Para ellos, el crédito formal no se siente hecho a su medida.',
+    figure: '81,2%',
+    figureCaption:
+      'de los micronegocios en Colombia decide no pedirle un crédito al banco. El 14,2% termina en el gota a gota.',
     opportunityLabel: 'La oportunidad',
     opportunity:
-      'Cada cobro por QR o Bre-B deja un rastro de ventas. Ese rastro puede convertirse en el historial crediticio que el tendero nunca tuvo, y en el canal por el que paga.'
+      'Esos mismos cobros por QR o Bre-B dejan un rastro de ventas. Con él, el tendero puede tener el historial crediticio que nunca tuvo, y pagar desde la misma caja con la que vende.',
+    proposalLabel: 'La propuesta',
+    proposal:
+      'Pulso: plata hoy, sin papeles, que se paga sola con un porcentaje de cada venta. El tendero sabe en pesos cuánto recibe y cuánto devuelve.',
+    visual: {
+      src: '/pulso/fotos/marta-tienda.webp',
+      label:
+        'Marta, dueña de una tienda de barrio, mira en su celular un pago que le llegó por QR'
+    }
   },
 
   problem: {
     head: {
       number: '02',
-      eyebrow: 'El problema, replanteado',
-      title: 'No les falta crédito. Les falta uno que se parezca a su caja',
-      lead: 'El crédito formal no se siente hecho para ellos y no encaja con su ritmo de caja.'
+      eyebrow: 'El problema, replanteado'
     },
     insightLabel: 'Insight',
     insight:
-      'Quien sí necesita plata acaba en el crédito informal, que cobra caro pero se sincroniza con su caja: plata el mismo día, sin papeles y con pagos al ritmo de las ventas.',
-    hypothesisNote: 'Hipótesis que el research debe validar.',
+      'Quien sí necesita plata acaba en el crédito informal: cobra caro, pero se sincroniza con su caja.',
+    reasons: [
+      'Plata el mismo día',
+      'Sin papeles',
+      'Pagos al ritmo de las ventas'
+    ],
     hmwLabel: 'How might we',
-    hmw: '¿Cómo podríamos convertir las ventas diarias en historial crediticio y forma de pago?',
-    visual: {
-      label:
-        'Pantalla partida · «el crédito del banco» con una cuota el día 15 frente a «la caja del tendero» con ventas distintas cada día'
-    }
+    hmw: '¿Cómo podríamos convertir las ventas diarias en historial crediticio y forma de pago?'
   },
 
   research: {
@@ -76,39 +86,61 @@ export const quboStory: QuboStory = {
     },
     comparisonLabel: 'Comparación de la competencia',
     comparison: {
-      columns: ['', 'Gota a gota', 'Treinta', 'Nequi'],
-      rows: [
-        [
-          'Evalúa con',
-          'Confianza personal',
-          'Ventas registradas en la app',
-          'Comportamiento de la persona'
-        ],
-        [
-          'Quién inicia',
-          'El tendero lo busca',
-          'El tendero compra en el marketplace',
-          'Oferta preaprobada'
-        ],
-        [
-          'Cómo paga',
-          'Cuota diaria o semanal fija',
-          'Pago único a 15 días',
-          'Cuotas fijas o pago a 30 días'
-        ],
-        [
-          'Costo visible',
-          'Oculto en la cuota',
-          'Sin intereses',
-          'Tasa + seguro'
-        ],
-        ['Uso', 'Libre', 'Solo inventario', 'Libre'],
-        [
-          'Regulación',
-          'Ilegal',
-          'No confirmada',
-          'Vigilada por Superfinanciera'
-        ]
+      attributeLabel: 'Atributo',
+      attributes: [
+        'Evalúa con',
+        'Quién inicia',
+        'Cómo paga',
+        'Costo visible',
+        'Uso',
+        'Regulación'
+      ],
+      competitors: [
+        {
+          name: 'Gota a gota',
+          kind: 'Crédito informal',
+          logo: {
+            src: '/pulso/fotos/gota-a-gota.webp',
+            label: 'Rollo de billetes con una liga'
+          },
+          values: [
+            'Confianza personal',
+            'El tendero lo busca',
+            'Cuota diaria o semanal fija',
+            'Oculto en la cuota',
+            'Libre',
+            'Ilegal'
+          ]
+        },
+        {
+          name: 'Treinta',
+          kind: 'App para tenderos',
+          logo: {
+            src: '/pulso/fotos/treinta-logo.webp',
+            label: 'Logo de Treinta'
+          },
+          values: [
+            'Ventas registradas en la app',
+            'El tendero compra en el marketplace',
+            'Pago único a 15 días',
+            'Sin intereses',
+            'Solo inventario',
+            'No confirmada'
+          ]
+        },
+        {
+          name: 'Nequi',
+          kind: 'Billetera digital',
+          logo: { src: '/pulso/fotos/nequi-logo.webp', label: 'Logo de Nequi' },
+          values: [
+            'Comportamiento de la persona',
+            'Oferta preaprobada',
+            'Cuotas fijas o pago a 30 días',
+            'Tasa + seguro',
+            'Libre',
+            'Vigilada por Superfinanciera'
+          ]
+        }
       ]
     },
     hypothesesLabel: 'Hipótesis',
@@ -131,16 +163,18 @@ export const quboStory: QuboStory = {
 
   user: {
     head: {
-      number: '03.1',
+      number: '04',
       eyebrow: 'Usuario'
     },
     persona: {
       name: 'Marta',
       role: 'Marta vende todos los días y decide sola',
       photo: {
+        src: '/pulso/fotos/marta-perfil.webp',
         label:
-          'Foto de Marta · dueña de una tienda de barrio atendiendo su negocio'
+          'Marta, dueña de una tienda de barrio, mira un pago en su celular detrás del mostrador'
       },
+      tags: ['Android de gama media', 'WhatsApp todo el día', 'Efectivo y QR'],
       quote:
         'Si me falta plata para surtir, la necesito hoy y quiero pagarla a medida que vendo, sin poner en riesgo la tienda ni pasar pena con un cobrador.',
       traits: [
@@ -174,7 +208,7 @@ export const quboStory: QuboStory = {
 
   strategy: {
     head: {
-      number: '04',
+      number: '05',
       eyebrow: 'Estrategia',
       title: 'Pulso gana si el comercio paga sin mora y vuelve'
     },
@@ -209,7 +243,7 @@ export const quboStory: QuboStory = {
 
   architecture: {
     head: {
-      number: '05',
+      number: '06',
       eyebrow: 'Arquitectura de la información',
       title: 'Dónde vive Pulso dentro de la app'
     },
@@ -357,7 +391,7 @@ export const quboStory: QuboStory = {
 
   userFlow: {
     head: {
-      number: '06',
+      number: '07',
       eyebrow: 'User flow',
       title: 'De la oferta al nuevo crédito'
     },
@@ -450,15 +484,22 @@ export const quboStory: QuboStory = {
 
   system: {
     head: {
-      number: '07',
+      number: '08',
       eyebrow: 'Sistema de diseño',
       title: 'Modo oscuro, una fuente y cinco colores'
+    },
+    explorer: {
+      mosaicLabel: 'Elige qué quieres ver',
+      railLabel: 'Categorías del sistema',
+      backLabel: 'Ver todas las categorías'
     },
     foundations: {
       title: 'Fundamentos',
       color: {
         title: 'Color',
         note: 'Blanco sobre verde da 3,6:1: solo en texto grande.',
+        copyLabel: 'Copiar el código de {name}',
+        copiedLabel: 'Copiado',
         groups: [
           {
             title: 'Marca',
@@ -642,7 +683,8 @@ export const quboStory: QuboStory = {
         title: 'Navegación',
         back: 'Volver',
         header: 'Pedir Pulso',
-        step: 'Paso 2 de 3',
+        stepLabel: 'Paso {current} de {total}',
+        stepAction: 'Ir al paso {step}',
         stepCount: 3,
         currentStep: 2,
         tabs: [
@@ -653,6 +695,7 @@ export const quboStory: QuboStory = {
       },
       feedback: {
         title: 'Avisos',
+        replayLabel: 'Ver de nuevo: {name}',
         toast: { caption: 'Toast', text: 'Abono registrado' },
         banner: {
           caption: 'Banner',
@@ -700,7 +743,7 @@ export const quboStory: QuboStory = {
 
   prototype: {
     head: {
-      number: '08',
+      number: '09',
       eyebrow: 'Prototipo',
       title: 'Dos pantallas que lo cuentan todo'
     },
@@ -767,5 +810,12 @@ export const quboStory: QuboStory = {
       }
     ],
     hotspotHint: 'Toca un punto'
+  },
+
+  closing: {
+    title: '¿Quieres ver otro caso?',
+    text: 'Pulso by Qubo Bank · Proyecto conceptual de Product Design',
+    action: 'Ver más proyectos',
+    href: '#case-more-title'
   }
 };

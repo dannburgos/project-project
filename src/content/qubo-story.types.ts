@@ -19,9 +19,20 @@ export type QuboItem = {
   text?: string;
 };
 
-export type QuboTable = {
-  columns: readonly string[];
-  rows: readonly (readonly string[])[];
+// Benchmark: cada competidor en su tarjeta, con logo y un valor por atributo
+// (en el mismo orden que la lista de atributos)
+export type QuboCompetitor = {
+  name: string;
+  kind: string;
+  logo: QuboVisual;
+  values: readonly string[];
+};
+
+export type QuboComparison = {
+  // Encabezado de la columna de atributos
+  attributeLabel: string;
+  attributes: readonly string[];
+  competitors: readonly QuboCompetitor[];
 };
 
 // Encabezado de un capítulo: número, eyebrow, titular y bajada
@@ -46,20 +57,37 @@ export type QuboLabels = {
   menu: string;
 };
 
+// Cierre del recorrido: una pregunta y el paso siguiente
+export type QuboClosing = {
+  title: string;
+  text: string;
+  action: string;
+  href: string;
+};
+
 export type QuboCover = {
   eyebrow: string;
   title: string;
   byline: string;
   tagline: string;
+  // Créditos del proyecto, como los de una película
+  credits: readonly QuboFact[];
   visual: QuboVisual;
 };
 
 // 01 · Resumen y oportunidad
 export type QuboOpportunity = {
   head: QuboHead;
-  statement: string;
+  // La cifra que sostiene el contexto, en grande, y lo que significa
+  figure: string;
+  figureCaption: string;
   opportunityLabel: string;
   opportunity: string;
+  // Qué propone Pulso para aprovechar la oportunidad
+  proposalLabel: string;
+  proposal: string;
+  // Escena que acompaña al titular
+  visual: QuboVisual;
 };
 
 // 02 · El problema, replanteado
@@ -67,10 +95,10 @@ export type QuboProblem = {
   head: QuboHead;
   insightLabel: string;
   insight: string;
-  hypothesisNote: string;
+  // Por qué gana el crédito informal: el insight desarmado en tarjetas
+  reasons: readonly string[];
   hmwLabel: string;
   hmw: string;
-  visual: QuboVisual;
 };
 
 export type QuboHypothesis = {
@@ -85,7 +113,7 @@ export type QuboHypothesis = {
 export type QuboResearch = {
   head: QuboHead;
   comparisonLabel: string;
-  comparison: QuboTable;
+  comparison: QuboComparison;
   hypothesesLabel: string;
   hypothesis: QuboHypothesis;
   hypothesisLabels: {
@@ -105,6 +133,8 @@ export type QuboPersona = {
   name: string;
   role: string;
   photo: QuboVisual;
+  // Rasgos cortos que van como chips en su tarjeta
+  tags: readonly string[];
   quote: string;
   traits: readonly QuboPersonaTrait[];
 };
@@ -271,6 +301,8 @@ export type QuboSystemFoundations = {
   color: {
     title: string;
     note: string;
+    copyLabel: string;
+    copiedLabel: string;
     groups: readonly QuboSwatchGroup[];
   };
   type: {
@@ -326,13 +358,15 @@ export type QuboSystemComponents = {
     title: string;
     back: string;
     header: string;
-    step: string;
+    stepLabel: string;
+    stepAction: string;
     stepCount: number;
     currentStep: number;
     tabs: readonly { id: QuboIconId; name: string }[];
   };
   feedback: {
     title: string;
+    replayLabel: string;
     toast: { caption: string; text: string };
     banner: { caption: string; text: string; action: string };
     modal: {
@@ -350,10 +384,18 @@ export type QuboSystemComponents = {
   };
 };
 
-// 07 · Sistema de diseño: la app es en modo oscuro. Mismas categorías y
+// 08 · Sistema de diseño: la app es en modo oscuro. Mismas categorías y
 // cantidad de elementos que el de PetRide.
+// Explorador del sistema: mosaico de categorías y submenú lateral
+export type QuboSystemExplorer = {
+  mosaicLabel: string;
+  railLabel: string;
+  backLabel: string;
+};
+
 export type QuboSystem = {
   head: QuboHead;
+  explorer: QuboSystemExplorer;
   foundations: QuboSystemFoundations;
   components: QuboSystemComponents;
 };
@@ -371,4 +413,5 @@ export type QuboStory = {
   userFlow: QuboUserFlow;
   system: QuboSystem;
   prototype: QuboPrototype;
+  closing: QuboClosing;
 };

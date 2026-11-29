@@ -1,5 +1,6 @@
 import { QuboChapter } from '@/components/molecules/qubo-chapter';
-import { QuboHead } from '@/components/molecules/qubo-head';
+import { QuboOpener } from '@/components/molecules/qubo-opener';
+import { QuboPanel } from '@/components/molecules/qubo-panel';
 import type {
   QuboArchitecture as QuboArchitectureContent,
   QuboNodeKind,
@@ -47,49 +48,50 @@ export function QuboArchitecture({ id, architecture }: QuboArchitectureProps) {
   const { legend } = architecture;
 
   return (
-    <QuboChapter id={id} titleId={titleId} tone="tint">
-      <QuboHead head={architecture.head} titleId={titleId} />
-
-      <ul className="qb-legend" aria-label={architecture.legendLabel}>
-        {(['new', 'touch', 'plain'] as const).map(kind => (
-          <li key={kind} className="qb-legend__item">
-            <span
-              className={cn(
-                'qb-legend__swatch',
-                kind === 'new' && 'qb-legend__swatch--new',
-                kind === 'touch' && 'qb-legend__swatch--touch'
-              )}
-              aria-hidden="true"
-            />
-            {legend[kind]}
-          </li>
-        ))}
-      </ul>
-
-      <div className="qb-site" data-qb-reveal>
-        <p className="qb-site__root">{architecture.root}</p>
-        <ol className="qb-site__branches">
-          {architecture.branches.map(branch => (
-            <li key={branch.node.label} className="qb-site__branch">
-              <SiteNode node={branch.node} legend={legend} isHead />
-              {branch.groups.map(group => (
-                <div key={group.label ?? 'main'} className="qb-site__group">
-                  {group.label && (
-                    <p className="qb-site__group-label">{group.label}</p>
-                  )}
-                  <ul className="qb-site__nodes">
-                    {group.nodes.map(node => (
-                      <li key={node.label}>
-                        <SiteNode node={node} legend={legend} />
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+    <QuboChapter id={id} titleId={titleId}>
+      <QuboOpener head={architecture.head} titleId={titleId} />
+      <QuboPanel className="qb-spread qb-spread--map">
+        <ul className="qb-legend" aria-label={architecture.legendLabel}>
+          {(['new', 'touch', 'plain'] as const).map(kind => (
+            <li key={kind} className="qb-legend__item">
+              <span
+                className={cn(
+                  'qb-legend__swatch',
+                  kind === 'new' && 'qb-legend__swatch--new',
+                  kind === 'touch' && 'qb-legend__swatch--touch'
+                )}
+                aria-hidden="true"
+              />
+              {legend[kind]}
             </li>
           ))}
-        </ol>
-      </div>
+        </ul>
+
+        <div className="qb-site" data-qb-reveal>
+          <p className="qb-site__root">{architecture.root}</p>
+          <ol className="qb-site__branches">
+            {architecture.branches.map(branch => (
+              <li key={branch.node.label} className="qb-site__branch">
+                <SiteNode node={branch.node} legend={legend} isHead />
+                {branch.groups.map(group => (
+                  <div key={group.label ?? 'main'} className="qb-site__group">
+                    {group.label && (
+                      <p className="qb-site__group-label">{group.label}</p>
+                    )}
+                    <ul className="qb-site__nodes">
+                      {group.nodes.map(node => (
+                        <li key={node.label}>
+                          <SiteNode node={node} legend={legend} />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </QuboPanel>
     </QuboChapter>
   );
 }

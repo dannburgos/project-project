@@ -1,7 +1,8 @@
 import type { CSSProperties } from 'react';
 
 import { QuboChapter } from '@/components/molecules/qubo-chapter';
-import { QuboHead } from '@/components/molecules/qubo-head';
+import { QuboOpener } from '@/components/molecules/qubo-opener';
+import { QuboPanel } from '@/components/molecules/qubo-panel';
 import type {
   QuboFlowBranch,
   QuboFlowStep,
@@ -78,18 +79,18 @@ function FlowBranch({ branch }: FlowBranchProps) {
   );
 }
 
-// 07 · User flow. El recorrido de Marta en filas de píldoras unidas con
-// flechas; los errores y rechazos cuelgan debajo con líneas punteadas.
+// 07 · User flow. El recorrido de Marta: cada etapa es un panel con su fila
+// de píldoras unidas con flechas; los errores y rechazos cuelgan debajo con
+// líneas punteadas.
 export function QuboUserFlow({ id, userFlow }: QuboUserFlowProps) {
   const titleId = `${id}-title`;
 
   return (
-    <QuboChapter id={id} titleId={titleId} tone="light">
-      <QuboHead head={userFlow.head} titleId={titleId} />
-
-      <div className="qb-uflow">
-        {userFlow.stages.map(stage => (
-          <section key={stage.name} className="qb-uflow__stage" data-qb-reveal>
+    <QuboChapter id={id} titleId={titleId}>
+      <QuboOpener head={userFlow.head} titleId={titleId} />
+      {userFlow.stages.map(stage => (
+        <QuboPanel key={stage.name} className="qb-spread qb-spread--flow">
+          <section className="qb-uflow__stage" data-qb-reveal>
             <header className="qb-uflow__head">
               <h3 className="qb-uflow__name">{stage.name}</h3>
               <p className="qb-uflow__tagline">{stage.tagline}</p>
@@ -111,8 +112,8 @@ export function QuboUserFlow({ id, userFlow }: QuboUserFlowProps) {
               ))}
             </ol>
           </section>
-        ))}
-      </div>
+        </QuboPanel>
+      ))}
     </QuboChapter>
   );
 }

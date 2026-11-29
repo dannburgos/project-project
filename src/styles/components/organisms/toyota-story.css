@@ -689,7 +689,7 @@
 
   /* Un filo del color del fondo separa cada tarjeta de la que tiene debajo */
   .ty-stack__visual {
-    @apply absolute top-0 left-1/2 h-full aspect-auto;
+    @apply absolute top-0 left-1/2 aspect-auto h-full;
     width: var(--stack-card-width);
     outline: 2px solid var(--ty-surface);
   }
@@ -710,10 +710,7 @@
   }
 
   .ty-stack__card--front .ty-stack__visual {
-    transform: translate(
-      calc(-50% + var(--stack-offset)),
-      var(--stack-offset)
-    );
+    transform: translate(calc(-50% + var(--stack-offset)), var(--stack-offset));
   }
 
   .ty-stack__card--back .ty-stack__caption {
@@ -899,7 +896,6 @@
     transition: translate 160ms linear;
   }
 }
-
 
 /* ─── Cierre ──────────────────────────────────────────────────────── */
 
