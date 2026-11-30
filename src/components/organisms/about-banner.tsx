@@ -37,17 +37,6 @@ export function AboutBanner() {
             <p className="about-intro__statement" data-reveal-item>
               {intro.who.statement}
             </p>
-            <p className="about-intro__text" data-reveal-item>
-              {intro.who.text}
-            </p>
-            <div className="about-intro__groups" data-reveal-item>
-              <p className="about-intro__label">{intro.who.groupsLabel}</p>
-              <ul>
-                {intro.who.groups.map(group => (
-                  <li key={group}>{group}</li>
-                ))}
-              </ul>
-            </div>
           </div>
 
           <div className="about-intro__art" data-art aria-hidden="true">

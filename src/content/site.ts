@@ -223,53 +223,37 @@ export const siteContent = {
           text: 'Experiencias claras, que se pueden construir y cumplen su propósito.'
         }
       ],
-      // Primera sección tras el zoom
+      // Lo que se ve por dentro de las letras al terminar el zoom: solo la
+      // frase principal (el resto se cuenta en «Hola» y no se repite)
       who: {
         label: 'Quién soy',
         statement:
-          'UX/UI Designer enfocada en experiencias intuitivas y alineadas al negocio.',
-        text: 'Diseño flujos, arquitectura de información y prototipos con sistemas de diseño, y los valido para mejorar usabilidad y conversión.',
-        groupsLabel: 'Lo que hago',
-        groups: [
-          'UX Strategy & Research',
-          'UX Design',
-          'Producto & Colaboración'
-        ]
+          'UX/UI Designer enfocada en experiencias intuitivas y alineadas al negocio.'
       },
       scrollHint: 'Desplázate para entrar'
     },
-    // Las herramientas se muestran solo con su logo; por ahora, cuadros con el
-    // nombre hasta que Dann suba los logos en alta.
-    tools: {
-      title: 'Herramientas que domino',
-      items: [
-        { name: 'Figma' },
-        { name: 'Miro / FigJam' },
-        { name: 'Google Suite' },
-        { name: 'Notion' },
-        { name: 'ChatGPT' },
-        { name: 'Claude' }
+    // Presentación con foto. Los datos salen de Trayectoria (UX/UI desde
+    // 2021 en Kushki; cursos y certificaciones; sectores de Kushki y Mercado
+    // Libre). Por validar con Dann; la foto llega después.
+    hello: {
+      eyebrow: 'Hola',
+      titleStart: 'Soy',
+      titleAccent: 'Daniela',
+      text: 'Diseño flujos, arquitectura de información y prototipos con sistemas de diseño, y los valido para mejorar usabilidad y conversión.',
+      photoLabel: 'Foto · retrato de Daniela',
+      facts: [
+        { value: '+5', label: 'años diseñando producto digital' },
+        { value: '07', label: 'cursos y certificaciones en UX, UI e IA' },
+        { value: 'Fintech', label: 'y e-commerce: Kushki y Mercado Libre' }
       ]
     },
-    // Resumen corto del CV de Dann: perfil, estudios y certificaciones. La
-    // experiencia vive en el CV y en Trayectoria.
-    cv: {
-      title: 'Resumen de CV',
-      // Síntesis (cerca de la mitad) del perfil del CV; ver copy/changelog.md
-      summary:
-        'UX/UI Designer enfocada en experiencias intuitivas y alineadas al negocio. Diseño flujos, arquitectura de información y prototipos con sistemas de diseño, y los valido para mejorar usabilidad y conversión.',
-      educationLabel: 'Educación y certificaciones'
-    },
-    // Dos módulos con la misma diagramación (referencia: la web de Fixa): los
-    // profesionales en modo claro, que sube como cortina, y debajo los
-    // personales en modo oscuro. Título en dos tonos: una línea gris y una
-    // frase grande (las frases "Lo que hago" y "Cómo lo hago" son texto de
-    // ejemplo).
-    skills: {
-      professionalTitle: 'Skills profesionales',
-      professionalStatement: 'Lo que hago',
-      // Los grupos y sus habilidades vienen del CV de Dann
-      professional: [
+    // Los grupos y sus habilidades vienen del CV de Dann
+    services: {
+      eyebrow: 'Skills profesionales',
+      titleStart: 'Lo que',
+      titleAccent: 'hago',
+      text: 'Tres frentes que trabajo de punta a punta: entender el problema, diseñar la experiencia y llevarla a producto con el equipo.',
+      groups: [
         {
           name: 'UX Strategy & Research',
           items: [
@@ -306,26 +290,59 @@ export const siteContent = {
             'Validación previa a desarrollo'
           ]
         }
-      ],
-      personalTitle: 'Skills como persona',
-      personalStatement: 'Cómo lo hago',
-      // La brújula de Dann. Cada frase cuenta cómo se nota la cualidad al
-      // trabajar, sin repetir lo que ya dice el Home. Por validar (ver
-      // copy/changelog.md).
-      personal: [
+      ]
+    },
+    // Cómo trabaja en 4 pasos: une las notas del título con las cualidades
+    // de antes (Adaptable, Conceptual, Intuitiva), sin repetirlas aparte
+    process: {
+      eyebrow: 'Skills como persona',
+      titleStart: 'Cómo',
+      titleAccent: 'trabajo',
+      steps: [
         {
-          word: 'Intuitiva',
-          text: 'Sigo mi intuición y después la pongo a prueba con usuarios'
+          number: '01',
+          verb: 'Pregunto',
+          trait: 'Adaptable',
+          text: 'Antes de abrir Figma, pregunto quién lo va a usar y aprendo las reglas del proyecto.'
         },
         {
-          word: 'Adaptable',
-          text: 'Aprendo las reglas de cada proyecto antes de proponer'
+          number: '02',
+          verb: 'Imagino',
+          trait: 'Conceptual',
+          text: 'Busco primero la idea; las pantallas llegan después.'
         },
         {
-          word: 'Conceptual',
-          text: 'Busco primero la idea; las pantallas llegan después'
+          number: '03',
+          verb: 'Diseño',
+          trait: 'Estructurada',
+          text: 'Flujos, arquitectura de información y prototipos sobre un sistema de diseño.'
+        },
+        {
+          number: '04',
+          verb: 'Valido',
+          trait: 'Intuitiva',
+          text: 'Sigo mi intuición y después la pongo a prueba con usuarios.'
         }
       ]
+    },
+    // Las herramientas se muestran por nombre hasta que lleguen los logos
+    tools: {
+      title: 'Herramientas del día a día',
+      items: [
+        { name: 'Figma' },
+        { name: 'Miro / FigJam' },
+        { name: 'Google Suite' },
+        { name: 'Notion' },
+        { name: 'ChatGPT' },
+        { name: 'Claude' }
+      ]
+    },
+    // Estudios y certificaciones: salen de Trayectoria
+    education: {
+      eyebrow: 'Formación',
+      titleStart: 'Siempre',
+      titleAccent: 'aprendiendo',
+      label: 'Educación y certificaciones'
     }
   }
 } as const;
