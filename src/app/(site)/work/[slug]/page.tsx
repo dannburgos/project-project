@@ -12,6 +12,7 @@ import { SonopizzaStory } from '@/components/organisms/sonopizza-story';
 import { ToyotaStory } from '@/components/organisms/toyota-story';
 import { ClosingContact } from '@/components/organisms/closing-contact';
 import { PageCurtain } from '@/components/organisms/page-curtain';
+import { WorkPresentationPill } from '@/components/molecules/work-presentation-pill';
 import { getCaseStory } from '@/content/case-stories';
 import { getCaseStudy } from '@/content/case-studies';
 import { designSystemStory } from '@/content/cases/design-system-story';
@@ -20,6 +21,7 @@ import { quboStory } from '@/content/cases/qubo-story';
 import { sonopizzaStory } from '@/content/cases/sonopizza-story';
 import { toyotaStory } from '@/content/cases/toyota-story';
 import { exampleProjects, type ExampleProject } from '@/content/site';
+import { workCases, workPresentationCopy } from '@/content/work-canvas';
 import { cn } from '@/lib/utils';
 
 type CaseStudyPageProps = {
@@ -44,6 +46,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
   const project = exampleProjects[projectIndex];
   const story = getCaseStory(project.slug);
+  const workCase = workCases.find(item => item.slug === project.slug);
 
   return (
     <div
@@ -81,6 +84,10 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
       </PageCurtain>
 
       <ClosingContact />
+
+      {workCase && (
+        <WorkPresentationPill item={workCase} copy={workPresentationCopy} />
+      )}
     </div>
   );
 }

@@ -1,19 +1,11 @@
-import { ClosingContact } from '@/components/organisms/closing-contact';
-import { PageCurtain } from '@/components/organisms/page-curtain';
-import { WorkCarousel } from '@/components/organisms/work-carousel';
-import { exampleProjects } from '@/content/site';
+import { WorkCanvas } from '@/components/organisms/work-canvas';
 
-// Work: arranca en gris y, con el scroll o las flechas, cada proyecto crece
-// desde su tarjeta hasta volverse el fondo. Al terminar, la página sigue
-// hacia el cierre de contacto
+// Work como un archivo de diseño: cada caso es un frame que se «genera» con
+// un prompt (Figma + IA) antes de abrirse
 export default function WorkPage() {
   return (
     <div className="work-page">
-      <PageCurtain variant="flush">
-        <WorkCarousel projects={exampleProjects} />
-      </PageCurtain>
-
-      <ClosingContact />
+      <WorkCanvas />
     </div>
   );
 }
