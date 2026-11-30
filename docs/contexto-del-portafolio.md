@@ -171,6 +171,9 @@ Rediseñado el 30 de noviembre de 2026, con estilo claro y editorial (referencia
 
 Componentes: `about-banner`, `about-hello`, `about-services`, `about-process`, `about-tools`, `about-education` (organisms) y `about-heading` (molecule). Estilos en `about-page.css`, `about-banner.css` y `about-tools.css`.
 
+### Página 404
+Cualquier dirección inexistente (y los casos que no existen, como `/work/nodus-2`) muestra la 404 del sitio, con su header y código 404. Es el lienzo de /work con un frame seleccionado cuya única capa es un «404» grande en contorno naranja (etiqueta «Texto»). Ana y Leo comentan con su cursor chat, aparece tu cursor «Tú» y el prompt intenta generar la dirección pedida, falla con «No encontrada» y sugiere Work, About, Trayectoria y Home. Archivos: `app/(site)/not-found.tsx`, `app/(site)/[...missing]/page.tsx`, `organisms/not-found-canvas.tsx`, `hooks/use-not-found-scene.ts`, `styles/components/organisms/not-found.css`; textos en `site.ts` (`notFound`).
+
 ### Trayectoria (`/journey`)
 Línea de tiempo de experiencia y formación (`journey-timeline.tsx`, datos en `content/journey.ts`): 3k Concept Events, Di Paola, Psigma Corp, Kushki (UX/UI desde 2021), Mercado Libre y Omnicom Production, más los estudios y certificaciones.
 
@@ -180,8 +183,9 @@ Grupo de rutas aparte, con su propio layout y `styles/prototypes.css`. Tableros 
 ## 6. Git y forma de trabajo
 
 ### Estado al 30 de noviembre de 2026
-- Todo está unido a `main` y subido: casos, Toyota completo, /work y About.
-- Ramas conservadas (no se borran): `feat/header-brand`, `feat/design-system-case`, `feat/planti-flow-2`, `feat/petride-*`, `feat/sonopizza*`, `feat/toyota`, `feat/toyota-prototype`, `feat/qubo-bank`, `feat/work-page`, `feat/about-page`.
+- Unido a `main` y subido: casos, Toyota completo, /work, About y la página 404.
+- **Sin unir todavía: `feat/brand-symbol`** (el símbolo del logo reordenado en «D D / O D»: tres formas D y un círculo abajo a la izquierda; cambia el header, la entrada del sitio y el favicon). Está subido; falta unirlo a `main` cuando Dann lo apruebe.
+- Ramas conservadas (no se borran): `feat/header-brand`, `feat/design-system-case`, `feat/planti-flow-2`, `feat/petride-*`, `feat/sonopizza*`, `feat/toyota`, `feat/toyota-prototype`, `feat/qubo-bank`, `feat/work-page`, `feat/about-page`, `feat/not-found-page`.
 - Sin unir, a propósito: `feat/work-grid` (la cuadrícula de /work que reemplazó el lienzo).
 
 ### Flujo acordado
@@ -221,16 +225,49 @@ El zip de originales es del 26 de noviembre: no incluye `public/pulso/originales
 - En Planti: texto mínimo de 16 px y sin palabras huérfanas en texto centrado.
 - Mantener el navegador en el tablero que se está mostrando; las pruebas, en otra pestaña.
 
-## 8. Pendientes
+## 8. Pendientes para retomar en la próxima sesión
 
-- **Foto de Dann** para «Soy Daniela» en About.
+### 8.1 Primero
+- **Unir `feat/brand-symbol` a `main`** (el logo «D D / O D»), después de que Dann lo revise.
+
+### 8.2 Lo esencial de la web que falta (orden recomendado: 2 → 4 → 3 → 5 → resto → 1 al final)
+Revisión hecha el 30 de noviembre de 2026. **Ya existe:** favicon, página 404 con estilo de Figma, diseño adaptable, «reducir movimiento», idioma marcado como español y correo de contacto copiable.
+
+1. **Vista previa al compartir (Open Graph), lo último por decisión de Dann.** Hoy, al compartir cualquier página, sale «Daniela Burgos» y la descripción de relleno «Prototipo · contenido de ejemplo», sin imagen. Hacer:
+   - un título por página (por ejemplo «Toyota · Beyond the Model — Daniela Burgos»);
+   - descripciones reales (sitio: «Product Designer · UX/UI…»; cada caso, su frase);
+   - tarjetas generadas con código (`next/og`), sin archivos de imagen nuevos: una general con el naranja y una por caso con sus colores.
+2. **LinkedIn y hoja de vida descargable.** Los botones llevan a `#` (`closingContact` en `site.ts`). El PDF ya está en `.claude/knowledge/DANIELABURGOS_CV_UXUI_.pdf`: falta copiarlo a `public/` y conectar el enlace de LinkedIn. Se activan solos en el cierre de contacto, en «Compartir» y «Exportar» de /work y en Formación de About.
+3. **Publicar con dominio propio y HTTPS** (por ejemplo `danielaburgos.com`), lo más simple es Vercel. Confirmar si ya está publicado.
+4. **Quitar restos de la plantilla y de ejemplo:**
+   - el texto «Prototipo · contenido de ejemplo» (`prototypeNotice`, usado como descripción del sitio);
+   - los íconos de la plantilla en `public/`: `next.svg`, `vercel.svg`, `file.svg`, `globe.svg`, `window.svg`;
+   - decidir qué hacer con **Nodus** (completarlo, dejarlo «en proceso» o esconderlo).
+5. **Que Google lo encuentre:** `robots.txt` y `sitemap.xml` (con `app/robots.ts` y `app/sitemap.ts`) y los títulos por página del punto 1.
+6. **Ícono para iPhone y Android** (`apple-icon` y manifest): hoy solo existe el favicon.
+7. **Analítica que respete la privacidad** (Vercel Analytics o Plausible), sin cookies.
+8. **Revisión de textos y ortografía** de todo el sitio (UX writing).
+9. **Accesibilidad básica:** textos alternativos, contrastes y navegación con teclado.
+10. **Velocidad:** medir con Lighthouse y aligerar las fotos más pesadas.
+11. *Opcional:* versión en inglés.
+12. *Opcional:* resumen al inicio de cada caso (rol, duración, resultado).
+13. *Opcional:* pie de página con © 2026 y el nombre.
+
+### 8.3 Contenido que debe entregar Dann
+- **Foto** para «Soy Daniela» en About.
 - **Validar los 3 datos** de About (+5 años, 07 cursos y certificaciones, fintech y e-commerce).
-- **LinkedIn y hoja de vida:** hoy tienen `href: '#'` en `site.ts` (`closingContact`). Cuando tengan enlace, aparecen solos en el cierre de contacto, en «Compartir» y en «Exportar» de /work y en Formación de About. El CV en PDF ya existe en `.claude/knowledge/DANIELABURGOS_CV_UXUI_.pdf` (está en el repositorio).
-- **Logos de herramientas** en About (hoy van los nombres escritos).
-- **Imágenes principales** de Planti y Pulso: sus heroes aún muestran la caja de «imagen pendiente». Cuando estén, recapturar con el script.
-- **Nodus:** sin datos (tipo, plataforma, categoría); sigue «en proceso».
-- **Zip de originales** desactualizado (ver sección 6).
+- **Enlace de LinkedIn.**
+- **Logos de herramientas** para About (hoy van los nombres escritos).
+- **Imágenes principales** de Planti y Pulso: sus heroes muestran la caja de «imagen pendiente». Cuando estén, recapturar con `node scripts/capture-work-heroes.mjs <caso>`.
+- **Datos de Nodus** (tipo, plataforma, categoría).
+
+### 8.4 Mantenimiento
+- **Zip de originales** desactualizado (ver sección 6): faltan 5 fotos de `public/pulso/originales/` y 3 archivos de `design-exports/`.
 - Limpieza opcional: un `git stash` viejo del 6 de noviembre (formato del carrusel eliminado) y la rama `feat/work-grid`.
+
+### 8.5 Otras ideas ya conversadas (sin tocar imágenes)
+- Ajustar /work para tablet (entre 900 y 1180 px los paneles aprietan el lienzo).
+- Llevar Trayectoria al estilo claro y editorial del nuevo About.
 
 ## 9. Cronología resumida
 
@@ -241,4 +278,4 @@ El zip de originales es del 26 de noviembre: no incluye `public/pulso/originales
 | 23 nov | Pila de ramas unida a `main` (header, sistema de diseño, Planti, Sonopizza, Toyota inicial) |
 | 24–25 nov | Toyota completo (fotos, sistema de diseño, persona) y su prototipo |
 | 29 nov | Pulso by Qubo Bank (8 capítulos) unido a `main` |
-| 30 nov | Toyota completo unido a `main`; /work como archivo de Figma (heroes, cascada, apertura y regreso, cursor chat, panel tipo Figma); casos en modo presentación; About rediseñado. Todo unido a `main`. |
+| 30 nov | Toyota completo unido a `main`; /work como archivo de Figma (heroes, cascada, apertura y regreso, cursor chat, panel tipo Figma); casos en modo presentación; About rediseñado; página 404 con estilo de Figma. Todo unido a `main`. Logo «D D / O D» en `feat/brand-symbol`, pendiente de unir. |

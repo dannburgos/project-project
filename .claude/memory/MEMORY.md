@@ -29,3 +29,4 @@
 - [Caso Qubo Bank](project-qubo-case.md) — Pulso en feat/qubo-bank, 8 capítulos, verde/negro con General Sans, dark mode
 - [Prototipo Toyota](project-toyota-prototype.md) — 4 preguntas, 13 pantallas listas en feat/toyota-prototype; esperar visto bueno entre tandas
 - [Work tipo Figma](project-work-canvas.md) — frames con hero real por script, apertura «el celular se abre», casos en modo presentación
+- [Pendientes de la web](project-web-essentials-pending.md) — retomar con la sección 8 de docs/contexto-del-portafolio.md; Open Graph al final; unir feat/brand-symbol primero
