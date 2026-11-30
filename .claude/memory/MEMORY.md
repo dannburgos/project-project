@@ -23,8 +23,9 @@
 - [Rutina de cada noche](feedback-nightly-backup-routine.md) — "guarda y sube" = memoria al repo + commit/push + zip liviano en el Escritorio; avisar qué agregar al zip de originales
 - [Caso Toyota](project-toyota-case.md) — Beyond the Model en feat/toyota; trabajar desde el caso de estudio; nada es privado, todo va a git
 - [Referentes de a uno](feedback-references-one-by-one.md) — analizar y documentar cada link; no construir hasta que Dann diga que están todos; imágenes en cajas grises
-- [Pila unida a main](project-stacked-prs-main.md) — header→design-system→planti→sonopizza→toyota ya están en main (23 nov); ramas conservadas
+- [Pila unida a main](project-stacked-prs-main.md) — header→design-system→planti→sonopizza→toyota (23 nov) y qubo-bank (29 nov) ya en main; ramas conservadas; feat/work-page sale de ahí
 - [Siempre en español](feedback-always-spanish.md) — todo en español, prompts de imagen incluidos; solo código y commits en inglés
 - [Prompts de imagen luminosos](feedback-image-prompts-bright.md) — de día, autos con color llamativo, look publicitario; variar modelos Toyota
 - [Caso Qubo Bank](project-qubo-case.md) — Pulso en feat/qubo-bank, 8 capítulos, verde/negro con General Sans, dark mode
 - [Prototipo Toyota](project-toyota-prototype.md) — 4 preguntas, 13 pantallas listas en feat/toyota-prototype; esperar visto bueno entre tandas
+- [Work tipo Figma](project-work-canvas.md) — frames con hero real por script, apertura «el celular se abre», casos en modo presentación

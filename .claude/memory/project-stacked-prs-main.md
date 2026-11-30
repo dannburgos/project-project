@@ -1,11 +1,11 @@
 ---
 name: project-stacked-prs-main
-description: "Pila de 5 PRs hacia main (23 nov 2026), con el orden, cómo se mergea y que las ramas se conservan"
+description: "Pila de 5 PRs hacia main (23 nov 2026) y Qubo unido el 29 nov; ramas conservadas; feat/work-page sale de ese main"
 metadata:
   node_type: memory
   type: project
   originSessionId: 5a3dcf1a-edec-48ec-bc82-ba983a7c1218
-  modified: 2026-11-23T18:45:32.936Z
+  modified: 2026-11-30T07:46:11.916Z
 ---
 
 El 2026-11-23 Dann pidió PRs apilados hacia main para unir todo, conservando las ramas. `gh` no está instalado, así que preparé las ramas y le di enlaces de GitHub con el título y la descripción ya llenos. Ella crea y mergea los PRs.
@@ -27,3 +27,9 @@ El 2026-11-23 Dann pidió PRs apilados hacia main para unir todo, conservando la
 **How to apply:** si otro chat trabaja en feat/sonopizza, debe hacer pull antes de seguir, porque la rama ahora trae Planti, el sistema de diseño y el encabezado. Cuando los PRs estén en main, las ramas nuevas salen de main como siempre ([[feedback-branch-per-feature]]).
 
 **Actualización (2026-11-23):** Dann pidió mergear en orden de PR. Como los PRs no se habían creado en GitHub, uní las 5 ramas directo a main, en ese orden, con commits `chore(main): merge feat/x into main`, y subí main (1ca7abd). Main quedó idéntico a feat/toyota, que ya se había compilado, y ninguna rama quedó sin unir. Todas las ramas se conservan. Las ramas nuevas salen de este main.
+
+**Ojo (revisado el 2026-11-30):** main tiene Toyota solo como estaba el 23 nov. Los 6 commits posteriores de feat/toyota (fotos en public/toyota/fotos, sistema de diseño, persona, del 24 al 25 nov) y el prototipo (feat/toyota-prototype, que contiene a feat/toyota) NO están en main ni en feat/work-page. Por eso el caso salía con cajas grises. **Resuelto el 30 nov:** feat/toyota-prototype se unió a main (4a41f09, compila con next build) y main a feat/work-page (1ed7818); ambas subidas. Solo queda fuera feat/work-grid, reemplazada por el lienzo. Antes de dar algo por unido, comprobarlo con `git merge-base --is-ancestor`.
+
+**Actualización (2026-11-30):** feat/work-page (/work tipo Figma, modo presentación, heroes) se unió a main (371927c) tras compilar con next build; ambas subidas. De ese main salió **feat/about-page** para rediseñar About.
+
+**Actualización (2026-11-29):** feat/qubo-bank (caso Pulso, 8 capítulos) se unió a main con `chore(main): merge feat/qubo-bank into main` (378f14e) y main se subió; tsc y lint pasaron. Se conserva la rama. Desde ese main salió **feat/work-page** (ya subida a GitHub) para trabajar la página /work.

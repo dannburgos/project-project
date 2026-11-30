@@ -13,10 +13,15 @@ export function AboutTools() {
   const { tools } = siteContent.about;
 
   return (
-    <section className="about-tools" aria-labelledby="about-tools-title">
-      {/* Sin título visible (pedido de Dann): solo lo leen los lectores de
-          pantalla, para que la sección siga teniendo nombre */}
-      <h2 id="about-tools-title" className="sr-only">
+    <section
+      className="about-tools"
+      aria-labelledby="about-tools-title"
+      data-surface="light"
+    >
+      <h2
+        id="about-tools-title"
+        className="about-heading__eyebrow about-tools__title"
+      >
         {tools.title}
       </h2>
 
@@ -36,6 +41,9 @@ export function AboutTools() {
                     aria-hidden={repeat > 0 ? 'true' : undefined}
                   >
                     {tool.name}
+                    <i className="about-tools__star" aria-hidden="true">
+                      ✦
+                    </i>
                   </li>
                 ))
               )}
