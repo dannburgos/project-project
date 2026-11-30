@@ -134,7 +134,6 @@
   line-height: 0.9;
 }
 
-
 /* Pregunta guía como manifiesto: se enciende palabra por palabra */
 .ty-manifesto {
   @apply flex flex-col gap-6 border-t pt-10;
@@ -347,8 +346,7 @@
      (pasos − 1) columnas del primero */
   .ty-steps__line {
     --step-col: calc(
-      (100% - (var(--step-columns) - 1) * var(--step-gap)) /
-        var(--step-columns)
+      (100% - (var(--step-columns) - 1) * var(--step-gap)) / var(--step-columns)
     );
     @apply h-px w-auto origin-left;
     top: calc(var(--step-node) / 2);
@@ -554,7 +552,6 @@
   @apply text-base;
   color: var(--ty-fg);
 }
-
 
 /* ─── Matriz de etiquetas ─────────────────────────────────────────── */
 

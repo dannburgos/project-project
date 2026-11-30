@@ -1,0 +1,428 @@
+/* Bloques del caso Pulso by Qubo Bank. Todos leen las tintas del mundo en el
+   que están (--qb-fg, --qb-muted, --qb-line, --qb-card, --qb-accent). */
+
+/* Imagen o caja gris con su etiqueta */
+.qb-visual {
+  display: grid;
+  place-items: center;
+  min-height: 240px;
+  padding: 24px;
+  border-radius: var(--qb-radius);
+  background: var(--qb-placeholder);
+  color: var(--qb-placeholder-text);
+  text-align: center;
+}
+
+.qb-visual--image {
+  padding: 0;
+  object-fit: cover;
+}
+
+.qb-visual__label {
+  max-width: 320px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Benchmark en un solo cuadro. A la izquierda, la columna menta con los
+   atributos (una sola vez, como índice); a la derecha, el bloque oscuro con
+   los tres competidores y su logo redondo arriba. Todas las columnas comparten
+   filas (subgrid), así que cada atributo queda alineado en las cuatro. En
+   pantallas angostas el cuadro se desplaza de lado. */
+.qb-bench-scroll {
+  overflow-x: auto;
+  border-radius: 20px;
+}
+
+.qb-bench {
+  display: grid;
+  grid-template-columns: minmax(176px, 0.8fr) repeat(3, minmax(200px, 1fr));
+  grid-template-rows: auto repeat(6, auto);
+  min-width: 800px;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.qb-bench__attrs,
+.qb-bench__col {
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.qb-bench__attrs {
+  background: linear-gradient(170deg, #8ef0bf 0%, #55d396 50%, #2fae72 100%);
+  color: #04150c;
+}
+
+.qb-bench__col {
+  background: var(--qb-ink-soft);
+}
+
+.qb-bench__col + .qb-bench__col {
+  border-left: 1px solid var(--qb-line);
+}
+
+.qb-bench__corner {
+  align-self: end;
+  padding: 24px;
+  font-size: var(--qb-fs-label);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.qb-bench__attr {
+  display: flex;
+  align-items: center;
+  padding: 20px 24px;
+  border-top: 1px solid rgb(4 21 12 / 0.16);
+  font-size: var(--qb-fs-lead);
+  font-weight: 500;
+  transition: background-color 250ms var(--qb-ease);
+}
+
+.qb-bench__head {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 22px 24px;
+}
+
+/* Logo en cuadro de esquinas suaves, como ícono de app: se acerca y gira un
+   poco al pasar el cursor por la columna */
+.qb-bench__logo {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 16px;
+  object-fit: cover;
+  transition:
+    scale 400ms var(--qb-ease),
+    rotate 400ms var(--qb-ease);
+}
+
+.qb-bench__col:hover .qb-bench__logo {
+  scale: 1.08;
+  rotate: -6deg;
+}
+
+.qb-bench__titles {
+  display: grid;
+  gap: 4px;
+}
+
+.qb-bench__kind {
+  font-size: var(--qb-fs-label);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--qb-mint);
+}
+
+.qb-bench__name {
+  font-size: var(--qb-fs-h3);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.qb-bench__cell {
+  display: flex;
+  align-items: center;
+  padding: 20px 24px;
+  border-top: 1px solid var(--qb-line);
+  font-size: var(--qb-fs-lead);
+  font-weight: 500;
+  line-height: 1.3;
+  transition: background-color 250ms var(--qb-ease);
+}
+
+/* La fila bajo el cursor se enciende en todo el cuadro */
+.qb-bench:has([data-attribute='0']:hover) .qb-bench__cell[data-attribute='0'],
+.qb-bench:has([data-attribute='1']:hover) .qb-bench__cell[data-attribute='1'],
+.qb-bench:has([data-attribute='2']:hover) .qb-bench__cell[data-attribute='2'],
+.qb-bench:has([data-attribute='3']:hover) .qb-bench__cell[data-attribute='3'],
+.qb-bench:has([data-attribute='4']:hover) .qb-bench__cell[data-attribute='4'],
+.qb-bench:has([data-attribute='5']:hover) .qb-bench__cell[data-attribute='5'] {
+  background: rgb(85 211 150 / 0.1);
+}
+
+.qb-bench:has([data-attribute='0']:hover) .qb-bench__attr[data-attribute='0'],
+.qb-bench:has([data-attribute='1']:hover) .qb-bench__attr[data-attribute='1'],
+.qb-bench:has([data-attribute='2']:hover) .qb-bench__attr[data-attribute='2'],
+.qb-bench:has([data-attribute='3']:hover) .qb-bench__attr[data-attribute='3'],
+.qb-bench:has([data-attribute='4']:hover) .qb-bench__attr[data-attribute='4'],
+.qb-bench:has([data-attribute='5']:hover) .qb-bench__attr[data-attribute='5'] {
+  background: rgb(255 255 255 / 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qb-bench__logo {
+    transition: none;
+  }
+
+  .qb-bench__col:hover .qb-bench__logo {
+    scale: none;
+    rotate: none;
+  }
+}
+
+/* Ciclo de cuatro pasos: tarjetas con flecha entre cada una y vuelta al inicio */
+.qb-cycle {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .qb-cycle {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* En escritorio, todos los pasos en una fila, sea cual sea su número */
+@media (min-width: 1024px) {
+  .qb-cycle {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 40px;
+  }
+}
+
+.qb-cycle__item {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 24px;
+  border: 1px solid var(--qb-line);
+  border-radius: var(--qb-radius);
+  background: var(--qb-card);
+}
+
+/* Número del paso: grande, en blanco y muy bold, sin círculo */
+.qb-cycle__number {
+  margin-bottom: 4px;
+  color: var(--qb-fg);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.qb-cycle__title {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+/* La parte de la propuesta de valor que siente el comercio en este paso */
+.qb-cycle__value {
+  display: grid;
+  gap: 4px;
+  margin: 4px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: linear-gradient(150deg, #8ef0bf 0%, #55d396 55%, #2fae72 100%);
+  color: #04150c;
+  font-size: var(--qb-fs-body);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* El texto de la propuesta siempre en dos líneas, para que los recuadros
+   queden parejos */
+.qb-cycle__value-text {
+  max-width: 11em;
+  min-height: 2.7em;
+  text-wrap: balance;
+}
+
+.qb-cycle__value-label {
+  font-size: var(--qb-fs-label);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.qb-cycle__text {
+  font-size: var(--qb-fs-body);
+  line-height: 1.6;
+  color: var(--qb-muted);
+}
+
+.qb-cycle__decision {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--qb-line);
+  font-size: var(--qb-fs-body);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.qb-cycle__decision-label {
+  font-size: var(--qb-fs-small);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--qb-accent);
+}
+
+.qb-hotspots {
+  display: grid;
+  gap: 32px;
+}
+
+@media (min-width: 900px) {
+  .qb-hotspots {
+    grid-template-columns: 360px 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+}
+
+.qb-hotspots__stage {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+}
+
+.qb-hotspots__visual {
+  aspect-ratio: 9 / 16;
+  min-height: 0;
+  border-radius: 32px;
+}
+
+.qb-hotspots__dot {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--qb-white);
+  color: var(--qb-ink);
+  font-size: 16px;
+  font-weight: 500;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    transform 200ms var(--qb-ease);
+}
+
+.qb-hotspots__dot--active {
+  background: var(--qb-accent);
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.qb-hotspots__dot--active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--qb-accent);
+  border-radius: 50%;
+  animation: qb-pulse 1600ms ease-out infinite;
+}
+
+@keyframes qb-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+
+  to {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qb-hotspots__dot--active::after {
+    animation: none;
+  }
+}
+
+.qb-hotspots__copy {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.qb-hotspots__tag {
+  font-size: var(--qb-fs-label);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--qb-accent);
+}
+
+.qb-hotspots__name {
+  font-size: var(--qb-fs-h2);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.qb-hotspots__principle {
+  font-size: var(--qb-fs-lead);
+  font-weight: 500;
+  color: var(--qb-accent);
+}
+
+.qb-hotspots__hint {
+  font-size: var(--qb-fs-label);
+  color: var(--qb-muted);
+}
+
+.qb-hotspots__list {
+  display: grid;
+  margin-top: 16px;
+}
+
+.qb-hotspots__row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  padding: 12px 0;
+  border-top: 1px solid var(--qb-line);
+  color: var(--qb-fg);
+  font-size: var(--qb-fs-body);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.qb-hotspots__row--active {
+  color: var(--qb-accent);
+}
+
+.qb-hotspots__row-number {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border: 1px solid currentcolor;
+  border-radius: 50%;
+  font-size: var(--qb-fs-label);
+  font-weight: 500;
+}
+
+.qb-hotspots__row-text {
+  padding: 0 0 16px 48px;
+  font-size: var(--qb-fs-small);
+  line-height: 1.6;
+  color: var(--qb-muted);
+}

@@ -4,7 +4,12 @@
    izquierda deja leer el texto sobre cualquier imagen. */
 .work-carousel__stage {
   @apply relative h-svh overflow-hidden text-white outline-none;
-  background: radial-gradient(120% 90% at 70% 40%, #55585f 0%, #3a3c42 55%, #26282c 100%);
+  background: radial-gradient(
+    120% 90% at 70% 40%,
+    #55585f 0%,
+    #3a3c42 55%,
+    #26282c 100%
+  );
 }
 
 .work-carousel__cards {
@@ -13,7 +18,12 @@
 
 .work-carousel__shade {
   @apply pointer-events-none absolute inset-0 z-[15];
-  background: linear-gradient(90deg, rgb(0 0 0 / 0.62) 0%, rgb(0 0 0 / 0.28) 42%, transparent 64%);
+  background: linear-gradient(
+    90deg,
+    rgb(0 0 0 / 0.62) 0%,
+    rgb(0 0 0 / 0.28) 42%,
+    transparent 64%
+  );
 }
 
 .work-carousel__copy {
@@ -140,7 +150,12 @@
   }
 
   .work-carousel__shade {
-    background: linear-gradient(180deg, rgb(0 0 0 / 0.6) 0%, rgb(0 0 0 / 0.2) 55%, transparent 75%);
+    background: linear-gradient(
+      180deg,
+      rgb(0 0 0 / 0.6) 0%,
+      rgb(0 0 0 / 0.2) 55%,
+      transparent 75%
+    );
   }
 }
 

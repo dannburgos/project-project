@@ -50,3 +50,11 @@ export function jumpPageTo(top: number) {
   }
   window.scrollTo(0, top);
 }
+
+// Congela o suelta el scroll de la persona (rueda, toque, teclado). Los
+// saltos con scrollPageTo siguen funcionando mientras está congelado.
+export function setPageScrollLocked(isLocked: boolean) {
+  if (!scroller) return;
+  if (isLocked) scroller.stop();
+  else scroller.start();
+}

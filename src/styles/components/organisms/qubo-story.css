@@ -1,0 +1,231 @@
+/* Caso Pulso by Qubo Bank. Marca: verde menta #55d396, verde #169a50, grafito
+   #272c2a, negro #040605 y blanco, con General Sans (Regular y Medium). El caso
+   va en modo oscuro, como la app: tres mundos sobre negro y grafito. El verde
+   #169a50 solo va como fondo grande (con blanco encima apenas llega a 3,6:1);
+   el texto destacado va en menta. Tamaños en múltiplos de 2. */
+.qb-story {
+  --qb-mint: #55d396;
+  --qb-green: #169a50;
+  --qb-graphite: #272c2a;
+  --qb-black: #040605;
+  --qb-white: #ffffff;
+  /* Menta con un leve degradado, para el CTA principal y los rellenos menta */
+  --qb-mint-gradient: linear-gradient(
+    145deg,
+    #7de3b1 0%,
+    #55d396 55%,
+    #3fbf82 100%
+  );
+  /* Alias para los estilos que ya existían */
+  --qb-ink: var(--qb-black);
+  --qb-indigo: var(--qb-graphite);
+  --qb-blue: var(--qb-mint);
+  --qb-lime: var(--qb-mint);
+  --qb-gutter: 24px;
+  --qb-content: 1200px;
+  --qb-radius: 12px;
+  --qb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --qb-progress: 0;
+  @apply relative;
+  overflow-x: clip;
+  font-family: var(--font-qubo), sans-serif;
+  background: var(--qb-ink);
+  color: var(--qb-white);
+}
+
+@media (min-width: 768px) {
+  .qb-story {
+    --qb-gutter: 48px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .qb-story {
+    --qb-gutter: 96px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .qb-story {
+    --qb-gutter: 160px;
+  }
+}
+
+/* Tintas del caso: todo va sobre negro y grafito */
+.qb-story {
+  --qb-fg: var(--qb-white);
+  --qb-muted: rgb(255 255 255 / 0.72);
+  --qb-line: rgb(255 255 255 / 0.14);
+  --qb-accent: var(--qb-mint);
+  --qb-on-accent: var(--qb-black);
+  --qb-placeholder: rgb(255 255 255 / 0.08);
+  --qb-placeholder-text: rgb(255 255 255 / 0.72);
+  --qb-bg: var(--qb-black);
+  --qb-card: var(--qb-graphite);
+}
+
+.qb-story :focus-visible {
+  outline: 2px solid var(--qb-accent, var(--qb-lime));
+  outline-offset: 4px;
+}
+
+.qb-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Revelado al scroll: solo existe con JavaScript y sin «reducir movimiento» */
+.qb-story--motion [data-qb-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 700ms var(--qb-ease),
+    transform 700ms var(--qb-ease);
+}
+
+.qb-story--motion [data-qb-reveal][data-visible='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qb-story [data-qb-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Índice flotante en píldora (referencia: la barra de Armor) */
+.qb-index {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 40;
+  transform: translate(-50%, 24px);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 300ms ease,
+    transform 300ms var(--qb-ease);
+}
+
+.qb-index--visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.qb-index__pill {
+  position: relative;
+}
+
+.qb-index__toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 999px;
+  background: var(--qb-graphite);
+  color: var(--qb-white);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.qb-index__number {
+  color: var(--qb-blue);
+}
+
+.qb-index__total {
+  color: rgb(255 255 255 / 0.6);
+  font-weight: 500;
+}
+
+.qb-index__progress {
+  position: absolute;
+  right: 24px;
+  bottom: 0;
+  left: 24px;
+  height: 2px;
+  background: rgb(255 255 255 / 0.14);
+}
+
+.qb-index__progress::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--qb-blue);
+  transform: scaleX(var(--qb-progress));
+  transform-origin: left;
+}
+
+.qb-index__menu {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  display: grid;
+  min-width: 240px;
+  padding: 8px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 16px;
+  background: var(--qb-graphite);
+  transform: translate(-50%, 8px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 200ms ease,
+    transform 200ms var(--qb-ease),
+    visibility 200ms;
+}
+
+.qb-index__menu--open {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.qb-index__item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  color: var(--qb-white);
+  font-size: 16px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.qb-index__item:hover {
+  background: rgb(255 255 255 / 0.06);
+}
+
+.qb-index__item--current {
+  background: var(--qb-mint);
+  color: var(--qb-black);
+  font-weight: 500;
+}
+
+.qb-index__item-number {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--qb-blue);
+}
+
+.qb-index__item--current .qb-index__item-number {
+  color: var(--qb-black);
+}

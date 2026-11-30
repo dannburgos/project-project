@@ -37,6 +37,17 @@
   background: #eb0a1e;
 }
 
+.work-card--qubo {
+  /* Qubo Bank: menta, verde, grafito y negro */
+  background: linear-gradient(
+    160deg,
+    #55d396 0%,
+    #169a50 35%,
+    #272c2a 70%,
+    #040605 100%
+  );
+}
+
 .work-card--neutral {
   background: linear-gradient(160deg, #6b7280 0%, #3f4652 45%, #23272f 100%);
 }

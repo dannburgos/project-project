@@ -1,0 +1,1185 @@
+/* Caso Pulso con la plantilla de later.com/made-you-look, en vertical:
+   portada, contexto, capítulos (panel de marca, contenido y cita) y
+   cierre. */
+/* En todo el caso, ningún párrafo termina con una sola palabra */
+.qb-story p {
+  text-wrap: pretty;
+}
+
+.qb-story {
+  /* Escala tipográfica única del caso (múltiplos de 2). El sistema de diseño
+     no la usa: sus muestras imitan los tamaños de la app. */
+  --qb-fs-display: 88px;
+  --qb-fs-h1: 40px;
+  --qb-fs-h2: 28px;
+  --qb-fs-h3: 22px;
+  --qb-fs-lead: 20px;
+  --qb-fs-body: 18px;
+  --qb-fs-small: 16px;
+  --qb-fs-label: 14px;
+  /* Gris más oscuro, casi negro: base de las tarjetas con degradado */
+  --qb-ink-soft: #0f1211;
+}
+
+@media (min-width: 768px) {
+  .qb-story {
+    --qb-fs-display: 128px;
+    --qb-fs-h1: 56px;
+    --qb-fs-h2: 32px;
+    --qb-fs-h3: 24px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .qb-story {
+    --qb-fs-display: 180px;
+    --qb-fs-h1: 72px;
+    --qb-fs-h2: 40px;
+    --qb-fs-h3: 28px;
+  }
+}
+
+.qb-track,
+.qb-part {
+  display: flex;
+  flex-direction: column;
+}
+
+/* En columna, también más aire entre módulos */
+.qb-part + .qb-part {
+  margin-top: 96px;
+}
+
+/* Panel */
+.qb-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 32px;
+  padding: 64px var(--qb-gutter);
+  background: var(--qb-bg);
+  color: var(--qb-fg);
+}
+
+/* Panel de marca que abre cada capítulo */
+.qb-opener {
+  justify-content: center;
+}
+
+/* Capítulo apilado (Research), en dos vistas. En escritorio el titular
+   queda fijo y, debajo, un escenario quieto con el cuadro. Al bajar un poco
+   cambia de una a la hipótesis, sin pasos intermedios: el cuadro se va y la
+   hipótesis entra pieza por pieza (la etiqueta, la comilla que cae girando,
+   la frase que se descubre, la comilla de cierre y los tres datos). Al
+   subir, vuelve igual al cuadro. El hook pone data-live y data-step. */
+@media (min-width: 900px) {
+  .qb-stack {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* El titular y el escenario se quedan fijos juntos y sueltan la pantalla al
+   mismo tiempo: nada pasa por debajo del titular ni se ve cortado */
+.qb-stack[data-live='true'] .qb-stack__pin {
+  position: sticky;
+  top: var(--qb-stack-top, 0px);
+  z-index: 2;
+}
+
+.qb-stack[data-live='true'] .qb-stack__pin .qb-panel.qb-opener {
+  padding-bottom: 32px;
+}
+
+/* Tramo fijo de media pantalla (un espacio al final: el relleno no cuenta
+   para lo fijo) */
+.qb-stack[data-live='true']::after {
+  content: '';
+  height: 60svh;
+}
+
+.qb-stack[data-live='true'] .qb-stack__stage {
+  display: grid;
+}
+
+.qb-stack[data-live='true'] .qb-stack__base,
+.qb-stack[data-live='true'] .qb-stack__front {
+  grid-area: 1 / 1;
+}
+
+.qb-stack[data-live='true'] .qb-stack__front .qb-panel,
+.qb-stack[data-live='true'] .qb-panel.qb-stack__base {
+  padding-block: 0;
+}
+
+.qb-stack[data-live='true'] .qb-stack__front {
+  align-self: start;
+  padding-top: 48px;
+  pointer-events: none;
+}
+
+.qb-stack[data-live='true'] .qb-stack__front .qb-panel {
+  background: transparent;
+}
+
+/* La hipótesis no usa la aparición general: entra con su propia secuencia */
+.qb-stack[data-live='true'] .qb-stack__front [data-qb-reveal] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* La hipótesis usa todo el ancho, con la composición al centro: la frase
+   grande centrada (con las comillas a sus lados) y los tres datos repartidos
+   a lo ancho debajo */
+@media (min-width: 900px) {
+  .qb-stack__front .qb-quote {
+    align-items: center;
+    text-align: center;
+  }
+
+  .qb-stack__front .qb-quote__body {
+    width: 100%;
+    max-width: none;
+    justify-items: center;
+  }
+
+  .qb-stack__front .qb-quote__text {
+    max-width: 1120px;
+    font-size: 48px;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  .qb-stack__front .qb-quote__mark {
+    left: max(-0.1em, calc(50% - 560px - 0.32em));
+  }
+
+  .qb-stack__front .qb-quote__details {
+    width: 100%;
+    margin-top: 48px;
+    gap: 48px;
+  }
+
+  .qb-stack__front .qb-quote__detail {
+    align-content: start;
+    justify-items: center;
+    gap: 8px;
+    padding-top: 20px;
+  }
+
+  .qb-stack__front .qb-quote__detail dt {
+    font-size: var(--qb-fs-small);
+  }
+
+  .qb-stack__front .qb-quote__detail dd {
+    max-width: 380px;
+    font-size: var(--qb-fs-lead);
+  }
+}
+
+/* Vista 1 → 2: el cuadro se va hacia arriba y se desvanece rápido */
+.qb-stack[data-live='true'] .qb-stack__base {
+  transition:
+    opacity 400ms var(--qb-ease),
+    translate 600ms var(--qb-ease),
+    scale 600ms var(--qb-ease);
+}
+
+.qb-stack[data-step='front'] .qb-stack__base {
+  opacity: 0;
+  translate: 0 -48px;
+  scale: 0.96;
+  pointer-events: none;
+}
+
+.qb-stack[data-step='front'] .qb-stack__front {
+  pointer-events: auto;
+}
+
+/* Piezas de la hipótesis: escondidas en la vista 1 */
+.qb-stack[data-live='true'] .qb-stack__front .qb-quote__label,
+.qb-stack[data-live='true'] .qb-stack__front .qb-quote__detail {
+  opacity: 0;
+  translate: 0 24px;
+  transition:
+    opacity 500ms var(--qb-ease),
+    translate 700ms var(--qb-ease);
+}
+
+.qb-stack[data-live='true'] .qb-stack__front .qb-quote__mark {
+  opacity: 0;
+  scale: 0.3;
+  rotate: -60deg;
+  animation: none;
+  transition:
+    opacity 400ms var(--qb-ease),
+    scale 800ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    rotate 800ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.qb-stack[data-live='true'] .qb-stack__front .qb-quote__text {
+  clip-path: inset(-0.5em 100% -0.5em -0.5em);
+  transition: clip-path 700ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.qb-stack[data-live='true'] .qb-stack__front .qb-quote__close {
+  opacity: 0;
+  scale: 0;
+  rotate: 40deg;
+  animation: none;
+  transition:
+    opacity 300ms var(--qb-ease),
+    scale 600ms cubic-bezier(0.34, 1.8, 0.64, 1),
+    rotate 600ms cubic-bezier(0.34, 1.8, 0.64, 1);
+}
+
+/* Vista 2: cada pieza entra con su turno */
+.qb-stack[data-step='front'] .qb-stack__front .qb-quote__label {
+  opacity: 1;
+  translate: none;
+  transition-delay: 200ms;
+}
+
+.qb-stack[data-step='front'] .qb-stack__front .qb-quote__mark {
+  opacity: 1;
+  scale: 1;
+  rotate: -8deg;
+  transition-delay: 300ms;
+}
+
+.qb-stack[data-step='front'] .qb-stack__front .qb-quote__text {
+  clip-path: inset(-0.5em -1em -0.5em -0.5em);
+  transition-delay: 400ms;
+}
+
+.qb-stack[data-step='front'] .qb-stack__front .qb-quote__close {
+  opacity: 1;
+  scale: 1;
+  rotate: -8deg;
+  transition-delay: 1000ms;
+}
+
+.qb-stack[data-step='front'] .qb-stack__front .qb-quote__detail {
+  opacity: 1;
+  translate: none;
+}
+
+.qb-stack[data-step='front'] .qb-stack__front .qb-quote__detail:nth-child(1) {
+  transition-delay: 1100ms;
+}
+
+.qb-stack[data-step='front'] .qb-stack__front .qb-quote__detail:nth-child(2) {
+  transition-delay: 1200ms;
+}
+
+.qb-stack[data-step='front'] .qb-stack__front .qb-quote__detail:nth-child(3) {
+  transition-delay: 1300ms;
+}
+
+.qb-opener__copy {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  max-width: 880px;
+}
+
+/* Etiqueta del capítulo: el mismo estilo de «01 Contexto y oportunidad»
+   (mayúsculas espaciadas, 30 px, blanco, el número en menta) */
+.qb-opener__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 16px;
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--qb-fg);
+}
+
+.qb-opener__number {
+  font-variant-numeric: tabular-nums;
+  color: var(--qb-mint);
+}
+
+.qb-opener__bar {
+  display: none;
+}
+
+.qb-opener__title {
+  font-size: var(--qb-fs-h1);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.qb-opener--media .qb-opener__title {
+  font-size: var(--qb-fs-h1);
+}
+
+.qb-opener__lead {
+  max-width: 640px;
+  font-size: var(--qb-fs-lead);
+  font-weight: 500;
+  line-height: 1.35;
+  color: rgb(255 255 255 / 0.86);
+}
+
+.qb-opener__media {
+  min-height: 280px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  background: rgb(4 6 5 / 0.32);
+}
+
+/* Portada: nombre gigante, firma y créditos */
+/* Portada: primera vista a pantalla completa, con el brillo verde de la
+   marca, el nombre con los créditos y la imagen principal */
+.qb-cover__hero {
+  display: grid;
+  align-content: center;
+  gap: 48px;
+  min-height: 100svh;
+  padding-top: calc(var(--site-header-clearance) + 24px);
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--qb-black);
+}
+
+@media (min-width: 1024px) {
+  .qb-cover__hero {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+  }
+}
+
+.qb-cover__glow {
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  background:
+    radial-gradient(
+      40% 40% at 20% 55%,
+      rgb(85 211 150 / 0.22),
+      transparent 70%
+    ),
+    radial-gradient(36% 36% at 85% 50%, rgb(22 154 80 / 0.3), transparent 70%),
+    radial-gradient(50% 50% at 70% 20%, rgb(15 18 17 / 0.9), transparent 70%),
+    radial-gradient(30% 30% at 10% 10%, rgb(85 211 150 / 0.12), transparent 70%);
+  filter: blur(40px);
+  /* El brillo se apaga antes del borde inferior: la portada se funde con el
+     negro, sin corte */
+  mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 78%);
+  animation: qb-cover-drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes qb-cover-drift {
+  to {
+    transform: translate3d(4%, -3%, 0) scale(1.08);
+  }
+}
+
+.qb-cover__copy {
+  display: grid;
+  justify-items: start;
+  gap: 24px;
+}
+
+.qb-cover__stage {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 4 / 5;
+}
+
+.qb-cover__visual {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  border-radius: 24px;
+}
+
+.qb-cover__eyebrow,
+.qb-intro__eyebrow,
+.qb-spread__label,
+.qb-quote__label {
+  font-size: var(--qb-fs-label);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--qb-mint);
+}
+
+.qb-cover__title {
+  display: grid;
+  gap: 12px;
+}
+
+.qb-cover__name {
+  font-size: var(--qb-fs-display);
+  font-weight: 500;
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.qb-cover__byline {
+  font-size: var(--qb-fs-h2);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.qb-cover__tagline {
+  max-width: 520px;
+  font-size: var(--qb-fs-lead);
+  line-height: 1.4;
+  color: var(--qb-muted);
+}
+
+.qb-credits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 32px;
+  max-width: 560px;
+}
+
+.qb-credits__label {
+  font-size: var(--qb-fs-small);
+  font-weight: 500;
+}
+
+.qb-credits__value {
+  font-size: var(--qb-fs-body);
+  line-height: 1.4;
+  color: var(--qb-muted);
+}
+
+/* 01 · Contexto: el titular manda, con la escena del tendero a su derecha,
+   a la altura de la etiqueta y el titular.
+   Bajo una línea fina, tres columnas iguales: el 81,2%, la oportunidad y
+   la propuesta */
+.qb-intro__top {
+  display: grid;
+  gap: 32px;
+}
+
+.qb-intro__head {
+  display: grid;
+  align-content: start;
+  gap: 32px;
+}
+
+.qb-intro__visual {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-position: 54% 40%;
+}
+
+/* La etiqueta y el titular quedan centrados en vertical con la imagen */
+@media (min-width: 900px) {
+  .qb-intro__top {
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    gap: 64px;
+  }
+
+  .qb-intro__head {
+    align-content: center;
+  }
+
+  /* La foto no impone su alto: se estira a la fila (mínimo 416 px) */
+  .qb-intro__visual {
+    contain: size;
+    align-self: stretch;
+    aspect-ratio: auto;
+    height: auto;
+    min-height: 416px;
+  }
+}
+
+.qb-intro__layout {
+  display: grid;
+  gap: 32px;
+  margin-top: 40px;
+  padding-top: 40px;
+  border-top: 1px solid var(--qb-line);
+}
+
+@media (min-width: 900px) {
+  .qb-intro__layout {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 64px;
+    margin-top: 64px;
+    padding-top: 56px;
+  }
+}
+
+.qb-intro__figure {
+  display: grid;
+  gap: 16px;
+}
+
+.qb-intro__number-big {
+  font-size: calc(var(--qb-fs-h1) * 1.5);
+  font-weight: 500;
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  color: var(--qb-mint);
+}
+
+.qb-intro__caption {
+  max-width: 400px;
+  text-wrap: balance;
+  font-size: var(--qb-fs-lead);
+  line-height: 1.35;
+  color: var(--qb-muted);
+}
+
+.qb-intro__body {
+  display: grid;
+  gap: 12px;
+  max-width: 600px;
+}
+
+/* Etiqueta del capítulo con más presencia: más grande y en blanco */
+.qb-intro__eyebrow {
+  display: flex;
+  gap: 16px;
+  font-size: 30px;
+  color: var(--qb-fg);
+}
+
+.qb-intro__number {
+  color: var(--qb-mint);
+}
+
+.qb-intro__title {
+  max-width: 1040px;
+  text-wrap: balance;
+  font-size: var(--qb-fs-h1);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.qb-intro__text {
+  font-size: var(--qb-fs-body);
+  line-height: 1.6;
+  color: var(--qb-muted);
+}
+
+.qb-intro__label {
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--qb-mint);
+}
+
+/* 02 · Problema: el insight desarmado. La idea con el degradado menta, las
+   tres razones del crédito informal en tarjetas numeradas y, en una columna
+   a la derecha, la pregunta guía. Todo cabe en una pantalla. */
+.qb-problem {
+  display: grid;
+  gap: 56px;
+}
+
+.qb-problem__main {
+  display: grid;
+  gap: 48px;
+}
+
+.qb-problem__head {
+  display: grid;
+  gap: 16px;
+}
+
+.qb-problem__head .qb-opener__meta {
+  margin-bottom: 16px;
+}
+
+.qb-problem__label {
+  font-size: var(--qb-fs-label);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--qb-mint);
+}
+
+.qb-problem__statement {
+  max-width: 920px;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  background: linear-gradient(100deg, #b4f7d4 0%, #55d396 45%, #2fae72 100%);
+  background-clip: text;
+  color: transparent;
+}
+
+.qb-problem__reasons {
+  display: grid;
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada razón: número grande en menta arriba y la razón abajo. Entran una
+   tras otra y se levantan un poco al pasar el cursor. */
+/* En celular, número y razón en una fila para no alargar la pantalla */
+.qb-problem__reason {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+  border: 1px solid rgb(85 211 150 / 0.32);
+  border-radius: 16px;
+  /* Degradado verde que nace de la esquina del número y se apaga hacia
+     abajo: la tarjeta se despega del fondo negro */
+  background:
+    radial-gradient(
+      120% 90% at 0% 0%,
+      rgb(85 211 150 / 0.34) 0%,
+      rgb(22 154 80 / 0.16) 45%,
+      transparent 80%
+    ),
+    linear-gradient(160deg, #18211d 0%, #101513 100%);
+  font-size: var(--qb-fs-h3);
+  font-weight: 500;
+  line-height: 1.2;
+  transition: border-color 300ms var(--qb-ease);
+}
+
+.qb-story--motion .qb-problem__reason[data-qb-reveal] {
+  transition:
+    opacity 700ms var(--qb-ease) calc(var(--i, 0) * 120ms),
+    transform 700ms var(--qb-ease) calc(var(--i, 0) * 120ms),
+    border-color 300ms var(--qb-ease);
+}
+
+.qb-problem__reason:hover {
+  border-color: rgb(85 211 150 / 0.8);
+}
+
+.qb-problem__step {
+  font-size: 56px;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  background: linear-gradient(120deg, #b4f7d4 0%, #55d396 50%, #169a50 100%);
+  background-clip: text;
+  color: transparent;
+}
+
+.qb-problem__aside {
+  display: flex;
+  align-items: flex-end;
+}
+
+@media (min-width: 768px) {
+  .qb-problem__statement {
+    font-size: 44px;
+  }
+
+  .qb-problem__reasons {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .qb-problem__reason {
+    grid-template-columns: none;
+    align-items: stretch;
+    align-content: space-between;
+    gap: 32px;
+    min-height: 168px;
+    padding: 24px;
+  }
+}
+
+@media (min-width: 1100px) {
+  /* La idea y las razones a la izquierda; la pregunta en su columna,
+     separada por una línea fina */
+  .qb-problem {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+    gap: 64px;
+  }
+
+  .qb-problem__aside {
+    padding-left: 48px;
+    border-left: 1px solid var(--qb-line);
+  }
+
+  .qb-problem__statement {
+    font-size: 48px;
+  }
+}
+
+/* Panel pegado al titular del capítulo: sin su relleno de arriba, solo
+   queda el aire de abajo del titular */
+.qb-panel.qb-spread--snug {
+  padding-top: 0;
+}
+
+/* Doble página editorial */
+.qb-spread {
+  gap: 24px;
+}
+
+.qb-spread__body {
+  display: grid;
+  gap: 20px;
+  max-width: 440px;
+}
+
+.qb-spread__lead {
+  font-size: var(--qb-fs-h3);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.qb-spread__note {
+  font-size: var(--qb-fs-small);
+  color: var(--qb-muted);
+}
+
+/* 05 · Estrategia en una pantalla: el titular arriba y, debajo, el ciclo de
+   cómo gana Qubo con la propuesta de valor repartida en sus pasos */
+.qb-strategy {
+  display: grid;
+  gap: 48px;
+}
+
+.qb-strategy__head {
+  display: grid;
+  gap: 24px;
+}
+
+.qb-strategy__title {
+  max-width: 980px;
+  text-wrap: balance;
+  font-size: var(--qb-fs-h1);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.qb-strategy__cycle {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 1100px) {
+  .qb-panel.qb-strategy {
+    gap: 32px;
+    padding-block: 56px;
+  }
+}
+
+/* Usuario: Marta en una tarjeta de persona, como de app (foto a sangre,
+   nombre, rol y chips) y, al lado, su voz: la cita en grande y sus rasgos
+   en primera persona */
+.qb-persona {
+  display: grid;
+  gap: 40px;
+}
+
+.qb-persona__card {
+  overflow: hidden;
+  border: 1px solid rgb(85 211 150 / 0.4);
+  border-radius: 24px;
+  background: var(--qb-ink-soft);
+  transition:
+    opacity 700ms var(--qb-ease),
+    transform 700ms var(--qb-ease),
+    border-color 300ms var(--qb-ease);
+}
+
+.qb-persona__card:hover {
+  border-color: rgb(85 211 150 / 0.8);
+}
+
+.qb-persona__photo {
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 16 / 11;
+  border-radius: 0;
+  object-position: 50% 25%;
+  transition: scale 700ms var(--qb-ease);
+}
+
+.qb-persona__card:hover .qb-persona__photo {
+  scale: 1.03;
+}
+
+.qb-persona__info {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding: 24px 28px 28px;
+  background: var(--qb-ink-soft);
+}
+
+.qb-persona__name {
+  font-size: var(--qb-fs-h1);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.qb-persona__role {
+  font-size: var(--qb-fs-lead);
+  color: var(--qb-muted);
+}
+
+.qb-persona__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.qb-persona__tag {
+  padding: 6px 14px;
+  border: 1px solid rgb(85 211 150 / 0.5);
+  border-radius: 999px;
+  background: rgb(85 211 150 / 0.08);
+  font-size: var(--qb-fs-small);
+  font-weight: 500;
+  color: var(--qb-mint);
+}
+
+.qb-persona__voice {
+  display: grid;
+  align-content: center;
+  gap: 40px;
+}
+
+.qb-persona__voice .qb-quote__text {
+  font-size: var(--qb-fs-h2);
+  line-height: 1.15;
+}
+
+.qb-persona__traits {
+  display: grid;
+  gap: 24px;
+}
+
+.qb-persona__trait {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--qb-line);
+}
+
+.qb-persona__label {
+  font-size: var(--qb-fs-small);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--qb-mint);
+}
+
+.qb-persona__text {
+  font-size: var(--qb-fs-body);
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.86);
+}
+
+@media (min-width: 640px) {
+  .qb-persona__traits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 32px;
+  }
+}
+
+/* Escritorio: la tarjeta a la izquierda y su voz a la derecha */
+@media (min-width: 1100px) {
+  .qb-persona {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: center;
+    column-gap: 80px;
+  }
+
+  .qb-persona__meta {
+    grid-column: 1 / -1;
+  }
+
+  .qb-persona__traits {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Cita de remate */
+.qb-quote {
+  gap: 24px;
+}
+
+/* Las comillas van detrás de las letras: la de apertura, enorme e inclinada,
+   sale por arriba a la izquierda de la frase; la de cierre se monta sobre
+   el final. Las dos en verdes parecidos, para que el texto blanco se lea
+   encima. Al aparecer caen girando con un rebote y luego flotan con el
+   scroll. */
+.qb-quote__body {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 8px;
+  padding-top: 72px;
+}
+
+.qb-quote__mark {
+  position: absolute;
+  top: -0.08em;
+  left: -0.1em;
+  z-index: -1;
+  font-size: 200px;
+  font-weight: 700;
+  line-height: 1;
+  rotate: -8deg;
+  transform-origin: 30% 60%;
+  background: linear-gradient(140deg, #4cc98b 0%, #2a9d62 55%, #137a42 100%);
+  background-clip: text;
+  color: transparent;
+}
+
+/* Los márgenes negativos la sacan del flujo: no empuja ni la línea ni la
+   altura del párrafo, solo se dibuja detrás de la última palabra */
+.qb-quote__close {
+  position: relative;
+  z-index: -1;
+  display: inline-block;
+  margin: -0.42em -0.42em -0.42em -0.18em;
+  font-size: 3.4em;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: -0.62em;
+  rotate: -8deg;
+  transform-origin: 20% 40%;
+  background: linear-gradient(320deg, #4cc98b 0%, #2a9d62 55%, #137a42 100%);
+  background-clip: text;
+  color: transparent;
+}
+
+.qb-story--motion .qb-quote__mark {
+  opacity: 0;
+  scale: 0.4;
+  rotate: -48deg;
+  transition:
+    opacity 500ms var(--qb-ease) 150ms,
+    scale 900ms cubic-bezier(0.34, 1.56, 0.64, 1) 150ms,
+    rotate 900ms cubic-bezier(0.34, 1.56, 0.64, 1) 150ms;
+}
+
+.qb-story--motion .qb-quote__close {
+  opacity: 0;
+  scale: 0.3;
+  rotate: 40deg;
+  transition:
+    opacity 400ms var(--qb-ease) 650ms,
+    scale 800ms cubic-bezier(0.34, 1.56, 0.64, 1) 650ms,
+    rotate 800ms cubic-bezier(0.34, 1.56, 0.64, 1) 650ms;
+}
+
+.qb-story--motion [data-visible='true'] .qb-quote__mark,
+.qb-story--motion [data-visible='true'] .qb-quote__close {
+  opacity: 1;
+  scale: 1;
+  rotate: -8deg;
+}
+
+@supports (animation-timeline: view()) {
+  .qb-quote__mark {
+    animation: qb-quote-drift linear both;
+    animation-timeline: view();
+  }
+
+  .qb-quote__close {
+    animation: qb-quote-drift-close linear both;
+    animation-timeline: view();
+  }
+}
+
+@keyframes qb-quote-drift {
+  from {
+    translate: -12px 32px;
+  }
+
+  to {
+    translate: 12px -32px;
+  }
+}
+
+@keyframes qb-quote-drift-close {
+  from {
+    translate: 8px -20px;
+  }
+
+  to {
+    translate: -8px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qb-story .qb-quote__mark,
+  .qb-story .qb-quote__close {
+    opacity: 1;
+    scale: 1;
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .qb-quote__mark {
+    font-size: 280px;
+  }
+}
+
+/* «How might we» y las demás etiquetas de cita, con el tamaño de los
+   títulos de capítulo */
+.qb-story .qb-quote__label {
+  font-size: 30px;
+  font-weight: 700;
+}
+
+/* Cita dentro de otro panel: sin relleno propio y con la comilla algo menor */
+.qb-quote--inline {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.qb-quote--inline .qb-quote__mark {
+  font-size: 220px;
+}
+
+.qb-quote--inline .qb-quote__text {
+  font-size: var(--qb-fs-h3);
+}
+
+.qb-quote__text {
+  font-size: var(--qb-fs-h2);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.qb-quote__details {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.qb-quote__detail {
+  display: grid;
+  gap: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--qb-line);
+}
+
+.qb-quote__detail dt {
+  font-size: var(--qb-fs-label);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--qb-muted);
+}
+
+.qb-quote__detail dd {
+  font-size: var(--qb-fs-small);
+  line-height: 1.45;
+}
+
+/* Cierre */
+.qb-closing {
+  align-items: center;
+  min-height: 72svh;
+  text-align: center;
+}
+
+.qb-closing__body {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  max-width: 880px;
+}
+
+.qb-closing__title {
+  font-size: var(--qb-fs-h1);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.qb-closing__text {
+  font-size: var(--qb-fs-body);
+  color: rgb(255 255 255 / 0.86);
+}
+
+.qb-closing__action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: var(--qb-mint-gradient);
+  font-size: var(--qb-fs-small);
+  font-weight: 500;
+  color: var(--qb-black);
+  transition: transform 300ms var(--qb-ease);
+}
+
+.qb-closing__action:hover {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qb-cover__glow {
+    animation: none;
+  }
+}
+
+/* Escritorio: cada panel ocupa el ancho con su contenido medido */
+@media (min-width: 1100px) {
+  .qb-part + .qb-part {
+    margin-top: 160px;
+  }
+
+  .qb-panel {
+    padding-block: 96px;
+  }
+
+  .qb-opener--media {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: 64px;
+  }
+
+  .qb-opener__media {
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+  }
+
+  .qb-spread__body {
+    max-width: 720px;
+  }
+
+  .qb-quote__body {
+    max-width: 1040px;
+  }
+
+  .qb-quote__details {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
