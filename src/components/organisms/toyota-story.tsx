@@ -5,7 +5,6 @@ import { Figtree as figtreeFont } from 'next/font/google';
 import { ToyotaIndex } from '@/components/molecules/toyota-index';
 import { ToyotaCover } from '@/components/organisms/toyota-cover';
 import { ToyotaDiscovery } from '@/components/organisms/toyota-discovery';
-import { ToyotaExperience } from '@/components/organisms/toyota-experience';
 import { ToyotaOverview } from '@/components/organisms/toyota-overview';
 import { ToyotaProduct } from '@/components/organisms/toyota-product';
 import { ToyotaStrategy } from '@/components/organisms/toyota-strategy';
@@ -44,41 +43,20 @@ export function ToyotaStory({ story }: ToyotaStoryProps) {
       data-case-story
       data-world="dark"
     >
-      <ToyotaIndex sections={story.sections} labels={story.labels} />
+      <ToyotaIndex
+        sections={story.sections}
+        labels={story.labels}
+        car={story.progressCar}
+      />
 
       <ToyotaCover cover={story.cover} />
-      <ToyotaOverview
-        index={0}
-        label={name(0)}
-        overview={story.overview}
-        labels={story.labels}
-      />
-      <ToyotaDiscovery
-        index={1}
-        label={name(1)}
-        discovery={story.discovery}
-        labels={story.labels}
-      />
-      <ToyotaStrategy
-        index={2}
-        label={name(2)}
-        strategy={story.strategy}
-        labels={story.labels}
-      />
-      <ToyotaProduct
-        index={3}
-        label={name(3)}
-        product={story.product}
-        labels={story.labels}
-      />
-      <ToyotaExperience
+      <ToyotaOverview index={0} label={name(0)} overview={story.overview} />
+      <ToyotaDiscovery index={1} label={name(1)} discovery={story.discovery} />
+      <ToyotaStrategy index={2} label={name(2)} strategy={story.strategy} />
+      <ToyotaProduct index={3} label={name(3)} product={story.product} />
+      <ToyotaValidation
         index={4}
         label={name(4)}
-        experience={story.experience}
-      />
-      <ToyotaValidation
-        index={5}
-        label={name(5)}
         validation={story.validation}
         labels={story.labels}
       />

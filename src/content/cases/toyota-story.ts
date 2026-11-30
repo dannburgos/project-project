@@ -7,90 +7,106 @@ import type { ToyotaStory } from '@/content/toyota-story.types';
 // imágenes que aún no llegan van como cajas grises con su etiqueta.
 export const toyotaStory: ToyotaStory = {
   sections: [
-    { number: '01', name: 'Overview' },
-    { number: '02', name: 'Discovery' },
-    { number: '03', name: 'Strategy' },
-    { number: '04', name: 'Product Definition' },
-    { number: '05', name: 'Experience Design' },
-    { number: '06', name: 'Validation & Learnings' }
+    { number: '01', name: 'Contexto' },
+    { number: '02', name: 'Descubrimiento' },
+    { number: '03', name: 'Estrategia' },
+    { number: '04', name: 'Producto' },
+    { number: '05', name: 'Validación' }
   ],
   labels: {
     navigation: 'Capítulos del caso',
     menu: 'Capítulos',
-    evidence: 'Nivel de evidencia',
-    hypothesis: 'Hipótesis',
-    trackHint: 'Sigue bajando para recorrer las referencias',
-    trackProgress: 'Referencia {current} de {total}',
-    pending: 'Por completar con evidencia real'
+    pending: 'Por completar con evidencia real',
+    carControl: 'Avance del caso',
+    carHint: 'Arrástrame para avanzar'
+  },
+
+  progressCar: {
+    body: '/toyota/indice/gr-yaris-carroceria.webp',
+    wheel: '/toyota/indice/llanta.webp'
   },
 
   cover: {
-    eyebrow: 'Caso de estudio · Product Design',
     title: 'Toyota — Beyond the Model',
-    lead: 'De elegir un modelo a descubrir el vehículo adecuado.',
-    body: 'El reto no consiste en mostrar más vehículos, sino en ayudar a las personas a entender cuál responde mejor a sus necesidades y por qué.',
+    intro:
+      'Del modelo al vehículo adecuado: ayudar a cada persona a entender qué Toyota responde mejor a sus necesidades, y por qué.',
     visual: {
       label:
-        'Imagen principal · captura del módulo «Encuentra tu Toyota», inicio de la asesoría en panel oscuro'
+        'Toyota Hilux roja a toda velocidad por una carretera de los Andes, con polvo y cielo azul profundo',
+      src: '/toyota/fotos/00-portada-hilux.webp'
     },
     factsTitle: 'Ficha del proyecto',
     facts: [
-      { label: 'Tipo', value: 'Experience Redesign' },
-      { label: 'Enfoque', value: 'Vehicle Discovery & Recommendation' },
-      { label: 'Marca', value: 'Toyota' },
-      { label: 'Mercado', value: 'Colombia' },
-      { label: 'Plataforma', value: 'Web desktop' },
+      { label: 'Tipo', value: 'Rediseño de experiencia' },
       {
-        label: 'Rol',
-        value: 'Product Designer — End-to-End Experience Design'
+        label: 'Enfoque',
+        value: 'Descubrimiento y recomendación de vehículos'
       },
-      { label: 'Naturaleza', value: 'Concepto independiente para portafolio' }
+      { label: 'Marca y mercado', value: 'Toyota Colombia' },
+      { label: 'Plataforma', value: 'Web de escritorio' }
     ],
-    note: 'Propuesta conceptual independiente. No es un producto oficial de Toyota.',
-    scrollHint: 'Baja para empezar'
+    scrollHint: 'Baja para acelerar'
   },
 
   overview: {
     opener: {
       number: '01',
-      word: 'Overview',
-      summary: 'Qué es Beyond the Model y qué problema aborda.',
-      sectionsLabel: 'En este capítulo',
-      sections: ['Descripción y pilares', 'Del problema a la oportunidad'],
+      kicker: 'Capítulo 01',
+      word: 'Contexto',
+      summary: '¿Qué es Beyond the Model y qué problema aborda?',
       background: {
-        label: 'Imagen de fondo · persona frente a un Toyota en la ciudad'
+        label:
+          'Mujer sonriente junto a un Toyota Yaris Hatchback azul en una calle de Bogotá',
+        src: '/toyota/fotos/01-fondo-yaris-vertical.jpg'
       },
-      window: { label: 'Imagen · familia subiendo a un Toyota' }
+      isBackgroundTall: true,
+      window: {
+        label:
+          'Familia subiendo a una Toyota Fortuner roja en un barrio de Medellín',
+        src: '/toyota/fotos/01-celda-fortuner.webp'
+      }
+    },
+    context: {
+      head: {
+        eyebrow: 'Toyota en Colombia',
+        title: 'Una oferta diversa, múltiples criterios de elección.'
+      },
+      journeyLabel: 'Experiencia actual · parte del producto',
+      journey: [
+        { label: 'Página principal' },
+        { label: 'Catálogo y filtros' },
+        { label: 'Detalle del vehículo' },
+        { label: 'Cotización' }
+      ]
     },
     description: {
       head: {
-        index: '01 — Overview',
-        eyebrow: 'Project Description',
-        title: 'Una nueva forma de descubrir y elegir un Toyota'
+        eyebrow: 'Solución',
+        isEyebrowAccent: true,
+        title: 'Una nueva forma de descubrir y elegir un Toyota',
+        accents: ['descubrir', 'elegir']
       },
-      statement:
-        'Una propuesta conceptual de rediseño de la experiencia digital de Toyota Colombia, con asesoría personalizada y recomendaciones inteligentes.',
       pillarsWord: 'Tres pilares',
+      pillarsVisual: {
+        label:
+          'Frente de una Toyota Land Cruiser Prado amarilla, del techo al asfalto, bajo un cielo azul',
+        src: '/toyota/fotos/01-pilares-land-cruiser.webp'
+      },
       pillars: [
         {
           number: '01',
           title: 'Rediseño de la experiencia de descubrimiento',
-          text: 'Explorar los vehículos Toyota desde las necesidades del usuario.',
-          visual: { label: 'Imagen · inicio del módulo «Encuentra tu Toyota»' }
+          text: 'Descubrir: explorar los vehículos Toyota desde las necesidades y preferencias del usuario.'
         },
         {
           number: '02',
           title: 'Nuevo flujo de asesoría y recomendación',
-          text: 'Un cuestionario guiado y vehículos compatibles con sus razones.',
-          visual: { label: 'Imagen · pregunta de la asesoría guiada' }
+          text: 'Recomendar y explicar: un cuestionario guiado y vehículos compatibles con su perfil, cada uno con sus razones.'
         },
         {
           number: '03',
           title: 'Incorporación de IA a la experiencia',
-          text: 'Interpretación de respuestas y orientación contextual.',
-          visual: {
-            label: 'Imagen · resultado con las razones de la recomendación'
-          }
+          text: 'Interpretación de respuestas y orientación contextual.'
         }
       ]
     },
@@ -98,230 +114,127 @@ export const toyotaStory: ToyotaStory = {
       problemEyebrow: 'Problema',
       problem:
         'Identificar qué modelo se adapta mejor puede ser difícil por la cantidad de alternativas y lo complejo de entender sus diferencias.',
-      quote:
-        'Encontrar un vehículo adecuado no siempre es fácil cuando no sabes qué modelo responde mejor a lo que necesitas.',
-      note: 'Hipótesis de problema, trabajada en Discovery.',
       opportunityEyebrow: 'Oportunidad',
       opportunity:
-        'Que las necesidades del usuario sean el punto de partida para explorar las alternativas disponibles.',
-      solutionLabel: 'Solución',
-      capabilities: [
-        {
-          title: 'Descubrir',
-          text: 'Identificar las necesidades y preferencias del usuario.'
-        },
-        {
-          title: 'Recomendar',
-          text: 'Presentar vehículos compatibles con su perfil.'
-        },
-        {
-          title: 'Explicar',
-          text: 'Comprender por qué cada alternativa responde a sus necesidades.'
-        }
-      ],
-      closing: 'De explorar vehículos a descubrir cuál es el adecuado para ti.'
+        'Que las necesidades del usuario sean el punto de partida para explorar las alternativas disponibles.'
     }
   },
 
   discovery: {
     opener: {
       number: '02',
-      word: 'Discovery',
-      summary:
-        'El contexto de Toyota en Colombia, el benchmark y las personas detrás del problema.',
-      sectionsLabel: 'En este capítulo',
-      sections: [
-        'Contexto y oportunidad',
-        'Research & Benchmark',
-        'Problema y usuario',
-        'Jobs to Be Done'
-      ],
+      kicker: 'Capítulo 02',
+      word: 'Descubrimiento',
+      summary: 'El benchmark, el problema y las personas que lo viven.',
       background: {
-        label: 'Imagen de fondo · catálogo de vehículos Toyota en pantalla'
+        label:
+          'Vista aérea de una fila de 14 Toyota de colores vivos estacionados en un parqueadero',
+        src: '/toyota/fotos/02-fondo-panoramica.jpg'
       },
-      window: { label: 'Imagen · persona comparando modelos en el computador' }
-    },
-    context: {
-      head: {
-        index: '02 — Context & Opportunity',
-        eyebrow: 'Toyota in Colombia',
-        title: 'Una oferta diversa, múltiples criterios de elección.'
-      },
-      statement:
-        'La oportunidad está en conectar esa diversidad de productos con las necesidades de cada persona.',
-      stats: [
-        { value: 6, label: 'categorías en el catálogo' },
-        { value: 20, label: 'vehículos nuevos (noviembre de 2026)' },
-        { value: 4, label: 'filtros: tipo, precio, asientos y modelo' }
-      ],
-      note: 'Información encontrada en toyota.com.co.',
-      currentLabel: 'Experiencia actual · parte del producto',
-      currentSteps: [
-        { label: 'Página principal' },
-        { label: 'Catálogo y filtros' },
-        { label: 'Detalle del vehículo' },
-        { label: 'Cotización' }
-      ],
-      proposedLabel: 'Experiencia propuesta · parte de la persona',
-      proposedSteps: [
-        { label: 'Necesidades del usuario', isHighlight: true },
-        { label: 'Asesoría y análisis' },
-        { label: 'Vehículos recomendados' }
-      ],
-      quote: 'El punto de partida no debería ser el vehículo, sino la persona.'
+      isBackgroundWide: true,
+      window: {
+        label:
+          'Hombre sonriente comparando vehículos Toyota en su portátil, con una Hilux naranja estacionada afuera',
+        src: '/toyota/fotos/02-celda-hilux.webp'
+      }
     },
     benchmark: {
       head: {
-        index: '03 — Research & Benchmark',
-        eyebrow: 'Experience Benchmark',
-        title: 'Cinco experiencias, siete criterios'
+        title: 'Análisis de referentes'
       },
-      statement:
-        'El objetivo no fue copiar interfaces, sino identificar patrones, buenas prácticas y oportunidades.',
-      criteriaLabel: 'Criterios',
-      criteria: [
-        'Descubrimiento',
-        'Navegación',
-        'Filtros',
-        'Información',
-        'Comparación',
-        'Asesoría',
-        'Conversión'
-      ],
       strengthLabel: 'Fortaleza identificada',
       opportunityLabel: 'Oportunidad observada',
       references: [
-        {
-          name: 'Kia',
-          strength: 'Catálogo, fichas y comparación de modelos',
-          opportunity: 'Conectar asesoría y recomendación antes de cotizar',
-          visual: { label: 'Captura · catálogo de Kia Colombia' }
-        },
         {
           name: 'Hyundai',
           strength: 'Experiencias visuales, comparador y reserva online',
           opportunity:
             'Traducir características técnicas en necesidades cotidianas',
-          visual: { label: 'Captura · comparador de Hyundai Colombia' }
+          criteria: ['Descubrimiento', 'Comparación', 'Conversión'],
+          visual: {
+            label:
+              'Hyundai Tucson azul en diagonal, en una calle con edificios de vidrio',
+            src: '/toyota/fotos/02-ref-hyundai.webp'
+          }
         },
         {
           name: 'Renault',
           strength: 'Comunicación desde estilos de vida',
           opportunity:
             'Incorporar orientación antes de las herramientas comerciales',
-          visual: { label: 'Captura · estilos de vida en Renault Colombia' }
-        },
-        {
-          name: 'Volvo',
-          strength: 'Beneficios, tecnología y comparación',
-          opportunity: 'Recomendar alternativas a partir de necesidades',
-          visual: { label: 'Captura · comparación en Volvo Cars Colombia' }
+          criteria: ['Descubrimiento', 'Información'],
+          visual: {
+            label:
+              'Renault Duster naranja con equipaje en el techo, en una carretera de montaña',
+            src: '/toyota/fotos/02-ref-renault.webp'
+          }
         },
         {
           name: 'Autocosmos',
           strength: 'Amplitud de información, filtros y comparación multimarca',
           opportunity: 'Convertir información en orientación',
-          visual: { label: 'Captura · filtros y comparador de Autocosmos' }
+          criteria: ['Información', 'Filtros', 'Comparación'],
+          visual: {
+            label:
+              'Un sedán rojo, un SUV verde y una camioneta blanca de distintas marcas, escalonados en diagonal',
+            src: '/toyota/fotos/02-ref-multimarca.webp'
+          }
         }
-      ],
-      decisionsTitle: 'De aprendizaje a decisión',
-      decisions: {
-        columns: ['Aprendizaje', 'Decisión de producto'],
-        rows: [
-          [
-            'La exploración parte del catálogo',
-            'Crear una entrada basada en necesidades'
-          ],
-          [
-            'Los filtros exigen conocimiento técnico',
-            'Preguntas en lenguaje cotidiano'
-          ],
-          [
-            'La información técnica necesita contexto',
-            'Explicar beneficios según cada necesidad'
-          ],
-          [
-            'Los comparadores parten de modelos ya elegidos',
-            'Recomendar primero, comparar después'
-          ],
-          [
-            'La asesoría se concentra en lo comercial',
-            'Orientar antes de la cotización'
-          ]
-        ]
-      },
-      note: 'Basado en las páginas y herramientas revisadas, no en una auditoría exhaustiva de cada marca.'
+      ]
     },
     problem: {
       head: {
-        index: '04 — Problem & User Definition',
-        eyebrow: 'Problem Definition',
+        eyebrow: 'Definición del problema',
         title:
           'El desafío no es encontrar más vehículos, sino entender cuál es el adecuado.'
       },
       model: [
         { label: 'Necesidad del usuario' },
         { label: 'Exploración del catálogo' },
-        { label: 'Brecha de interpretación', isHighlight: true },
+        { label: 'Brecha de interpretación' },
         { label: 'Incertidumbre y mayor esfuerzo' }
-      ],
-      segmentsLabel: 'Para quién',
-      segments: [
-        'Compradores primerizos',
-        'Compradores con necesidades nuevas',
-        'Compradores que renuevan su vehículo',
-        'Compradores con preferencias definidas (complementario)'
-      ],
-      painsLabel: 'Puntos de dolor',
-      pains: [
-        { title: 'Exploración', text: 'No saber por dónde comenzar.' },
-        {
-          title: 'Información',
-          text: 'Dificultad para interpretar características técnicas.'
-        },
-        {
-          title: 'Relevancia',
-          text: 'No saber qué características son importantes.'
-        },
-        {
-          title: 'Evaluación',
-          text: 'Dificultad para identificar diferencias relevantes.'
-        },
-        { title: 'Decisión', text: 'Incertidumbre frente a la elección.' },
-        {
-          title: 'Confianza',
-          text: 'Necesidad de entender por qué una recomendación es adecuada.'
-        }
-      ],
-      note: 'Segmentos y puntos de dolor son hipótesis de diseño, no investigación primaria.'
+      ]
     },
-    hmw: {
-      eyebrow: 'How might we?',
-      question:
-        '¿Cómo podríamos interpretar las necesidades y preferencias de cada persona para ayudarla a descubrir qué vehículo Toyota se adapta mejor a su contexto?'
-    },
-    jobs: {
+    user: {
       head: {
-        index: '05 — Jobs to Be Done',
-        eyebrow: 'Core Job',
-        title: 'Encontrar el vehículo adecuado para mi contexto.'
+        eyebrow: 'Usuario',
+        title: 'Personas que necesitan orientación.'
       },
-      progress: [
+      visual: {
+        label:
+          'Conductor sonriente al volante de una camioneta Toyota, mirando a la cámara',
+        src: '/toyota/fotos/02-usuario-conductor.jpg'
+      },
+      segmentsLabel: 'Quiénes son',
+      segments: [
         {
-          title: 'Punto de partida',
-          text: '«Necesito un vehículo, pero no sé cuál elegir».'
+          title: 'Compradores primerizos',
+          text: 'Saber qué tipo de vehículo necesitan y por dónde empezar.'
         },
         {
-          title: 'Progreso buscado',
-          text: '«Entiendo mis necesidades e identifico mis alternativas».'
+          title: 'Compradores con necesidades nuevas',
+          text: 'Encontrar el vehículo que responda a su nueva realidad.'
         },
         {
-          title: 'Resultado esperado',
-          text: '«Tomo una decisión informada y me siento seguro».'
+          title: 'Compradores que renuevan su vehículo',
+          text: 'Evaluar alternativas y entender sus diferencias.'
+        },
+        {
+          title: 'Compradores con preferencias definidas',
+          text: 'Validar su elección y comparar. Segmento complementario.'
         }
       ],
-      statementLabel: 'Job Statement',
-      statement: [
+      painsLabel: 'Puntos de dolor (hipótesis)',
+      pains: [
+        'Exploración',
+        'Información',
+        'Relevancia',
+        'Evaluación',
+        'Decisión',
+        'Confianza'
+      ],
+      jobLabel: 'Trabajo por hacer (JTBD)',
+      job: [
         {
           title: 'Cuando',
           text: 'necesito un vehículo nuevo porque mis necesidades han cambiado,'
@@ -341,415 +254,421 @@ export const toyotaStory: ToyotaStory = {
   strategy: {
     opener: {
       number: '03',
-      word: 'Strategy',
-      summary:
-        'La propuesta de valor, el concepto, la estrategia de IA y los datos que la sostienen.',
-      sectionsLabel: 'En este capítulo',
-      sections: [
-        'Propuesta de valor y objetivos',
-        'Concepto',
-        'Estrategia de IA',
-        'Arquitectura de datos'
-      ],
+      kicker: 'Capítulo 03',
+      word: 'Estrategia',
+      summary: 'La propuesta de valor y la estrategia de IA.',
       background: {
-        label: 'Imagen de fondo · detalle nocturno de un Toyota híbrido'
+        label:
+          'Toyota RAV4 híbrida verde cruzando un puente atirantado bajo un cielo azul',
+        src: '/toyota/fotos/03-fondo-rav4.webp'
       },
       window: {
-        label: 'Imagen · tablero de un Toyota con la pantalla encendida'
+        label:
+          'Tablero de una RAV4 con un mapa y una ruta en la pantalla central',
+        src: '/toyota/fotos/03-celda-tablero.webp'
       }
     },
     value: {
-      head: {
-        index: '06 — Value Proposition & Product Goals',
-        eyebrow: 'Value Proposition',
-        title:
-          'Del catálogo de vehículos a una experiencia que entiende tus necesidades.'
-      },
       promise: 'Encuentra el Toyota que se adapta a tu vida.',
-      comparison: {
-        columns: ['Experiencia tradicional', 'Beyond the Model'],
-        rows: [
-          [
-            'Comienza desde modelos y categorías',
-            'Comienza desde las necesidades del usuario'
-          ],
-          [
-            'El usuario interpreta los filtros',
-            'La experiencia interpreta sus preferencias'
-          ],
-          [
-            'El usuario identifica qué explorar',
-            'El producto presenta alternativas compatibles'
-          ],
-          [
-            'El usuario consulta características',
-            'El producto explica beneficios y relevancia'
-          ],
-          [
-            'El usuario compara modelos que ya conoce',
-            'Se comparan alternativas recomendadas'
-          ]
+      shifts: {
+        beforeLabel: 'Experiencia tradicional',
+        afterLabel: 'Beyond the Model',
+        items: [
+          {
+            topic: 'Punto de partida',
+            before: 'Modelos y categorías',
+            after: 'Tus necesidades'
+          },
+          {
+            topic: 'Filtros',
+            before: 'Tú los interpretas',
+            after: 'La experiencia te interpreta'
+          },
+          {
+            topic: 'Exploración',
+            before: 'Tú decides qué ver',
+            after: 'Alternativas compatibles'
+          },
+          {
+            topic: 'Información',
+            before: 'Características técnicas',
+            after: 'Beneficios que te importan'
+          },
+          {
+            topic: 'Comparación',
+            before: 'Modelos que ya conoces',
+            after: 'Alternativas recomendadas'
+          }
         ]
       },
-      note: 'Posicionamiento conceptual frente al benchmark; no implica que el catálogo de Toyota carezca de estas capacidades.',
       canvas: {
         label:
-          'Imagen · Value Proposition Canvas completo (Customer Profile y Value Map)'
-      },
-      fit: 'Value fit: transformar la información del catálogo Toyota en orientación personalizada.'
-    },
-    goals: {
-      head: {
-        eyebrow: 'Product Goals & Success Criteria',
-        title: 'Una experiencia exitosa ayuda a elegir con mayor claridad.'
-      },
-      table: {
-        columns: ['Objetivo', 'Criterio de éxito', 'Métrica'],
-        rows: [
-          [
-            'PG01 Descubrimiento',
-            'Comprende las preguntas e identifica sus prioridades',
-            'Comprensión del recorrido'
-          ],
-          [
-            'PG02 Personalización',
-            'Las recomendaciones corresponden a lo que expresó',
-            'Relevancia percibida'
-          ],
-          [
-            'PG03 Comprensión',
-            'Entiende beneficios y características',
-            'Comprensión de beneficios'
-          ],
-          [
-            'PG04 Evaluación',
-            'Identifica diferencias relevantes',
-            'Efectividad de comparación'
-          ],
-          [
-            'PG05 Confianza',
-            'Entiende por qué se le recomienda cada vehículo',
-            'Confianza antes y después'
-          ]
-        ]
-      },
-      note: 'Métricas para validar el concepto. No se miden resultados comerciales.'
-    },
-    concept: {
-      head: {
-        index: '07 — Product Concept & AI Strategy',
-        eyebrow: 'Product Concept',
-        title:
-          'Una experiencia que conecta personas con vehículos, no solamente modelos con características.'
-      },
-      notLabel: 'Qué no es',
-      not: [
-        'Un chatbot genérico',
-        'Un catálogo tradicional',
-        'Un marketplace ni un configurador',
-        'Un sistema de compra o financiación',
-        'Un reemplazo de los asesores',
-        'Quien decide por el usuario'
-      ],
-      stagesLabel: 'Seis etapas, un recorrido continuo',
-      stages: [
-        { label: 'Descubrir' },
-        { label: 'Comprender' },
-        { label: 'Interpretar' },
-        { label: 'Recomendar', isHighlight: true },
-        { label: 'Evaluar' },
-        { label: 'Continuar' }
-      ]
+          'Imagen · lienzo de la propuesta de valor completo (perfil del cliente y mapa de valor)'
+      }
     },
     ai: {
       head: {
-        eyebrow: 'AI Strategy',
-        title: 'La IA interpreta, la lógica recomienda y los datos respaldan'
+        eyebrow: 'Estrategia de IA',
+        title: 'La IA interpreta, la lógica recomienda y los datos respaldan',
+        lead: 'Útil, comprensible y sin presión.'
       },
       layers: [
         {
           number: '01',
-          name: 'Input',
-          text: 'Respuestas de la asesoría y catálogo Toyota.'
+          name: 'Entrada',
+          text: 'Asesoría y catálogo Toyota.',
+          guarantees: ['Información verificable', 'Avisa cuando falta un dato']
         },
         {
           number: '02',
-          name: 'Interpretation',
-          text: 'La IA interpreta necesidades y preferencias.'
+          name: 'Interpretación',
+          text: 'La IA entiende necesidades.',
+          guarantees: [
+            'Separa hechos de interpretación',
+            'No inventa datos ni precios'
+          ]
         },
         {
           number: '03',
-          name: 'Matching',
-          text: 'La lógica de compatibilidad cruza perfil y catálogo.'
+          name: 'Compatibilidad',
+          text: 'Cruza perfil y catálogo.',
+          guarantees: ['Sin puntaje sin metodología']
         },
         {
           number: '04',
-          name: 'Output',
-          text: 'Recomendaciones, razones y diferencias.'
+          name: 'Resultado',
+          text: 'Opciones, razones y diferencias.',
+          guarantees: ['Explica cada opción', 'La decisión es del usuario']
         }
-      ],
-      rule: 'La IA no inventa características, precios, especificaciones ni beneficios.',
-      trustLabel: 'Confianza: útil, comprensible y sin presión',
-      mechanisms: [
-        'Explicar el porqué de cada recomendación',
-        'Mostrar información verificable',
-        'Diferenciar hechos de interpretaciones',
-        'Reconocer cuando falta información',
-        'Dejar la decisión en manos del usuario'
-      ],
-      trustRule:
-        'No se muestra un puntaje de compatibilidad sin una metodología definida.'
-    },
-    data: {
-      head: {
-        index: '08 — Data Architecture',
-        eyebrow: 'Data Model',
-        title: 'Siete entidades, una cadena trazable'
-      },
-      entities: [
-        { label: 'User Journey' },
-        { label: 'User Response' },
-        { label: 'User Profile' },
-        { label: 'Recommendation', isHighlight: true },
-        { label: 'Vehicle' },
-        { label: 'Vehicle Version' },
-        { label: 'Vehicle Attribute' }
-      ],
-      decision:
-        'Se recomienda el modelo y se consultan las versiones, sin atribuir a todas una característica que solo tienen algunas.',
-      rule: 'Un dato desconocido no se da por presente ni por ausente: se muestra como «No disponible en la ficha oficial».'
+      ]
     }
   },
 
   product: {
     opener: {
       number: '04',
-      word: 'Product',
-      summary:
-        'Qué entra en el MVP, cómo recomienda y cómo se recorre la experiencia.',
-      sectionsLabel: 'En este capítulo',
-      sections: [
-        'MVP',
-        'Lógica de recomendación',
-        'Flujo y variantes de resultado'
-      ],
+      kicker: 'Capítulo 04',
+      word: 'Producto',
+      summary: 'La lógica, el flujo y el sistema de diseño del MVP.',
       background: {
-        label: 'Imagen de fondo · Toyota Corolla Cross en movimiento'
+        label:
+          'Toyota Corolla Cross cobriza en movimiento por una avenida arbolada, con el fondo barrido',
+        src: '/toyota/fotos/04-fondo-corolla-cross.webp'
       },
-      window: { label: 'Imagen · resultado de la asesoría en el prototipo' }
-    },
-    mvp: {
-      head: {
-        index: '09 — MVP & Feature Definition',
-        eyebrow: 'Feature Inventory & Prioritization',
-        title: '33 funcionalidades, 20 indispensables'
-      },
-      statement:
-        'El MVP se centra en la experiencia principal de descubrimiento y recomendación personalizada.',
-      total: '33 funcionalidades · método MoSCoW',
-      moscow: [
-        { value: 20, label: 'Must Have' },
-        { value: 7, label: 'Should Have' },
-        { value: 6, label: 'Could Have' }
-      ],
-      behaviorsLabel: 'Lo que el MVP garantiza',
-      behaviors: [
-        'Avanzar y regresar sin perder lo respondido.',
-        '«Aún no lo sé» es una respuesta válida y no filtra resultados.',
-        'Cada recomendación tiene razones verificables.',
-        'Los datos faltantes se señalan; no se inventan.',
-        'El usuario conserva el control de su elección.'
-      ]
+      window: {
+        label:
+          'Detalle del faro LED y la parrilla con el emblema de una Corolla Cross cobriza',
+        src: '/toyota/fotos/04-celda-faro.webp'
+      }
     },
     logic: {
       head: {
-        eyebrow: 'Recommendation Logic',
+        eyebrow: 'Lógica de recomendación',
         title: 'Una lógica simple y explicable'
       },
       statement:
-        'Cada respuesta que coincide con una etiqueta del modelo suma un punto. El presupuesto es el único filtro.',
-      stats: [
-        { value: 6, label: 'modelos del catálogo Toyota Colombia' },
-        { value: 19, label: 'versiones con precio sugerido' },
-        { value: 9, label: 'preguntas en 5 bloques' },
-        { value: 3, label: 'resultados: 1 destacado y 2 alternativas' }
-      ],
-      matrixTitle: 'Etiquetas de cada modelo',
-      matrix: {
-        modelsLabel: 'Modelo',
-        tags: [
-          'Ciudad',
-          'Espacio',
-          'Ahorro',
-          'Comodidad',
-          'Tecnología',
-          'Potencia',
-          'Versatilidad',
-          'Carga',
-          'Terreno',
-          '7 puestos'
-        ],
-        models: [
-          {
-            name: 'Yaris HB',
-            price: 'Desde $89.900.000',
-            tags: ['Ciudad', 'Ahorro', 'Comodidad']
-          },
-          {
-            name: 'Corolla',
-            price: 'Desde $109.900.000',
-            tags: ['Ciudad', 'Ahorro', 'Comodidad', 'Tecnología']
-          },
-          {
-            name: 'Corolla Cross',
-            price: 'Desde $139.900.000',
-            tags: ['Ciudad', 'Espacio', 'Ahorro', 'Comodidad', 'Tecnología']
-          },
-          {
-            name: 'Hilux',
-            price: 'Desde $196.500.000',
-            tags: ['Potencia', 'Versatilidad', 'Carga', 'Terreno']
-          },
-          {
-            name: 'RAV4',
-            price: 'Desde $207.500.000',
-            tags: [
-              'Espacio',
-              'Ahorro',
-              'Comodidad',
-              'Tecnología',
-              'Potencia',
-              'Versatilidad'
-            ]
-          },
-          {
-            name: 'Fortuner',
-            price: 'Desde $242.900.000',
-            tags: [
-              'Espacio',
-              'Comodidad',
-              'Potencia',
-              'Versatilidad',
-              'Terreno',
-              '7 puestos'
-            ]
-          }
-        ]
-      },
-      rules: [
-        {
-          title: 'Uso',
-          text: 'El día a día → Ciudad · Viajes en familia → Espacio · Trabajo → Carga.'
+        'Cada respuesta que coincide con una etiqueta del modelo suma un punto. El presupuesto es el único filtro. Se ordena por puntos y, si hay empate, por menor precio.',
+      example: {
+        label: 'Un ejemplo',
+        answers: {
+          title: 'La persona responde',
+          tags: ['Ciudad', 'Ahorro', 'Comodidad', 'Tecnología']
         },
-        {
-          title: 'Qué llevas',
-          text: 'Maletas, mercado y mascotas no suman: no hay dato oficial de baúl.'
+        budget: {
+          title: 'El presupuesto filtra',
+          text: 'Hasta $150.000.000. Hilux, RAV4 y Fortuner quedan fuera.'
         },
-        {
-          title: 'Resultado',
-          text: 'Se ordena por puntos y, si hay empate, por menor precio.'
+        ranking: {
+          title: 'Los puntos ordenan',
+          models: [
+            {
+              name: 'Corolla',
+              price: '$109.900.000',
+              points: '4 pts',
+              isWinner: true
+            },
+            { name: 'Corolla Cross', price: '$139.900.000', points: '4 pts' },
+            { name: 'Yaris HB', price: '$89.900.000', points: '3 pts' }
+          ],
+          note: 'Corolla y Corolla Cross empatan: gana el de menor precio.'
         }
-      ],
-      note: 'Precios sugeridos vigentes del 1 al 30 de noviembre de 2026.'
+      }
     },
     flow: {
       head: {
-        index: '10 — Information Architecture & User Flows',
-        eyebrow: 'User Flow',
+        eyebrow: 'Flujo propuesto',
         title: 'Un solo recorrido que siempre termina en un resultado'
       },
-      statement:
-        'Un módulo en el home de Toyota Colombia, también accesible desde el menú como «Encuentra tu Toyota».',
+      stages: [
+        { label: 'Descubrir', span: 2 },
+        { label: 'Comprender', span: 1 },
+        { label: 'Interpretar', span: 2 },
+        { label: 'Recomendar', span: 1, isHighlight: true },
+        { label: 'Evaluar', span: 1 },
+        { label: 'Continuar', span: 1 }
+      ],
       steps: [
         { label: 'Menú o Home' },
         { label: 'Inicio' },
         { label: 'Asesoría' },
         { label: 'Tu perfil' },
         { label: 'Evaluación' },
-        { label: 'Resultado', isHighlight: true },
-        { label: 'Detalle y comparación' },
+        {
+          label: 'Resultado',
+          text: 'Siempre hay una respuesta.',
+          isHighlight: true
+        },
+        { label: 'Detalle y comparación', text: 'Hasta 3 modelos.' },
         { label: 'Continuar en Toyota' }
       ],
-      decision:
-        'La propuesta complementa el catálogo existente, no lo reemplaza.'
-    },
-    variants: {
-      head: {
-        eyebrow: 'Result Variants',
-        title:
-          'Siempre hay una respuesta, incluso cuando nada coincide del todo'
-      },
-      items: [
-        {
-          name: 'Coincidencia total',
-          title: 'Estos Toyota se ajustan a lo que buscas',
-          example:
-            'Familia de 5, ciudad y carretera, $100 a $150 M → Corolla Cross, Yaris HB y Corolla'
-        },
-        {
-          name: 'Similar a tu perfil',
-          title: 'Estos se acercan a lo que buscas',
-          example:
-            'SUV híbrida de 7 puestos → Fortuner (7 puestos) o RAV4 (híbrida)'
-        },
-        {
-          name: 'Con ventajas',
-          title: 'La opción más cercana a lo que buscas',
-          example:
-            '7 puestos con $150 a $220 M → Fortuner SR 2.8 diésel 4x2, que se pasa $22,9 M'
-        }
-      ],
-      exampleLabel: 'Ejemplo',
-      note: 'En el prototipo, «Similar» y «Con ventajas» son pantallas de ejemplo.'
-    }
-  },
-
-  experience: {
-    opener: {
-      number: '05',
-      word: 'Experience',
-      summary: 'El prototipo funcional y el sistema visual.',
-      sectionsLabel: 'En este capítulo',
-      sections: ['Prototipo', 'Sistema visual'],
-      background: {
-        label: 'Imagen de fondo · prototipo «Encuentra tu Toyota» en pantalla'
-      },
-      window: { label: 'Imagen · panel oscuro de la asesoría' }
+      exitsLabel: 'Ya existen en Toyota',
+      exits: ['Cotizador', 'Prueba de manejo']
     },
     design: {
       head: {
-        index: '11 — Experience Design',
-        eyebrow: 'Prototipo y sistema visual',
+        eyebrow: 'Sistema de diseño',
         title: 'De la definición a una experiencia que se puede recorrer'
       },
-      statement:
-        'Asesoría de 9 preguntas, perfil, resultado con un destacado y dos alternativas, detalle y comparación de hasta tres modelos.',
-      screens: [
-        { label: 'Pantalla · inicio del módulo' },
-        { label: 'Pantalla · pregunta de la asesoría' },
-        { label: 'Pantalla · tu perfil' },
-        { label: 'Pantalla · resultado' },
-        { label: 'Pantalla · detalle del vehículo' },
-        { label: 'Pantalla · comparación' }
-      ],
-      systemLabel: 'Rojo para lo importante, contraste para todo lo demás',
-      decisions: [
-        'Rojo #EB0A1E a opacidad completa',
-        'Negro, blanco y gris #58595B',
-        'Toyota Type (temporal: Figtree)',
-        'Esquinas rectas',
-        'Siluetas de referencia'
-      ]
+      system: {
+        foundationsLabel: 'Fundamentos',
+        essentialsLabel: 'Componentes',
+        indexLabel: 'Sistema de diseño',
+        labels: {
+          copy: 'Copiar',
+          copied: 'Copiado'
+        },
+        sample: {
+          type: {
+            fieldLabel: 'Prueba con tu texto',
+            placeholder: 'Escribe aquí',
+            text: 'Encuentra el Toyota que se adapta a tu vida'
+          },
+          icons: {
+            groups: [
+              {
+                label: 'Para el prototipo',
+                items: [
+                  { id: 'arrow-right', name: 'Siguiente' },
+                  { id: 'arrow-left', name: 'Atrás' },
+                  { id: 'plus', name: 'Agregar' },
+                  { id: 'close', name: 'Cerrar' },
+                  { id: 'check', name: 'Confirmar' },
+                  { id: 'search', name: 'Buscar' },
+                  { id: 'compare', name: 'Comparar' },
+                  { id: 'info', name: 'Información' },
+                  { id: 'external', name: 'Continuar en Toyota' },
+                  { id: 'profile', name: 'Tu perfil' },
+                  { id: 'menu', name: 'Menú' }
+                ]
+              },
+              {
+                label: 'De la marca y del catálogo',
+                items: [
+                  { id: 'car', name: 'Modelo' },
+                  { id: 'hybrid', name: 'Híbrido' },
+                  { id: 'quote', name: 'Cotizador' },
+                  { id: 'test-drive', name: 'Prueba de manejo' },
+                  { id: 'city', name: 'Ciudad' },
+                  { id: 'space', name: 'Espacio' },
+                  { id: 'saving', name: 'Ahorro' },
+                  { id: 'comfort', name: 'Comodidad' },
+                  { id: 'technology', name: 'Tecnología' },
+                  { id: 'power', name: 'Potencia' },
+                  { id: 'versatility', name: 'Versatilidad' },
+                  { id: 'cargo', name: 'Carga' },
+                  { id: 'terrain', name: 'Terreno' },
+                  { id: 'seven', name: '7 puestos' }
+                ]
+              }
+            ]
+          },
+          motion: {
+            demos: [
+              {
+                id: 'fill',
+                name: 'Responde al cursor',
+                spec: 'Rápida · 400 ms · el relleno sube',
+                label: 'Ver resultado'
+              },
+              {
+                id: 'enter',
+                name: 'Entra en orden',
+                spec: 'Escalonada · 80 ms entre piezas'
+              },
+              {
+                id: 'advance',
+                name: 'Marca el avance',
+                spec: 'Media · 240 ms · de izquierda a derecha'
+              }
+            ]
+          },
+          access: {
+            pairs: [
+              { name: 'Negro sobre blanco', fg: '#000000', bg: '#ffffff' },
+              { name: 'Gris sobre blanco', fg: '#58595b', bg: '#ffffff' },
+              { name: 'Blanco sobre rojo', fg: '#ffffff', bg: '#eb0a1e' },
+              { name: 'Rojo sobre negro', fg: '#eb0a1e', bg: '#000000' }
+            ],
+            ratioLabel: 'Contraste',
+            focusLabel: 'Foco',
+            touchLabel: 'Alto del botón',
+            focusText: 'Continuar'
+          },
+          button: {
+            variants: ['Primario', 'De contorno', 'De texto'],
+            states: ['Reposo', 'Cursor encima', 'Foco', 'Deshabilitado'],
+            text: 'Continuar',
+            link: 'Aún no lo sé'
+          },
+          chip: {
+            stateLabels: ['Sin elegir', 'Elegida', 'Deshabilitada'],
+            options: ['Ciudad', 'Familia', 'Trabajo'],
+            groupLabel: 'Pruébalas',
+            tagLabel: 'Etiqueta roja',
+            tag: 'Coincidencia total'
+          },
+          question: {
+            step: 'Paso 2 de 9',
+            title: '¿Para qué vas a usar tu Toyota?',
+            progressTotal: 9,
+            progressCurrent: 2,
+            statesLabel: 'Avance',
+            states: [
+              { label: 'Al empezar', current: 1 },
+              { label: 'A la mitad', current: 5 },
+              { label: 'Al terminar', current: 9 }
+            ]
+          },
+          cards: [
+            {
+              tag: 'Coincidencia total',
+              model: 'Corolla Cross',
+              price: 'Desde $139.900.000'
+            },
+            {
+              tag: 'Similar a tu perfil',
+              model: 'Yaris HB',
+              price: 'Desde $89.900.000'
+            },
+            {
+              tag: 'Con ventajas',
+              model: 'RAV4',
+              price: 'Desde $207.500.000'
+            }
+          ]
+        },
+        items: [
+          {
+            id: 'color',
+            group: 'foundation',
+            number: '01',
+            name: 'Color',
+            specs: [
+              {
+                label: 'Rojo',
+                value: 'Acción principal y lo destacado',
+                swatch: '#eb0a1e'
+              },
+              {
+                label: 'Negro',
+                value: 'Texto y fondos oscuros',
+                swatch: '#000000'
+              },
+              {
+                label: 'Blanco',
+                value: 'Fondos claros',
+                swatch: '#ffffff'
+              },
+              {
+                label: 'Gris',
+                value: 'Texto secundario',
+                swatch: '#58595b'
+              },
+              {
+                label: 'Líneas',
+                value: 'Negro al 14 % en fondo claro · blanco al 22 % en oscuro'
+              }
+            ]
+          },
+          {
+            id: 'type',
+            group: 'foundation',
+            number: '02',
+            name: 'Tipografía',
+            specs: [
+              {
+                label: 'Titular en mayúsculas',
+                value: 'Negrita · 7 palabras o menos'
+              },
+              {
+                label: 'Titular en oración',
+                value: 'Semibold'
+              },
+              {
+                label: 'Bajada',
+                value: '18 px'
+              },
+              { label: 'Cuerpo', value: '16 px' },
+              { label: 'Texto pequeño', value: '14 px' },
+              {
+                label: 'Etiqueta',
+                value: '12 px · semibold · mayúsculas · espaciado 0,12 em'
+              }
+            ]
+          },
+          {
+            id: 'icons',
+            group: 'foundation',
+            number: '03',
+            name: 'Iconos'
+          },
+          {
+            id: 'motion',
+            group: 'foundation',
+            number: '04',
+            name: 'Movimiento'
+          },
+          {
+            id: 'access',
+            group: 'foundation',
+            number: '05',
+            name: 'Accesibilidad'
+          },
+          {
+            id: 'button',
+            group: 'essential',
+            number: '01',
+            name: 'Botón'
+          },
+          {
+            id: 'chip',
+            group: 'essential',
+            number: '02',
+            name: 'Etiqueta y opción'
+          },
+          {
+            id: 'question',
+            group: 'essential',
+            number: '03',
+            name: 'Panel de pregunta'
+          },
+          {
+            id: 'card',
+            group: 'essential',
+            number: '04',
+            name: 'Tarjeta de modelo'
+          }
+        ]
+      }
     }
   },
 
   validation: {
     opener: {
-      number: '06',
-      word: 'Validation',
+      number: '05',
+      kicker: 'Capítulo 05',
+      word: 'Validación',
       summary: 'Qué se va a comprobar, qué falta medir y qué sigue.',
-      sectionsLabel: 'En este capítulo',
-      sections: ['Plan de validación', 'Próximos pasos'],
       background: {
         label: 'Imagen de fondo · persona probando el prototipo'
       },
@@ -757,22 +676,11 @@ export const toyotaStory: ToyotaStory = {
     },
     plan: {
       head: {
-        index: '12 — Validation & Learnings',
         eyebrow: 'Plan de validación',
         title: 'Qué vamos a comprobar'
       },
       statement:
-        'Si las personas comprenden la asesoría, si las recomendaciones corresponden a lo que expresaron y si entienden sus razones.',
-      criteriaLabel: 'Criterios',
-      criteria: [
-        'Claridad',
-        'Relevancia',
-        'Comprensión',
-        'Explicabilidad',
-        'Comparación',
-        'Confianza',
-        'Eficiencia'
-      ],
+        'Si las personas comprenden la asesoría, si las recomendaciones corresponden a lo que expresaron y si entienden sus razones. Se miden con las cinco métricas de la tabla de Estrategia (claridad, relevancia, comprensión, comparación y confianza) y con la eficiencia al completar las tareas.',
       tasksLabel: 'Tareas de la prueba',
       tasks: [
         'Completar la asesoría con tu situación real.',
