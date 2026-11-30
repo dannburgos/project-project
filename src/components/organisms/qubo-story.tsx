@@ -2,7 +2,6 @@ import localFont from 'next/font/local';
 
 import { QuboMotion } from '@/components/atoms/qubo-motion';
 import { QuboIndex } from '@/components/molecules/qubo-index';
-import { QuboArchitecture } from '@/components/organisms/qubo-architecture';
 import { QuboClosing } from '@/components/organisms/qubo-closing';
 import { QuboCover } from '@/components/organisms/qubo-cover';
 import { QuboOpportunity } from '@/components/organisms/qubo-opportunity';
@@ -62,13 +61,9 @@ export function QuboStory({ story }: QuboStoryProps) {
         <QuboResearch id={section(2).id} research={story.research} />
         <QuboUser id={section(3).id} user={story.user} />
         <QuboStrategy id={section(4).id} strategy={story.strategy} />
-        <QuboArchitecture
-          id={section(5).id}
-          architecture={story.architecture}
-        />
-        <QuboUserFlow id={section(6).id} userFlow={story.userFlow} />
-        <QuboSystem id={section(7).id} system={story.system} />
-        <QuboPrototype id={section(8).id} prototype={story.prototype} />
+        <QuboUserFlow id={section(5).id} userFlow={story.userFlow} />
+        <QuboSystem id={section(6).id} system={story.system} />
+        <QuboPrototype id={section(7).id} prototype={story.prototype} />
         <QuboClosing closing={story.closing} />
       </div>
 

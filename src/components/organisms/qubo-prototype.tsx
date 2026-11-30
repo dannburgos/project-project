@@ -9,7 +9,7 @@ type QuboPrototypeProps = {
   prototype: QuboPrototypeContent;
 };
 
-// 09 · Prototipo. Las dos pantallas héroe, cada una en su panel con puntos que explican
+// 08 · Prototipo. Las dos pantallas héroe, cada una en su panel con puntos que explican
 // qué resuelve cada parte (referencia: los puntos sobre la foto de Armor). Se
 // llena con las pantallas reales cuando existan.
 export function QuboPrototype({ id, prototype }: QuboPrototypeProps) {

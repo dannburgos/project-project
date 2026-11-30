@@ -10,10 +10,9 @@ export const quboStory: QuboStory = {
     { id: 'qb-ch-3', number: '03', name: 'Research' },
     { id: 'qb-ch-4', number: '04', name: 'Usuario' },
     { id: 'qb-ch-5', number: '05', name: 'Estrategia' },
-    { id: 'qb-ch-6', number: '06', name: 'Arquitectura' },
-    { id: 'qb-ch-7', number: '07', name: 'User flow' },
-    { id: 'qb-ch-8', number: '08', name: 'Sistema' },
-    { id: 'qb-ch-9', number: '09', name: 'Prototipo' }
+    { id: 'qb-ch-6', number: '06', name: 'User flow' },
+    { id: 'qb-ch-7', number: '07', name: 'Sistema' },
+    { id: 'qb-ch-8', number: '08', name: 'Prototipo' }
   ],
 
   labels: {
@@ -174,33 +173,38 @@ export const quboStory: QuboStory = {
         label:
           'Marta, dueña de una tienda de barrio, mira un pago en su celular detrás del mostrador'
       },
-      tags: ['Android de gama media', 'WhatsApp todo el día', 'Efectivo y QR'],
+      tags: [
+        'Vive de la caja diaria',
+        'Ya cobra por QR y Bre-B',
+        'Hoy se financia con gota a gota',
+        'Quiere saber cuánto paga en pesos'
+      ],
       quote:
         'Si me falta plata para surtir, la necesito hoy y quiero pagarla a medida que vendo, sin poner en riesgo la tienda ni pasar pena con un cobrador.',
       traits: [
         {
           label: 'Quién es',
-          text: 'Atiendo sola o con un familiar, con un Android de gama media y WhatsApp todo el día. Cobro en efectivo, QR y transferencia.'
+          text: 'Atiendo sola y cobro en efectivo, QR y transferencia.'
         },
         {
           label: 'Hoy resuelve con',
-          text: 'Cuando me falta plata recurro al gota a gota, a proveedores que me fían o a mi familia.'
+          text: 'Gota a gota, proveedores que me fían o mi familia.'
         },
         {
           label: 'Dolores',
-          text: 'Los trámites largos del banco me cansan, me da miedo no tener la cuota el día del pago y no entiendo las tasas.'
+          text: 'Trámites largos, miedo a no tener la cuota y tasas que no entiendo.'
         },
         {
           label: 'Valora',
-          text: 'Valoro la rapidez, un trato sin juicio y saber exactamente cuánto pago.'
+          text: 'Rapidez, trato sin juicio y saber cuánto pago.'
         },
         {
           label: 'Momento crítico',
-          text: 'En la semana mala vendo poco y el cobrador igual llega.'
+          text: 'Vendo poco y el cobrador igual llega.'
         },
         {
           label: 'Lo que busca',
-          text: 'Plata hoy, sin papeles y con un pago que siga mis ventas. Tranquilidad en la semana mala y que nadie me juzgue frente a mis vecinos.'
+          text: 'Plata hoy, sin papeles, pagando al ritmo de mis ventas.'
         }
       ]
     }
@@ -213,187 +217,82 @@ export const quboStory: QuboStory = {
       title: 'Pulso gana si el comercio paga sin mora y vuelve'
     },
     valueLabel: 'Propuesta de valor',
-    value:
-      'Plata hoy, sin papeles, que se paga sola con tus ventas. Sabes en pesos cuánto recibes y cuánto devuelves.',
     earnLabel: 'Cómo gana Qubo',
     decisionLabel: 'Decisión',
     earn: [
       {
-        title: 'Ventas con Qubo',
-        text: 'Retiene el 8% de cada venta, con piso semanal y plazo de 6 meses; el resto pasa a cuota fija.',
-        decision: 'Se paga con un % de cada venta'
+        title: 'Paga con sus ventas',
+        text: 'Qubo retiene el 8% de cada venta, con piso semanal y plazo de 6 meses.',
+        decision: 'Se paga con un % de cada venta y avisa antes de la mora',
+        value: 'Se paga sola con tus ventas'
       },
       {
-        title: 'Mejor evaluación',
-        text: 'Cada ciclo pagado mejora la evaluación y abarata conocer al comercio.',
-        decision: 'La oferta es preaprobada por Qubo'
+        title: 'Qubo la conoce mejor',
+        text: 'Cada pago y cada cobro mejoran su evaluación. Entra con 90 días cobrando; un crédito a la vez.',
+        decision: 'La oferta llega preaprobada por Qubo',
+        value: 'Plata hoy y sin papeles, en minutos'
       },
       {
-        title: 'Mejor oferta',
+        title: 'Recibe una mejor oferta',
         text: 'Montos mayores sobre sus ventas, con cargo fijo en pesos dentro del tope legal.',
-        decision: 'Costo total en pesos y selfie guiada'
-      },
-      {
-        title: 'Más ventas con Qubo',
-        text: 'Para subir de monto concentra sus cobros en Qubo. Entra con 90 días cobrando; un crédito a la vez.',
-        decision: 'Alerta antes de la mora en un mal día'
+        decision: 'Costo total en pesos y selfie guiada',
+        value: 'Sabes en pesos cuánto pagas'
       }
     ]
   },
 
-  architecture: {
-    head: {
-      number: '06',
-      eyebrow: 'Arquitectura de la información',
-      title: 'Dónde vive Pulso dentro de la app'
-    },
-    root: 'App del comercio · Android primero',
-    branches: [
-      {
-        node: { label: 'Onboarding', kind: 'touch' },
-        groups: [
-          {
-            nodes: [
-              { label: 'Verificación completa', kind: 'touch' },
-              { label: 'Datos precargados', kind: 'touch' }
-            ]
-          }
-        ]
-      },
-      {
-        node: { label: 'Inicio', kind: 'touch' },
-        groups: [
-          {
-            nodes: [
-              { label: 'Ventas del día', kind: 'plain' },
-              {
-                label: 'Tarjeta de oferta',
-                kind: 'new',
-                screen: 'Pantalla 1'
-              },
-              {
-                label: 'Progreso de Pulso',
-                kind: 'new',
-                screen: 'Pantalla 7'
-              },
-              {
-                label: 'Banner de alerta',
-                kind: 'new',
-                screen: 'Pantalla 9'
-              }
-            ]
-          }
-        ]
-      },
-      {
-        node: { label: 'Cobrar', kind: 'touch' },
-        groups: [
-          {
-            nodes: [{ label: 'Cobrar con QR o Bre-B', kind: 'touch' }]
-          }
-        ]
-      },
-      {
-        node: { label: 'Crédito', kind: 'new' },
-        groups: [
-          {
-            label: 'La oferta',
-            nodes: [
-              {
-                label: 'Detalle de la oferta',
-                kind: 'new',
-                screen: 'Pantalla 2'
-              },
-              { label: 'Así se paga', kind: 'new', screen: 'Pantalla 3' },
-              {
-                label: 'Resumen y consentimiento',
-                kind: 'new',
-                screen: 'Pantalla 4'
-              },
-              {
-                label: 'Verificación de identidad',
-                kind: 'new',
-                screen: 'Pantalla 5'
-              },
-              { label: 'Desembolso', kind: 'new', screen: 'Pantalla 6' }
-            ]
-          },
-          {
-            label: 'Mi crédito',
-            nodes: [
-              {
-                label: 'Detalle del crédito',
-                kind: 'new',
-                screen: 'Pantalla 8'
-              },
-              {
-                label: 'Opciones de ajuste',
-                kind: 'new',
-                screen: 'Pantalla 10'
-              },
-              {
-                label: 'Confirmación del ajuste',
-                kind: 'new',
-                screen: 'Pantalla 11'
-              },
-              {
-                label: 'Crédito pagado',
-                kind: 'new',
-                screen: 'Pantalla 12'
-              }
-            ]
-          },
-          {
-            label: 'Estados',
-            nodes: [
-              { label: 'No elegible todavía', kind: 'new' },
-              { label: 'Error de verificación', kind: 'new' }
-            ]
-          }
-        ]
-      },
-      {
-        node: { label: 'Perfil', kind: 'touch' },
-        groups: [
-          {
-            nodes: [
-              { label: 'Datos del comercio', kind: 'plain' },
-              { label: 'Documentos', kind: 'plain' },
-              { label: 'Ayuda humana', kind: 'touch' },
-              { label: 'Uso de mis datos', kind: 'new' }
-            ]
-          }
-        ]
-      },
-      {
-        node: { label: 'Campana', kind: 'touch' },
-        groups: [
-          {
-            nodes: [
-              { label: 'Centro de notificaciones', kind: 'touch' },
-              {
-                label: 'Alerta de ventas bajas',
-                kind: 'new',
-                screen: 'Pantalla 9'
-              }
-            ]
-          }
-        ]
-      }
-    ],
-    legendLabel: 'Marcas del mapa',
-    legend: {
-      new: 'Nuevo con Pulso',
-      touch: 'Existente que Pulso toca',
-      plain: 'Sin cambios'
-    }
-  },
-
   userFlow: {
     head: {
-      number: '07',
+      number: '06',
       eyebrow: 'User flow',
       title: 'De la oferta al nuevo crédito'
+    },
+    where: {
+      title: 'Dónde vive Pulso dentro de la app',
+      entriesLabel: 'Puntos de entrada · la app que ya existe',
+      newLabel: 'Nuevo con Pulso',
+      entries: [
+        {
+          name: 'Inicio',
+          text: 'La tarjeta de la oferta, el progreso del crédito y la alerta de un mal día.'
+        },
+        {
+          name: 'Campana',
+          text: 'Avisa la oferta preaprobada y las ventas bajas.'
+        },
+        {
+          name: 'Cobrar',
+          text: 'Cada cobro por QR o Bre-B paga una parte del crédito.'
+        }
+      ],
+      groups: [
+        {
+          name: 'La oferta',
+          screens: [
+            { number: '2', label: 'Detalle' },
+            { number: '3', label: 'Así se paga' },
+            { number: '4', label: 'Resumen' },
+            { number: '5', label: 'Identidad' },
+            { number: '6', label: 'Desembolso' }
+          ]
+        },
+        {
+          name: 'Mi crédito',
+          screens: [
+            { number: '8', label: 'Detalle' },
+            { number: '10', label: 'Ajustes' },
+            { number: '11', label: 'Confirmación' },
+            { number: '12', label: 'Pagado' }
+          ]
+        },
+        {
+          name: 'Estados',
+          screens: [
+            { number: '—', label: 'No elegible todavía' },
+            { number: '—', label: 'Error de verificación' }
+          ]
+        }
+      ]
     },
     stages: [
       {
@@ -484,7 +383,7 @@ export const quboStory: QuboStory = {
 
   system: {
     head: {
-      number: '08',
+      number: '07',
       eyebrow: 'Sistema de diseño',
       title: 'Modo oscuro, una fuente y cinco colores'
     },
@@ -743,7 +642,7 @@ export const quboStory: QuboStory = {
 
   prototype: {
     head: {
-      number: '09',
+      number: '08',
       eyebrow: 'Prototipo',
       title: 'Dos pantallas que lo cuentan todo'
     },

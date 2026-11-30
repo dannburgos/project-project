@@ -747,6 +747,39 @@
   color: var(--qb-muted);
 }
 
+/* 05 · Estrategia en una pantalla: el titular arriba y, debajo, el ciclo de
+   cómo gana Qubo con la propuesta de valor repartida en sus pasos */
+.qb-strategy {
+  display: grid;
+  gap: 48px;
+}
+
+.qb-strategy__head {
+  display: grid;
+  gap: 24px;
+}
+
+.qb-strategy__title {
+  max-width: 980px;
+  text-wrap: balance;
+  font-size: var(--qb-fs-h1);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.qb-strategy__cycle {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 1100px) {
+  .qb-panel.qb-strategy {
+    gap: 32px;
+    padding-block: 56px;
+  }
+}
+
 /* Usuario: Marta en una tarjeta de persona, como de app (foto a sangre,
    nombre, rol y chips) y, al lado, su voz: la cita en grande y sus rasgos
    en primera persona */
@@ -773,7 +806,7 @@
 .qb-persona__photo {
   width: 100%;
   min-height: 0;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 11;
   border-radius: 0;
   object-position: 50% 25%;
   transition: scale 700ms var(--qb-ease);
@@ -847,7 +880,7 @@
 }
 
 .qb-persona__label {
-  font-size: var(--qb-fs-label);
+  font-size: var(--qb-fs-small);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -855,7 +888,7 @@
 }
 
 .qb-persona__text {
-  font-size: var(--qb-fs-small);
+  font-size: var(--qb-fs-body);
   line-height: 1.5;
   color: rgb(255 255 255 / 0.86);
 }

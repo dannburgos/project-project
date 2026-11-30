@@ -185,9 +185,12 @@
   }
 }
 
+/* En escritorio, todos los pasos en una fila, sea cual sea su número */
 @media (min-width: 1024px) {
   .qb-cycle {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
     gap: 40px;
   }
 }
@@ -203,27 +206,55 @@
   background: var(--qb-card);
 }
 
+/* Número del paso: grande, en blanco y muy bold, sin círculo */
 .qb-cycle__number {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  margin-bottom: 8px;
-  border-radius: 50%;
-  background: var(--qb-accent);
-  color: var(--qb-on-accent);
-  font-size: var(--qb-fs-label);
-  font-weight: 500;
+  margin-bottom: 4px;
+  color: var(--qb-fg);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
 }
 
 .qb-cycle__title {
-  font-size: var(--qb-fs-lead);
+  font-size: 22px;
   font-weight: 500;
   line-height: 1.25;
 }
 
+/* La parte de la propuesta de valor que siente el comercio en este paso */
+.qb-cycle__value {
+  display: grid;
+  gap: 4px;
+  margin: 4px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: linear-gradient(150deg, #8ef0bf 0%, #55d396 55%, #2fae72 100%);
+  color: #04150c;
+  font-size: var(--qb-fs-body);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* El texto de la propuesta siempre en dos líneas, para que los recuadros
+   queden parejos */
+.qb-cycle__value-text {
+  max-width: 11em;
+  min-height: 2.7em;
+  text-wrap: balance;
+}
+
+.qb-cycle__value-label {
+  font-size: var(--qb-fs-label);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
 .qb-cycle__text {
-  font-size: var(--qb-fs-small);
+  font-size: var(--qb-fs-body);
   line-height: 1.6;
   color: var(--qb-muted);
 }
@@ -234,34 +265,16 @@
   margin-top: 8px;
   padding-top: 16px;
   border-top: 1px solid var(--qb-line);
-  font-size: var(--qb-fs-small);
+  font-size: var(--qb-fs-body);
   font-weight: 500;
   line-height: 1.4;
 }
 
 .qb-cycle__decision-label {
-  font-size: var(--qb-fs-label);
+  font-size: var(--qb-fs-small);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--qb-accent);
-}
-
-@media (min-width: 1024px) {
-  .qb-cycle__item::after {
-    content: '→';
-    position: absolute;
-    top: 32px;
-    right: -28px;
-    color: var(--qb-accent);
-    font-size: 18px;
-    font-weight: 500;
-  }
-
-  .qb-cycle__item:last-child::after {
-    content: '↺';
-    top: 24px;
-    right: 24px;
-  }
 }
 
 .qb-hotspots {

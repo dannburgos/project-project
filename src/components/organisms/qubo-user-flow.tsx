@@ -79,15 +79,56 @@ function FlowBranch({ branch }: FlowBranchProps) {
   );
 }
 
-// 07 · User flow. El recorrido de Marta: cada etapa es un panel con su fila
-// de píldoras unidas con flechas; los errores y rechazos cuelgan debajo con
-// líneas punteadas.
+// 06 · User flow. Primero, dónde vive Pulso dentro de la app (sus puntos de
+// entrada y sus pantallas nuevas). Después, el recorrido de Marta: cada
+// etapa es un panel con su fila de píldoras unidas con flechas; los errores
+// y rechazos cuelgan debajo con líneas punteadas.
 export function QuboUserFlow({ id, userFlow }: QuboUserFlowProps) {
   const titleId = `${id}-title`;
+  const { where } = userFlow;
 
   return (
     <QuboChapter id={id} titleId={titleId}>
       <QuboOpener head={userFlow.head} titleId={titleId} />
+      <QuboPanel className="qb-spread">
+        <section className="qb-where" data-qb-reveal>
+          <h3 className="qb-where__title">{where.title}</h3>
+          <div className="qb-where__map">
+            <div className="qb-where__col">
+              <p className="qb-where__label">{where.entriesLabel}</p>
+              <ul className="qb-where__entries">
+                {where.entries.map(entry => (
+                  <li key={entry.name} className="qb-where__entry">
+                    <span className="qb-where__name">{entry.name}</span>
+                    <span className="qb-where__text">{entry.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <span className="qb-where__arrow" aria-hidden="true">
+              →
+            </span>
+            <div className="qb-where__col qb-where__col--new">
+              <p className="qb-where__label">{where.newLabel}</p>
+              <ul className="qb-where__pulso qb-where__groups">
+                {where.groups.map(group => (
+                  <li key={group.name} className="qb-where__group">
+                    <span className="qb-where__name">{group.name}</span>
+                    <ul className="qb-where__screens">
+                      {group.screens.map(screen => (
+                        <li key={screen.label} className="qb-where__screen">
+                          <b>{screen.number}</b>
+                          {screen.label}
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      </QuboPanel>
       {userFlow.stages.map(stage => (
         <QuboPanel key={stage.name} className="qb-spread qb-spread--flow">
           <section className="qb-uflow__stage" data-qb-reveal>

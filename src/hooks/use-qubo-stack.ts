@@ -15,10 +15,10 @@ const HOLD = 1100;
 type StackStep = 'base' | 'front';
 
 // Capítulo apilado en dos vistas. El titular y el escenario quedan fijos
-// juntos; el escenario muestra primero el cuadro. Con el mínimo scroll
-// cambia a la hipótesis sin mover nada de lugar: la página se acomoda al
-// final del tramo y el scroll se congela un momento, así que hace falta otro
-// scroll para seguir a Usuario. Al subir, vuelve igual al cuadro.
+// juntos; el scroll que llega desde arriba se detiene donde se ve el cuadro
+// entero. Con otro scroll cambia a la hipótesis sin mover nada de lugar (la
+// página se acomoda al final del tramo y el scroll se congela un momento),
+// y hace falta otro scroll para seguir a Usuario. Al subir, vuelve igual.
 export function useQuboStack() {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -72,11 +72,27 @@ export function useQuboStack() {
       }, HOLD);
     };
 
+    // Primero hay que «llegar»: el scroll que viene desde arriba se detiene
+    // justo donde se ve el cuadro entero. Desde ahí, otro scroll muestra la
+    // hipótesis, y otro más sigue a Usuario.
+    let hasArrived = false;
+
     const handleScroll = () => {
       if (!isActive || isMoving) return;
       const { start, end } = getRange();
       const y = window.scrollY;
-      if (step === 'base' && y > start + TRIGGER && y < end) {
+      if (y < start - window.innerHeight * 0.5) hasArrived = false;
+      if (y > end) hasArrived = true;
+
+      if (step === 'base' && !hasArrived && y > start && y < end) {
+        hasArrived = true;
+        settleAt(start);
+      } else if (
+        step === 'base' &&
+        hasArrived &&
+        y > start + TRIGGER &&
+        y < end
+      ) {
         setStep('front');
         settleAt(end);
       } else if (step === 'front' && y < end - TRIGGER && y > start) {

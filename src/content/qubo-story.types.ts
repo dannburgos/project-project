@@ -133,7 +133,7 @@ export type QuboPersona = {
   name: string;
   role: string;
   photo: QuboVisual;
-  // Rasgos cortos que van como chips en su tarjeta
+  // Lo clave de la persona para el producto, en chips en su tarjeta
   tags: readonly string[];
   quote: string;
   traits: readonly QuboPersonaTrait[];
@@ -150,44 +150,17 @@ export type QuboCycleStep = {
   title: string;
   text: string;
   decision: string;
+  // La parte de la propuesta de valor que el comercio siente en este paso
+  value?: string;
 };
 
 export type QuboStrategy = {
   head: QuboHead;
+  // Etiqueta de la propuesta de valor, que va repartida en los pasos del ciclo
   valueLabel: string;
-  value: string;
   earnLabel: string;
   decisionLabel: string;
   earn: readonly QuboCycleStep[];
-};
-
-// Nodo del mapa de la app. `kind` dice cómo interviene Pulso: nuevo con
-// Pulso, existente que Pulso toca, o sin cambios.
-export type QuboNodeKind = 'new' | 'touch' | 'plain';
-
-export type QuboSiteNode = {
-  label: string;
-  kind: QuboNodeKind;
-  screen?: string;
-};
-
-export type QuboSiteGroup = {
-  label?: string;
-  nodes: readonly QuboSiteNode[];
-};
-
-export type QuboSiteBranch = {
-  node: QuboSiteNode;
-  groups: readonly QuboSiteGroup[];
-};
-
-// 06 · Arquitectura de la información
-export type QuboArchitecture = {
-  head: QuboHead;
-  root: string;
-  branches: readonly QuboSiteBranch[];
-  legendLabel: string;
-  legend: Record<QuboNodeKind, string>;
 };
 
 // Camino alterno que cuelga debajo de un paso (un error, un rechazo…)
@@ -214,9 +187,30 @@ export type QuboFlowStage = {
   steps: readonly QuboFlowStep[];
 };
 
-// 07 · User flow
+// 06 · User flow
+// Dónde vive Pulso: los puntos de entrada de la app que ya existía y lo
+// nuevo de Pulso, con sus pantallas
+export type QuboWhereEntry = {
+  name: string;
+  text: string;
+};
+
+export type QuboWhereGroup = {
+  name: string;
+  screens: readonly { number: string; label: string }[];
+};
+
+export type QuboWhere = {
+  title: string;
+  entriesLabel: string;
+  newLabel: string;
+  entries: readonly QuboWhereEntry[];
+  groups: readonly QuboWhereGroup[];
+};
+
 export type QuboUserFlow = {
   head: QuboHead;
+  where: QuboWhere;
   stages: readonly QuboFlowStage[];
 };
 
@@ -237,7 +231,7 @@ export type QuboHeroScreen = {
   hotspots: readonly QuboHotspot[];
 };
 
-// 09 · Prototipo: las pantallas héroe, con puntos que explican cada parte
+// 08 · Prototipo: las pantallas héroe, con puntos que explican cada parte
 export type QuboPrototype = {
   head: QuboHead;
   heroes: readonly QuboHeroScreen[];
@@ -384,7 +378,7 @@ export type QuboSystemComponents = {
   };
 };
 
-// 08 · Sistema de diseño: la app es en modo oscuro. Mismas categorías y
+// 07 · Sistema de diseño: la app es en modo oscuro. Mismas categorías y
 // cantidad de elementos que el de PetRide.
 // Explorador del sistema: mosaico de categorías y submenú lateral
 export type QuboSystemExplorer = {
@@ -409,7 +403,6 @@ export type QuboStory = {
   research: QuboResearch;
   user: QuboUser;
   strategy: QuboStrategy;
-  architecture: QuboArchitecture;
   userFlow: QuboUserFlow;
   system: QuboSystem;
   prototype: QuboPrototype;

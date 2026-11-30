@@ -14,7 +14,7 @@ type QuboSystemProps = {
   system: QuboSystemContent;
 };
 
-// 08 · Sistema de diseño de la app en modo oscuro. Mismas categorías que el de
+// 07 · Sistema de diseño de la app en modo oscuro. Mismas categorías que el de
 // PetRide. Se explora como brand.dropbox.com: un mosaico para elegir y un
 // recorrido por fundamentos y componentes con submenú lateral.
 export function QuboSystem({ id, system }: QuboSystemProps) {
