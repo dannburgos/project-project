@@ -107,6 +107,45 @@ export const siteContent = {
   },
   // Cierre de contacto al final de Home y Work: queda fijo detrás y la página
   // sube como una cortina para descubrirlo (referencia: karolinahess.com).
+  // Página 404 con el lenguaje del archivo de /work: un frame seleccionado
+  // pero vacío, Ana y Leo preguntándose qué pasó y el prompt que no logra
+  // generar la dirección pedida y sugiere las páginas reales
+  notFound: {
+    frameName: '404 · Frame sin nombre',
+    dims: '0 × 0',
+    // La única capa del frame: un «404» en contorno, seleccionado como texto
+    code: '404',
+    layerLabel: 'Texto',
+    title: 'Este frame no existe',
+    text: 'La página que buscas se movió, cambió de nombre o nunca estuvo en el archivo.',
+    back: { label: 'Volver al archivo', href: '/work' },
+    home: { label: 'Ir al inicio', href: '/' },
+    promptVerb: 'Genera la página',
+    promptError: 'No encontrada',
+    suggestionsLabel: 'Quizás buscabas',
+    suggestions: [
+      { label: 'Work', href: '/work' },
+      { label: 'About', href: '/about' },
+      { label: 'Trayectoria', href: '/journey' },
+      { label: 'Home', href: '/' }
+    ],
+    you: 'Tú',
+    // Lo que dicen Ana y Leo, y a qué milisegundo aparece cada mensaje
+    chat: [
+      {
+        name: 'Ana · PM',
+        color: '#9747FF',
+        text: '¿Alguien movió este frame?',
+        at: 1400
+      },
+      {
+        name: 'Leo · Dev',
+        color: '#14AE5C',
+        text: 'Creo que nunca existió',
+        at: 3000
+      }
+    ]
+  },
   closingContact: {
     titleStart: 'Trabajemos',
     titleEnd: 'juntos',

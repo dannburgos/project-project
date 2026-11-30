@@ -33,7 +33,7 @@ html {
 /* Home y Work usan todo el ancho y terminan con el cierre de contacto, que va
    de borde a borde. El margen de la página lo pone la cortina (PageCurtain),
    el mismo que Trayectoria a los lados. */
-.page:has(> .home-page, > .work-page, > .case-page, > .about-page) {
+.page:has(> .home-page, > .work-page, > .case-page, > .about-page, > .nf) {
   @apply max-w-none p-0;
 }
 
