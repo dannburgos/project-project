@@ -4,12 +4,14 @@ import {
   Component,
   Monitor,
   Smartphone,
-  Tablet,
   X
 } from 'lucide-react';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 
-import { WorkFrameArt } from '@/components/atoms/work-frame-art';
+import { WorkCaseCover, getHeroPieces } from '@/components/atoms/work-hero';
+import type { WorkPanelTab } from '@/components/molecules/work-panel-bar';
+import { WorkPagePanel } from '@/components/molecules/work-page-panel';
+import { WorkPrototypePanel } from '@/components/molecules/work-prototype-panel';
 import { workComponents } from '@/content/work-canvas';
 import type {
   WorkCanvasCopy,
@@ -31,21 +33,23 @@ type WorkSpecsProps = {
   onOpen: () => void;
   onLocate: (part: string | null) => void;
   onCopy: (hex: string) => void;
+  // Barra de arriba al estilo de Figma (solo en el panel de escritorio)
+  toolbar?: ReactNode;
+  tab?: WorkPanelTab;
   className?: string;
 };
 
 const DEVICE_ICONS: Record<WorkDevice, typeof Monitor> = {
   desktop: Monitor,
-  tablet: Tablet,
   mobile: Smartphone
 };
 
 // Hasta qué punto de la generación cada fila sigue en esqueleto
 const ROW_AT = [0.05, 0.15, 0.3, 0.45, 0.58, 0.68, 0.8, 0.92];
 
-// Panel derecho. Sin caso elegido: el caso más reciente, cifras del
-// portafolio y atajos. Al generar un caso, sus specs aparecen fila por fila
-// (esqueletos que se llenan) y abajo queda «Abrir caso».
+// Panel derecho. Sin caso elegido: la «página» del archivo, como Figma sin
+// selección. Con un caso: sus specs y abajo «Abrir caso». En la pestaña
+// Prototipo, el prototipo navegable del caso.
 export function WorkSpecs({
   copy,
   cases,
@@ -57,11 +61,11 @@ export function WorkSpecs({
   onOpen,
   onLocate,
   onCopy,
+  toolbar,
+  tab = 'design',
   className
 }: WorkSpecsProps) {
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
-  const featuredIndex = cases.findIndex(entry => entry.isFeatured);
-  const featured = cases[featuredIndex];
   const isIdle = phase === 'idle' || !item;
   const rowClass = (row: number) =>
     cn(
@@ -85,12 +89,13 @@ export function WorkSpecs({
       data-state={isIdle ? 'idle' : phase}
       aria-label={copy.panel.specsTitle}
     >
-      <div className="wk-specs__head">
-        <span>{isIdle ? copy.panel.summaryTitle : copy.panel.specsTitle}</span>
-        <span className="wk-specs__count">
-          {item ? `${item.number} ${copy.panel.of}` : copy.casesCount}
-        </span>
-        {!isIdle && (
+      {toolbar}
+      {!isIdle && item && (
+        <div className="wk-specs__head">
+          <span>{item.name}</span>
+          <span className="wk-specs__count">
+            {item.number} {copy.panel.of}
+          </span>
           <button
             type="button"
             className="wk-specs__discard"
@@ -99,59 +104,19 @@ export function WorkSpecs({
           >
             <X aria-hidden="true" />
           </button>
-        )}
-      </div>
+        </div>
+      )}
 
       <div className="wk-specs__body">
-        {isIdle || !item ? (
-          <div className="wk-specs__idle">
-            {featured && (
-              <div className="wk-specs__featured">
-                <div className="wk-specs__featured-art">
-                  <span className="wk-specs__tag">
-                    {copy.panel.featuredTag}
-                  </span>
-                  {featured.kind === 'app' ? (
-                    <span className="wk-specs__phone">
-                      <WorkFrameArt item={featured} />
-                    </span>
-                  ) : (
-                    <WorkFrameArt item={featured} />
-                  )}
-                </div>
-                <div className="wk-specs__featured-meta">
-                  <div>
-                    <small>{featured.category}</small>
-                    <b>{featured.name}</b>
-                  </div>
-                  <button
-                    type="button"
-                    className="wk-specs__go"
-                    aria-label={`${copy.generate} ${featured.name}`}
-                    onClick={() => onSelect(featuredIndex)}
-                  >
-                    <ArrowUpRight aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
-            )}
-            <div className="wk-specs__stats">
-              {copy.panel.stats.map(stat => (
-                <div key={stat.label}>
-                  <b>{stat.value}</b>
-                  <span>{stat.label}</span>
-                </div>
-              ))}
-            </div>
-            <div className="wk-specs__legend">
-              {copy.panel.shortcuts.map(shortcut => (
-                <span key={shortcut.key}>
-                  <kbd>{shortcut.key}</kbd>
-                  {shortcut.label}
-                </span>
-              ))}
-            </div>
-          </div>
+        {tab === 'prototype' ? (
+          <WorkPrototypePanel copy={copy.file} item={isIdle ? null : item} />
+        ) : isIdle || !item ? (
+          <WorkPagePanel
+            copy={copy}
+            cases={cases}
+            onSelect={onSelect}
+            onCopy={onCopy}
+          />
         ) : (
           <div className="wk-specs__list">
             <div className={rowClass(0)}>
@@ -163,10 +128,10 @@ export function WorkSpecs({
               >
                 {item.kind === 'app' ? (
                   <span className="wk-specs__phone">
-                    <WorkFrameArt item={item} />
+                    <WorkCaseCover item={item} />
                   </span>
                 ) : (
-                  <WorkFrameArt item={item} />
+                  <WorkCaseCover item={item} />
                 )}
                 <span className="wk-specs__chip">{item.category}</span>
               </div>
@@ -206,7 +171,7 @@ export function WorkSpecs({
             <div className={rowClass(4)}>
               <p className="wk-specs__label">{copy.panel.devicesTitle}</p>
               <ul className="wk-specs__devices">
-                {(['desktop', 'tablet', 'mobile'] as const).map(device => {
+                {(['desktop', 'mobile'] as const).map(device => {
                   const Icon = DEVICE_ICONS[device];
                   return (
                     <li
@@ -234,13 +199,22 @@ export function WorkSpecs({
                 <span>{copy.panel.componentsHint}</span>
               </p>
               <div className="wk-specs__components">
-                {workComponents[item.kind].map(entry => (
+                {(item.hero
+                  ? getHeroPieces(item).map(piece => ({
+                      key: piece.label,
+                      label: piece.label
+                    }))
+                  : workComponents[item.kind].map(entry => ({
+                      key: entry.part,
+                      label: entry.label
+                    }))
+                ).map(entry => (
                   <button
-                    key={entry.part}
+                    key={entry.key}
                     type="button"
-                    onPointerEnter={() => onLocate(entry.part)}
+                    onPointerEnter={() => onLocate(entry.key)}
                     onPointerLeave={() => onLocate(null)}
-                    onFocus={() => onLocate(entry.part)}
+                    onFocus={() => onLocate(entry.key)}
                     onBlur={() => onLocate(null)}
                   >
                     <Component aria-hidden="true" />

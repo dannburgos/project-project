@@ -58,6 +58,7 @@
 @import './components/organisms/design-system-story.css';
 @import './components/organisms/pet-design-system.css';
 @import './components/organisms/work-canvas.css';
+@import './components/molecules/work-presentation-pill.css';
 @import './components/organisms/closing-contact.css';
 @import './components/organisms/page-curtain.css';
 @import './components/organisms/intro.css';

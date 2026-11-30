@@ -44,8 +44,6 @@ export function useWorkPresence({
   toWorld
 }: UseWorkPresenceOptions) {
   const crossRef = useRef<HTMLDivElement>(null);
-  const ringRef = useRef<HTMLSpanElement>(null);
-  const coordsRef = useRef<HTMLSpanElement>(null);
   const cursorRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [hot, setHot] = useState<number | null>(null);
   const [isCollabOn, setIsCollabOn] = useState(true);
@@ -59,17 +57,15 @@ export function useWorkPresence({
   const [pins, setPins] = useState<readonly WorkPin[]>([]);
   const [gaps, setGaps] = useState<readonly WorkGap[]>([]);
   const timers = useRef<number[]>([]);
-  const hotRef = useRef<number | null>(null);
   const busyRef = useRef(isBusy);
   const hiddenRef = useRef(hidden);
   const collabRef = useRef(isCollabOn);
 
   useEffect(() => {
-    hotRef.current = hot;
     busyRef.current = isBusy;
     hiddenRef.current = hidden;
     collabRef.current = isCollabOn;
-  }, [hot, isBusy, hidden, isCollabOn]);
+  }, [isBusy, hidden, isCollabOn]);
 
   const later = useCallback((fn: () => void, ms: number) => {
     timers.current.push(window.setTimeout(fn, ms));
@@ -179,69 +175,53 @@ export function useWorkPresence({
     };
   }, [cases, collaborators, later, moveTo, say]);
 
-  // Cursor en cruz: sigue al mouse, muestra coordenadas del mundo y el anillo
-  // se deja atraer por el frame que está debajo
+  // Tu cursor: una flecha naranja con «Tú» que sigue al mouse en todo el
+  // archivo. Marca si está sobre el lienzo para que la mano la reemplace ahí.
   useEffect(() => {
     const vp = vpRef.current;
-    const cross = crossRef.current;
-    const ring = ringRef.current;
-    if (!vp || !cross || !ring) return;
+    const cursor = crossRef.current;
+    const root = vp?.closest<HTMLElement>('.wk');
+    if (!vp || !cursor || !root) return;
     if (window.matchMedia('(pointer: coarse)').matches) return;
-    let mouseX = 0;
-    let mouseY = 0;
-    let ringX = 0;
-    let ringY = 0;
     let frameId = 0;
 
     const handleMove = (event: PointerEvent) => {
-      mouseX = event.clientX;
-      mouseY = event.clientY;
+      const { clientX, clientY } = event;
+      const rootRect = root.getBoundingClientRect();
       const rect = vp.getBoundingClientRect();
       const isInside =
-        mouseX >= rect.left &&
-        mouseX <= rect.right &&
-        mouseY >= rect.top &&
-        mouseY <= rect.bottom;
-      const isOverUi = Boolean(
-        (event.target as HTMLElement).closest('[data-wk-ui]')
-      );
-      cross.dataset.on = String(isInside && !isOverUi);
-      vp.style.setProperty('--mx', `${mouseX - rect.left}px`);
-      vp.style.setProperty('--my', `${mouseY - rect.top}px`);
-      const point = toWorld(mouseX, mouseY);
-      if (coordsRef.current) {
-        coordsRef.current.textContent = `x ${Math.round(point.x)} · y ${Math.round(point.y)}`;
-      }
+        clientX >= rootRect.left &&
+        clientX <= rootRect.right &&
+        clientY >= rootRect.top &&
+        clientY <= rootRect.bottom;
+      const isOverCanvas =
+        clientX >= rect.left &&
+        clientX <= rect.right &&
+        clientY >= rect.top &&
+        clientY <= rect.bottom &&
+        !(event.target as HTMLElement).closest('[data-wk-ui]');
+      vp.style.setProperty('--mx', `${clientX - rect.left}px`);
+      vp.style.setProperty('--my', `${clientY - rect.top}px`);
+      cancelAnimationFrame(frameId);
+      frameId = requestAnimationFrame(() => {
+        cursor.dataset.on = String(isInside);
+        cursor.dataset.canvas = String(isOverCanvas);
+        cursor.style.transform = `translate(${clientX}px, ${clientY}px)`;
+      });
     };
 
-    const loop = () => {
-      let targetX = mouseX;
-      let targetY = mouseY;
-      const hotFrame = hotRef.current;
-      if (hotFrame !== null && !isReducedMotion()) {
-        const element = vp.querySelector<HTMLElement>(
-          `[data-frame="${hotFrame}"] .wk-frame__fb`
-        );
-        const box = element?.getBoundingClientRect();
-        if (box) {
-          targetX = mouseX + (box.left + box.width / 2 - mouseX) * 0.08;
-          targetY = mouseY + (box.top + box.height / 2 - mouseY) * 0.08;
-        }
-      }
-      ringX += (targetX - ringX) * 0.22;
-      ringY += (targetY - ringY) * 0.22;
-      cross.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
-      ring.style.transform = `translate(${ringX - mouseX}px, ${ringY - mouseY}px)`;
-      frameId = requestAnimationFrame(loop);
+    const handleLeave = () => {
+      cursor.dataset.on = 'false';
     };
 
     window.addEventListener('pointermove', handleMove);
-    frameId = requestAnimationFrame(loop);
+    document.documentElement.addEventListener('pointerleave', handleLeave);
     return () => {
       window.removeEventListener('pointermove', handleMove);
+      document.documentElement.removeEventListener('pointerleave', handleLeave);
       cancelAnimationFrame(frameId);
     };
-  }, [vpRef, toWorld]);
+  }, [vpRef]);
 
   const addPin = useCallback(
     (clientX: number, clientY: number) => {
@@ -316,8 +296,6 @@ export function useWorkPresence({
 
   return {
     crossRef,
-    ringRef,
-    coordsRef,
     cursorRefs,
     hot,
     setHot,

@@ -2,6 +2,11 @@ import { Check, Lock, Monitor, Smartphone } from 'lucide-react';
 import type { CSSProperties, PointerEvent } from 'react';
 
 import { WorkFrameArt } from '@/components/atoms/work-frame-art';
+import {
+  WorkHeroShot,
+  WorkHeroWire,
+  type WorkHeroPiece
+} from '@/components/atoms/work-hero';
 import type { WorkCase } from '@/content/work-canvas.types';
 import { cn } from '@/lib/utils';
 
@@ -17,12 +22,16 @@ type WorkFrameProps = {
   isSelected: boolean;
   isHot: boolean;
   isSeen: boolean;
+  // Con la portada real ya a la vista (sin wireframe)
+  isRevealed: boolean;
   isWorking: boolean;
   isRendering: boolean;
   isHidden: boolean;
   isLocked: boolean;
   isShaking: boolean;
   peer: WorkFramePeer | null;
+  // La pieza del hero señalada desde «Componentes»
+  located?: WorkHeroPiece | null;
   // En la lista del celular el frame no se ubica en el lienzo
   isInList?: boolean;
   onSelect: (index: number) => void;
@@ -44,12 +53,14 @@ export function WorkFrame({
   isSelected,
   isHot,
   isSeen,
+  isRevealed,
   isWorking,
   isRendering,
   isHidden,
   isLocked,
   isShaking,
   peer,
+  located = null,
   isInList = false,
   onSelect,
   onHover,
@@ -79,6 +90,7 @@ export function WorkFrame({
         isSelected && 'wk-frame--selected',
         isHot && 'wk-frame--hot',
         isSeen && 'wk-frame--seen',
+        isRevealed && 'wk-frame--revealed',
         isWorking && 'wk-frame--working',
         isRendering && 'wk-frame--rendering',
         isHidden && 'wk-frame--hidden',
@@ -106,9 +118,17 @@ export function WorkFrame({
       </span>
       <span className="wk-frame__stage">
         <span className="wk-frame__fb">
-          <WorkFrameArt item={item} />
+          {item.hero ? (
+            <WorkHeroShot item={item} />
+          ) : (
+            <WorkFrameArt item={item} />
+          )}
           <span className="wk-frame__draft">
-            <WorkFrameArt item={item} isDraft />
+            {item.hero ? (
+              <WorkHeroWire blocks={item.hero.wireframe} />
+            ) : (
+              <WorkFrameArt item={item} isDraft />
+            )}
             <span className="wk-frame__tag">
               <i />
               {draftLabel}
@@ -130,6 +150,19 @@ export function WorkFrame({
             <i />
             <b>{isPhone ? '358' : '1392'}</b>
           </span>
+          {located && (
+            <span
+              className="wk-frame__locate"
+              style={{
+                left: `${located.box.x}%`,
+                top: `${located.box.y}%`,
+                width: `${located.box.w}%`,
+                height: `${located.box.h}%`
+              }}
+            >
+              <b>{located.label}</b>
+            </span>
+          )}
           <span className="wk-frame__seen">
             <Check aria-hidden="true" />
           </span>

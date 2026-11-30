@@ -9,6 +9,7 @@ import {
 } from 'react';
 
 import { WORK_WORLD } from '@/content/work-canvas';
+import type { WorkCamera } from '@/lib/work-session';
 import type { WorkBox } from '@/content/work-canvas.types';
 
 export type WorkTool = 'move' | 'hand' | 'comment';
@@ -23,6 +24,8 @@ type UseWorkCameraOptions = {
   miniScale: number;
   tool: WorkTool;
   isSpaceHand: boolean;
+  // Al volver de un caso, la cámara arranca donde estaba antes de abrirlo
+  initialCamera?: WorkCamera | null;
 };
 
 const MIN_ZOOM = 0.2;
@@ -44,7 +47,8 @@ export function useWorkCamera({
   miniViewRef,
   miniScale,
   tool,
-  isSpaceHand
+  isSpaceHand,
+  initialCamera = null
 }: UseWorkCameraOptions) {
   const cam = useRef<Camera>({ x: 0, y: 0, s: 1 });
   const animId = useRef(0);
@@ -122,10 +126,20 @@ export function useWorkCamera({
           }
           const k = Math.min(1, (now - start) / time);
           const e = k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2;
+          // El zoom avanza en escala logarítmica y el centro de la vista se
+          // mueve en línea recta: así acercar y alejar se sienten parejos
+          const vp = vpRef.current;
+          const halfW = (vp?.clientWidth ?? 0) / 2;
+          const halfH = (vp?.clientHeight ?? 0) / 2;
+          const scale = from.s * (to.s / from.s) ** e;
+          const fromCx = (halfW - from.x) / from.s;
+          const fromCy = (halfH - from.y) / from.s;
+          const toCx = (halfW - to.x) / to.s;
+          const toCy = (halfH - to.y) / to.s;
           cam.current = {
-            x: from.x + (to.x - from.x) * e,
-            y: from.y + (to.y - from.y) * e,
-            s: from.s + (to.s - from.s) * e
+            s: scale,
+            x: halfW - (fromCx + (toCx - fromCx) * e) * scale,
+            y: halfH - (fromCy + (toCy - fromCy) * e) * scale
           };
           apply();
           if (k < 1) requestAnimationFrame(step);
@@ -134,7 +148,7 @@ export function useWorkCamera({
         requestAnimationFrame(step);
       });
     },
-    [apply]
+    [apply, vpRef]
   );
 
   const zoomAt = useCallback(
@@ -183,24 +197,43 @@ export function useWorkCamera({
     [vpRef, tween]
   );
 
-  // Acerca la cámara hasta que el frame llena la pantalla
-  const zoomInto = useCallback(
-    (box: WorkBox) => {
+  // Cámara con el frame llenando la pantalla
+  const getZoomInto = useCallback(
+    (box: WorkBox): Camera => {
       const vp = vpRef.current;
-      if (!vp) return Promise.resolve();
+      if (!vp) return cam.current;
       const width = vp.clientWidth;
       const height = vp.clientHeight;
       const s = Math.min((width * 0.9) / box.w, (height * 0.86) / box.h);
-      return tween(
-        {
-          s,
-          x: width / 2 - (box.x + box.w / 2) * s,
-          y: height / 2 - (box.y + box.h / 2) * s
-        },
-        720
-      );
+      return {
+        s,
+        x: width / 2 - (box.x + box.w / 2) * s,
+        y: height / 2 - (box.y + box.h / 2) * s
+      };
     },
-    [vpRef, tween]
+    [vpRef]
+  );
+
+  // Acerca la cámara hasta que el frame llena la pantalla
+  const zoomInto = useCallback(
+    (box: WorkBox) => tween(getZoomInto(box), 720),
+    [getZoomInto, tween]
+  );
+
+  // Vuelve a una cámara guardada
+  const restore = useCallback(
+    (saved: Camera, duration = 720) => tween(saved, duration),
+    [tween]
+  );
+
+  // Pone la cámara en un punto sin animar
+  const jumpTo = useCallback(
+    (camera: Camera) => {
+      animId.current++;
+      cam.current = { ...camera };
+      apply();
+    },
+    [apply]
   );
 
   // Punto del mundo bajo un punto de la pantalla
@@ -253,14 +286,18 @@ export function useWorkCamera({
       const startX = event.clientX;
       const startY = event.clientY;
       const origin = { ...cam.current };
+      // Como en Figma: solo la mano (o espacio, o la rueda presionada) arrastra
+      // el lienzo; el cursor solo selecciona. Con las dos, un clic sin mover
+      // abre el caso.
       const isHand =
         toolRef.current === 'hand' || spaceRef.current || event.button === 1;
+      if (!isHand) return;
       let hasMoved = false;
 
       const handleMove = (moveEvent: PointerEvent) => {
         const dx = moveEvent.clientX - startX;
         const dy = moveEvent.clientY - startY;
-        if (!hasMoved && Math.hypot(dx, dy) < 5 && !isHand) return;
+        if (!hasMoved && Math.hypot(dx, dy) < 5) return;
         if (!hasMoved) {
           hasMoved = true;
           isDragging.current = true;
@@ -319,9 +356,13 @@ export function useWorkCamera({
     vp.addEventListener('wheel', handleWheel, { passive: false });
     window.addEventListener('resize', handleResize);
 
-    // Entrada: la cámara llega un poco lejos y se acomoda
+    // Entrada: la cámara llega un poco lejos y se acomoda. Si se vuelve de un
+    // caso, queda de una vez donde estaba
     const target = getFit();
-    if (isReducedMotion()) {
+    if (initialCamera) {
+      cam.current = { ...initialCamera };
+      apply();
+    } else if (isReducedMotion()) {
       cam.current = target;
       apply();
     } else {
@@ -339,7 +380,7 @@ export function useWorkCamera({
       vp.removeEventListener('wheel', handleWheel);
       window.removeEventListener('resize', handleResize);
     };
-  }, [vpRef, apply, getFit, tween, zoomAt]);
+  }, [vpRef, apply, getFit, tween, zoomAt, initialCamera]);
 
   return {
     zoom,
@@ -352,6 +393,8 @@ export function useWorkCamera({
     goToMini,
     consumeSuppressedClick,
     getCamera: () => ({ ...cam.current }),
-    restore: (saved: Camera) => tween(saved, 720)
+    getZoomInto,
+    jumpTo,
+    restore
   };
 }

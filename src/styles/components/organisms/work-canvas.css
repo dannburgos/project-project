@@ -49,35 +49,8 @@
 .wk-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 16px 0 232px;
-  border-bottom: 1px solid var(--wk-line);
-  background: #fff;
-}
-
-.wk-top__crumb {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  white-space: nowrap;
-}
-
-.wk-top__crumb span {
-  color: var(--wk-muted-2);
-}
-
-.wk-top__crumb b {
-  font-weight: 600;
-}
-
-.wk-top__crumb em {
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: var(--wk-bg);
-  color: var(--wk-muted);
-  font-style: normal;
-  font-size: 11px;
+  justify-content: flex-end;
+  padding: 0 16px;
 }
 
 .wk-top__right {
@@ -124,6 +97,7 @@
 }
 
 .wk-top__icon {
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.06);
   display: grid;
   place-items: center;
   width: 32px;
@@ -145,6 +119,8 @@
 
 .wk-top__progress {
   display: flex;
+  background: #fff;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.06);
   align-items: center;
   gap: 8px;
   padding: 4px 10px 4px 6px;
@@ -469,22 +445,16 @@
   pointer-events: none;
 }
 
-.wk-vp *,
-.wk-vp button {
-  cursor: none;
+/* En todo el archivo el puntero es tu flecha naranja con «Tú»: se esconden
+   el del sistema y el cursor propio del sitio */
+@media (pointer: fine) {
+  .wk,
+  .wk * {
+    cursor: none !important;
+  }
 }
 
-.wk-vp [data-wk-ui],
-.wk-vp [data-wk-ui] * {
-  cursor: default;
-}
-
-.wk-vp [data-wk-ui] button {
-  cursor: pointer;
-}
-
-/* El cursor del sitio se esconde dentro del lienzo: manda el de la cruz */
-html:has(.wk-vp:hover) .custom-cursor {
+html:has(.wk:hover) .custom-cursor {
   opacity: 0;
 }
 
@@ -642,12 +612,10 @@ html:has(.wk-vp:hover) .custom-cursor {
   transition: box-shadow 300ms var(--wk-ease);
 }
 
+/* Celular: el mismo trazo fino y la misma sombra del escritorio; solo
+   cambian la forma y las esquinas, igual en todas las vistas */
 .wk-frame--phone .wk-frame__fb {
-  border-radius: 26px;
-  box-shadow:
-    0 0 0 5px #1e1e1e,
-    0 0 0 6px var(--wk-line-2),
-    0 10px 30px rgb(0 0 0 / 0.15);
+  border-radius: 20px;
 }
 
 .wk-frame--hot .wk-frame__fb {
@@ -655,14 +623,6 @@ html:has(.wk-vp:hover) .custom-cursor {
   box-shadow:
     0 0 0 1px rgb(0 0 0 / 0.08),
     0 12px 30px rgb(0 0 0 / 0.12);
-}
-
-.wk-frame--phone.wk-frame--hot .wk-frame__fb {
-  outline: 0;
-  box-shadow:
-    0 0 0 5px #1e1e1e,
-    0 0 0 7px var(--wk-accent),
-    0 14px 34px rgb(0 0 0 / 0.18);
 }
 
 .wk-frame:focus-visible .wk-frame__fb {
@@ -689,8 +649,7 @@ html:has(.wk-vp:hover) .custom-cursor {
 
 .wk-frame--phone .wk-frame__selection,
 .wk-frame--phone .wk-frame__peer {
-  inset: calc(-9px * var(--inv));
-  border-radius: 30px;
+  border-radius: 24px;
 }
 
 .wk-frame--selected .wk-frame__selection {
@@ -775,26 +734,6 @@ html:has(.wk-vp:hover) .custom-cursor {
 .wk-frame__handle--c,
 .wk-frame__handle--d {
   bottom: calc(-9.5px * var(--inv));
-}
-
-.wk-frame--phone .wk-frame__handle--a,
-.wk-frame--phone .wk-frame__handle--c {
-  left: calc(-13px * var(--inv));
-}
-
-.wk-frame--phone .wk-frame__handle--b,
-.wk-frame--phone .wk-frame__handle--d {
-  right: calc(-13px * var(--inv));
-}
-
-.wk-frame--phone .wk-frame__handle--a,
-.wk-frame--phone .wk-frame__handle--b {
-  top: calc(-13px * var(--inv));
-}
-
-.wk-frame--phone .wk-frame__handle--c,
-.wk-frame--phone .wk-frame__handle--d {
-  bottom: calc(-13px * var(--inv));
 }
 
 .wk-frame--selected .wk-frame__handle {
@@ -1015,7 +954,7 @@ html:has(.wk-vp:hover) .custom-cursor {
   pointer-events: none;
 }
 
-.wk-frame--seen .wk-frame__draft {
+.wk-frame--revealed .wk-frame__draft {
   display: none;
 }
 
@@ -1855,6 +1794,7 @@ html:has(.wk-vp:hover) .custom-cursor {
 }
 
 .wk-peer__inner {
+  position: relative;
   scale: var(--inv);
   transform-origin: 0 0;
 }
@@ -1879,24 +1819,30 @@ html:has(.wk-vp:hover) .custom-cursor {
 }
 
 .wk-peer em {
-  display: block;
+  position: absolute;
+  left: 13px;
+  top: 12px;
+  display: flex;
+  align-items: center;
   width: max-content;
-  min-height: 28px;
-  margin: 6px 0 0 13px;
-  padding: 6px 11px;
-  border-radius: 12px 12px 12px 3px;
-  background: #fff;
-  color: var(--wk-ink);
-  font-size: 12px;
+  min-height: 40px;
+  padding: 10px 20px;
+  border-radius: 4px 20px 20px 20px;
+  background: var(--cc);
+  color: #fff;
+  font-size: 16px;
   font-style: normal;
+  font-weight: 400;
+  line-height: 20px;
   white-space: nowrap;
-  box-shadow: 0 2px 12px rgb(0 0 0 / 0.16);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--cc) 35%, transparent);
   opacity: 0;
-  transform: translateY(4px) scale(0.96);
+  transform: scale(0.6);
   transform-origin: 0 0;
+  pointer-events: none;
   transition:
-    opacity 200ms,
-    transform 250ms var(--wk-spring);
+    opacity 220ms var(--wk-ease),
+    transform 320ms var(--wk-spring);
 }
 
 .wk-peer em.wk-peer__bubble--on {
@@ -1904,23 +1850,46 @@ html:has(.wk-vp:hover) .custom-cursor {
   transform: none;
 }
 
-.wk-peer em.wk-peer__bubble--typing::after {
-  content: '';
-  display: inline-block;
-  width: 22px;
-  height: 6px;
-  background: radial-gradient(circle, var(--cc) 2px, transparent 2.5px) 0 50% /
-    8px 6px repeat-x;
-  animation: wk-dots 900ms steps(3) infinite;
+/* Como en Figma: mientras alguien escribe, la etiqueta con su nombre se
+   vuelve la burbuja del chat, del mismo color de su cursor */
+.wk-peer__inner:has(.wk-peer__bubble--on) > span {
+  opacity: 0;
 }
 
+.wk-peer__inner > span {
+  transition: opacity 200ms;
+}
+
+.wk-peer em.wk-peer__bubble--typing::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin-right: 20px;
+  border-radius: 50%;
+  animation: wk-dots 1s steps(1) infinite;
+}
+
+/* «…» de escribiendo: tres puntos que se encienden uno tras otro */
 @keyframes wk-dots {
-  from {
-    width: 6px;
+  0% {
+    background: #fff;
+    box-shadow:
+      10px 0 0 rgb(255 255 255 / 0.45),
+      20px 0 0 rgb(255 255 255 / 0.45);
   }
 
-  to {
-    width: 30px;
+  33% {
+    background: rgb(255 255 255 / 0.45);
+    box-shadow:
+      10px 0 0 #fff,
+      20px 0 0 rgb(255 255 255 / 0.45);
+  }
+
+  66% {
+    background: rgb(255 255 255 / 0.45);
+    box-shadow:
+      10px 0 0 rgb(255 255 255 / 0.45),
+      20px 0 0 #fff;
   }
 }
 
@@ -2096,10 +2065,10 @@ html:has(.wk-vp:hover) .custom-cursor {
 .wk-mini {
   position: absolute;
   left: 16px;
-  bottom: 18px;
+  bottom: 16px;
   z-index: 12;
-  width: 172px;
-  height: 112px;
+  width: 132px;
+  height: 92px;
   overflow: hidden;
   border: 1px solid var(--wk-line);
   border-radius: 8px;
@@ -2147,45 +2116,6 @@ html:has(.wk-vp:hover) .custom-cursor {
   font-size: 10px;
 }
 
-.wk-zoom {
-  position: absolute;
-  right: 16px;
-  bottom: 18px;
-  z-index: 12;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  padding: 3px;
-  border: 1px solid var(--wk-line);
-  border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 2px 10px rgb(0 0 0 / 0.08);
-}
-
-.wk-zoom button {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 6px;
-}
-
-.wk-zoom button:hover {
-  background: var(--wk-bg);
-}
-
-.wk-zoom svg {
-  width: 16px;
-  height: 16px;
-}
-
-.wk-zoom__label {
-  width: 52px;
-  font-size: 11px;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-}
-
 /* ---------- Barra de prompt ---------- */
 .wk-prompt {
   display: flex;
@@ -2201,13 +2131,15 @@ html:has(.wk-vp:hover) .custom-cursor {
     box-shadow 300ms;
 }
 
+/* Abajo, en una sola fila: minimapa, prompt y zoom, alineados por la base */
 .wk-prompt--canvas {
   position: absolute;
-  left: 50%;
-  bottom: 18px;
+  left: 160px;
+  right: 16px;
+  bottom: 16px;
   z-index: 14;
-  width: min(620px, calc(100% - 392px));
-  translate: -50% 0;
+  max-width: 880px;
+  margin-inline: auto;
 }
 
 .wk-prompt--active {
@@ -2237,7 +2169,7 @@ html:has(.wk-vp:hover) .custom-cursor {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 3px 9px 3px 3px;
+  padding: 3px;
   border: 1px solid #ffd2bd;
   border-radius: 6px;
   background: var(--wk-accent-soft);
@@ -2245,7 +2177,14 @@ html:has(.wk-vp:hover) .custom-cursor {
   font-size: 11px;
   font-weight: 500;
   white-space: nowrap;
-  animation: wk-pop 400ms var(--wk-spring) both;
+  transition:
+    background 300ms,
+    border-color 300ms;
+}
+
+/* La miniatura aún vuela: el chip guarda su lugar sin verse */
+.wk-prompt__chip--pending {
+  visibility: hidden;
 }
 
 @keyframes wk-pop {
@@ -2258,20 +2197,31 @@ html:has(.wk-vp:hover) .custom-cursor {
 .wk-prompt__thumb {
   position: relative;
   flex: none;
-  width: 30px;
-  height: 20px;
+  width: 48px;
+  height: 30px;
   overflow: hidden;
   container-type: size;
   border-radius: 4px;
 }
 
+/* En las apps la miniatura es un celular: misma forma que su frame */
+.wk-prompt__thumb--phone {
+  width: auto;
+  height: 32px;
+  aspect-ratio: 170 / 368;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12);
+}
+
 .wk-prompt__text {
   flex: 1;
   min-width: 0;
+  display: -webkit-box;
   overflow: hidden;
-  font-size: 13px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .wk-prompt__text mark {
@@ -2289,7 +2239,7 @@ html:has(.wk-vp:hover) .custom-cursor {
 .wk-prompt__caret {
   display: inline-block;
   width: 2px;
-  height: 15px;
+  height: 18px;
   margin-left: 2px;
   background: var(--wk-accent);
   vertical-align: -3px;
@@ -2341,7 +2291,14 @@ html:has(.wk-vp:hover) .custom-cursor {
 
 .wk-prompt__label {
   position: relative;
-  min-width: 96px;
+  white-space: nowrap;
+}
+
+.wk-prompt__percent {
+  display: inline-block;
+  min-width: 4.6ch;
+  margin-left: 4px;
+  text-align: right;
 }
 
 .wk-prompt__arrow {
@@ -2411,9 +2368,17 @@ html:has(.wk-vp:hover) .custom-cursor {
   z-index: 350;
   overflow: hidden;
   container-type: size;
-  border-radius: 6px;
+  border-radius: 8px;
   pointer-events: none;
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+  transform-origin: 0 0;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.08),
+    0 8px 24px rgb(0 0 0 / 0.18);
+}
+
+/* El celular vuela con sus esquinas redondeadas */
+.wk-ghost--phone {
+  border-radius: 20px;
 }
 
 /* ---------- Panel de specs ---------- */
@@ -2444,125 +2409,6 @@ html:has(.wk-vp:hover) .custom-cursor {
   display: flex;
   flex-direction: column;
   gap: 16px;
-}
-
-.wk-specs__featured {
-  overflow: hidden;
-  border: 1px solid var(--wk-line);
-  border-radius: 8px;
-}
-
-.wk-specs__featured-art {
-  position: relative;
-  background: var(--wk-bg);
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  container-type: size;
-}
-
-.wk-specs__tag {
-  position: absolute;
-  left: 12px;
-  top: 12px;
-  z-index: 2;
-  padding: 3px 8px;
-  border-radius: 4px;
-  background: var(--wk-accent);
-  color: #fff;
-  font-size: 10px;
-  font-weight: 600;
-}
-
-.wk-specs__featured-meta {
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
-  padding: 12px 14px 14px;
-}
-
-.wk-specs__featured-meta div {
-  flex: 1;
-  min-width: 0;
-}
-
-.wk-specs__featured-meta small {
-  display: block;
-  color: var(--wk-muted);
-  font-size: 11px;
-}
-
-.wk-specs__featured-meta b {
-  display: block;
-  margin-top: 3px;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.wk-specs__go {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
-  background: var(--wk-accent);
-  color: #fff;
-  transition: rotate 250ms var(--wk-spring);
-}
-
-.wk-specs__go:hover {
-  rotate: 45deg;
-}
-
-.wk-specs__go svg {
-  width: 16px;
-  height: 16px;
-}
-
-.wk-specs__stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border: 1px solid var(--wk-line);
-  border-radius: 8px;
-}
-
-.wk-specs__stats div {
-  padding: 12px;
-  border-right: 1px solid var(--wk-line);
-}
-
-.wk-specs__stats div:last-child {
-  border-right: 0;
-}
-
-.wk-specs__stats b {
-  display: block;
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1;
-}
-
-.wk-specs__stats span {
-  display: block;
-  margin-top: 5px;
-  color: var(--wk-muted);
-  font-size: 11px;
-  line-height: 1.3;
-}
-
-.wk-specs__legend {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  padding-top: 14px;
-  border-top: 1px solid var(--wk-line);
-  color: var(--wk-muted);
-  font-size: 11px;
-}
-
-.wk-specs__legend span {
-  display: flex;
-  align-items: center;
-  gap: 8px;
 }
 
 .wk-specs__row {
@@ -2626,7 +2472,7 @@ html:has(.wk-vp:hover) .custom-cursor {
   container-type: size;
   border-radius: 18px;
   box-shadow:
-    0 0 0 4px #1e1e1e,
+    0 0 0 1px rgb(0 0 0 / 0.1),
     0 14px 30px rgb(0 0 0 / 0.2);
 }
 
@@ -2731,7 +2577,7 @@ html:has(.wk-vp:hover) .custom-cursor {
 
 .wk-specs__devices {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 6px;
 }
 
@@ -2923,7 +2769,7 @@ html:has(.wk-vp:hover) .custom-cursor {
   }
 }
 
-/* ---------- Cursor en cruz ---------- */
+/* ---------- Tu cursor ---------- */
 .wk-cross {
   position: fixed;
   left: 0;
@@ -2938,125 +2784,50 @@ html:has(.wk-vp:hover) .custom-cursor {
   opacity: 1;
 }
 
-.wk-cross__dot {
-  position: absolute;
-  left: -3px;
-  top: -3px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--wk-ink);
+.wk-cross__arrow {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: -1px 0 0 -1px;
+  fill: var(--wk-accent);
+  stroke: #fff;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.25));
 }
 
-.wk-cross__lines {
-  position: absolute;
-  left: -11px;
-  top: -11px;
-  width: 22px;
-  height: 22px;
-}
-
-.wk-cross__lines::before,
-.wk-cross__lines::after {
-  content: '';
-  position: absolute;
-  background: rgb(30 30 30 / 0.7);
-}
-
-.wk-cross__lines::before {
-  left: 10.5px;
-  top: 0;
-  width: 1px;
-  height: 22px;
-}
-
-.wk-cross__lines::after {
-  left: 0;
-  top: 10.5px;
-  width: 22px;
-  height: 1px;
-}
-
-.wk-cross__ring {
-  position: absolute;
-  left: -17px;
-  top: -17px;
-  width: 34px;
-  height: 34px;
-  border: 1px solid rgb(242 84 27 / 0.45);
-  border-radius: 50%;
-  transition:
-    width 250ms var(--wk-ease),
-    height 250ms var(--wk-ease),
-    left 250ms var(--wk-ease),
-    top 250ms var(--wk-ease),
-    background 200ms;
-}
-
-.wk-cross[data-hot='true'] .wk-cross__ring {
-  left: -29px;
-  top: -29px;
-  width: 58px;
-  height: 58px;
-  border-color: var(--wk-accent);
-  background: rgb(242 84 27 / 0.06);
-}
-
-.wk-cross[data-hot='true'] .wk-cross__lines {
-  opacity: 0;
-}
-
-.wk-cross__coords {
-  position: absolute;
-  left: 14px;
-  top: 12px;
-  color: var(--wk-muted);
-  font-size: 10px;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.wk-cross__label,
 .wk-cross__me {
-  position: absolute;
-  left: 16px;
-  top: 28px;
-  padding: 3px 9px;
+  display: inline-block;
+  margin: -3px 0 0 14px;
+  padding: 2px 8px;
   border-radius: 4px;
+  background: var(--wk-accent);
+  color: #fff;
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 600;
   white-space: nowrap;
 }
 
-.wk-cross__label {
-  background: var(--wk-accent);
-  color: #fff;
+/* Con la mano, sobre el lienzo, el puntero es una mano: abierta y cerrada
+   al arrastrar */
+@media (pointer: fine) {
+  .wk[data-tool='hand'] .wk-vp,
+  .wk[data-tool='hand'] .wk-vp * {
+    cursor: grab !important;
+  }
+
+  .wk[data-tool='hand'] .wk-vp [data-wk-ui],
+  .wk[data-tool='hand'] .wk-vp [data-wk-ui] * {
+    cursor: none !important;
+  }
+
+  .wk[data-tool='hand'] .wk-vp[data-dragging='true'],
+  .wk[data-tool='hand'] .wk-vp[data-dragging='true'] * {
+    cursor: grabbing !important;
+  }
 }
 
-.wk-cross__me {
-  background: var(--wk-ink);
-  color: #fff;
-}
-
-.wk-cross[data-hot='true'] .wk-cross__me {
-  display: none;
-}
-
-.wk[data-tool='hand'] .wk-cross__lines,
-.wk[data-tool='hand'] .wk-cross__dot {
-  opacity: 0;
-}
-
-.wk[data-tool='comment'] .wk-cross__dot {
-  left: -2px;
-  top: -14px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50% 50% 50% 2px;
-  background: var(--wk-accent);
-}
-
-.wk[data-tool='comment'] .wk-cross__lines {
+.wk[data-tool='hand'] .wk-cross[data-canvas='true'] {
   opacity: 0;
 }
 
@@ -3102,7 +2873,7 @@ html:has(.wk-vp:hover) .custom-cursor {
   }
 
   .wk-prompt--canvas {
-    width: min(560px, calc(100% - 140px));
+    left: 16px;
   }
 }
 
@@ -3182,12 +2953,8 @@ html:has(.wk-vp:hover) .custom-cursor {
     z-index: 40;
   }
 
-  .wk-prompt--mobile .wk-prompt__label {
-    min-width: 0;
-  }
-
   .wk-prompt--mobile .wk-prompt__text {
-    font-size: 12px;
+    font-size: 16px;
   }
 }
 
@@ -3199,4 +2966,737 @@ html:has(.wk-vp:hover) .custom-cursor {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ---------- Hero real y su wireframe ---------- */
+.wk-hero-shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  user-select: none;
+  pointer-events: none;
+}
+
+.wk-wire {
+  position: absolute;
+  inset: 0;
+  background: #fafafa;
+}
+
+.wk-wire__block {
+  position: absolute;
+  border-radius: 2px;
+  background: #e4e4e4;
+}
+
+.wk-wire__block--title {
+  border-radius: 3px;
+  background: #9a9a9a;
+}
+
+.wk-wire__block--text {
+  background: #cfcfcf;
+}
+
+.wk-wire__block--ui {
+  background: #dedede;
+}
+
+.wk-wire__block--dot {
+  border-radius: 999px;
+  background: #c4c4c4;
+}
+
+.wk-wire__block--panel {
+  background: #fff;
+  box-shadow: 0 0 0 1px #e1e1e1;
+}
+
+/* Imagen: la caja con la cruz de un marcador de imagen de Figma */
+.wk-wire__block--image {
+  border-radius: 4px;
+  background:
+    linear-gradient(
+      to top right,
+      transparent calc(50% - 0.5px),
+      #c9c9c9 50%,
+      transparent calc(50% + 0.5px)
+    ),
+    linear-gradient(
+      to bottom right,
+      transparent calc(50% - 0.5px),
+      #c9c9c9 50%,
+      transparent calc(50% + 0.5px)
+    ),
+    #e9e9e9;
+}
+
+/* ---------- Apertura: el frame se vuelve la pantalla ---------- */
+.wk-open {
+  position: fixed;
+  z-index: 600;
+  overflow: hidden;
+  background: #fff;
+  pointer-events: none;
+}
+
+.wk-open__shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Pieza del hero señalada desde «Componentes», como la selección de un
+   componente en Figma: borde morado y su nombre encima */
+.wk-frame__locate {
+  position: absolute;
+  z-index: 5;
+  border: calc(1.5px * var(--inv)) solid var(--wk-comp);
+  border-radius: 2px;
+  background: rgb(151 71 255 / 0.08);
+  pointer-events: none;
+  animation: wk-pop 300ms var(--wk-spring) both;
+}
+
+.wk-frame__locate b {
+  position: absolute;
+  left: -1.5px;
+  bottom: 100%;
+  margin-bottom: calc(2px * var(--inv));
+  padding: calc(1px * var(--inv)) calc(6px * var(--inv));
+  border-radius: calc(3px * var(--inv));
+  background: var(--wk-comp);
+  color: #fff;
+  font-size: calc(10px * var(--inv));
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Al volver de un caso: mientras la cámara se aleja, la interfaz del archivo
+   entra suave desde los bordes en lugar de aparecer de golpe */
+.wk--returning .wk-top,
+.wk--returning .wk-layers,
+.wk--returning .wk-specs--side,
+.wk--returning .wk-tools,
+.wk--returning .wk-mini,
+.wk--returning .wk-prompt--canvas {
+  animation: wk-ui-in 700ms var(--wk-ease) 420ms both;
+}
+
+.wk--returning .wk-layers {
+  --from: -16px 0;
+}
+
+.wk--returning .wk-specs--side {
+  --from: 16px 0;
+}
+
+.wk--returning .wk-top {
+  --from: 0 -12px;
+}
+
+.wk--returning .wk-prompt--canvas,
+.wk--returning .wk-mini {
+  --from: 0 12px;
+}
+
+@keyframes wk-ui-in {
+  from {
+    opacity: 0;
+    translate: var(--from, 0 0);
+  }
+}
+
+/* ---------- Cursor chat ---------- */
+/* La burbuja reemplaza la etiqueta «Tú» y viaja con la flecha, como el
+   cursor chat de Figma; se desvanece sola unos segundos después */
+.wk-chat {
+  position: absolute;
+  left: 16px;
+  top: 20px;
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  min-height: 40px;
+  max-width: 320px;
+  padding: 10px 20px;
+  /* La esquina que apunta al cursor casi recta; las demás, redondas */
+  border-radius: 4px 20px 20px 20px;
+  background: var(--wk-accent);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  box-shadow: 0 8px 20px rgb(242 84 27 / 0.32);
+  transform-origin: 0 0;
+  animation: wk-chat-in 260ms var(--wk-spring) both;
+  transition:
+    opacity 400ms var(--wk-ease),
+    translate 400ms var(--wk-ease);
+}
+
+@keyframes wk-chat-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+.wk-chat__input {
+  width: auto;
+  max-width: 288px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+.wk-chat__input::placeholder {
+  color: rgb(255 255 255 / 0.72);
+}
+
+.wk-chat--sent {
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.wk-chat--fading {
+  opacity: 0;
+  translate: 0 -6px;
+}
+
+/* Revelado: la IA selecciona cada capa del wireframe antes de pintarla,
+   con el borde y las manijas de una selección de Figma */
+.wk-wire__block[data-build='on'] {
+  z-index: 1;
+  outline: calc(1.5px * var(--inv)) solid var(--wk-accent);
+  outline-offset: calc(1px * var(--inv));
+  background: color-mix(in srgb, var(--wk-accent) 22%, #fff);
+}
+
+.wk-wire__block[data-build='on']::before,
+.wk-wire__block[data-build='on']::after {
+  content: '';
+  position: absolute;
+  width: calc(5px * var(--inv));
+  height: calc(5px * var(--inv));
+  border: calc(1px * var(--inv)) solid var(--wk-accent);
+  background: #fff;
+}
+
+.wk-wire__block[data-build='on']::before {
+  left: calc(-3.5px * var(--inv));
+  top: calc(-3.5px * var(--inv));
+}
+
+.wk-wire__block[data-build='on']::after {
+  right: calc(-3.5px * var(--inv));
+  bottom: calc(-3.5px * var(--inv));
+}
+
+/* Ya seleccionada: queda marcada en naranja suave hasta que se pinta */
+.wk-wire__block[data-build='done'] {
+  background: color-mix(in srgb, var(--wk-accent) 14%, #e4e4e4);
+}
+
+/* ---------- Panel derecho al estilo de Figma ---------- */
+/* Barra de arriba: avatar, ▶, Compartir; debajo, pestañas y zoom */
+.wk-bar {
+  position: relative;
+  z-index: 3;
+  border-bottom: 1px solid var(--wk-line);
+}
+
+.wk-bar__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 12px 8px 16px;
+}
+
+.wk-bar__avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--wk-accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.wk-bar__icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-left: auto;
+  border-radius: 6px;
+  color: var(--wk-ink);
+  transition: background 150ms;
+}
+
+.wk-bar__icon:hover {
+  background: var(--wk-bg);
+}
+
+.wk-bar__icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.wk-bar__share {
+  position: relative;
+}
+
+.wk-bar__share-button {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 6px;
+  background: var(--wk-accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 150ms;
+}
+
+.wk-bar__share-button:hover {
+  background: var(--wk-accent-3);
+}
+
+.wk-bar__menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 220px;
+  padding: 8px;
+  border: 1px solid var(--wk-line);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.14);
+  animation: wk-row-in 220ms var(--wk-ease) both;
+}
+
+.wk-bar__menu--share {
+  min-width: 260px;
+}
+
+.wk-bar__menu-title {
+  padding: 4px 8px 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.wk-bar__mail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 6px;
+  background: var(--wk-accent-soft);
+  color: var(--wk-accent-3);
+  font-size: 12px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.wk-bar__mail svg,
+.wk-bar__item svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.wk-bar__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  text-align: left;
+}
+
+.wk-bar__item:hover {
+  background: var(--wk-bg);
+}
+
+.wk-bar__item kbd {
+  margin-left: auto;
+}
+
+.wk-bar__tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px 10px 12px;
+}
+
+.wk-bar__tablist {
+  display: flex;
+  gap: 2px;
+}
+
+.wk-bar__tab {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  color: var(--wk-muted);
+  font-size: 12px;
+  font-weight: 600;
+  transition:
+    background 150ms,
+    color 150ms;
+}
+
+.wk-bar__tab:hover {
+  color: var(--wk-ink);
+}
+
+.wk-bar__tab--on {
+  background: var(--wk-bg);
+  color: var(--wk-ink);
+}
+
+.wk-bar__zoom {
+  position: relative;
+}
+
+.wk-bar__zoom-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 6px 0 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wk-bar__zoom-button:hover {
+  background: var(--wk-bg);
+}
+
+.wk-bar__zoom-button svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Página: secciones separadas por línea, como el panel de Figma */
+.wk-page {
+  display: flex;
+  flex-direction: column;
+  margin: -16px;
+}
+
+.wk-page__section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-bottom: 1px solid var(--wk-line);
+}
+
+.wk-page__section:last-child {
+  border-bottom: 0;
+}
+
+.wk-page__title {
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.wk-page__file {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.wk-page__about {
+  color: var(--wk-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.wk-page__fill {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.wk-page__label {
+  color: var(--wk-muted);
+  font-size: 12px;
+}
+
+.wk-page__field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: var(--wk-bg);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wk-page__field em {
+  margin-left: auto;
+  color: var(--wk-muted);
+  font-style: normal;
+}
+
+.wk-page__chip {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
+}
+
+.wk-page__chip--canvas {
+  background: var(--wk-bg);
+}
+
+.wk-page__featured {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border: 1px solid var(--wk-line);
+  border-radius: 8px;
+  text-align: left;
+  transition: border-color 150ms;
+}
+
+.wk-page__featured:hover {
+  border-color: var(--wk-accent);
+}
+
+.wk-page__featured > svg {
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  color: var(--wk-accent);
+}
+
+.wk-page__cover {
+  position: relative;
+  flex: none;
+  width: 72px;
+  height: 46px;
+  overflow: hidden;
+  container-type: size;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+
+.wk-page__cover--phone {
+  width: 32px;
+  height: 68px;
+  border-radius: 6px;
+}
+
+.wk-page__featured-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wk-page__featured-meta small {
+  color: var(--wk-muted);
+  font-size: 12px;
+}
+
+.wk-page__featured-meta b {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.wk-page__vars {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wk-page__vars div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: var(--wk-bg);
+  font-size: 12px;
+}
+
+.wk-page__vars dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.wk-page__styles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 6px;
+}
+
+.wk-page__style {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  text-align: left;
+}
+
+button.wk-page__style:hover {
+  background: var(--wk-bg);
+}
+
+.wk-page__style em {
+  display: flex;
+  margin-left: auto;
+  color: var(--wk-muted);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+.wk-page__style em svg {
+  width: 14px;
+  height: 14px;
+  color: var(--wk-ok);
+}
+
+.wk-page__ag {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background: var(--wk-bg);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.wk-page__ag--serif {
+  font-family: var(--font-serif), serif;
+  font-size: 14px;
+}
+
+.wk-page__export {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--wk-line);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.wk-page__export:hover {
+  border-color: var(--wk-accent);
+}
+
+.wk-page__export svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Pestaña Prototipo */
+.wk-proto {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wk-proto__empty {
+  padding: 8px 0;
+  color: var(--wk-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.wk-proto__cover {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  container-type: size;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+
+.wk-proto__cover.wk-page__cover--phone {
+  width: 46%;
+  height: auto;
+  margin: 0 auto;
+  aspect-ratio: 390 / 844;
+  border-radius: 16px;
+}
+
+.wk-proto__play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.92);
+  color: var(--wk-accent);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.2);
+  translate: -50% -50%;
+}
+
+.wk-proto__play svg {
+  width: 18px;
+  height: 18px;
+  margin-left: 2px;
+}
+
+.wk-proto__text {
+  color: var(--wk-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.wk-proto__open {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: 0 14px 0 18px;
+  border-radius: 6px;
+  background: var(--wk-accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.wk-proto__open svg {
+  width: 16px;
+  height: 16px;
 }

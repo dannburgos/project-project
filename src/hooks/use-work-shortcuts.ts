@@ -14,11 +14,14 @@ type UseWorkShortcutsOptions = {
   onCancel: () => void;
   onOpen: () => void;
   onGaps: (isOn: boolean) => void;
+  // «/» abre el cursor chat
+  onChat: () => void;
 };
 
 // Atajos de teclado del archivo, como en Figma: V mover, H mano, C comentar,
 // 0 ajustar, + y - zoom, espacio para arrastrar, Alt para ver distancias,
-// Esc para cancelar y Enter para abrir el caso generado.
+// Esc para cancelar, Enter para abrir el caso generado y / para el chat
+// pegado al cursor.
 export function useWorkShortcuts(options: UseWorkShortcutsOptions) {
   const latest = useRef(options);
 
@@ -59,6 +62,11 @@ export function useWorkShortcuts(options: UseWorkShortcutsOptions) {
         return;
       }
       const key = event.key.toLowerCase();
+      if (key === '/') {
+        event.preventDefault();
+        actions.onChat();
+        return;
+      }
       if (key === 'v') actions.onTool('move');
       else if (key === 'h') actions.onTool('hand');
       else if (key === 'c') actions.onTool('comment');

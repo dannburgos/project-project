@@ -5,9 +5,7 @@ import {
   Hand,
   Maximize,
   MessageSquare,
-  Minus,
-  MousePointer2,
-  Plus
+  MousePointer2
 } from 'lucide-react';
 import {
   useCallback,
@@ -19,7 +17,12 @@ import {
   type MouseEvent
 } from 'react';
 
+import { getHeroPieces } from '@/components/atoms/work-hero';
 import { WorkFrame } from '@/components/molecules/work-frame';
+import {
+  WorkPanelBar,
+  type WorkPanelTab
+} from '@/components/molecules/work-panel-bar';
 import { WorkLayers } from '@/components/molecules/work-layers';
 import { WorkPromptBar } from '@/components/molecules/work-prompt-bar';
 import { WorkSpecs } from '@/components/molecules/work-specs';
@@ -33,13 +36,32 @@ import {
   workSections
 } from '@/content/work-canvas';
 import { useWorkCamera, type WorkTool } from '@/hooks/use-work-camera';
+import { WORK_CHAT_MAX, useWorkCursorChat } from '@/hooks/use-work-cursor-chat';
 import { useWorkGeneration } from '@/hooks/use-work-generation';
 import { useWorkPresence } from '@/hooks/use-work-presence';
 import { useWorkShortcuts } from '@/hooks/use-work-shortcuts';
 import { cn } from '@/lib/utils';
+import { playReturnTransition } from '@/lib/work-open-transition';
+import {
+  clearWorkReturn,
+  getWorkRevealed,
+  getWorkSeen,
+  hasWorkCascaded,
+  markWorkCascaded,
+  peekWorkReturn,
+  saveWorkCamera,
+  saveWorkRevealed,
+  saveWorkSeen
+} from '@/lib/work-session';
 
 // Escala del minimapa: 156 px de ancho para todo el mundo
-const MINI_SCALE = 156 / WORK_WORLD.w;
+// Lo que dura el zoom out al volver de un caso
+const RETURN_MS = 1100;
+
+// Espera antes de la cascada de entrada: que la cámara termine de llegar
+const CASCADE_DELAY_MS = 800;
+
+const MINI_SCALE = 116 / WORK_WORLD.w;
 
 const TOOLS: readonly {
   id: WorkTool;
@@ -101,7 +123,11 @@ export function WorkCanvas() {
     toastTimer.current = window.setTimeout(() => setToast(null), 2000);
   }, []);
 
+  // Si se vuelve de un caso: a qué cámara y desde qué caso
+  const [returning] = useState(peekWorkReturn);
+
   const camera = useWorkCamera({
+    initialCamera: returning?.camera,
     vpRef,
     worldRef,
     miniViewRef,
@@ -130,6 +156,10 @@ export function WorkCanvas() {
   }, []);
 
   const [isBusy, setIsBusy] = useState(false);
+  // Pestaña del panel derecho: Diseño (specs) o Prototipo
+  const [panelTab, setPanelTab] = useState<WorkPanelTab>('design');
+  // La pieza del hero que se señala desde «Componentes»
+  const [located, setLocated] = useState<string | null>(null);
   const presence = useWorkPresence({
     vpRef,
     cases,
@@ -138,7 +168,7 @@ export function WorkCanvas() {
     isBusy,
     toWorld: camera.toWorld
   });
-  const { watch, say, clearPeer, crossRef, ringRef, coordsRef } = presence;
+  const { watch, say, clearPeer, crossRef } = presence;
 
   const generation = useWorkGeneration({
     cases,
@@ -147,6 +177,9 @@ export function WorkCanvas() {
     getChipSlot,
     panTo: camera.panTo,
     zoomInto: camera.zoomInto,
+    initialSeen: getWorkSeen(),
+    initialRevealed: getWorkRevealed(),
+    onBeforeOpen: () => saveWorkCamera(camera.getCamera()),
     onGenerating: index => {
       setIsBusy(true);
       watch(index, copy.watching);
@@ -162,6 +195,52 @@ export function WorkCanvas() {
   });
 
   const { seen } = generation;
+
+  useEffect(() => {
+    saveWorkSeen(seen);
+  }, [seen]);
+
+  useEffect(() => {
+    saveWorkRevealed(generation.revealed);
+  }, [generation.revealed]);
+
+  // La primera vez que se entra en la visita, los casos se generan solos
+  const { cascade } = generation;
+  useEffect(() => {
+    if (hasWorkCascaded()) return;
+    const timer = window.setTimeout(() => {
+      markWorkCascaded();
+      void cascade(copy.cascadePrompt);
+    }, CASCADE_DELAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [cascade]);
+
+  // Al volver de un caso, la pantalla se encoge hasta su frame
+  const { jumpTo, getZoomInto, restore } = camera;
+  const hasReturned = useRef(false);
+  useEffect(() => {
+    if (!returning || hasReturned.current) return;
+    hasReturned.current = true;
+    clearWorkReturn();
+    const index = cases.findIndex(entry => entry.slug === returning.slug);
+    const entry = cases[index];
+    const screen = getFrame(index)?.querySelector<HTMLElement>('.wk-frame__fb');
+    const hero = entry?.hero;
+    if (!hero || !screen) return;
+    // La cámara arranca con el frame llenando la pantalla y hace zoom out
+    // hasta donde estaba; la portada la acompaña encima
+    jumpTo(getZoomInto(entry.frame));
+    requestAnimationFrame(() => {
+      void restore(returning.camera, RETURN_MS);
+      void playReturnTransition({
+        frame: screen,
+        isPhone: entry.kind === 'app',
+        mobileSrc: hero.mobile,
+        desktopSrc: hero.desktop,
+        duration: RETURN_MS
+      });
+    });
+  }, [returning, getFrame, jumpTo, getZoomInto, restore]);
   const item = generation.selected !== null ? cases[generation.selected] : null;
 
   // Al ver los siete casos, un agradecimiento
@@ -173,7 +252,8 @@ export function WorkCanvas() {
 
   const handleSelect = (index: number) => {
     if (camera.consumeSuppressedClick()) return;
-    if (tool !== 'move' || isSpaceHand || hidden.includes(index)) return;
+    // Cursor y mano abren el caso con un clic; comentar solo deja pines
+    if (tool === 'comment' || hidden.includes(index)) return;
     if (locked.includes(index)) {
       setShaking(index);
       window.setTimeout(() => setShaking(null), 420);
@@ -181,6 +261,13 @@ export function WorkCanvas() {
       return;
     }
     generation.select(index);
+  };
+
+  // ▶ del panel: presenta el caso elegido o, si no hay, el destacado
+  const handlePresent = () => {
+    const featuredIndex = cases.findIndex(entry => entry.isFeatured);
+    const index = generation.selected ?? featuredIndex;
+    if (index >= 0) void generation.open(index);
   };
 
   const handleOpen = () => {
@@ -229,6 +316,7 @@ export function WorkCanvas() {
   // Marca en el frame la pieza que se señala desde el panel
   const handleLocate = (part: string | null) => {
     if (generation.selected === null) return;
+    setLocated(part);
     const frame = getFrame(generation.selected);
     frame
       ?.querySelectorAll<HTMLElement>('.wk-frame__fb > .wk-art [data-part]')
@@ -259,6 +347,24 @@ export function WorkCanvas() {
     );
   };
 
+  // Cursor chat: con «/» escribes en una burbuja pegada a tu cursor
+  const {
+    state: chatState,
+    text: chatText,
+    open: openChat,
+    close: closeChat,
+    type: typeChat,
+    send: sendChat
+  } = useWorkCursorChat({
+    onSend: () => {
+      if (!presence.isCollabOn) return;
+      const replies = copy.chatReplies;
+      const reply = replies[Math.floor(Math.random() * replies.length)];
+      const who = Math.random() < 0.5 ? 0 : 1;
+      window.setTimeout(() => say(who, reply), 900);
+    }
+  });
+
   useWorkShortcuts({
     phase: generation.phase,
     onTool: setTool,
@@ -268,7 +374,8 @@ export function WorkCanvas() {
     onCancel: () =>
       generation.phase === 'idle' ? setTool('move') : generation.cancel(),
     onOpen: handleOpen,
-    onGaps: isOn => (isOn ? presence.showGaps() : presence.hideGaps())
+    onGaps: isOn => (isOn ? presence.showGaps() : presence.hideGaps()),
+    onChat: openChat
   });
 
   const frameProps = (index: number) => {
@@ -276,6 +383,7 @@ export function WorkCanvas() {
     const isWorking =
       generation.selected === index && generation.phase === 'gen';
     const isSeen = seen.includes(index);
+    const isRevealed = generation.revealed.includes(index);
     const peerInfo =
       presence.peer?.frame === index
         ? collaborators[presence.peer.collaborator]
@@ -298,11 +406,19 @@ export function WorkCanvas() {
           ? copy.inProgress
           : undefined,
       ariaLabel: `${copy.promptVerb} ${entry.number}: ${entry.name}, ${entry.category}`,
+      located:
+        generation.selected === index && located
+          ? (getHeroPieces(entry).find(piece => piece.label === located) ??
+            null)
+          : null,
       isSelected: generation.selected === index,
       isHot: presence.hot === index,
       isSeen,
+      isRevealed,
       isWorking,
-      isRendering: isWorking && generation.button === 'load',
+      isRendering:
+        (isWorking && generation.button === 'load') ||
+        generation.rendering.includes(index),
       isHidden: hidden.includes(index),
       isLocked: locked.includes(index),
       isShaking: shaking === index,
@@ -314,12 +430,10 @@ export function WorkCanvas() {
     };
   };
 
-  const hotItem = presence.hot !== null ? cases[presence.hot] : null;
-
   return (
     <div
       ref={rootRef}
-      className="wk"
+      className={cn('wk', returning && 'wk--returning')}
       data-surface="light"
       data-tool={isSpaceHand ? 'hand' : tool}
     >
@@ -574,24 +688,6 @@ export function WorkCanvas() {
             <small>{copy.minimap}</small>
           </div>
 
-          <div className="wk-zoom" data-wk-ui>
-            <button
-              type="button"
-              aria-label={copy.zoomOut}
-              onClick={() => camera.zoomBy(1 / 1.2)}
-            >
-              <Minus aria-hidden="true" />
-            </button>
-            <span className="wk-zoom__label">{camera.zoom}%</span>
-            <button
-              type="button"
-              aria-label={copy.zoomIn}
-              onClick={() => camera.zoomBy(1.2)}
-            >
-              <Plus aria-hidden="true" />
-            </button>
-          </div>
-
           <WorkPromptBar
             copy={copy}
             item={item}
@@ -600,6 +696,9 @@ export function WorkCanvas() {
             button={generation.button}
             progress={generation.progress}
             isActive={generation.phase !== 'idle'}
+            overrideText={
+              generation.isCascading ? copy.cascadePrompt : undefined
+            }
             className="wk-prompt--canvas"
           />
         </div>
@@ -618,6 +717,19 @@ export function WorkCanvas() {
           onOpen={handleOpen}
           onLocate={handleLocate}
           onCopy={handleCopy}
+          tab={panelTab}
+          toolbar={
+            <WorkPanelBar
+              copy={copy.file}
+              zoom={camera.zoom}
+              tab={panelTab}
+              onTab={setPanelTab}
+              onPresent={handlePresent}
+              onZoomIn={() => camera.zoomBy(1.2)}
+              onZoomOut={() => camera.zoomBy(1 / 1.2)}
+              onFit={() => void camera.fit()}
+            />
+          }
           className="wk-specs--side"
         />
       </div>
@@ -655,6 +767,7 @@ export function WorkCanvas() {
           button={generation.button}
           progress={generation.progress}
           isActive={generation.phase !== 'idle'}
+          overrideText={generation.isCascading ? copy.cascadePrompt : undefined}
           className="wk-prompt--mobile"
         />
       </div>
@@ -663,19 +776,46 @@ export function WorkCanvas() {
         ref={crossRef}
         className="wk-cross"
         data-on="false"
-        data-hot={presence.hot !== null}
         aria-hidden="true"
       >
-        <span ref={ringRef} className="wk-cross__ring" />
-        <span className="wk-cross__lines" />
-        <span className="wk-cross__dot" />
-        <span ref={coordsRef} className="wk-cross__coords" />
-        {hotItem && (
-          <span className="wk-cross__label">
-            {hotItem.category} · {hotItem.name}
+        <svg className="wk-cross__arrow" viewBox="0 0 16 16">
+          <path d="M1 1 L14 7 L8 8.5 L6 15 Z" />
+        </svg>
+        {chatState === 'closed' ? (
+          <span className="wk-cross__me">{copy.you}</span>
+        ) : (
+          <span
+            className={cn(
+              'wk-chat',
+              chatState !== 'typing' && 'wk-chat--sent',
+              chatState === 'fading' && 'wk-chat--fading'
+            )}
+          >
+            {chatState === 'typing' ? (
+              <input
+                // Al abrir con «/», se escribe de una vez
+                autoFocus
+                className="wk-chat__input"
+                value={chatText}
+                maxLength={WORK_CHAT_MAX}
+                // La burbuja crece con lo que se escribe
+                size={
+                  Math.max(chatText.length, copy.chatPlaceholder.length) + 1
+                }
+                placeholder={copy.chatPlaceholder}
+                aria-label={copy.chatPlaceholder}
+                onChange={event => typeChat(event.target.value)}
+                onKeyDown={event => {
+                  if (event.key === 'Enter') sendChat();
+                  if (event.key === 'Escape') closeChat();
+                }}
+                onBlur={() => (chatText.trim() ? sendChat() : closeChat())}
+              />
+            ) : (
+              chatText
+            )}
           </span>
         )}
-        <span className="wk-cross__me">{copy.you}</span>
       </div>
 
       <div className={cn('wk-toast', toast && 'wk-toast--on')} role="status">

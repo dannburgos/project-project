@@ -1,7 +1,7 @@
 import { ArrowUpRight, Check, Sparkles } from 'lucide-react';
 import type { CSSProperties } from 'react';
 
-import { WorkFrameArt } from '@/components/atoms/work-frame-art';
+import { WorkCaseCover } from '@/components/atoms/work-hero';
 import type { WorkCanvasCopy, WorkCase } from '@/content/work-canvas.types';
 import type { WorkButtonState } from '@/hooks/use-work-generation';
 import { getPromptParts } from '@/hooks/use-work-generation';
@@ -15,6 +15,8 @@ type WorkPromptBarProps = {
   button: WorkButtonState;
   progress: number;
   isActive: boolean;
+  // Texto propio que se escribe en lugar del prompt de un caso (la cascada)
+  overrideText?: string;
   className?: string;
 };
 
@@ -29,6 +31,7 @@ export function WorkPromptBar({
   button,
   progress,
   isActive,
+  overrideText,
   className
 }: WorkPromptBarProps) {
   // Cada parte del prompt sabe dónde empieza para cortar lo ya escrito
@@ -45,7 +48,7 @@ export function WorkPromptBar({
   );
   const label =
     button === 'load'
-      ? `${copy.generating} ${Math.round(progress * 100)}%`
+      ? copy.generating
       : button === 'done'
         ? copy.done
         : copy.generate;
@@ -57,17 +60,34 @@ export function WorkPromptBar({
     >
       <Sparkles className="wk-prompt__spark" aria-hidden="true" />
       <span className="wk-prompt__slot" data-chip-slot>
-        {item && hasChip && (
-          <span className="wk-prompt__chip">
-            <span className="wk-prompt__thumb">
-              <WorkFrameArt item={item} />
+        {item && (
+          // Mientras la miniatura vuela, el chip ya ocupa su lugar (oculto)
+          // para que ella aterrice justo encima
+          <span
+            className={cn(
+              'wk-prompt__chip',
+              !hasChip && 'wk-prompt__chip--pending'
+            )}
+          >
+            <span
+              className={cn(
+                'wk-prompt__thumb',
+                item.kind === 'app' && 'wk-prompt__thumb--phone'
+              )}
+              data-chip-thumb
+            >
+              <WorkCaseCover item={item} />
             </span>
-            {item.number} · {item.name}
           </span>
         )}
       </span>
       <p className="wk-prompt__text" aria-live="polite">
-        {item && typed > 0 ? (
+        {overrideText && typed > 0 ? (
+          <>
+            <span>{overrideText.slice(0, typed)}</span>
+            <span className="wk-prompt__caret" />
+          </>
+        ) : item && typed > 0 ? (
           <>
             {parts.map(part => {
               if (!part.visible) return null;
@@ -98,7 +118,15 @@ export function WorkPromptBar({
         aria-hidden="true"
       >
         <span className="wk-prompt__fill" />
-        <span className="wk-prompt__label">{label}</span>
+        <span className="wk-prompt__label">
+          {label}
+          {button === 'load' && (
+            // El porcentaje ocupa siempre lo mismo: el botón no tiembla
+            <span className="wk-prompt__percent">
+              {Math.round(progress * 100)}%
+            </span>
+          )}
+        </span>
         <span className="wk-prompt__arrow">
           {button === 'done' ? <Check /> : <ArrowUpRight />}
         </span>

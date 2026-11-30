@@ -1,4 +1,6 @@
+import { siteContent } from '@/content/site';
 import type {
+  WorkPresentationCopy,
   WorkCanvasCopy,
   WorkCase,
   WorkCollaborator,
@@ -14,12 +16,13 @@ export const WORK_WORLD = { w: 1560, h: 1000 } as const;
 export const workCases: readonly WorkCase[] = [
   {
     slug: 'planti',
+    prototype: '/prototypes/planti',
     number: '01',
     name: 'Planti',
     category: 'Estilo de vida · App',
     kind: 'app',
     devices: ['mobile'],
-    role: 'Product Designer · UX/UI',
+    role: 'Product Designer',
     type: 'Proyecto conceptual',
     platform: 'App móvil',
     summary: 'Saber qué necesita tu planta es fácil. Recordarlo, no.',
@@ -30,6 +33,40 @@ export const workCases: readonly WorkCase[] = [
       { name: 'Dew', hex: '#EEF4E2' }
     ],
     frame: { x: 90, y: 150, w: 170, h: 368 },
+    hero: {
+      desktop: '/work/heroes/planti-desktop.jpg',
+      mobile: '/work/heroes/planti-mobile.jpg',
+      wireframe: [
+        { x: 4, y: 2, w: 26, h: 5, tone: 'ui' },
+        { x: 84, y: 2.5, w: 12, h: 5.5, tone: 'dot' },
+        {
+          x: 8,
+          y: 9.5,
+          w: 84,
+          h: 1,
+          tone: 'ui',
+          component: 'Progreso / Capítulos'
+        },
+        {
+          x: 8,
+          y: 13,
+          w: 88,
+          h: 50,
+          tone: 'image',
+          component: 'Imagen / Hero'
+        },
+        {
+          x: 8,
+          y: 68,
+          w: 52,
+          h: 8,
+          tone: 'title',
+          component: 'Título / Marca'
+        },
+        { x: 8, y: 79, w: 88, h: 3, tone: 'text', component: 'Texto / Intro' },
+        { x: 8, y: 83.5, w: 30, h: 3, tone: 'text', component: 'Texto / Intro' }
+      ]
+    },
     comments: [
       'Recordar el riego es el verdadero problema',
       'Los flujos ya están en el prototipo'
@@ -37,12 +74,13 @@ export const workCases: readonly WorkCase[] = [
   },
   {
     slug: 'petride',
+    prototype: '/prototypes/petride/board',
     number: '02',
     name: 'PetRide',
     category: 'Movilidad · App',
     kind: 'app',
     devices: ['mobile'],
-    role: 'Product Designer · UX/UI',
+    role: 'Product Designer',
     type: 'Proyecto conceptual',
     platform: 'App móvil',
     summary: 'Moverte con tu mascota sin preguntar si la aceptan.',
@@ -53,6 +91,55 @@ export const workCases: readonly WorkCase[] = [
       { name: 'Lime', hex: '#DDF344' }
     ],
     frame: { x: 300, y: 150, w: 170, h: 368 },
+    hero: {
+      desktop: '/work/heroes/petride-desktop.jpg',
+      mobile: '/work/heroes/petride-mobile.jpg',
+      wireframe: [
+        { x: 4, y: 2, w: 26, h: 5, tone: 'ui' },
+        { x: 84, y: 2.5, w: 12, h: 5.5, tone: 'dot' },
+        { x: 16, y: 13, w: 22, h: 11, tone: 'dot', component: 'Logo / App' },
+        {
+          x: 16,
+          y: 27,
+          w: 66,
+          h: 8,
+          tone: 'title',
+          component: 'Título / Marca'
+        },
+        {
+          x: 16,
+          y: 38,
+          w: 78,
+          h: 2.2,
+          tone: 'text',
+          component: 'Texto / Intro'
+        },
+        {
+          x: 16,
+          y: 42,
+          w: 76,
+          h: 2.2,
+          tone: 'text',
+          component: 'Texto / Intro'
+        },
+        {
+          x: 16,
+          y: 46,
+          w: 52,
+          h: 2.2,
+          tone: 'text',
+          component: 'Texto / Intro'
+        },
+        {
+          x: 20,
+          y: 60,
+          w: 76,
+          h: 40,
+          tone: 'image',
+          component: 'Imagen / Portada'
+        }
+      ]
+    },
     comments: [
       'Pedir el viaje sin preguntar si aceptan la mascota',
       'Los dos flujos clave ya se pueden navegar'
@@ -60,6 +147,7 @@ export const workCases: readonly WorkCase[] = [
   },
   {
     slug: 'sonopizza',
+    prototype: '/prototypes/sonopizza/board',
     number: '03',
     name: 'Sonopizza',
     category: 'Comida · App',
@@ -76,6 +164,87 @@ export const workCases: readonly WorkCase[] = [
       { name: 'Off White', hex: '#F4F4F4' }
     ],
     frame: { x: 510, y: 150, w: 170, h: 368 },
+    hero: {
+      desktop: '/work/heroes/sonopizza-desktop.jpg',
+      mobile: '/work/heroes/sonopizza-mobile.jpg',
+      wireframe: [
+        { x: 4, y: 2, w: 26, h: 5, tone: 'ui' },
+        { x: 84, y: 2.5, w: 12, h: 5.5, tone: 'dot' },
+        { x: 8, y: 9.5, w: 84, h: 1, tone: 'ui' },
+        {
+          x: 8,
+          y: 13,
+          w: 62,
+          h: 8,
+          tone: 'title',
+          component: 'Título / Marca'
+        },
+        {
+          x: 8,
+          y: 22,
+          w: 62,
+          h: 8,
+          tone: 'title',
+          component: 'Título / Marca'
+        },
+        { x: 8, y: 34, w: 42, h: 3, tone: 'text', component: 'Texto / Intro' },
+        { x: 8, y: 38, w: 42, h: 3, tone: 'text', component: 'Texto / Intro' },
+        { x: 8, y: 42, w: 42, h: 3, tone: 'text', component: 'Texto / Intro' },
+        { x: 8, y: 46, w: 30, h: 3, tone: 'text', component: 'Texto / Intro' },
+        { x: 8, y: 51, w: 62, h: 0.6, tone: 'ui' },
+        { x: 8, y: 54, w: 16, h: 1.4, tone: 'ui', component: 'Ficha / Datos' },
+        {
+          x: 8,
+          y: 57,
+          w: 30,
+          h: 2.2,
+          tone: 'text',
+          component: 'Ficha / Datos'
+        },
+        {
+          x: 8,
+          y: 60,
+          w: 30,
+          h: 2.2,
+          tone: 'text',
+          component: 'Ficha / Datos'
+        },
+        { x: 8, y: 66, w: 20, h: 1.4, tone: 'ui', component: 'Ficha / Datos' },
+        {
+          x: 8,
+          y: 69,
+          w: 22,
+          h: 2.2,
+          tone: 'text',
+          component: 'Ficha / Datos'
+        },
+        { x: 8, y: 75, w: 14, h: 1.4, tone: 'ui', component: 'Ficha / Datos' },
+        {
+          x: 8,
+          y: 78,
+          w: 36,
+          h: 2.2,
+          tone: 'text',
+          component: 'Ficha / Datos'
+        },
+        {
+          x: 8,
+          y: 81,
+          w: 30,
+          h: 2.2,
+          tone: 'text',
+          component: 'Ficha / Datos'
+        },
+        {
+          x: 8,
+          y: 89,
+          w: 44,
+          h: 14,
+          tone: 'dot',
+          component: 'Mascota / Ilustración'
+        }
+      ]
+    },
     comments: [
       'El precio cambia en vivo al personalizar',
       'Nueve pantallas clave en el tablero'
@@ -83,12 +252,13 @@ export const workCases: readonly WorkCase[] = [
   },
   {
     slug: 'toyota',
+    prototype: '/prototypes/toyota/board',
     number: '04',
     name: 'Toyota',
     category: 'Automotriz · Web',
     kind: 'web',
     devices: ['desktop'],
-    role: 'Product Designer · End-to-end',
+    role: 'Product Designer',
     type: 'Concepto independiente',
     platform: 'Web desktop',
     summary: 'De elegir un modelo a descubrir el vehículo adecuado.',
@@ -99,6 +269,68 @@ export const workCases: readonly WorkCase[] = [
       { name: 'Light', hex: '#FFE5E7' }
     ],
     frame: { x: 1030, y: 150, w: 440, h: 275 },
+    hero: {
+      desktop: '/work/heroes/toyota-desktop.jpg',
+      mobile: '/work/heroes/toyota-mobile.jpg',
+      wireframe: [
+        { x: 4, y: 3, w: 9, h: 5, tone: 'ui' },
+        { x: 37, y: 2.5, w: 26, h: 5.5, tone: 'ui' },
+        { x: 78, y: 2.5, w: 18, h: 5.5, tone: 'ui' },
+        {
+          x: 32,
+          y: 20,
+          w: 36,
+          h: 60,
+          tone: 'image',
+          component: 'Imagen / Hero'
+        },
+        {
+          x: 4.5,
+          y: 24,
+          w: 22,
+          h: 6,
+          tone: 'title',
+          component: 'Título / Hero'
+        },
+        {
+          x: 27.5,
+          y: 26,
+          w: 5,
+          h: 1.5,
+          tone: 'ui',
+          component: 'Título / Hero'
+        },
+        {
+          x: 4.5,
+          y: 32,
+          w: 48,
+          h: 6,
+          tone: 'title',
+          component: 'Título / Hero'
+        },
+        { x: 69, y: 67, w: 26, h: 2, tone: 'text', component: 'Texto / Intro' },
+        { x: 69, y: 71, w: 25, h: 2, tone: 'text', component: 'Texto / Intro' },
+        { x: 69, y: 75, w: 22, h: 2, tone: 'text', component: 'Texto / Intro' },
+        {
+          x: 46,
+          y: 80,
+          w: 8,
+          h: 5,
+          tone: 'dot',
+          component: 'Velocímetro / Scroll'
+        },
+        {
+          x: 44,
+          y: 87,
+          w: 12,
+          h: 1.4,
+          tone: 'ui',
+          component: 'Velocímetro / Scroll'
+        },
+        { x: 93, y: 87, w: 5, h: 4, tone: 'ui' },
+        { x: 0, y: 97, w: 100, h: 0.6, tone: 'ui' }
+      ]
+    },
     comments: [
       'Cuatro preguntas llevan al vehículo',
       'Trece pantallas listas en el prototipo'
@@ -126,6 +358,92 @@ export const workCases: readonly WorkCase[] = [
       { name: 'Verde', hex: '#169A50' }
     ],
     frame: { x: 720, y: 150, w: 170, h: 368 },
+    hero: {
+      desktop: '/work/heroes/qubo-pulso-desktop.jpg',
+      mobile: '/work/heroes/qubo-pulso-mobile.jpg',
+      wireframe: [
+        { x: 4, y: 2, w: 26, h: 5, tone: 'ui' },
+        { x: 84, y: 2.5, w: 12, h: 5.5, tone: 'dot' },
+        { x: 7, y: 14, w: 45, h: 1.4, tone: 'ui' },
+        {
+          x: 7,
+          y: 18,
+          w: 54,
+          h: 7,
+          tone: 'title',
+          component: 'Título / Marca'
+        },
+        {
+          x: 7,
+          y: 28,
+          w: 40,
+          h: 3.4,
+          tone: 'text',
+          component: 'Título / Marca'
+        },
+        { x: 7, y: 35, w: 86, h: 2.2, tone: 'text' },
+        { x: 7, y: 39, w: 70, h: 2.2, tone: 'text' },
+        { x: 7, y: 46, w: 20, h: 2, tone: 'ui', component: 'Ficha / Créditos' },
+        {
+          x: 7,
+          y: 49,
+          w: 36,
+          h: 2,
+          tone: 'text',
+          component: 'Ficha / Créditos'
+        },
+        {
+          x: 53,
+          y: 46,
+          w: 20,
+          h: 2,
+          tone: 'ui',
+          component: 'Ficha / Créditos'
+        },
+        {
+          x: 53,
+          y: 49,
+          w: 30,
+          h: 2,
+          tone: 'text',
+          component: 'Ficha / Créditos'
+        },
+        {
+          x: 53,
+          y: 52,
+          w: 20,
+          h: 2,
+          tone: 'text',
+          component: 'Ficha / Créditos'
+        },
+        { x: 7, y: 58, w: 28, h: 2, tone: 'ui', component: 'Ficha / Créditos' },
+        {
+          x: 7,
+          y: 61,
+          w: 40,
+          h: 2,
+          tone: 'text',
+          component: 'Ficha / Créditos'
+        },
+        {
+          x: 53,
+          y: 58,
+          w: 30,
+          h: 2,
+          tone: 'ui',
+          component: 'Ficha / Créditos'
+        },
+        {
+          x: 53,
+          y: 61,
+          w: 34,
+          h: 2,
+          tone: 'text',
+          component: 'Ficha / Créditos'
+        },
+        { x: 7, y: 70, w: 86, h: 32, tone: 'image', component: 'Imagen / Hero' }
+      ]
+    },
     comments: [
       'El punto de partida: el 81,2% no pide crédito',
       'Se paga con el 8% de cada venta'
@@ -136,9 +454,9 @@ export const workCases: readonly WorkCase[] = [
     slug: 'design-system',
     number: '06',
     name: 'Sistema de diseño',
-    category: 'Design System',
+    category: 'Sistemas · Web y móvil',
     kind: 'ds',
-    devices: ['desktop', 'tablet', 'mobile'],
+    devices: ['desktop', 'mobile'],
     role: 'Product Designer',
     type: 'Proyecto de ejemplo',
     platform: 'Web y móvil',
@@ -150,6 +468,51 @@ export const workCases: readonly WorkCase[] = [
       { name: 'Hueso', hex: '#F2F2EE' }
     ],
     frame: { x: 1030, y: 640, w: 440, h: 275 },
+    hero: {
+      desktop: '/work/heroes/design-system-desktop.jpg',
+      mobile: '/work/heroes/design-system-mobile.jpg',
+      wireframe: [
+        { x: 4, y: 3, w: 9, h: 5, tone: 'ui' },
+        { x: 37, y: 2.5, w: 26, h: 5.5, tone: 'ui' },
+        { x: 78, y: 2.5, w: 18, h: 5.5, tone: 'ui' },
+        {
+          x: 26.5,
+          y: 11.5,
+          w: 47,
+          h: 83,
+          tone: 'panel',
+          component: 'Panel / Portada'
+        },
+        { x: 30, y: 16.5, w: 10, h: 1.6, tone: 'ui' },
+        {
+          x: 30,
+          y: 21,
+          w: 38,
+          h: 5.5,
+          tone: 'title',
+          component: 'Título / Hero'
+        },
+        {
+          x: 30,
+          y: 28,
+          w: 38,
+          h: 5.5,
+          tone: 'title',
+          component: 'Título / Hero'
+        },
+        {
+          x: 30,
+          y: 35,
+          w: 20,
+          h: 5.5,
+          tone: 'title',
+          component: 'Título / Hero'
+        },
+        { x: 30, y: 86, w: 3, h: 3, tone: 'ui', component: 'Marca / DS' },
+        { x: 44, y: 95, w: 12, h: 1.4, tone: 'ui' },
+        { x: 0, y: 85, w: 4, h: 15, tone: 'ui' }
+      ]
+    },
     comments: ['Una sola fuente de verdad', 'Tokens listos para construir']
   },
   {
@@ -217,7 +580,6 @@ export const workComponents: Record<
 
 export const workCanvasCopy: WorkCanvasCopy = {
   title: 'Work',
-  breadcrumb: 'Work',
   casesCount: '07 casos',
   seenLabel: 'vistos',
   layersTitle: 'Capas',
@@ -249,6 +611,9 @@ export const workCanvasCopy: WorkCanvasCopy = {
   unlock: 'Desbloquear',
   locked: 'Capa bloqueada · desbloquéala en Capas',
   promptPlaceholder: 'Haz clic en un caso para generarlo…',
+  cascadePrompt: 'Genera los casos del archivo con su diseño final',
+  chatPlaceholder: 'Di algo…',
+  chatReplies: ['¡Hola!', 'Te leo', 'Buena idea', 'De acuerdo', 'Lo miro'],
   promptVerb: 'Genera el caso',
   generate: 'Generar',
   generating: 'Generando',
@@ -269,14 +634,6 @@ export const workCanvasCopy: WorkCanvasCopy = {
       { value: '04', label: 'apps móviles' },
       { value: '01', label: 'sistema de diseño' }
     ],
-    shortcuts: [
-      { key: 'V', label: 'Mover' },
-      { key: 'H', label: 'Mano' },
-      { key: 'C', label: 'Comentar' },
-      { key: '0', label: 'Ajustar' },
-      { key: '⌘ + rueda', label: 'Zoom' },
-      { key: 'Alt', label: 'Distancias' }
-    ],
     eyebrow: 'Caso',
     meta: {
       role: 'Rol',
@@ -285,7 +642,7 @@ export const workCanvasCopy: WorkCanvasCopy = {
       category: 'Categoría'
     },
     devicesTitle: 'Dispositivos',
-    devices: { desktop: 'Desktop', tablet: 'Tablet', mobile: 'Mobile' },
+    devices: { desktop: 'Desktop', mobile: 'Mobile' },
     problemTitle: 'La idea',
     componentsTitle: 'Componentes',
     componentsHint: 'pasa el cursor para ubicar',
@@ -295,6 +652,53 @@ export const workCanvasCopy: WorkCanvasCopy = {
     copied: 'Copiado',
     open: 'Abrir caso',
     openKey: 'Enter'
+  },
+  file: {
+    avatar: 'D',
+    avatarLabel: 'Daniela Burgos',
+    present: 'Presentar el caso',
+    share: 'Compartir',
+    shareTitle: 'Trabajemos juntos',
+    email: siteContent.closingContact.email,
+    copyEmail: 'Copiar correo',
+    emailCopied: 'Correo copiado',
+    linkedin: siteContent.closingContact.linkedin,
+    cv: siteContent.closingContact.cv,
+    tabs: { design: 'Diseño', prototype: 'Prototipo' },
+    zoomMenu: {
+      zoomIn: 'Acercar',
+      zoomOut: 'Alejar',
+      fit: 'Ajustar a la pantalla'
+    },
+    pageTitle: 'Página',
+    fileName: 'Work',
+    about: 'Portafolio de Daniela Burgos · Product Designer',
+    background: 'Fondo',
+    backgroundHex: 'F5F5F5',
+    featuredTitle: 'Caso destacado',
+    variablesTitle: 'Variables',
+    stylesTitle: 'Estilos locales',
+    colorsLabel: 'Colores',
+    textLabel: 'Texto',
+    colors: [
+      { name: 'Ámbar', hex: '#FFB067' },
+      { name: 'Naranja', hex: '#FF7A2F' },
+      { name: 'Llama', hex: '#F2541B' },
+      { name: 'Brasa', hex: '#C2410C' },
+      { name: 'Tinta', hex: '#160803' }
+    ],
+    fonts: [
+      { name: 'Geist', use: 'Interfaz y textos', family: 'sans' },
+      { name: 'Playfair Display', use: 'Títulos editoriales', family: 'serif' }
+    ],
+    exportTitle: 'Exportar',
+    prototypeTitle: 'Prototipo navegable',
+    prototypeOpen: 'Abrir prototipo',
+    prototypeText:
+      'El tablero con las pantallas y los flujos del caso, para recorrerlos.',
+    prototypeEmpty:
+      'Este caso no tiene prototipo navegable; su recorrido está en el caso.',
+    prototypeIdle: 'Selecciona un caso para ver su prototipo.'
   },
   toasts: {
     ready: 'Specs listas · Enter o «Abrir caso»',
@@ -315,6 +719,13 @@ export const workCanvasCopy: WorkCanvasCopy = {
     { key: 'Tab', label: 'Navegar frames' },
     { key: 'Enter', label: 'Generar / abrir' },
     { key: 'Esc', label: 'Cancelar' },
-    { key: 'Alt', label: 'Distancias' }
+    { key: '/', label: 'Chat' }
   ]
+};
+
+export const workPresentationCopy: WorkPresentationCopy = {
+  back: 'Archivo',
+  backLabel: 'Volver al archivo de Work (Esc)',
+  you: 'Tú',
+  progressLabel: 'Avance del caso'
 };

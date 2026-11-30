@@ -4,7 +4,7 @@
 // Cómo se dibuja el frame del caso: celular, web de escritorio o sistema
 export type WorkFrameKind = 'app' | 'web' | 'ds';
 
-export type WorkDevice = 'desktop' | 'tablet' | 'mobile';
+export type WorkDevice = 'desktop' | 'mobile';
 
 // Posición y tamaño en el lienzo (en px del mundo)
 export type WorkBox = {
@@ -12,6 +12,28 @@ export type WorkBox = {
   y: number;
   w: number;
   h: number;
+};
+
+// Un bloque del wireframe del hero, en % del frame. Así se ve el borrador
+// antes de generar: la estructura real del hero en cajas grises
+export type WorkWireTone = 'title' | 'text' | 'image' | 'ui' | 'dot' | 'panel';
+
+export type WorkWireBlock = {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  tone: WorkWireTone;
+  // Nombre de la pieza en «Componentes»; varios bloques pueden compartirlo
+  component?: string;
+};
+
+// Capturas del hero real del caso (scripts/capture-work-heroes.mjs)
+export type WorkHero = {
+  desktop: string;
+  mobile: string;
+  // Bloques del wireframe: en celular para apps, en escritorio para web
+  wireframe: readonly WorkWireBlock[];
 };
 
 export type WorkSwatch = {
@@ -38,6 +60,10 @@ export type WorkCase = {
   // Tres colores de la marca del caso: primario, profundo y luz
   colors: readonly [WorkSwatch, WorkSwatch, WorkSwatch];
   frame: WorkBox;
+  // El hero real del caso; Nodus aún no tiene
+  hero?: WorkHero;
+  // Tablero del prototipo navegable, si el caso lo tiene
+  prototype?: string;
   // Lo que dicen Ana y Leo sobre este caso (datos reales o reacciones)
   comments: readonly [string, string];
   isFeatured?: boolean;
@@ -64,7 +90,6 @@ export type WorkCollaborator = {
 
 export type WorkCanvasCopy = {
   title: string;
-  breadcrumb: string;
   casesCount: string;
   seenLabel: string;
   layersTitle: string;
@@ -88,6 +113,11 @@ export type WorkCanvasCopy = {
   unlock: string;
   locked: string;
   promptPlaceholder: string;
+  // Lo que escribe el prompt en la cascada de entrada
+  cascadePrompt: string;
+  // Cursor chat: ayuda de la burbuja y respuestas neutras de Ana y Leo
+  chatPlaceholder: string;
+  chatReplies: readonly string[];
   promptVerb: string;
   generate: string;
   generating: string;
@@ -104,7 +134,6 @@ export type WorkCanvasCopy = {
     discard: string;
     featuredTag: string;
     stats: readonly { value: string; label: string }[];
-    shortcuts: readonly { key: string; label: string }[];
     eyebrow: string;
     meta: { role: string; type: string; platform: string; category: string };
     devicesTitle: string;
@@ -119,6 +148,9 @@ export type WorkCanvasCopy = {
     open: string;
     openKey: string;
   };
+  // Panel derecho al estilo de Figma: barra de arriba y la «página» que se
+  // ve cuando no hay nada seleccionado
+  file: WorkFileCopy;
   toasts: {
     ready: string;
     allSeen: string;
@@ -135,4 +167,48 @@ export type WorkCanvasCopy = {
   mobileHint: string;
   shortcutsTitle: string;
   layerShortcuts: readonly { key: string; label: string }[];
+};
+
+// Píldora del modo presentación: flota en cada caso abierto desde Work
+export type WorkPresentationCopy = {
+  back: string;
+  backLabel: string;
+  you: string;
+  progressLabel: string;
+};
+
+export type WorkLinkTarget = { label: string; href: string };
+
+export type WorkFileCopy = {
+  avatar: string;
+  avatarLabel: string;
+  present: string;
+  share: string;
+  shareTitle: string;
+  email: string;
+  copyEmail: string;
+  emailCopied: string;
+  // Enlaces opcionales: aparecen cuando tienen dirección real
+  linkedin: WorkLinkTarget;
+  cv: WorkLinkTarget;
+  tabs: { design: string; prototype: string };
+  zoomMenu: { zoomIn: string; zoomOut: string; fit: string };
+  pageTitle: string;
+  fileName: string;
+  about: string;
+  background: string;
+  backgroundHex: string;
+  featuredTitle: string;
+  variablesTitle: string;
+  stylesTitle: string;
+  colorsLabel: string;
+  textLabel: string;
+  colors: readonly WorkSwatch[];
+  fonts: readonly { name: string; use: string; family: 'sans' | 'serif' }[];
+  exportTitle: string;
+  prototypeTitle: string;
+  prototypeOpen: string;
+  prototypeText: string;
+  prototypeEmpty: string;
+  prototypeIdle: string;
 };

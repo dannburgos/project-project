@@ -19,8 +19,8 @@ type WorkTopBarProps = {
 const RING = 56.55;
 
 // Barra superior del archivo. El logo y la píldora del menú del sitio flotan
-// encima (son los de siempre); esta barra pone, junto al logo, la ruta del
-// archivo y, a la derecha, quién está en él y cuántos casos se han visto.
+// encima (son los de siempre); esta barra pone a la derecha quién está en el
+// archivo y cuántos casos se han visto.
 export function WorkTopBar({
   copy,
   collaborators,
@@ -31,11 +31,6 @@ export function WorkTopBar({
 }: WorkTopBarProps) {
   return (
     <header className="wk-top" data-surface="light">
-      <p className="wk-top__crumb">
-        <span>/</span>
-        <b>{copy.breadcrumb}</b>
-        <em>{copy.casesCount}</em>
-      </p>
       <div className="wk-top__right">
         <div className="wk-top__avatars" aria-label={copy.collaboratorsLabel}>
           {collaborators.map(person => (
