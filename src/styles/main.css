@@ -49,6 +49,7 @@
 @import './components/organisms/petride-story.css';
 @import './components/organisms/toyota-story.css';
 @import './components/molecules/toyota-blocks.css';
+@import './components/molecules/toyota-design.css';
 @import './components/organisms/qubo-story.css';
 @import './components/organisms/qubo-diagrams.css';
 @import './components/molecules/qubo-blocks.css';

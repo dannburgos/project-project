@@ -413,7 +413,7 @@ const projectTags: readonly (readonly string[] | undefined)[] = [
   ['App móvil', 'Investigación UX'],
   ['App móvil', 'Movilidad'],
   ['App móvil', 'Rediseño'],
-  ['Web desktop', 'Rediseño de experiencia'],
+  ['Web de escritorio', 'Rediseño de experiencia'],
   ['App móvil', 'Fintech'],
   ['Sistema de diseño', 'Componentes']
 ];

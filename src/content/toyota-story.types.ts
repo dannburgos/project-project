@@ -18,14 +18,22 @@ export type ToyotaItem = {
 };
 
 // Cifra destacada: el número cuenta desde cero al llegar a la vista
-export type ToyotaStat = {
-  value: number;
+// Un paso del recorrido de hoy
+export type ToyotaJourneyStep = {
   label: string;
 };
 
-export type ToyotaTable = {
-  columns: readonly string[];
-  rows: readonly (readonly string[])[];
+// Un cambio de la experiencia tradicional a la propuesta, en pocas palabras
+export type ToyotaShift = {
+  topic: string;
+  before: string;
+  after: string;
+};
+
+export type ToyotaShiftSet = {
+  beforeLabel: string;
+  afterLabel: string;
+  items: readonly ToyotaShift[];
 };
 
 export type ToyotaFact = {
@@ -33,17 +41,22 @@ export type ToyotaFact = {
   value: string;
 };
 
-// Encabezado de un módulo: índice, eyebrow, titular y bajada
+// Encabezado de un módulo: eyebrow, titular y bajada
 export type ToyotaHead = {
-  index?: string;
   eyebrow?: string;
+  // El eyebrow también pasa a rojo con el scroll
+  isEyebrowAccent?: boolean;
   title: string;
+  // Palabras del titular que pasan a rojo con el scroll
+  accents?: readonly string[];
   lead?: string;
 };
 
 // Paso de un recorrido que se dibuja de izquierda a derecha
 export type ToyotaStep = {
   label: string;
+  // Explicación corta bajo el paso, para no repetirla en otro bloque
+  text?: string;
   isHighlight?: boolean;
 };
 
@@ -51,11 +64,17 @@ export type ToyotaStep = {
 // que se mueve más lento
 export type ToyotaOpener = {
   number: string;
+  // Rótulo corto sobre la pregunta del capítulo, por ejemplo «Capítulo 01»
+  kicker: string;
   word: string;
   summary: string;
-  sectionsLabel: string;
-  sections: readonly string[];
   background: ToyotaVisual;
+  // La foto de fondo es vertical (más alta que la pantalla): con el scroll se
+  // recorre entera, de arriba abajo, sin acercarla
+  isBackgroundTall?: boolean;
+  // La foto de fondo es panorámica (más ancha que la pantalla): con el scroll
+  // se recorre de izquierda a derecha, sin acercarla
+  isBackgroundWide?: boolean;
   window: ToyotaVisual;
 };
 
@@ -64,230 +83,254 @@ export type ToyotaStackCard = {
   number: string;
   title: string;
   text: string;
-  visual: ToyotaVisual;
 };
 
 export type ToyotaBenchmarkReference = {
   name: string;
   strength: string;
   opportunity: string;
+  // De los siete criterios del análisis, los que esa referente cumple bien
+  // (los de su fortaleza)
+  criteria: readonly string[];
   visual: ToyotaVisual;
 };
 
-export type ToyotaTagMatrix = {
-  modelsLabel: string;
-  tags: readonly string[];
-  models: readonly {
-    name: string;
-    price: string;
-    tags: readonly string[];
-  }[];
-};
-
-export type ToyotaMoscowSegment = {
-  value: number;
+// Ejemplo de la regla de recomendación: respuestas, filtro de presupuesto y
+// orden por puntos
+export type ToyotaLogicExample = {
   label: string;
+  answers: { title: string; tags: readonly string[] };
+  budget: { title: string; text: string };
+  ranking: {
+    title: string;
+    models: readonly {
+      name: string;
+      price: string;
+      points: string;
+      isWinner?: boolean;
+    }[];
+    note: string;
+  };
 };
 
 export type ToyotaLayer = {
   number: string;
   name: string;
   text: string;
+  // Lo que esa capa garantiza para que la experiencia sea confiable
+  guarantees: readonly string[];
 };
 
-export type ToyotaResultVariant = {
-  name: string;
-  title: string;
-  example: string;
+// Una etapa del concepto, sobre los pasos del flujo que abarca
+export type ToyotaFlowStage = {
+  label: string;
+  span: number;
+  isHighlight?: boolean;
 };
 
 // Etiquetas compartidas por los capítulos
 export type ToyotaLabels = {
   navigation: string;
   menu: string;
-  evidence: string;
-  hypothesis: string;
-  trackHint: string;
-  trackProgress: string;
   pending: string;
+  // El auto del avance: su nombre como control y la pista al pasarle el cursor
+  carControl: string;
+  carHint: string;
 };
 
 export type ToyotaCover = {
-  eyebrow: string;
   title: string;
-  lead: string;
-  body: string;
+  // Un solo párrafo con lo esencial: la bajada y el reto, juntos
+  intro: string;
   visual: ToyotaVisual;
   factsTitle: string;
   facts: readonly ToyotaFact[];
-  note: string;
   scrollHint: string;
 };
 
-// 01 · Overview: descripción, tres pilares y del problema a la oportunidad
+// 01 · Contexto: Toyota en Colombia, el problema y la oportunidad, y la
+// solución (los tres pilares)
 export type ToyotaOverview = {
   opener: ToyotaOpener;
+  context: {
+    head: ToyotaHead;
+    journeyLabel: string;
+    journey: readonly ToyotaJourneyStep[];
+  };
+  // La solución: su titular (la frase del proyecto) va sobre los pilares
   description: {
     head: ToyotaHead;
-    statement: string;
     pillarsWord: string;
+    // Una sola imagen larga (vertical) para los tres pilares
+    pillarsVisual: ToyotaVisual;
     pillars: readonly ToyotaStackCard[];
   };
   problem: {
     problemEyebrow: string;
     problem: string;
-    quote: string;
-    note: string;
     opportunityEyebrow: string;
     opportunity: string;
-    solutionLabel: string;
-    capabilities: readonly ToyotaItem[];
-    closing: string;
   };
 };
 
-// 02 · Discovery: contexto, benchmark, problema y usuario, la pregunta guía y
+// 02 · Discovery: benchmark, problema y usuario, y
 // el trabajo central
 export type ToyotaDiscovery = {
   opener: ToyotaOpener;
-  context: {
-    head: ToyotaHead;
-    statement: string;
-    stats: readonly ToyotaStat[];
-    note: string;
-    currentLabel: string;
-    currentSteps: readonly ToyotaStep[];
-    proposedLabel: string;
-    proposedSteps: readonly ToyotaStep[];
-    quote: string;
-  };
   benchmark: {
     head: ToyotaHead;
-    statement: string;
-    criteriaLabel: string;
-    criteria: readonly string[];
     strengthLabel: string;
     opportunityLabel: string;
     references: readonly ToyotaBenchmarkReference[];
-    decisionsTitle: string;
-    decisions: ToyotaTable;
-    note: string;
   };
   problem: {
     head: ToyotaHead;
     model: readonly ToyotaStep[];
-    segmentsLabel: string;
-    segments: readonly string[];
-    painsLabel: string;
-    pains: readonly ToyotaItem[];
-    note: string;
   };
-  hmw: {
-    eyebrow: string;
-    question: string;
-  };
-  jobs: {
+  // La persona usuaria en un solo bloque: su foto, quiénes son (segmentos con
+  // su necesidad), dónde se traban (puntos de dolor, en etiquetas) y el
+  // trabajo que quieren lograr (Job Statement)
+  user: {
     head: ToyotaHead;
-    progress: readonly ToyotaItem[];
-    statementLabel: string;
-    statement: readonly ToyotaItem[];
+    // Foto de la persona usuaria
+    visual: ToyotaVisual;
+    segmentsLabel: string;
+    segments: readonly ToyotaItem[];
+    painsLabel: string;
+    pains: readonly string[];
+    jobLabel: string;
+    // Cuando… quiero… para… (la palabra clave va en rojo)
+    job: readonly ToyotaItem[];
   };
 };
 
-// 03 · Strategy: propuesta de valor, objetivos, concepto, IA y datos
+// 03 · Strategy: propuesta de valor, trazabilidad de objetivos e IA
 export type ToyotaStrategy = {
   opener: ToyotaOpener;
   value: {
-    head: ToyotaHead;
     promise: string;
-    comparison: ToyotaTable;
-    note: string;
+    shifts: ToyotaShiftSet;
     canvas: ToyotaVisual;
-    fit: string;
-  };
-  goals: {
-    head: ToyotaHead;
-    table: ToyotaTable;
-    note: string;
-  };
-  concept: {
-    head: ToyotaHead;
-    notLabel: string;
-    not: readonly string[];
-    stagesLabel: string;
-    stages: readonly ToyotaStep[];
   };
   ai: {
     head: ToyotaHead;
     layers: readonly ToyotaLayer[];
-    rule: string;
-    trustLabel: string;
-    mechanisms: readonly string[];
-    trustRule: string;
-  };
-  data: {
-    head: ToyotaHead;
-    entities: readonly ToyotaStep[];
-    decision: string;
-    rule: string;
   };
 };
 
-// 04 · Product Definition: MVP, lógica de recomendación, flujo y variantes
+// 04 · Producto: lógica de recomendación, flujo (con sus variantes) y el
+// prototipo con su sistema visual
 export type ToyotaProduct = {
   opener: ToyotaOpener;
-  mvp: {
-    head: ToyotaHead;
-    statement: string;
-    total: string;
-    moscow: readonly ToyotaMoscowSegment[];
-    behaviorsLabel: string;
-    behaviors: readonly string[];
-  };
   logic: {
     head: ToyotaHead;
     statement: string;
-    stats: readonly ToyotaStat[];
-    matrixTitle: string;
-    matrix: ToyotaTagMatrix;
-    rules: readonly ToyotaItem[];
-    note: string;
+    example: ToyotaLogicExample;
   };
+  // El flujo como diagrama: el camino principal,
+  // las salidas hacia Toyota y el resultado abierto en sus variantes. El paso
+  // destacado (isHighlight) es el resultado
   flow: {
     head: ToyotaHead;
-    statement: string;
+    // Las seis etapas del concepto, sobre los pasos que abarca cada una
+    stages: readonly ToyotaFlowStage[];
     steps: readonly ToyotaStep[];
-    decision: string;
+    exitsLabel: string;
+    exits: readonly string[];
   };
-  variants: {
-    head: ToyotaHead;
-    items: readonly ToyotaResultVariant[];
-    exampleLabel: string;
-    note: string;
-  };
-};
-
-// 05 · Experience Design. El prototipo y las pantallas se construyen al final;
-// por ahora lleva las cajas de las pantallas y el sistema visual
-export type ToyotaExperience = {
-  opener: ToyotaOpener;
+  // El sistema de diseño del prototipo
   design: {
     head: ToyotaHead;
-    statement: string;
-    screens: readonly ToyotaVisual[];
-    systemLabel: string;
-    decisions: readonly string[];
+    system: ToyotaDesignSystem;
   };
 };
 
-// 06 · Validation & Learnings: solo con evidencia real
+// Sistema de diseño interactivo: un índice de fundamentos y esenciales y una
+// hoja con la muestra viva de cada elemento. Al elegir un elemento en el
+// índice, su hoja reemplaza a la anterior.
+export type ToyotaDesignSpec = {
+  label: string;
+  value: string;
+  // Color que se muestra junto al valor (para los colores de la marca)
+  swatch?: string;
+};
+
+export type ToyotaDesignItem = {
+  id: string;
+  group: 'foundation' | 'essential';
+  number: string;
+  name: string;
+  // Valores que enseña la muestra (colores y escala de tipografía)
+  specs?: readonly ToyotaDesignSpec[];
+};
+
+// Textos de las muestras vivas del sistema (lo que se ve en cada hoja)
+export type ToyotaDesignSample = {
+  type: { fieldLabel: string; placeholder: string; text: string };
+  icons: {
+    groups: readonly {
+      label: string;
+      items: readonly { id: string; name: string }[];
+    }[];
+  };
+  motion: {
+    demos: readonly {
+      id: string;
+      name: string;
+      spec: string;
+      label?: string;
+    }[];
+  };
+  access: {
+    pairs: readonly { name: string; fg: string; bg: string }[];
+    ratioLabel: string;
+    focusLabel: string;
+    touchLabel: string;
+    focusText: string;
+  };
+  button: {
+    variants: readonly string[];
+    states: readonly string[];
+    text: string;
+    link: string;
+  };
+  chip: {
+    stateLabels: readonly string[];
+    options: readonly string[];
+    groupLabel: string;
+    tagLabel: string;
+    tag: string;
+  };
+  question: {
+    step: string;
+    title: string;
+    progressTotal: number;
+    progressCurrent: number;
+    statesLabel: string;
+    states: readonly { label: string; current: number }[];
+  };
+  cards: readonly { tag: string; model: string; price: string }[];
+};
+
+export type ToyotaDesignSystem = {
+  foundationsLabel: string;
+  essentialsLabel: string;
+  // Nombre del índice, para el lector de pantalla
+  indexLabel: string;
+  labels: {
+    copy: string;
+    copied: string;
+  };
+  sample: ToyotaDesignSample;
+  items: readonly ToyotaDesignItem[];
+};
+
+// 05 · Validation: solo con evidencia real
 export type ToyotaValidation = {
   opener: ToyotaOpener;
   plan: {
     head: ToyotaHead;
     statement: string;
-    criteriaLabel: string;
-    criteria: readonly string[];
     tasksLabel: string;
     tasks: readonly string[];
     pending: string;
@@ -308,14 +351,21 @@ export type ToyotaSection = {
   name: string;
 };
 
+// El auto que recorre la línea de avance del índice: la carrocería y una
+// llanta (la misma para las dos ruedas), con fondo transparente
+export type ToyotaProgressCar = {
+  body: string;
+  wheel: string;
+};
+
 export type ToyotaStory = {
   sections: readonly ToyotaSection[];
   labels: ToyotaLabels;
+  progressCar: ToyotaProgressCar;
   cover: ToyotaCover;
   overview: ToyotaOverview;
   discovery: ToyotaDiscovery;
   strategy: ToyotaStrategy;
   product: ToyotaProduct;
-  experience: ToyotaExperience;
   validation: ToyotaValidation;
 };
