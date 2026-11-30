@@ -1,0 +1,470 @@
+/* 404: el lienzo claro de /work con un frame seleccionado pero vacío */
+.nf {
+  --nf-bg: #f5f5f5;
+  --nf-ink: #1e1e1e;
+  --nf-muted: #757575;
+  --nf-line: #e6e6e6;
+  --nf-accent: #f2541b;
+  --nf-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --nf-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  padding: 112px 16px 200px;
+  overflow: hidden;
+  background-color: var(--nf-bg);
+  background-image: radial-gradient(rgb(0 0 0 / 0.1) 1px, transparent 1.2px);
+  background-size: 24px 24px;
+  color: var(--nf-ink);
+}
+
+@media (pointer: fine) {
+  .nf,
+  .nf * {
+    cursor: none !important;
+  }
+
+  html:has(.nf:hover) .custom-cursor {
+    opacity: 0;
+  }
+}
+
+.nf__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* ---------- El frame vacío ---------- */
+.nf__frame-wrap {
+  position: relative;
+  width: min(440px, 80vw);
+  margin-bottom: 56px;
+}
+
+.nf__label {
+  margin-bottom: 8px;
+  color: var(--nf-accent);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.nf__frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  border: 1.5px dashed rgb(0 0 0 / 0.2);
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.6);
+  outline: 1.5px solid var(--nf-accent);
+  outline-offset: 6px;
+  animation: nf-in 600ms var(--nf-ease) both;
+}
+
+@keyframes nf-in {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
+/* La única capa del frame: el «404» enorme, solo en contorno, seleccionado
+   como una capa de texto de Figma; se pinta de arriba abajo al entrar */
+.nf__layer {
+  position: relative;
+  padding: 0 12px;
+  outline: 1px solid rgb(242 84 27 / 0.6);
+  animation: nf-layer 700ms var(--nf-ease) 350ms both;
+}
+
+@keyframes nf-layer {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    clip-path: inset(-32px -8px -8px -8px);
+  }
+}
+
+.nf__layer-tag {
+  position: absolute;
+  left: -1px;
+  bottom: 100%;
+  margin-bottom: 4px;
+  padding: 1px 6px;
+  border-radius: 2px;
+  background: var(--nf-accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.nf__code {
+  display: block;
+  color: transparent;
+  font-size: clamp(96px, 16vw, 168px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  -webkit-text-stroke: 2px var(--nf-accent);
+}
+
+.nf__handle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--nf-accent);
+  border-radius: 1px;
+  background: #fff;
+}
+
+.nf__handle--a,
+.nf__handle--c {
+  left: -12px;
+}
+
+.nf__handle--b,
+.nf__handle--d {
+  right: -12px;
+}
+
+.nf__handle--a,
+.nf__handle--b {
+  top: -12px;
+}
+
+.nf__handle--c,
+.nf__handle--d {
+  bottom: -12px;
+}
+
+.nf__dims {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 20px);
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--nf-accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  translate: -50% 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Ana y Leo con su cursor chat ---------- */
+.nf__peer {
+  position: absolute;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 300ms,
+    translate 900ms var(--nf-ease);
+}
+
+.nf__peer svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: var(--cc);
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.25));
+}
+
+.nf__peer--ana {
+  right: -24px;
+  top: 18%;
+  translate: 60px -40px;
+}
+
+.nf__peer--leo {
+  right: -24px;
+  top: 70%;
+  translate: 60px 40px;
+}
+
+.nf__peer--on {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Burbuja: la esquina hacia el cursor casi recta, las demás redondas */
+.nf__bubble {
+  position: absolute;
+  left: 14px;
+  top: 16px;
+  display: block;
+  width: max-content;
+  max-width: 260px;
+  padding: 10px 20px;
+  border-radius: 4px 20px 20px 20px;
+  background: var(--cc);
+  color: #fff;
+  font-size: 16px;
+  line-height: 20px;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--cc) 35%, transparent);
+  transform-origin: 0 0;
+  scale: 0.6;
+  transition: scale 320ms var(--nf-spring) 500ms;
+}
+
+.nf__peer--on .nf__bubble {
+  scale: 1;
+}
+
+/* ---------- Texto y acciones ---------- */
+.nf__title {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.nf__text {
+  max-width: 440px;
+  margin-top: 14px;
+  color: var(--nf-muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.nf__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.nf__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--nf-line);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    border-color 150ms,
+    translate 200ms var(--nf-ease);
+}
+
+.nf__button:hover {
+  border-color: var(--nf-accent);
+  translate: 0 -2px;
+}
+
+.nf__button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.nf__button--primary {
+  border-color: var(--nf-accent);
+  background: var(--nf-accent);
+  color: #fff;
+}
+
+/* ---------- El prompt que no encuentra la página ---------- */
+.nf__prompt {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  width: min(640px, calc(100% - 32px));
+  translate: -50% 0;
+}
+
+.nf__prompt-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 8px 10px 8px 16px;
+  border: 1px solid var(--nf-line);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 24px rgb(0 0 0 / 0.1);
+  transition:
+    border-color 300ms,
+    box-shadow 300ms;
+}
+
+.nf__prompt--failed .nf__prompt-bar {
+  border-color: #f24822;
+  box-shadow:
+    0 4px 24px rgb(0 0 0 / 0.1),
+    0 0 0 3px rgb(242 72 34 / 0.14);
+}
+
+.nf__spark {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: #9747ff;
+}
+
+.nf__prompt-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 16px;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nf__prompt-text mark {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: #fff1ea;
+  color: #c2410c;
+  font-weight: 500;
+}
+
+.nf__caret {
+  display: inline-block;
+  width: 2px;
+  height: 18px;
+  margin-left: 2px;
+  background: var(--nf-accent);
+  vertical-align: -3px;
+  animation: nf-caret 1s steps(1) infinite;
+}
+
+@keyframes nf-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.nf__error {
+  flex: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #fdecea;
+  color: #c62a12;
+  font-size: 12px;
+  font-weight: 600;
+  animation: nf-pop 360ms var(--nf-spring) both;
+}
+
+@keyframes nf-pop {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+}
+
+.nf__suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+  animation: nf-rise 420ms var(--nf-ease) both;
+}
+
+@keyframes nf-rise {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+.nf__suggestions span {
+  margin-right: 4px;
+  color: var(--nf-muted);
+  font-size: 12px;
+}
+
+.nf__suggestions a {
+  padding: 6px 14px;
+  border: 1px solid var(--nf-line);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 14px;
+  transition: border-color 150ms;
+}
+
+.nf__suggestions a:hover {
+  border-color: var(--nf-accent);
+  color: var(--nf-accent);
+}
+
+/* ---------- Tu cursor ---------- */
+.nf__cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms;
+}
+
+.nf__cursor[data-on='true'] {
+  opacity: 1;
+}
+
+.nf__cursor svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: -1px 0 0 -1px;
+  fill: var(--nf-accent);
+  stroke: #fff;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.25));
+}
+
+.nf__cursor span {
+  display: inline-block;
+  margin: -3px 0 0 14px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--nf-accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 639px) {
+  /* En celular no hay espacio a los lados: Ana pregunta desde arriba del
+     frame y Leo no aparece, para no tapar el 404 */
+  .nf__peer--ana {
+    right: auto;
+    left: 34%;
+    top: -38%;
+  }
+
+  .nf__peer--leo {
+    display: none;
+  }
+
+  .nf__bubble {
+    max-width: 200px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nf *,
+  .nf *::before,
+  .nf *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

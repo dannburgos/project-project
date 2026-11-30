@@ -37,6 +37,7 @@
 @import './components/organisms/about-banner.css';
 @import './components/organisms/about-tools.css';
 @import './components/organisms/about-page.css';
+@import './components/organisms/not-found.css';
 @import './components/organisms/case-chapters.css';
 @import './components/organisms/case-story.css';
 @import './components/organisms/sonopizza-story.css';
