@@ -179,38 +179,9 @@ html:not(:has(.work-page, .case-page)) .site-ambient {
   background-color: rgb(255 106 26 / 0.18);
 }
 
-/* ───────── Home ───────── */
+/* ───────── Páginas oscuras (todas menos Work y los casos) ───────── */
 html:not(:has(.work-page, .case-page)) .page-curtain {
   background: transparent;
-}
-
-.home-cover::after {
-  @apply pointer-events-none absolute inset-0 opacity-[0.07] content-[''];
-  background-image: var(--site-grain);
-}
-
-/* La presentación sube sobre la portada como una lámina de vidrio */
-html:not(:has(.work-page, .case-page)) .home-intro {
-  background: rgb(14 8 6 / 0.92);
-}
-
-html:not(:has(.work-page, .case-page)) .home-media,
-html:not(:has(.work-page, .case-page)) .home-teaser {
-  background: transparent;
-}
-
-html:not(:has(.work-page, .case-page)) .home-media__frame {
-  @apply border;
-  background-color: rgb(255 255 255 / 0.05);
-  border-color: rgb(250 235 227 / 0.1);
-}
-
-html:not(:has(.work-page, .case-page)) .home-teaser__stats {
-  @apply border-t-0 pt-0;
-}
-
-html:not(:has(.work-page, .case-page)) .home-stat {
-  @apply rounded-3xl p-5 md:p-8;
 }
 
 /* ───────── About ─────────

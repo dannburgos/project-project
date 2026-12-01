@@ -44,9 +44,8 @@ export function SiteHeader() {
   );
   const [isPillReady, setIsPillReady] = useState(false);
 
-  // Home ("/") coincide solo con la ruta exacta; las demás, con sus subrutas.
-  const checkIsActive = (href: string) =>
-    href === '/' ? pathname === '/' : pathname.startsWith(href);
+  // Cada opción queda activa en su ruta y en sus subrutas
+  const checkIsActive = (href: string) => pathname.startsWith(href);
 
   const activeHref = siteContent.navigation.find(item =>
     checkIsActive(item.href)
@@ -91,7 +90,7 @@ export function SiteHeader() {
     <>
       <Link
         ref={logoRef}
-        href="/"
+        href="/work"
         className="site-header__logo"
         data-surface-dark={logoSurface === 'dark'}
         data-surface-light={logoSurface === 'light'}
