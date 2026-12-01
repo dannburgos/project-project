@@ -3,25 +3,25 @@ type BrandSymbolProps = {
 };
 
 type BrandSymbolPieceProps = {
-  // 0 círculo (arriba a la izquierda) · 1 forma D (arriba a la derecha) ·
-  // 2 cuadrado redondeado (abajo a la izquierda) · 3 forma D (abajo a la
-  // derecha)
+  // 0 forma D (arriba a la izquierda) · 1 forma D (arriba a la derecha) ·
+  // 2 círculo (abajo a la izquierda) · 3 forma D (abajo a la derecha)
   index: number;
   className?: string;
 };
 
 // Las cuatro piezas del símbolo, en su lugar dentro del mismo cuadro
+// (orden «D D / O D»: tres formas D y un círculo abajo a la izquierda)
 const PIECES = [
-  <circle key="circle" cx="270" cy="270" r="190" />,
+  <path key="top-left-d" d="M80 80h190a190 190 0 0 1 0 380H80z" />,
   <path key="top-d" d="M532 80h190a190 190 0 0 1 0 380H532z" />,
-  <rect key="square" x="80" y="532" width="380" height="380" rx="84" />,
+  <circle key="circle" cx="270" cy="722" r="190" />,
   <path key="bottom-d" d="M532 532h190a190 190 0 0 1 0 380H532z" />
 ];
 
 export const BRAND_SYMBOL_PIECE_COUNT = PIECES.length;
 
-// Símbolo de Daniela Burgos: un monograma modular formado por un círculo, un
-// cuadrado redondeado y dos formas D. Toma el color del texto que lo rodea.
+// Símbolo de Daniela Burgos: un monograma modular de tres formas D y un
+// círculo, en cuadrícula «D D / O D». Toma el color del texto que lo rodea.
 export function BrandSymbol({ className }: BrandSymbolProps) {
   return (
     <svg
