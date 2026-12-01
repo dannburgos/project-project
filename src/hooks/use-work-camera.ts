@@ -16,6 +16,20 @@ export type WorkTool = 'move' | 'hand' | 'comment';
 
 type Camera = { x: number; y: number; s: number };
 
+// El lienzo ocupa toda la vista y encima flotan: el panel de Capas a la
+// izquierda (su espacio llega como leftSpace), la barra del archivo arriba,
+// las herramientas y el prompt abajo y, con un caso elegido, su ficha a la
+// derecha. Van a la par con .wk-top, .wk-dock y .wk-specs--drawer en
+// work-canvas.css.
+const PROMPT_SPACE_PX = 88;
+const TOP_SPACE_PX = 88;
+const DRAWER_SPACE_PX = 352;
+// Cuánto del espacio libre ocupa el frame al acercarse, y el zoom máximo
+const FOCUS_SHARE = 0.94;
+const FOCUS_MAX_ZOOM = 2.2;
+// Aire alrededor de los frames al ajustar la vista
+const FIT_PAD_PX = 24;
+
 type UseWorkCameraOptions = {
   vpRef: RefObject<HTMLDivElement | null>;
   worldRef: RefObject<HTMLDivElement | null>;
@@ -26,6 +40,8 @@ type UseWorkCameraOptions = {
   isSpaceHand: boolean;
   // Al volver de un caso, la cámara arranca donde estaba antes de abrirlo
   initialCamera?: WorkCamera | null;
+  // Lo que ocupa a la izquierda el panel de Capas
+  leftSpace: number;
 };
 
 const MIN_ZOOM = 0.2;
@@ -48,7 +64,8 @@ export function useWorkCamera({
   miniScale,
   tool,
   isSpaceHand,
-  initialCamera = null
+  initialCamera = null,
+  leftSpace
 }: UseWorkCameraOptions) {
   const cam = useRef<Camera>({ x: 0, y: 0, s: 1 });
   const animId = useRef(0);
@@ -57,11 +74,13 @@ export function useWorkCamera({
   const [zoom, setZoom] = useState(100);
   const toolRef = useRef(tool);
   const spaceRef = useRef(isSpaceHand);
+  const leftRef = useRef(leftSpace);
 
   useEffect(() => {
     toolRef.current = tool;
     spaceRef.current = isSpaceHand;
-  }, [tool, isSpaceHand]);
+    leftRef.current = leftSpace;
+  }, [tool, isSpaceHand, leftSpace]);
 
   const apply = useCallback(() => {
     const vp = vpRef.current;
@@ -86,22 +105,21 @@ export function useWorkCamera({
   const getFit = useCallback((): Camera => {
     const vp = vpRef.current;
     if (!vp) return cam.current;
-    const width = vp.clientWidth;
-    const height = vp.clientHeight;
-    const bottom = width < 700 ? 80 : 100;
-    const pad = 56;
+    // Espacio libre: sin el riel, la barra de arriba ni el prompt de abajo
+    const freeWidth = vp.clientWidth - leftRef.current - FIT_PAD_PX;
+    const freeHeight = vp.clientHeight - TOP_SPACE_PX - PROMPT_SPACE_PX;
     const s = clamp(
       Math.min(
-        (width - pad * 2) / WORK_WORLD.w,
-        (height - pad - bottom) / WORK_WORLD.h
+        (freeWidth - FIT_PAD_PX * 2) / WORK_WORLD.w,
+        (freeHeight - FIT_PAD_PX) / WORK_WORLD.h
       ),
       MIN_ZOOM,
       1.4
     );
     return {
       s,
-      x: (width - WORK_WORLD.w * s) / 2,
-      y: pad * 0.8 + (height - pad * 0.8 - bottom - WORK_WORLD.h * s) / 2
+      x: leftRef.current + (freeWidth - WORK_WORLD.w * s) / 2,
+      y: TOP_SPACE_PX + (freeHeight - WORK_WORLD.h * s) / 2
     };
   }, [vpRef]);
 
@@ -180,21 +198,60 @@ export function useWorkCamera({
     [tween, getFit]
   );
 
+  // El espacio libre de la vista con un caso elegido: sin el riel, la barra
+  // de arriba, la ficha de la derecha ni el prompt
+  const getFreeArea = useCallback(() => {
+    const vp = vpRef.current;
+    if (!vp) return null;
+    return {
+      left: leftRef.current,
+      top: TOP_SPACE_PX,
+      width: vp.clientWidth - leftRef.current - DRAWER_SPACE_PX,
+      height: vp.clientHeight - TOP_SPACE_PX - PROMPT_SPACE_PX
+    };
+  }, [vpRef]);
+
+  // Centra un frame en el espacio libre con la escala dada
+  const centerOn = useCallback(
+    (box: WorkBox, s: number): Camera | null => {
+      const area = getFreeArea();
+      if (!area) return null;
+      return {
+        s,
+        x: area.left + area.width / 2 - (box.x + box.w / 2) * s,
+        y: area.top + area.height / 2 - (box.y + box.h / 2) * s
+      };
+    },
+    [getFreeArea]
+  );
+
+  // Lleva el frame al centro del espacio libre, sin cambiar el zoom
   const panTo = useCallback(
     (box: WorkBox) => {
-      const vp = vpRef.current;
-      if (!vp) return Promise.resolve();
-      const { s } = cam.current;
-      return tween(
-        {
-          s,
-          x: vp.clientWidth / 2 - (box.x + box.w / 2) * s,
-          y: (vp.clientHeight - 90) / 2 - (box.y + box.h / 2) * s
-        },
-        500
-      );
+      const target = centerOn(box, cam.current.s);
+      return target ? tween(target, 500) : Promise.resolve();
     },
-    [vpRef, tween]
+    [centerOn, tween]
+  );
+
+  // Al elegir un caso: la cámara se acerca con suavidad hasta que el frame
+  // se ve grande y centrado, junto a su ficha
+  const focusOn = useCallback(
+    (box: WorkBox) => {
+      const area = getFreeArea();
+      if (!area) return Promise.resolve();
+      const s = clamp(
+        Math.min(
+          (area.width * FOCUS_SHARE) / box.w,
+          (area.height * FOCUS_SHARE) / box.h
+        ),
+        MIN_ZOOM,
+        FOCUS_MAX_ZOOM
+      );
+      const target = centerOn(box, s);
+      return target ? tween(target, 760) : Promise.resolve();
+    },
+    [centerOn, getFreeArea, tween]
   );
 
   // Cámara con el frame llenando la pantalla
@@ -328,6 +385,10 @@ export function useWorkCamera({
     };
 
     const handleWheel = (event: WheelEvent) => {
+      // Sobre la respuesta del prompt o un menú flotante, la rueda los
+      // desplaza a ellos, no al lienzo
+      const target = event.target as HTMLElement;
+      if (target.closest('[data-wk-scroll]')) return;
       event.preventDefault();
       animId.current++;
       const rect = vp.getBoundingClientRect();
@@ -388,6 +449,7 @@ export function useWorkCamera({
     fit,
     zoomBy,
     panTo,
+    focusOn,
     zoomInto,
     toWorld,
     goToMini,

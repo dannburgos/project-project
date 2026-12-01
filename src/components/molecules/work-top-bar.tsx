@@ -1,4 +1,4 @@
-import { Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff, MessageCircle } from 'lucide-react';
 import type { CSSProperties } from 'react';
 
 import type {
@@ -13,6 +13,8 @@ type WorkTopBarProps = {
   total: number;
   isCollabOn: boolean;
   onToggleCollab: () => void;
+  // Abre el cursor chat para hablar con Ana y Leo (también con «/»)
+  onChat: () => void;
 };
 
 // Largo del anillo de «vistos» (circunferencia de radio 9)
@@ -27,7 +29,8 @@ export function WorkTopBar({
   seenCount,
   total,
   isCollabOn,
-  onToggleCollab
+  onToggleCollab,
+  onChat
 }: WorkTopBarProps) {
   return (
     <header className="wk-top" data-surface="light">
@@ -48,6 +51,16 @@ export function WorkTopBar({
             <i />
           </span>
         </div>
+        <button
+          type="button"
+          className="wk-top__icon"
+          aria-label={copy.tools.chat.name}
+          aria-keyshortcuts={copy.tools.chat.key}
+          title={`${copy.tools.chat.name} · ${copy.tools.chat.key}`}
+          onClick={onChat}
+        >
+          <MessageCircle aria-hidden="true" />
+        </button>
         <button
           type="button"
           className="wk-top__icon"

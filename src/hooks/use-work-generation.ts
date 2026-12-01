@@ -20,7 +20,8 @@ type UseWorkGenerationOptions = {
   getFrame: (index: number) => HTMLElement | null;
   // Donde aterriza la miniatura que vuela al prompt
   getChipSlot: () => HTMLElement | null;
-  panTo: (box: WorkBox) => Promise<void>;
+  // Al elegir un caso, la cámara se acerca a su frame
+  focusOn: (box: WorkBox) => Promise<void>;
   zoomInto: (box: WorkBox) => Promise<void>;
   onGenerating?: (index: number) => void;
   onReady?: (index: number, isFirstTime: boolean) => void;
@@ -60,14 +61,14 @@ export const getPromptParts = (verb: string, item: WorkCase) =>
 // Generación de un caso, como si se le pidiera a una IA dentro de Figma: la
 // miniatura del frame vuela al prompt, el prompt se escribe solo, el botón se
 // presiona y se carga, el borrador en gris del frame se disuelve en píxeles
-// y el panel se llena de specs. Un segundo clic al mismo frame salta la
-// animación; cuando está listo, abre el caso.
+// y la cámara se acerca al frame mientras entra su ficha. Un segundo clic al
+// mismo frame salta la animación; cuando está listo, abre el caso.
 export function useWorkGeneration({
   cases,
   promptVerb,
   getFrame,
   getChipSlot,
-  panTo,
+  focusOn,
   zoomInto,
   onGenerating,
   onReady,
@@ -513,10 +514,12 @@ export function useWorkGeneration({
         void open(index);
         return;
       }
-      void panTo(cases[index].frame);
+      // Primer clic: la cámara se acerca y entra la ficha del caso; el
+      // segundo clic (o «Ver caso») termina el zoom y lo abre
+      void focusOn(cases[index].frame);
       void generate(index, seen.includes(index));
     },
-    [cases, flush, generate, open, panTo, phase, seen, selected]
+    [cases, flush, focusOn, generate, open, phase, seen, selected]
   );
 
   const cancel = useCallback(() => {
