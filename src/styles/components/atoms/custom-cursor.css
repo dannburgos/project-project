@@ -1,29 +1,32 @@
-/* Cursor propio: punto de 12 px y círculo de 48 px. Son blancos con mezcla
-   "difference": se ven oscuros sobre fondos claros y claros sobre fondos
-   oscuros. Solo existe con mouse; en pantallas táctiles no se muestra. */
+/* Cursor propio: la flecha naranja (llama) con «Tú», igual a la de Work. La
+   punta de la flecha va justo sobre el puntero y queda encima de todo (el
+   valor más alto del sitio es 600). Solo existe con mouse; en pantallas
+   táctiles no se muestra. */
 .custom-cursor {
-  @apply pointer-events-none fixed inset-0 z-100 hidden opacity-0 transition-opacity duration-200;
-  mix-blend-mode: difference;
+  @apply pointer-events-none fixed top-0 left-0 z-[1000] hidden opacity-0 transition-opacity duration-200;
+  transform: translate3d(var(--cursor-x, -100px), var(--cursor-y, -100px), 0);
 }
 
 .custom-cursor[data-visible='true'] {
   @apply opacity-100;
 }
 
-/* Cada pieza se ubica en la posición que le da el código (--cursor-x y
-   --cursor-y) y se centra sobre ella */
-.custom-cursor__dot,
-.custom-cursor__ring {
-  @apply absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 rounded-full;
-  transform: translate3d(var(--cursor-x, -100px), var(--cursor-y, -100px), 0);
+.custom-cursor__arrow {
+  @apply block size-[18px];
+  margin: -1px 0 0 -1px;
+  fill: #f2541b;
+  stroke: #fff;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.25));
 }
 
-.custom-cursor__dot {
-  @apply size-3 bg-white;
-}
-
-.custom-cursor__ring {
-  @apply size-12 border border-white;
+.custom-cursor__label {
+  @apply inline-block rounded px-2 py-0.5 text-xs font-semibold whitespace-nowrap text-white;
+  margin: -4px 0 0 14px;
+  background: #f2541b;
+  /* La misma letra del sitio también dentro de los prototipos */
+  font-family: var(--font-geist-sans), sans-serif;
 }
 
 @media (hover: hover) and (pointer: fine) {
