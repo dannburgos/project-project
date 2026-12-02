@@ -9,9 +9,14 @@ import {
   Smartphone,
   Unlock
 } from 'lucide-react';
-import { useState, type CSSProperties, type ReactNode } from 'react';
+import { useState } from 'react';
 
-import type { WorkCanvasCopy, WorkCase } from '@/content/work-canvas.types';
+import { WorkLayerTree } from '@/components/molecules/work-layer-tree';
+import type {
+  WorkCanvasCopy,
+  WorkCase,
+  WorkLayerNode
+} from '@/content/work-canvas.types';
 import { cn } from '@/lib/utils';
 
 type WorkLayersProps = {
@@ -19,9 +24,6 @@ type WorkLayersProps = {
   copy: WorkCanvasCopy;
   selected: number | null;
   hot: number | null;
-  seen: readonly number[];
-  working: number | null;
-  progress: number;
   hidden: readonly number[];
   locked: readonly number[];
   onSelect: (index: number) => void;
@@ -31,25 +33,19 @@ type WorkLayersProps = {
   // Plegado, el panel muestra solo su encabezado
   isCollapsed: boolean;
   onToggleCollapsed: () => void;
-  // Lo que va al pie del panel (el minimapa)
-  footer?: ReactNode;
+  // Las capas de cada frame, por slug: se despliegan con el seleccionado
+  caseLayers: Readonly<Record<string, readonly WorkLayerNode[]>>;
+  onHoverLayer: (index: number, layer: WorkLayerNode | null) => void;
 };
 
-// Círculo de progreso de una capa mientras se genera su caso
-const RING = 31.4;
-
 // Panel de Capas: los casos agrupados como en un archivo de diseño. Cada capa
-// se puede ocultar o bloquear, y su punto se llena cuando el caso ya se vio.
-// Flota a la izquierda del lienzo; se pliega desde su encabezado y al pie
-// lleva el minimapa.
+// se puede ocultar o bloquear.
+// Flota a la izquierda del lienzo; se pliega desde su encabezado.
 export function WorkLayers({
   cases,
   copy,
   selected,
   hot,
-  seen,
-  working,
-  progress,
   hidden,
   locked,
   onSelect,
@@ -58,7 +54,8 @@ export function WorkLayers({
   onToggleLocked,
   isCollapsed,
   onToggleCollapsed,
-  footer
+  caseLayers,
+  onHoverLayer
 }: WorkLayersProps) {
   const [closed, setClosed] = useState<readonly string[]>([]);
 
@@ -124,81 +121,60 @@ export function WorkLayers({
                     const DeviceIcon =
                       item.kind === 'app' ? Smartphone : Monitor;
                     return (
-                      <div
-                        key={slug}
-                        className={cn(
-                          'wk-layer',
-                          selected === index && 'wk-layer--selected',
-                          hot === index && 'wk-layer--hot',
-                          seen.includes(index) && 'wk-layer--seen',
-                          working === index && 'wk-layer--working',
-                          isHidden && 'wk-layer--hidden',
-                          isLocked && 'wk-layer--locked'
-                        )}
-                        onPointerEnter={() => onHover(index)}
-                        onPointerLeave={() => onHover(null)}
-                      >
-                        <button
-                          type="button"
-                          className="wk-layer__main"
-                          tabIndex={-1}
-                          onClick={() => onSelect(index)}
+                      <div key={slug}>
+                        <div
+                          className={cn(
+                            'wk-layer',
+                            selected === index && 'wk-layer--selected',
+                            hot === index && 'wk-layer--hot',
+                            isHidden && 'wk-layer--hidden',
+                            isLocked && 'wk-layer--locked'
+                          )}
+                          onPointerEnter={() => onHover(index)}
+                          onPointerLeave={() => onHover(null)}
                         >
-                          <DeviceIcon aria-hidden="true" />
-                          <span className="wk-layer__name">
-                            <b>{item.number}</b>
-                            {item.name}
+                          <button
+                            type="button"
+                            className="wk-layer__main"
+                            tabIndex={-1}
+                            onClick={() => onSelect(index)}
+                          >
+                            <DeviceIcon aria-hidden="true" />
+                            <span className="wk-layer__name">
+                              <b>{item.number}</b>
+                              {item.name}
+                            </span>
+                          </button>
+                          <span className="wk-layer__actions">
+                            <button
+                              type="button"
+                              aria-label={`${isHidden ? copy.show : copy.hide} ${item.name}`}
+                              onClick={() => onToggleHidden(index)}
+                            >
+                              {isHidden ? (
+                                <EyeOff aria-hidden="true" />
+                              ) : (
+                                <Eye aria-hidden="true" />
+                              )}
+                            </button>
+                            <button
+                              type="button"
+                              aria-label={`${isLocked ? copy.unlock : copy.lock} ${item.name}`}
+                              onClick={() => onToggleLocked(index)}
+                            >
+                              {isLocked ? (
+                                <Lock aria-hidden="true" />
+                              ) : (
+                                <Unlock aria-hidden="true" />
+                              )}
+                            </button>
                           </span>
-                        </button>
-                        <span className="wk-layer__actions">
-                          <button
-                            type="button"
-                            aria-label={`${isHidden ? copy.show : copy.hide} ${item.name}`}
-                            onClick={() => onToggleHidden(index)}
-                          >
-                            {isHidden ? (
-                              <EyeOff aria-hidden="true" />
-                            ) : (
-                              <Eye aria-hidden="true" />
-                            )}
-                          </button>
-                          <button
-                            type="button"
-                            aria-label={`${isLocked ? copy.unlock : copy.lock} ${item.name}`}
-                            onClick={() => onToggleLocked(index)}
-                          >
-                            {isLocked ? (
-                              <Lock aria-hidden="true" />
-                            ) : (
-                              <Unlock aria-hidden="true" />
-                            )}
-                          </button>
-                        </span>
-                        <span className="wk-layer__status" aria-hidden="true">
-                          <i />
-                          <svg viewBox="0 0 14 14">
-                            <circle
-                              className="wk-layer__ring-bg"
-                              cx="7"
-                              cy="7"
-                              r="5"
-                            />
-                            <circle
-                              className="wk-layer__ring"
-                              cx="7"
-                              cy="7"
-                              r="5"
-                              style={
-                                {
-                                  strokeDashoffset:
-                                    working === index
-                                      ? RING * (1 - progress)
-                                      : RING
-                                } as CSSProperties
-                              }
-                            />
-                          </svg>
-                        </span>
+                        </div>
+                        <WorkLayerTree
+                          layers={caseLayers[slug] ?? []}
+                          isOpen={selected === index}
+                          onHoverLayer={layer => onHoverLayer(index, layer)}
+                        />
                       </div>
                     );
                   })}
@@ -207,15 +183,6 @@ export function WorkLayers({
             </div>
           );
         })}
-      </div>
-      {footer}
-      <div className="wk-layers__foot">
-        {copy.layerShortcuts.map(shortcut => (
-          <span key={shortcut.key} className="wk-layers__shortcut">
-            <kbd>{shortcut.key}</kbd>
-            {shortcut.label}
-          </span>
-        ))}
       </div>
     </aside>
   );

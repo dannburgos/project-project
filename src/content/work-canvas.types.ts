@@ -14,6 +14,17 @@ export type WorkBox = {
   h: number;
 };
 
+// Una capa dentro de un frame, como en el panel de Capas de Figma. Su caja
+// va en % del frame y sirve para marcarla sobre la card al pasar el cursor
+export type WorkLayerKind = 'group' | 'text' | 'image' | 'instance' | 'shape';
+
+export type WorkLayerNode = {
+  name: string;
+  kind: WorkLayerKind;
+  box: WorkBox;
+  children?: readonly WorkLayerNode[];
+};
+
 // Un bloque del wireframe del hero, en % del frame. Así se ve el borrador
 // antes de generar: la estructura real del hero en cajas grises
 export type WorkWireTone = 'title' | 'text' | 'image' | 'ui' | 'dot' | 'panel';
@@ -117,7 +128,6 @@ export type WorkRailTool = {
 export type WorkCanvasCopy = {
   title: string;
   casesCount: string;
-  seenLabel: string;
   layersTitle: string;
   framesCount: string;
   layerGroups: readonly { label: string; slugs: readonly string[] }[];
@@ -135,7 +145,6 @@ export type WorkCanvasCopy = {
   expandLayers: string;
   zoomIn: string;
   zoomOut: string;
-  minimap: string;
   collaboratorsLabel: string;
   toggleCollaborators: string;
   hide: string;
@@ -144,6 +153,7 @@ export type WorkCanvasCopy = {
   unlock: string;
   locked: string;
   promptPlaceholder: string;
+  suggestCase: string;
   // Lo que escribe el prompt en la cascada de entrada
   cascadePrompt: string;
   // Cursor chat: ayuda de la burbuja y respuestas neutras de Ana y Leo
@@ -155,9 +165,7 @@ export type WorkCanvasCopy = {
   done: string;
   viewCase: string;
   draft: string;
-  ready: string;
   rendering: string;
-  featured: string;
   inProgress: string;
   panel: {
     summaryTitle: string;
@@ -219,8 +227,10 @@ export type WorkFileCopy = {
   share: string;
   shareTitle: string;
   email: string;
-  copyEmail: string;
-  emailCopied: string;
+  emailLabel: string;
+  linkedinProfile: string;
+  whatsapp: { label: string; href: string };
+  whatsappAction: string;
   // Enlaces opcionales: aparecen cuando tienen dirección real
   linkedin: WorkLinkTarget;
   cv: WorkLinkTarget;

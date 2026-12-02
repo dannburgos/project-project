@@ -1,4 +1,4 @@
-import { Check, Lock, Monitor, Smartphone } from 'lucide-react';
+import { Lock, Monitor, Smartphone } from 'lucide-react';
 import type { CSSProperties } from 'react';
 
 import { WorkFrameArt } from '@/components/atoms/work-frame-art';
@@ -17,7 +17,6 @@ type WorkFrameProps = {
   index: number;
   dims: string;
   draftLabel: string;
-  badge?: string;
   ariaLabel: string;
   isSelected: boolean;
   isHot: boolean;
@@ -32,6 +31,8 @@ type WorkFrameProps = {
   peer: WorkFramePeer | null;
   // La pieza del hero señalada desde «Componentes»
   located?: WorkHeroPiece | null;
+  // La capa por la que pasa el cursor en el panel de Capas
+  part?: WorkHeroPiece | null;
   // En la lista del celular el frame no se ubica en el lienzo
   isInList?: boolean;
   onSelect: (index: number) => void;
@@ -46,7 +47,6 @@ export function WorkFrame({
   index,
   dims,
   draftLabel,
-  badge,
   ariaLabel,
   isSelected,
   isHot,
@@ -59,6 +59,7 @@ export function WorkFrame({
   isShaking,
   peer,
   located = null,
+  part = null,
   isInList = false,
   onSelect,
   onHover
@@ -103,9 +104,9 @@ export function WorkFrame({
     >
       <span className="wk-frame__label">
         <DeviceIcon aria-hidden="true" />
-        <b>{item.number}</b>
-        {item.name}
-        {badge && <span className="wk-frame__badge">{badge}</span>}
+        <span className="wk-frame__name">
+          <b>{item.number}</b> {item.name}
+        </span>
         <em>{item.category}</em>
       </span>
       <span className="wk-frame__stage">
@@ -130,18 +131,6 @@ export function WorkFrame({
           {Array.from({ length: 10 }, (_, pixel) => (
             <i key={pixel} className="wk-frame__px" />
           ))}
-          <span className="wk-frame__measure wk-frame__measure--h">
-            <i />
-            <b>24</b>
-          </span>
-          <span className="wk-frame__measure wk-frame__measure--v">
-            <i />
-            <b>16</b>
-          </span>
-          <span className="wk-frame__measure wk-frame__measure--w">
-            <i />
-            <b>{isPhone ? '358' : '1392'}</b>
-          </span>
           {located && (
             <span
               className="wk-frame__locate"
@@ -155,20 +144,27 @@ export function WorkFrame({
               <b>{located.label}</b>
             </span>
           )}
-          <span className="wk-frame__seen">
-            <Check aria-hidden="true" />
-          </span>
+          {part && (
+            <span
+              key={part.label}
+              className="wk-frame__part"
+              style={{
+                left: `${part.box.x}%`,
+                top: `${part.box.y}%`,
+                width: `${part.box.w}%`,
+                height: `${part.box.h}%`
+              }}
+            >
+              <b>{part.label}</b>
+            </span>
+          )}
         </span>
       </span>
       <span className="wk-frame__selection" />
       <span className="wk-frame__peer">
         <span>{peer?.name}</span>
       </span>
-      <i className="wk-frame__handle wk-frame__handle--a" />
-      <i className="wk-frame__handle wk-frame__handle--b" />
-      <i className="wk-frame__handle wk-frame__handle--c" />
-      <i className="wk-frame__handle wk-frame__handle--d" />
-      <span className="wk-frame__dims">{dims}</span>
+      {dims && <span className="wk-frame__dims">{dims}</span>}
       <span className="wk-frame__lock">
         <Lock aria-hidden="true" />
       </span>

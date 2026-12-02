@@ -13,7 +13,6 @@ import {
 import { getHeroPieces } from '@/components/atoms/work-hero';
 import { WorkAboutFrame } from '@/components/molecules/work-about-frame';
 import { WorkFrame } from '@/components/molecules/work-frame';
-import { WorkPagePanel } from '@/components/molecules/work-page-panel';
 import { WorkPanelBar } from '@/components/molecules/work-panel-bar';
 import { WorkLayers } from '@/components/molecules/work-layers';
 import { WorkPromptBar } from '@/components/molecules/work-prompt-bar';
@@ -29,6 +28,9 @@ import {
   workLinks,
   workSections
 } from '@/content/work-canvas';
+import type { WorkLayerNode } from '@/content/work-canvas.types';
+import { workCaseLayers } from '@/content/work-case-layers';
+import { useExitPresence } from '@/hooks/use-exit-presence';
 import { useWorkCamera, type WorkTool } from '@/hooks/use-work-camera';
 import { WORK_CHAT_MAX, useWorkCursorChat } from '@/hooks/use-work-cursor-chat';
 import { useWorkGeneration } from '@/hooks/use-work-generation';
@@ -48,14 +50,14 @@ import {
   saveWorkSeen
 } from '@/lib/work-session';
 
-// Escala del minimapa: 156 px de ancho para todo el mundo
 // Lo que dura el zoom out al volver de un caso
 const RETURN_MS = 1100;
 
+// Lo que dura la salida de la ficha (va a la par con .wk-specs--leaving)
+const SHEET_EXIT_MS = 360;
+
 // Espera antes de la cascada de entrada: que la cámara termine de llegar
 const CASCADE_DELAY_MS = 800;
-
-const MINI_SCALE = 116 / WORK_WORLD.w;
 
 // Lo que ocupa a la izquierda el panel de Capas (abierto o plegado), para
 // que la cámara deje los frames en el espacio libre. Va a la par con .wk-layers
@@ -101,7 +103,6 @@ export function WorkCanvas() {
   const rootRef = useRef<HTMLDivElement>(null);
   const vpRef = useRef<HTMLDivElement>(null);
   const worldRef = useRef<HTMLDivElement>(null);
-  const miniViewRef = useRef<HTMLElement>(null);
   const [tool, setTool] = useState<WorkTool>('move');
   const [isSpaceHand, setIsSpaceHand] = useState(false);
   const [hidden, setHidden] = useState<readonly number[]>([]);
@@ -127,8 +128,6 @@ export function WorkCanvas() {
     initialCamera: returning?.camera,
     vpRef,
     worldRef,
-    miniViewRef,
-    miniScale: MINI_SCALE,
     tool,
     isSpaceHand
   });
@@ -155,6 +154,11 @@ export function WorkCanvas() {
   const [isBusy, setIsBusy] = useState(false);
   // La pieza del hero que se señala desde «Componentes»
   const [located, setLocated] = useState<string | null>(null);
+  // La capa del panel por la que pasa el cursor: se marca sobre su card
+  const [hoveredLayer, setHoveredLayer] = useState<{
+    index: number;
+    layer: WorkLayerNode;
+  } | null>(null);
   const presence = useWorkPresence({
     vpRef,
     cases,
@@ -238,8 +242,13 @@ export function WorkCanvas() {
     });
   }, [returning, getFrame, jumpTo, getZoomInto, restore]);
   const item = generation.selected !== null ? cases[generation.selected] : null;
+  // La ficha sigue a la vista mientras sale por la derecha al cerrarse
+  const sheet = useExitPresence(
+    generation.phase !== 'idle' ? item : null,
+    SHEET_EXIT_MS
+  );
 
-  // Al ver los siete casos, un agradecimiento
+  // Al ver todos los casos, un agradecimiento
   useEffect(() => {
     if (seen.length !== cases.length) return;
     const timer = window.setTimeout(() => showToast(copy.toasts.allSeen), 1000);
@@ -259,11 +268,23 @@ export function WorkCanvas() {
     generation.select(index);
   };
 
-  // ▶ del panel: presenta el caso elegido o, si no hay, el destacado
-  const handlePresent = () => {
-    const featuredIndex = cases.findIndex(entry => entry.isFeatured);
-    const index = generation.selected ?? featuredIndex;
-    if (index >= 0) void generation.open(index);
+  // Clic en el texto del prompt: escribe el de otro caso al azar (nunca el
+  // mismo), de los que se pueden abrir y, si quedan, de los no vistos
+  const handleSuggest = () => {
+    const available = cases
+      .map((_, index) => index)
+      .filter(
+        index =>
+          index !== generation.selected &&
+          !hidden.includes(index) &&
+          !locked.includes(index)
+      );
+    const unseen = available.filter(index => !seen.includes(index));
+    const pool = unseen.length > 0 ? unseen : available;
+    if (pool.length === 0) return;
+    const index = pool[Math.floor(Math.random() * pool.length)];
+    void camera.panTo(cases[index].frame);
+    generation.select(index);
   };
 
   const handleOpen = () => {
@@ -374,8 +395,9 @@ export function WorkCanvas() {
       presence.peer?.frame === index
         ? collaborators[presence.peer.collaborator]
         : null;
+    // Un caso ya visto no lleva medidas ni etiqueta
     const dims = isSeen
-      ? copy.ready
+      ? ''
       : isWorking && generation.button === 'load'
         ? `${copy.rendering} ${Math.round(generation.progress * 100)}%`
         : entry.kind === 'app'
@@ -386,16 +408,15 @@ export function WorkCanvas() {
       index,
       dims,
       draftLabel: copy.draft,
-      badge: entry.isFeatured
-        ? copy.featured
-        : entry.isInProgress
-          ? copy.inProgress
-          : undefined,
       ariaLabel: `${copy.promptVerb} ${entry.number}: ${entry.name}, ${entry.category}`,
       located:
         generation.selected === index && located
           ? (getHeroPieces(entry).find(piece => piece.label === located) ??
             null)
+          : null,
+      part:
+        hoveredLayer?.index === index
+          ? { label: hoveredLayer.layer.name, box: hoveredLayer.layer.box }
           : null,
       isSelected: generation.selected === index,
       isHot: presence.hot === index,
@@ -424,11 +445,25 @@ export function WorkCanvas() {
       <WorkTopBar
         copy={copy}
         collaborators={collaborators}
-        seenCount={seen.length}
-        total={cases.length}
         isCollabOn={presence.isCollabOn}
         onToggleCollab={handleToggleCollab}
-        onChat={openChat}
+        actions={
+          <WorkPanelBar
+            copy={copy.file}
+            zoom={camera.zoom}
+            onZoomIn={() => camera.zoomBy(1.2)}
+            onZoomOut={() => camera.zoomBy(1 / 1.2)}
+            onFit={() => void camera.fit()}
+            tools={
+              <WorkToolbar
+                copy={copy.tools}
+                tool={tool}
+                onTool={setTool}
+                isInline
+              />
+            }
+          />
+        }
       />
 
       <div className="wk__main">
@@ -437,9 +472,6 @@ export function WorkCanvas() {
           copy={copy}
           selected={generation.selected}
           hot={presence.hot}
-          seen={seen}
-          working={generation.phase === 'gen' ? generation.selected : null}
-          progress={generation.progress}
           hidden={hidden}
           locked={locked}
           onSelect={index => {
@@ -451,71 +483,9 @@ export function WorkCanvas() {
           onToggleLocked={handleToggleLocked}
           isCollapsed={isLayersCollapsed}
           onToggleCollapsed={() => setIsLayersCollapsed(previous => !previous)}
-          footer={
-            <div
-              className="wk-mini"
-              aria-hidden="true"
-              data-wk-ui
-              onPointerDown={event => {
-                const map = event.currentTarget.querySelector('.wk-mini__map');
-                const box = map?.getBoundingClientRect();
-                if (!box) return;
-                const go = (clientX: number, clientY: number) =>
-                  camera.goToMini(
-                    (clientX - box.left) / MINI_SCALE,
-                    (clientY - box.top) / MINI_SCALE
-                  );
-                go(event.clientX, event.clientY);
-                const target = event.currentTarget;
-                target.setPointerCapture(event.pointerId);
-                const handleMove = (moveEvent: globalThis.PointerEvent) =>
-                  go(moveEvent.clientX, moveEvent.clientY);
-                target.addEventListener('pointermove', handleMove);
-                target.addEventListener(
-                  'pointerup',
-                  () => target.removeEventListener('pointermove', handleMove),
-                  { once: true }
-                );
-              }}
-            >
-              <div
-                className="wk-mini__map"
-                style={{
-                  width: WORK_WORLD.w * MINI_SCALE,
-                  height: WORK_WORLD.h * MINI_SCALE
-                }}
-              >
-                {cases.map((entry, index) => (
-                  <i
-                    key={entry.slug}
-                    className={cn(
-                      'wk-mini__frame',
-                      seen.includes(index) && 'wk-mini__frame--seen',
-                      generation.selected === index &&
-                        'wk-mini__frame--selected',
-                      hidden.includes(index) && 'wk-mini__frame--hidden'
-                    )}
-                    style={{
-                      left: entry.frame.x * MINI_SCALE,
-                      top: entry.frame.y * MINI_SCALE,
-                      width: entry.frame.w * MINI_SCALE,
-                      height: entry.frame.h * MINI_SCALE
-                    }}
-                  />
-                ))}
-                <i
-                  className="wk-mini__frame"
-                  style={{
-                    left: workAbout.frame.x * MINI_SCALE,
-                    top: workAbout.frame.y * MINI_SCALE,
-                    width: workAbout.frame.w * MINI_SCALE,
-                    height: workAbout.frame.h * MINI_SCALE
-                  }}
-                />
-                <i ref={miniViewRef} className="wk-mini__view" />
-              </div>
-              <small>{copy.minimap}</small>
-            </div>
+          caseLayers={workCaseLayers}
+          onHoverLayer={(index, layer) =>
+            setHoveredLayer(layer ? { index, layer } : null)
           }
         />
 
@@ -653,7 +623,6 @@ export function WorkCanvas() {
 
           {/* Abajo, en una fila: las herramientas y el prompt */}
           <div className="wk-dock" data-wk-ui>
-            <WorkToolbar copy={copy.tools} tool={tool} onTool={setTool} />
             <WorkPromptBar
               copy={copy}
               item={item}
@@ -666,6 +635,7 @@ export function WorkCanvas() {
                 generation.isCascading ? copy.cascadePrompt : undefined
               }
               onOpen={handleOpen}
+              onSuggest={handleSuggest}
               className="wk-prompt--canvas"
             />
           </div>
@@ -673,12 +643,12 @@ export function WorkCanvas() {
           {/* La ficha del caso: entra desde la derecha mientras la cámara se
               acerca al frame. «Ver caso» (aquí, en el prompt o un segundo
               clic al frame) termina el zoom y lo abre */}
-          {item && generation.phase !== 'idle' && (
+          {sheet.shown && (
             <WorkSpecs
               copy={copy}
               cases={cases}
-              item={item}
-              phase={generation.phase}
+              item={sheet.shown}
+              phase={sheet.isLeaving ? 'ready' : generation.phase}
               progress={generation.progress}
               onSelect={generation.select}
               onDiscard={generation.cancel}
@@ -687,29 +657,12 @@ export function WorkCanvas() {
               onCopy={handleCopy}
               hasOpenButton={false}
               isSheet
-              className="wk-specs--drawer"
+              className={cn(
+                'wk-specs--drawer',
+                sheet.isLeaving && 'wk-specs--leaving'
+              )}
             />
           )}
-
-          <WorkPanelBar
-            copy={copy.file}
-            zoom={camera.zoom}
-            onPresent={handlePresent}
-            onZoomIn={() => camera.zoomBy(1.2)}
-            onZoomOut={() => camera.zoomBy(1 / 1.2)}
-            onFit={() => void camera.fit()}
-            fileMenu={
-              <WorkPagePanel
-                copy={copy}
-                cases={cases}
-                onSelect={index => {
-                  void camera.panTo(cases[index].frame);
-                  generation.select(index);
-                }}
-                onCopy={handleCopy}
-              />
-            }
-          />
         </div>
       </div>
 

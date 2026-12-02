@@ -19,6 +19,8 @@ type WorkPromptBarProps = {
   overrideText?: string;
   // Con un caso ya generado, el botón dice «Ver caso» y lo abre
   onOpen?: () => void;
+  // Un clic en el texto sugiere otro caso al azar
+  onSuggest?: () => void;
   className?: string;
 };
 
@@ -35,6 +37,7 @@ export function WorkPromptBar({
   isActive,
   overrideText,
   onOpen,
+  onSuggest,
   className
 }: WorkPromptBarProps) {
   // Cada parte del prompt sabe dónde empieza para cortar lo ya escrito
@@ -115,6 +118,15 @@ export function WorkPromptBar({
         )}
       </span>
       <p className="wk-prompt__text" aria-live="polite">
+        {/* El texto entero es un botón: cada clic sugiere otro caso al azar */}
+        {onSuggest && !overrideText && (
+          <button
+            type="button"
+            className="wk-prompt__suggest"
+            aria-label={copy.suggestCase}
+            onClick={onSuggest}
+          />
+        )}
         {overrideText && typed > 0 ? (
           <>
             <span>{overrideText.slice(0, typed)}</span>

@@ -79,8 +79,11 @@ export const siteContent = {
     email: 'burgosrubiodaniela@gmail.com',
     copyLabel: 'Copiar correo',
     copiedLabel: 'Copiado',
-    // LinkedIn y CV: pendientes del enlace y del archivo reales.
-    linkedin: { label: 'LinkedIn', href: '#' },
+    // CV: pendiente del archivo real.
+    linkedin: {
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/danielaurgos-rubio/'
+    },
     cv: { label: 'Descargar CV', href: '#' },
     backToTop: 'Volver arriba'
   },
@@ -99,11 +102,11 @@ export const siteContent = {
     carouselRole: 'carrusel',
     // Pantalla inicial de Work, en gris, antes del primer proyecto
     introEyebrow: 'Portafolio',
-    introText: '7 proyectos. Usa el scroll o las flechas para recorrerlos.',
+    introText: '6 proyectos. Usa el scroll o las flechas para recorrerlos.',
     previous: 'Proyecto anterior',
     next: 'Proyecto siguiente',
     showProject: 'Mostrar',
-    projectCount: 7
+    projectCount: 6
   },
   caseStudy: {
     backToWork: 'Volver a Work',
@@ -321,7 +324,6 @@ const projectNames: readonly (string | undefined)[] = [
   'Sonopizza',
   'Toyota',
   'Pulso by Qubo Bank',
-  'Sistema de diseño',
   'Nodus'
 ];
 const projectSlugs: readonly (string | undefined)[] = [
@@ -330,7 +332,6 @@ const projectSlugs: readonly (string | undefined)[] = [
   'sonopizza',
   'toyota',
   'qubo-pulso',
-  'design-system',
   'nodus'
 ];
 
@@ -340,8 +341,7 @@ const projectIndustries: readonly (string | undefined)[] = [
   'App de transporte para viajar con mascotas',
   'Rediseño de app móvil para pedir pizza',
   'Rediseño de experiencia web para descubrir vehículos',
-  'Crédito para microcomercios que se paga con cada venta',
-  'Sistema de diseño de ejemplo para un producto digital'
+  'Crédito para microcomercios que se paga con cada venta'
 ];
 
 // Tono del fondo del banner de cada caso (degradado con profundidad). Los
@@ -359,7 +359,6 @@ const projectTones: readonly (ProjectTone | undefined)[] = [
   'blue',
   'red',
   'qubo',
-  undefined,
   'purple'
 ];
 
@@ -375,8 +374,7 @@ const projectCovers: readonly (ProjectCover | undefined)[] = [
   { label: 'Imagen principal · persona viajando con su mascota en PetRide' },
   { label: 'Imagen principal · pizza de Sonopizza con la mascota' },
   { label: 'Imagen principal · módulo «Encuentra tu Toyota»' },
-  { label: 'Imagen principal · celular con el Pulso avanzando en Qubo' },
-  { label: 'Imagen principal · mosaico del sistema de diseño' }
+  { label: 'Imagen principal · celular con el Pulso avanzando en Qubo' }
 ];
 
 // Frase que resume cada proyecto (su idea central), en el carrusel de Work
@@ -385,8 +383,7 @@ const projectSummaries: readonly (string | undefined)[] = [
   'Moverte con tu mascota sin preguntar si la aceptan.',
   'Pedir pizza debería ser tan fácil como antojarse.',
   'De elegir un modelo a descubrir el vehículo adecuado.',
-  'El crédito que late con tu tienda.',
-  'Una sola fuente de verdad para diseñar y construir.'
+  'El crédito que late con tu tienda.'
 ];
 
 // Dos palabras clave por proyecto, para las etiquetas de su tarjeta. Las de
@@ -396,8 +393,7 @@ const projectTags: readonly (readonly string[] | undefined)[] = [
   ['App móvil', 'Movilidad'],
   ['App móvil', 'Rediseño'],
   ['Web de escritorio', 'Rediseño de experiencia'],
-  ['App móvil', 'Fintech'],
-  ['Sistema de diseño', 'Componentes']
+  ['App móvil', 'Fintech']
 ];
 
 export const exampleProjects = Array.from(

@@ -10,7 +10,7 @@ import type {
 } from '@/content/work-canvas.types';
 
 // Tamaño del lienzo (mundo) en el que viven los frames
-export const WORK_WORLD = { w: 1560, h: 1370 } as const;
+export const WORK_WORLD = { w: 1600, h: 990 } as const;
 
 // Los casos reales del portafolio como frames del archivo. Los datos salen de
 // cada caso; la cifra solo aparece cuando el caso tiene una real.
@@ -45,7 +45,7 @@ export const workCases: readonly WorkCase[] = [
       'Flujos',
       'Prototipo'
     ],
-    frame: { x: 90, y: 520, w: 170, h: 368 },
+    frame: { x: 630, y: 150, w: 130, h: 282 },
     hero: {
       desktop: '/work/heroes/planti-desktop.jpg',
       mobile: '/work/heroes/planti-mobile.jpg',
@@ -110,7 +110,7 @@ export const workCases: readonly WorkCase[] = [
       'Arquitectura',
       'Diseño'
     ],
-    frame: { x: 300, y: 520, w: 170, h: 368 },
+    frame: { x: 800, y: 150, w: 130, h: 282 },
     hero: {
       desktop: '/work/heroes/petride-desktop.jpg',
       mobile: '/work/heroes/petride-mobile.jpg',
@@ -191,7 +191,7 @@ export const workCases: readonly WorkCase[] = [
       'Sistema de diseño',
       'El producto en acción'
     ],
-    frame: { x: 510, y: 520, w: 170, h: 368 },
+    frame: { x: 630, y: 492, w: 130, h: 282 },
     hero: {
       desktop: '/work/heroes/sonopizza-desktop.jpg',
       mobile: '/work/heroes/sonopizza-mobile.jpg',
@@ -303,7 +303,7 @@ export const workCases: readonly WorkCase[] = [
       'Producto',
       'Validación'
     ],
-    frame: { x: 1030, y: 520, w: 440, h: 275 },
+    frame: { x: 1070, y: 150, w: 440, h: 275 },
     hero: {
       desktop: '/work/heroes/toyota-desktop.jpg',
       mobile: '/work/heroes/toyota-mobile.jpg',
@@ -371,7 +371,7 @@ export const workCases: readonly WorkCase[] = [
   {
     slug: 'qubo-pulso',
     number: '05',
-    name: 'Pulso by Qubo Bank',
+    name: 'Qubo Bank',
     category: 'Fintech · App',
     kind: 'app',
     devices: ['mobile'],
@@ -399,7 +399,7 @@ export const workCases: readonly WorkCase[] = [
       'Sistema',
       'Prototipo'
     ],
-    frame: { x: 720, y: 520, w: 170, h: 368 },
+    frame: { x: 800, y: 492, w: 130, h: 282 },
     hero: {
       desktop: '/work/heroes/qubo-pulso-desktop.jpg',
       mobile: '/work/heroes/qubo-pulso-mobile.jpg',
@@ -493,83 +493,8 @@ export const workCases: readonly WorkCase[] = [
     isFeatured: true
   },
   {
-    slug: 'design-system',
-    number: '06',
-    name: 'Sistema de diseño',
-    category: 'Sistemas · Web y móvil',
-    kind: 'ds',
-    devices: ['desktop', 'mobile'],
-    role: 'Product Designer',
-    type: 'Proyecto de ejemplo',
-    platform: 'Web y móvil',
-    summary: 'Una sola fuente de verdad para diseñar y construir.',
-    brief: 'sistema de diseño para un producto digital',
-    colors: [
-      { name: 'Señal', hex: '#FFD23F' },
-      { name: 'Tinta', hex: '#161615' },
-      { name: 'Hueso', hex: '#F2F2EE' }
-    ],
-    chapters: [
-      'Color',
-      'Voz y tono',
-      'Tipografía',
-      'Iconografía',
-      'Espaciado y grilla',
-      'Componentes',
-      'Motion',
-      'Accesibilidad'
-    ],
-    frame: { x: 1030, y: 1010, w: 440, h: 275 },
-    hero: {
-      desktop: '/work/heroes/design-system-desktop.jpg',
-      mobile: '/work/heroes/design-system-mobile.jpg',
-      wireframe: [
-        { x: 4, y: 3, w: 9, h: 5, tone: 'ui' },
-        { x: 37, y: 2.5, w: 26, h: 5.5, tone: 'ui' },
-        { x: 78, y: 2.5, w: 18, h: 5.5, tone: 'ui' },
-        {
-          x: 26.5,
-          y: 11.5,
-          w: 47,
-          h: 83,
-          tone: 'panel',
-          component: 'Panel / Portada'
-        },
-        { x: 30, y: 16.5, w: 10, h: 1.6, tone: 'ui' },
-        {
-          x: 30,
-          y: 21,
-          w: 38,
-          h: 5.5,
-          tone: 'title',
-          component: 'Título / Hero'
-        },
-        {
-          x: 30,
-          y: 28,
-          w: 38,
-          h: 5.5,
-          tone: 'title',
-          component: 'Título / Hero'
-        },
-        {
-          x: 30,
-          y: 35,
-          w: 20,
-          h: 5.5,
-          tone: 'title',
-          component: 'Título / Hero'
-        },
-        { x: 30, y: 86, w: 3, h: 3, tone: 'ui', component: 'Marca / DS' },
-        { x: 44, y: 95, w: 12, h: 1.4, tone: 'ui' },
-        { x: 0, y: 85, w: 4, h: 15, tone: 'ui' }
-      ]
-    },
-    comments: ['Este proyecto está listo para verse', 'Échale un ojo a este']
-  },
-  {
     slug: 'nodus',
-    number: '07',
+    number: '06',
     name: 'Nodus',
     category: 'En proceso',
     kind: 'web',
@@ -585,7 +510,7 @@ export const workCases: readonly WorkCase[] = [
       { name: 'Luz', hex: '#EDE6FF' }
     ],
     chapters: [],
-    frame: { x: 90, y: 1090, w: 400, h: 250 },
+    frame: { x: 1070, y: 640, w: 400, h: 250 },
     comments: ['Me gusta hacia dónde va', 'Pendiente de definir'],
     isInProgress: true
   }
@@ -616,16 +541,14 @@ export const workAbout: WorkAboutFrame = {
 
 export const workSections: readonly WorkSection[] = [
   { label: 'Sobre mí', x: 40, y: 80, w: 500, h: 330 },
-  { label: 'Apps · Mobile', x: 40, y: 450, w: 900, h: 520 },
-  { label: 'Web · Desktop', x: 980, y: 450, w: 540, h: 420 },
-  { label: 'Sistemas', x: 980, y: 940, w: 540, h: 400 },
-  { label: 'En proceso', x: 40, y: 1030, w: 900, h: 310 }
+  { label: 'Apps · Mobile', x: 580, y: 80, w: 400, h: 734 },
+  { label: 'Web · Desktop', x: 1020, y: 80, w: 540, h: 420 },
+  { label: 'En proceso', x: 1020, y: 570, w: 540, h: 360 }
 ];
 
-export const workLinks: readonly WorkLink[] = [
-  { from: 0, to: 1, side: 'r' },
-  { from: 3, to: 5, side: 'b' }
-];
+// Conexiones entre frames (como las flechas de prototipo de Figma). Sin
+// ninguna por ahora: no había una relación real entre los casos que unían
+export const workLinks: readonly WorkLink[] = [];
 
 export const workCollaborators: readonly [WorkCollaborator, WorkCollaborator] =
   [
@@ -657,17 +580,15 @@ export const workComponents: Record<
 
 export const workCanvasCopy: WorkCanvasCopy = {
   title: 'Work',
-  casesCount: '07 casos',
-  seenLabel: 'vistos',
+  casesCount: '06 casos',
   layersTitle: 'Capas',
-  framesCount: '7 frames',
+  framesCount: '6 frames',
   layerGroups: [
     {
       label: 'Apps · Mobile',
       slugs: ['planti', 'petride', 'sonopizza', 'qubo-pulso']
     },
     { label: 'Web · Desktop', slugs: ['toyota'] },
-    { label: 'Sistemas', slugs: ['design-system'] },
     { label: 'En proceso', slugs: ['nodus'] }
   ],
   tools: {
@@ -681,7 +602,6 @@ export const workCanvasCopy: WorkCanvasCopy = {
   expandLayers: 'Abrir capas',
   zoomIn: 'Acercar',
   zoomOut: 'Alejar',
-  minimap: 'Minimapa',
   collaboratorsLabel: 'Personas en el archivo',
   toggleCollaborators: 'Mostrar u ocultar colaboradores',
   hide: 'Ocultar',
@@ -690,6 +610,7 @@ export const workCanvasCopy: WorkCanvasCopy = {
   unlock: 'Desbloquear',
   locked: 'Capa bloqueada · desbloquéala en Capas',
   promptPlaceholder: 'Haz clic en un caso para generarlo…',
+  suggestCase: 'Sugerir otro caso al azar',
   cascadePrompt: 'Genera los casos del archivo con su diseño final',
   chatPlaceholder: 'Di algo…',
   chatReplies: ['¡Hola!', 'Te leo', 'Buena idea', 'De acuerdo', 'Lo miro'],
@@ -700,20 +621,18 @@ export const workCanvasCopy: WorkCanvasCopy = {
   // El botón del prompt cuando un caso ya está generado: lo abre
   viewCase: 'Ver caso',
   draft: 'Borrador',
-  ready: 'Listo ✓',
   rendering: 'Renderizando',
-  featured: 'Nuevo',
   inProgress: 'En proceso',
   panel: {
     summaryTitle: 'Resumen',
     specsTitle: 'Specs del caso',
-    of: 'de 7',
+    of: 'de 6',
     discard: 'Descartar selección',
     featuredTag: 'Caso más reciente',
     stats: [
-      { value: '07', label: 'casos de producto' },
+      { value: '06', label: 'casos de producto' },
       { value: '04', label: 'apps móviles' },
-      { value: '01', label: 'sistema de diseño' }
+      { value: '01', label: 'caso en proceso' }
     ],
     eyebrow: 'Caso',
     meta: {
@@ -739,11 +658,13 @@ export const workCanvasCopy: WorkCanvasCopy = {
     avatar: 'D',
     avatarLabel: 'Daniela Burgos',
     present: 'Presentar el caso',
-    share: 'Compartir',
+    share: 'Contáctame',
     shareTitle: 'Trabajemos juntos',
     email: siteContent.closingContact.email,
-    copyEmail: 'Copiar correo',
-    emailCopied: 'Correo copiado',
+    emailLabel: 'Correo',
+    linkedinProfile: 'Ver mi perfil',
+    whatsapp: { label: 'WhatsApp', href: 'https://wa.me/573012260213' },
+    whatsappAction: '¿Café virtual? Escríbeme',
     linkedin: siteContent.closingContact.linkedin,
     cv: siteContent.closingContact.cv,
     tabs: { design: 'Diseño', prototype: 'Prototipo' },
@@ -786,7 +707,7 @@ export const workCanvasCopy: WorkCanvasCopy = {
   },
   toasts: {
     ready: 'Ficha lista · Enter o «Ver caso»',
-    allSeen: 'Viste los 7 casos. Gracias por recorrerlos',
+    allSeen: 'Viste los 6 casos. Gracias por recorrerlos',
     commentPublished: 'Comentario publicado',
     componentLocated: 'Componente ubicado',
     collaboratorsOn: 'Colaboradores visibles',

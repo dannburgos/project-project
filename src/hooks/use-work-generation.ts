@@ -51,11 +51,17 @@ const isReducedMotion = () =>
 
 // El texto completo del prompt de un caso, en tres partes: el verbo, el caso
 // (resaltado) y lo que hace
+// Lo que tarda cada letra del prompt al escribirse tras un clic
+const TYPE_MS = 28;
+
+// El vuelo de la miniatura al prompt: duración y pasos de la curva
+const FLIGHT_MS = 720;
+const FLIGHT_STEPS = 24;
+
 export const getPromptParts = (verb: string, item: WorkCase) =>
   [
     { text: `${verb} `, isMark: false },
-    { text: `${item.number} · ${item.name}`, isMark: true },
-    { text: `: ${item.brief}`, isMark: false }
+    { text: item.name, isMark: true }
   ] as const;
 
 // Generación de un caso, como si se le pidiera a una IA dentro de Figma: la
@@ -274,7 +280,7 @@ export function useWorkGeneration({
         // Donde aterriza: la miniatura del chip, con la misma forma del frame
         const thumb =
           getChipSlot()?.querySelector<HTMLElement>('[data-chip-thumb]');
-        if (!frame || !art || !thumb || isFast.current || isReducedMotion()) {
+        if (!frame || !art || !thumb || isReducedMotion()) {
           resolve();
           return;
         }
@@ -295,19 +301,24 @@ export function useWorkGeneration({
         const scale = to.width / from.width;
         const endX = to.left - from.left;
         const endY = to.top - from.top;
-        const arc = Math.min(endY, 0) - 120;
+        // Un salto suave: la miniatura sube un poco y cae en el chip por una
+        // curva continua, sin quiebres a mitad de camino
+        const lift = Math.min(endY, 0) - 90;
         flight.current = ghost.animate(
-          [
-            { transform: 'translate(0, 0) scale(1)' },
-            {
-              transform: `translate(${endX * 0.5}px, ${arc}px) scale(${(1 + scale) / 2}) rotate(-4deg)`,
-              offset: 0.5
-            },
-            { transform: `translate(${endX}px, ${endY}px) scale(${scale})` }
-          ],
+          Array.from({ length: FLIGHT_STEPS + 1 }, (_, step) => {
+            const t = step / FLIGHT_STEPS;
+            const k = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+            const x = endX * k;
+            const y = 2 * (1 - k) * k * lift + k * k * endY;
+            const size = 1 + (scale - 1) * k;
+            const tilt = -5 * Math.sin(Math.PI * k);
+            return {
+              transform: `translate(${x}px, ${y}px) scale(${size}) rotate(${tilt}deg)`
+            };
+          }),
           {
-            duration: 620 * speed,
-            easing: 'cubic-bezier(.55,0,.25,1)',
+            duration: FLIGHT_MS * speed,
+            easing: 'linear',
             fill: 'forwards'
           }
         );
@@ -325,7 +336,9 @@ export function useWorkGeneration({
   const generate = useCallback(
     async (index: number, isInstant: boolean) => {
       const id = ++runId.current;
-      isFast.current = isInstant;
+      // La miniatura vuela y el prompt se escribe siempre, también en los
+      // casos ya vistos; solo un segundo clic lo acelera
+      isFast.current = false;
       flush();
       flight.current?.cancel();
       const item = cases[index];
@@ -359,12 +372,22 @@ export function useWorkGeneration({
       await flyChip(index);
       if (id !== runId.current) return;
       setHasChip(true);
-      // Al aterrizar la miniatura, el caso ya está generado: el prompt
-      // aparece completo y el botón pasa directo a «Listo», sin carga
+      // Al aterrizar la miniatura, el prompt se escribe letra por letra
+      // (también en los casos ya vistos). Un segundo clic lo completa de una
+      // vez; luego el botón pasa directo a «Listo», sin carga
       const total = getPromptParts(promptVerb, item).reduce(
         (sum, part) => sum + part.text.length,
         0
       );
+      for (let count = 1; count <= total; count++) {
+        if (id !== runId.current) return;
+        if (isFast.current) break;
+        setTyped(count);
+        await new Promise(resolve =>
+          window.setTimeout(resolve, TYPE_MS * speed)
+        );
+      }
+      if (id !== runId.current) return;
       setTyped(total);
       setProgress(1);
       setButton('done');
@@ -390,6 +413,7 @@ export function useWorkGeneration({
       paintReveal,
       promptVerb,
       resetReveal,
+      speed,
       tween
     ]
   );

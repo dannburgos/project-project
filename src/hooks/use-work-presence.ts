@@ -324,8 +324,6 @@ export function useWorkPresence({
         clientY >= rect.top &&
         clientY <= rect.bottom &&
         !(event.target as HTMLElement).closest('[data-wk-ui]');
-      vp.style.setProperty('--mx', `${clientX - rect.left}px`);
-      vp.style.setProperty('--my', `${clientY - rect.top}px`);
       cancelAnimationFrame(frameId);
       frameId = requestAnimationFrame(() => {
         cursor.dataset.on = String(isInside);
