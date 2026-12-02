@@ -8,6 +8,7 @@ import {
   Poppins
 } from 'next/font/google';
 
+import { CustomCursor } from '@/components/atoms/custom-cursor';
 import { cn } from '@/lib/utils';
 import '@/styles/prototypes.css';
 
@@ -57,8 +58,9 @@ export const metadata: Metadata = {
 };
 
 // Prototipos de los proyectos: cada uno se ve a pantalla completa, sin la
-// barra, el cursor propio ni el scroll suave del portafolio. El caso de cada
-// proyecto los muestra dentro de un celular, en su capítulo "Prototipo".
+// barra ni el scroll suave del portafolio, pero con el mismo cursor (la
+// flecha con «Tú»). El caso de cada proyecto los muestra dentro de un
+// celular, en su capítulo "Prototipo".
 export default function PrototypesLayout({
   children
 }: Readonly<{
@@ -77,6 +79,7 @@ export default function PrototypesLayout({
           'antialiased'
         )}
       >
+        <CustomCursor />
         {children}
       </body>
     </html>

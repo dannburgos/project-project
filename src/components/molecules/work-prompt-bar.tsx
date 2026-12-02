@@ -17,6 +17,8 @@ type WorkPromptBarProps = {
   isActive: boolean;
   // Texto propio que se escribe en lugar del prompt de un caso (la cascada)
   overrideText?: string;
+  // Con un caso ya generado, el botón dice «Ver caso» y lo abre
+  onOpen?: () => void;
   className?: string;
 };
 
@@ -32,6 +34,7 @@ export function WorkPromptBar({
   progress,
   isActive,
   overrideText,
+  onOpen,
   className
 }: WorkPromptBarProps) {
   // Cada parte del prompt sabe dónde empieza para cortar lo ya escrito
@@ -46,12 +49,42 @@ export function WorkPromptBar({
       };
     }
   );
+  // Un caso ya generado (no la cascada de entrada) se puede abrir desde aquí
+  const canOpen = button === 'done' && !overrideText && Boolean(item && onOpen);
   const label =
     button === 'load'
       ? copy.generating
-      : button === 'done'
-        ? copy.done
-        : copy.generate;
+      : canOpen
+        ? copy.viewCase
+        : button === 'done'
+          ? copy.done
+          : copy.generate;
+  const buttonClass = cn(
+    'wk-prompt__button',
+    button === 'idle' && 'wk-prompt__button--idle',
+    button === 'ready' && 'wk-prompt__button--ready',
+    button === 'press' && 'wk-prompt__button--press',
+    button === 'load' && 'wk-prompt__button--load',
+    button === 'done' && 'wk-prompt__button--done',
+    canOpen && 'wk-prompt__button--open'
+  );
+  const buttonContent = (
+    <>
+      <span className="wk-prompt__fill" />
+      <span className="wk-prompt__label">
+        {label}
+        {button === 'load' && (
+          // El porcentaje ocupa siempre lo mismo: el botón no tiembla
+          <span className="wk-prompt__percent">
+            {Math.round(progress * 100)}%
+          </span>
+        )}
+      </span>
+      <span className="wk-prompt__arrow">
+        {button === 'done' && !canOpen ? <Check /> : <ArrowUpRight />}
+      </span>
+    </>
+  );
 
   return (
     <div
@@ -105,32 +138,24 @@ export function WorkPromptBar({
           </span>
         )}
       </p>
-      <span
-        className={cn(
-          'wk-prompt__button',
-          button === 'idle' && 'wk-prompt__button--idle',
-          button === 'ready' && 'wk-prompt__button--ready',
-          button === 'press' && 'wk-prompt__button--press',
-          button === 'load' && 'wk-prompt__button--load',
-          button === 'done' && 'wk-prompt__button--done'
-        )}
-        style={{ '--k': progress } as CSSProperties}
-        aria-hidden="true"
-      >
-        <span className="wk-prompt__fill" />
-        <span className="wk-prompt__label">
-          {label}
-          {button === 'load' && (
-            // El porcentaje ocupa siempre lo mismo: el botón no tiembla
-            <span className="wk-prompt__percent">
-              {Math.round(progress * 100)}%
-            </span>
-          )}
+      {canOpen ? (
+        <button
+          type="button"
+          className={buttonClass}
+          style={{ '--k': progress } as CSSProperties}
+          onClick={onOpen}
+        >
+          {buttonContent}
+        </button>
+      ) : (
+        <span
+          className={buttonClass}
+          style={{ '--k': progress } as CSSProperties}
+          aria-hidden="true"
+        >
+          {buttonContent}
         </span>
-        <span className="wk-prompt__arrow">
-          {button === 'done' ? <Check /> : <ArrowUpRight />}
-        </span>
-      </span>
+      )}
     </div>
   );
 }

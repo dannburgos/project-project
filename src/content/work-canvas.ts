@@ -1,5 +1,6 @@
 import { siteContent } from '@/content/site';
 import type {
+  WorkAboutFrame,
   WorkPresentationCopy,
   WorkCanvasCopy,
   WorkCase,
@@ -9,10 +10,12 @@ import type {
 } from '@/content/work-canvas.types';
 
 // Tamaño del lienzo (mundo) en el que viven los frames
-export const WORK_WORLD = { w: 1560, h: 1000 } as const;
+export const WORK_WORLD = { w: 1560, h: 1370 } as const;
 
 // Los casos reales del portafolio como frames del archivo. Los datos salen de
 // cada caso; la cifra solo aparece cuando el caso tiene una real.
+// Los capítulos («Lo que vas a encontrar») son los mismos de cada caso en
+// src/content/cases/; si cambian allá, se actualizan aquí
 export const workCases: readonly WorkCase[] = [
   {
     slug: 'planti',
@@ -32,7 +35,17 @@ export const workCases: readonly WorkCase[] = [
       { name: 'Forest', hex: '#23330E' },
       { name: 'Dew', hex: '#EEF4E2' }
     ],
-    frame: { x: 90, y: 150, w: 170, h: 368 },
+    chapters: [
+      'Introducción',
+      'Problema',
+      'Usuario',
+      'Benchmark',
+      'Concepto',
+      'Sistema de diseño',
+      'Flujos',
+      'Prototipo'
+    ],
+    frame: { x: 90, y: 520, w: 170, h: 368 },
     hero: {
       desktop: '/work/heroes/planti-desktop.jpg',
       mobile: '/work/heroes/planti-mobile.jpg',
@@ -68,8 +81,8 @@ export const workCases: readonly WorkCase[] = [
       ]
     },
     comments: [
-      'Recordar el riego es el verdadero problema',
-      'Los flujos ya están en el prototipo'
+      'Mira este proyecto',
+      'Ve Planti, su prototipo ya se puede recorrer'
     ]
   },
   {
@@ -90,7 +103,14 @@ export const workCases: readonly WorkCase[] = [
       { name: 'Night', hex: '#0B0C24' },
       { name: 'Lime', hex: '#DDF344' }
     ],
-    frame: { x: 300, y: 150, w: 170, h: 368 },
+    chapters: [
+      'Introducción',
+      'Investigación',
+      'Usuario',
+      'Arquitectura',
+      'Diseño'
+    ],
+    frame: { x: 300, y: 520, w: 170, h: 368 },
     hero: {
       desktop: '/work/heroes/petride-desktop.jpg',
       mobile: '/work/heroes/petride-mobile.jpg',
@@ -141,8 +161,8 @@ export const workCases: readonly WorkCase[] = [
       ]
     },
     comments: [
-      'Pedir el viaje sin preguntar si aceptan la mascota',
-      'Los dos flujos clave ya se pueden navegar'
+      'Échale un ojo a PetRide: viajar con tu mascota',
+      'Entra a ver este caso'
     ]
   },
   {
@@ -163,7 +183,15 @@ export const workCases: readonly WorkCase[] = [
       { name: 'Navy Blue', hex: '#002B8F' },
       { name: 'Off White', hex: '#F4F4F4' }
     ],
-    frame: { x: 510, y: 150, w: 170, h: 368 },
+    chapters: [
+      'Introducción',
+      'El reto',
+      'Lo que encontramos',
+      'La experiencia propuesta',
+      'Sistema de diseño',
+      'El producto en acción'
+    ],
+    frame: { x: 510, y: 520, w: 170, h: 368 },
     hero: {
       desktop: '/work/heroes/sonopizza-desktop.jpg',
       mobile: '/work/heroes/sonopizza-mobile.jpg',
@@ -246,8 +274,8 @@ export const workCases: readonly WorkCase[] = [
       ]
     },
     comments: [
-      'El precio cambia en vivo al personalizar',
-      'Nueve pantallas clave en el tablero'
+      'Haz clic y mira el proyecto',
+      'Ve Sonopizza: el precio cambia en vivo'
     ]
   },
   {
@@ -268,7 +296,14 @@ export const workCases: readonly WorkCase[] = [
       { name: 'Deep', hex: '#3A0509' },
       { name: 'Light', hex: '#FFE5E7' }
     ],
-    frame: { x: 1030, y: 150, w: 440, h: 275 },
+    chapters: [
+      'Contexto',
+      'Descubrimiento',
+      'Estrategia',
+      'Producto',
+      'Validación'
+    ],
+    frame: { x: 1030, y: 520, w: 440, h: 275 },
     hero: {
       desktop: '/work/heroes/toyota-desktop.jpg',
       mobile: '/work/heroes/toyota-mobile.jpg',
@@ -331,10 +366,7 @@ export const workCases: readonly WorkCase[] = [
         { x: 0, y: 97, w: 100, h: 0.6, tone: 'ui' }
       ]
     },
-    comments: [
-      'Cuatro preguntas llevan al vehículo',
-      'Trece pantallas listas en el prototipo'
-    ]
+    comments: ['Ve Toyota: cuatro preguntas y llegas', 'Mira cómo quedó este']
   },
   {
     slug: 'qubo-pulso',
@@ -357,7 +389,17 @@ export const workCases: readonly WorkCase[] = [
       { name: 'Negro', hex: '#040605' },
       { name: 'Verde', hex: '#169A50' }
     ],
-    frame: { x: 720, y: 150, w: 170, h: 368 },
+    chapters: [
+      'Contexto',
+      'Problema',
+      'Research',
+      'Usuario',
+      'Estrategia',
+      'User flow',
+      'Sistema',
+      'Prototipo'
+    ],
+    frame: { x: 720, y: 520, w: 170, h: 368 },
     hero: {
       desktop: '/work/heroes/qubo-pulso-desktop.jpg',
       mobile: '/work/heroes/qubo-pulso-mobile.jpg',
@@ -445,8 +487,8 @@ export const workCases: readonly WorkCase[] = [
       ]
     },
     comments: [
-      'El punto de partida: el 81,2% no pide crédito',
-      'Se paga con el 8% de cada venta'
+      'Empieza por Pulso, es el destacado',
+      'Ve el proyecto completo aquí'
     ],
     isFeatured: true
   },
@@ -467,7 +509,17 @@ export const workCases: readonly WorkCase[] = [
       { name: 'Tinta', hex: '#161615' },
       { name: 'Hueso', hex: '#F2F2EE' }
     ],
-    frame: { x: 1030, y: 640, w: 440, h: 275 },
+    chapters: [
+      'Color',
+      'Voz y tono',
+      'Tipografía',
+      'Iconografía',
+      'Espaciado y grilla',
+      'Componentes',
+      'Motion',
+      'Accesibilidad'
+    ],
+    frame: { x: 1030, y: 1010, w: 440, h: 275 },
     hero: {
       desktop: '/work/heroes/design-system-desktop.jpg',
       mobile: '/work/heroes/design-system-mobile.jpg',
@@ -513,7 +565,7 @@ export const workCases: readonly WorkCase[] = [
         { x: 0, y: 85, w: 4, h: 15, tone: 'ui' }
       ]
     },
-    comments: ['Una sola fuente de verdad', 'Tokens listos para construir']
+    comments: ['Este proyecto está listo para verse', 'Échale un ojo a este']
   },
   {
     slug: 'nodus',
@@ -532,17 +584,42 @@ export const workCases: readonly WorkCase[] = [
       { name: 'Profundo', hex: '#2A1458' },
       { name: 'Luz', hex: '#EDE6FF' }
     ],
-    frame: { x: 90, y: 720, w: 400, h: 250 },
+    chapters: [],
+    frame: { x: 90, y: 1090, w: 400, h: 250 },
     comments: ['Me gusta hacia dónde va', 'Pendiente de definir'],
     isInProgress: true
   }
 ];
 
+// La presentación que antes vivía en el Home (rol, frase principal y a qué
+// se dedica), como una página más del archivo que lleva a About
+export const workAbout: WorkAboutFrame = {
+  href: '/about',
+  name: 'Sobre mí',
+  category: 'Página · Web',
+  ariaLabel: 'Abrir la página Sobre mí',
+  frame: { x: 90, y: 150, w: 400, h: 250 },
+  eyebrow: 'UX/UI & Product Designer',
+  title: 'Diseño productos que parten de entender el problema.',
+  text: 'He diseñado para fintech, e-commerce y agencias: de la investigación y los flujos al prototipo, los sistemas de diseño y el trabajo con desarrollo, con IA integrada al proceso.',
+  tags: [
+    'Fintech',
+    'E-commerce',
+    'Agencias',
+    'Con desarrollo',
+    'IA en el proceso'
+  ],
+  photoLabel: siteContent.about.hello.photoLabel,
+  action: 'Abrir About',
+  comments: ['Ve quién diseñó todo esto', 'Mira este perfil']
+};
+
 export const workSections: readonly WorkSection[] = [
-  { label: 'Apps · Mobile', x: 40, y: 80, w: 900, h: 520 },
-  { label: 'Web · Desktop', x: 980, y: 80, w: 540, h: 420 },
-  { label: 'Sistemas', x: 980, y: 570, w: 540, h: 400 },
-  { label: 'En proceso', x: 40, y: 660, w: 900, h: 310 }
+  { label: 'Sobre mí', x: 40, y: 80, w: 500, h: 330 },
+  { label: 'Apps · Mobile', x: 40, y: 450, w: 900, h: 520 },
+  { label: 'Web · Desktop', x: 980, y: 450, w: 540, h: 420 },
+  { label: 'Sistemas', x: 980, y: 940, w: 540, h: 400 },
+  { label: 'En proceso', x: 40, y: 1030, w: 900, h: 310 }
 ];
 
 export const workLinks: readonly WorkLink[] = [
@@ -595,11 +672,13 @@ export const workCanvasCopy: WorkCanvasCopy = {
   ],
   tools: {
     label: 'Herramientas',
-    move: 'Mover · V',
-    hand: 'Mano · H o Espacio',
-    comment: 'Comentar · C',
-    fit: 'Ajustar · 0'
+    move: { name: 'Mover', key: 'V' },
+    hand: { name: 'Mano', key: 'H' },
+    comment: { name: 'Comentar', key: 'C' },
+    chat: { name: 'Chat', key: '/' }
   },
+  collapseLayers: 'Plegar capas',
+  expandLayers: 'Abrir capas',
   zoomIn: 'Acercar',
   zoomOut: 'Alejar',
   minimap: 'Minimapa',
@@ -618,6 +697,8 @@ export const workCanvasCopy: WorkCanvasCopy = {
   generate: 'Generar',
   generating: 'Generando',
   done: 'Listo',
+  // El botón del prompt cuando un caso ya está generado: lo abre
+  viewCase: 'Ver caso',
   draft: 'Borrador',
   ready: 'Listo ✓',
   rendering: 'Renderizando',
@@ -644,13 +725,14 @@ export const workCanvasCopy: WorkCanvasCopy = {
     devicesTitle: 'Dispositivos',
     devices: { desktop: 'Desktop', mobile: 'Mobile' },
     problemTitle: 'La idea',
+    chaptersTitle: 'Lo que vas a encontrar',
     componentsTitle: 'Componentes',
     componentsHint: 'pasa el cursor para ubicar',
     locate: 'Ubicar',
     tokensTitle: 'Colores de la marca',
     tokensHint: 'clic para copiar',
     copied: 'Copiado',
-    open: 'Abrir caso',
+    open: 'Ver caso',
     openKey: 'Enter'
   },
   file: {
@@ -665,6 +747,7 @@ export const workCanvasCopy: WorkCanvasCopy = {
     linkedin: siteContent.closingContact.linkedin,
     cv: siteContent.closingContact.cv,
     tabs: { design: 'Diseño', prototype: 'Prototipo' },
+    fileMenu: 'Archivo',
     zoomMenu: {
       zoomIn: 'Acercar',
       zoomOut: 'Alejar',
@@ -672,7 +755,8 @@ export const workCanvasCopy: WorkCanvasCopy = {
     },
     pageTitle: 'Página',
     fileName: 'Work',
-    about: 'Portafolio de Daniela Burgos · Product Designer',
+    about:
+      'Portafolio de Daniela Burgos · Product Designer. Convierto problemas reales en productos claros, útiles y con una idea detrás.',
     background: 'Fondo',
     backgroundHex: 'F5F5F5',
     featuredTitle: 'Caso destacado',
@@ -701,7 +785,7 @@ export const workCanvasCopy: WorkCanvasCopy = {
     prototypeIdle: 'Selecciona un caso para ver su prototipo.'
   },
   toasts: {
-    ready: 'Specs listas · Enter o «Abrir caso»',
+    ready: 'Ficha lista · Enter o «Ver caso»',
     allSeen: 'Viste los 7 casos. Gracias por recorrerlos',
     commentPublished: 'Comentario publicado',
     componentLocated: 'Componente ubicado',

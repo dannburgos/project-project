@@ -1,34 +1,28 @@
 'use client';
 
-import {
-  Frame,
-  Hand,
-  Maximize,
-  MessageSquare,
-  MousePointer2
-} from 'lucide-react';
+import { Frame } from 'lucide-react';
 import {
   useCallback,
   useEffect,
   useRef,
   useState,
   type CSSProperties,
-  type PointerEvent,
   type MouseEvent
 } from 'react';
 
 import { getHeroPieces } from '@/components/atoms/work-hero';
+import { WorkAboutFrame } from '@/components/molecules/work-about-frame';
 import { WorkFrame } from '@/components/molecules/work-frame';
-import {
-  WorkPanelBar,
-  type WorkPanelTab
-} from '@/components/molecules/work-panel-bar';
+import { WorkPagePanel } from '@/components/molecules/work-page-panel';
+import { WorkPanelBar } from '@/components/molecules/work-panel-bar';
 import { WorkLayers } from '@/components/molecules/work-layers';
 import { WorkPromptBar } from '@/components/molecules/work-prompt-bar';
+import { WorkToolbar } from '@/components/molecules/work-toolbar';
 import { WorkSpecs } from '@/components/molecules/work-specs';
 import { WorkTopBar } from '@/components/molecules/work-top-bar';
 import {
   WORK_WORLD,
+  workAbout,
   workCanvasCopy as copy,
   workCases as cases,
   workCollaborators as collaborators,
@@ -63,15 +57,14 @@ const CASCADE_DELAY_MS = 800;
 
 const MINI_SCALE = 116 / WORK_WORLD.w;
 
-const TOOLS: readonly {
-  id: WorkTool;
-  icon: typeof Hand;
-  label: string;
-}[] = [
-  { id: 'move', icon: MousePointer2, label: copy.tools.move },
-  { id: 'hand', icon: Hand, label: copy.tools.hand },
-  { id: 'comment', icon: MessageSquare, label: copy.tools.comment }
-];
+// Lo que ocupa a la izquierda el panel de Capas (abierto o plegado), para
+// que la cámara deje los frames en el espacio libre. Va a la par con .wk-layers
+// en work-canvas.css (12 + 236 + 16, y plegado solo su margen)
+const LAYERS_SPACE = 264;
+const COLLAPSED_LAYERS_SPACE = 16;
+
+// Ana y Leo también pasan por «Sobre mí» e invitan a verlo
+const PRESENCE_STOPS = [workAbout];
 
 // Curva de una conexión entre dos frames, con su punto de salida y su flecha
 function linkPath(from: number, to: number, side: 'r' | 'b') {
@@ -126,7 +119,11 @@ export function WorkCanvas() {
   // Si se vuelve de un caso: a qué cámara y desde qué caso
   const [returning] = useState(peekWorkReturn);
 
+  // Panel de Capas: fijo a la izquierda; se pliega desde su encabezado
+  const [isLayersCollapsed, setIsLayersCollapsed] = useState(false);
+
   const camera = useWorkCamera({
+    leftSpace: isLayersCollapsed ? COLLAPSED_LAYERS_SPACE : LAYERS_SPACE,
     initialCamera: returning?.camera,
     vpRef,
     worldRef,
@@ -156,13 +153,12 @@ export function WorkCanvas() {
   }, []);
 
   const [isBusy, setIsBusy] = useState(false);
-  // Pestaña del panel derecho: Diseño (specs) o Prototipo
-  const [panelTab, setPanelTab] = useState<WorkPanelTab>('design');
   // La pieza del hero que se señala desde «Componentes»
   const [located, setLocated] = useState<string | null>(null);
   const presence = useWorkPresence({
     vpRef,
     cases,
+    extraStops: PRESENCE_STOPS,
     collaborators,
     hidden,
     isBusy,
@@ -175,7 +171,7 @@ export function WorkCanvas() {
     promptVerb: copy.promptVerb,
     getFrame,
     getChipSlot,
-    panTo: camera.panTo,
+    focusOn: camera.focusOn,
     zoomInto: camera.zoomInto,
     initialSeen: getWorkSeen(),
     initialRevealed: getWorkRevealed(),
@@ -295,24 +291,6 @@ export function WorkCanvas() {
     showToast(`${isLocked ? copy.unlock : copy.lock} · ${cases[index].number}`);
   };
 
-  // Inclinación 3D del frame bajo el cursor
-  const handleTilt = (event: PointerEvent<HTMLButtonElement>) => {
-    const stage =
-      event.currentTarget.querySelector<HTMLElement>('.wk-frame__stage');
-    const isFine = window.matchMedia('(pointer: fine)').matches;
-    if (!stage || !isFine || camera.isDragging.current) return;
-    const box = stage.getBoundingClientRect();
-    const kx = (event.clientX - box.left) / box.width - 0.5;
-    const ky = (event.clientY - box.top) / box.height - 0.5;
-    stage.style.transform = `perspective(1200px) rotateX(${(-ky * 6).toFixed(2)}deg) rotateY(${(kx * 7).toFixed(2)}deg)`;
-  };
-
-  const handleTiltEnd = (event: PointerEvent<HTMLButtonElement>) => {
-    const stage =
-      event.currentTarget.querySelector<HTMLElement>('.wk-frame__stage');
-    if (stage) stage.style.transform = '';
-  };
-
   // Marca en el frame la pieza que se señala desde el panel
   const handleLocate = (part: string | null) => {
     if (generation.selected === null) return;
@@ -337,6 +315,14 @@ export function WorkCanvas() {
     const target = event.target as HTMLElement;
     if (target.closest('[data-wk-ui], .wk-pin')) return;
     presence.addPin(event.clientX, event.clientY);
+  };
+
+  // «Sobre mí» lleva a About, salvo si el clic cerraba un arrastre o se
+  // está comentando (ahí solo deja el pin)
+  const handleAboutClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (camera.consumeSuppressedClick() || tool === 'comment') {
+      event.preventDefault();
+    }
   };
 
   const handleToggleCollab = () => {
@@ -424,9 +410,7 @@ export function WorkCanvas() {
       isShaking: shaking === index,
       peer: peerInfo ? { name: peerInfo.name, color: peerInfo.color } : null,
       onSelect: handleSelect,
-      onHover: presence.setHot,
-      onTilt: handleTilt,
-      onTiltEnd: handleTiltEnd
+      onHover: presence.setHot
     };
   };
 
@@ -444,6 +428,7 @@ export function WorkCanvas() {
         total={cases.length}
         isCollabOn={presence.isCollabOn}
         onToggleCollab={handleToggleCollab}
+        onChat={openChat}
       />
 
       <div className="wk__main">
@@ -464,6 +449,74 @@ export function WorkCanvas() {
           onHover={presence.setHot}
           onToggleHidden={handleToggleHidden}
           onToggleLocked={handleToggleLocked}
+          isCollapsed={isLayersCollapsed}
+          onToggleCollapsed={() => setIsLayersCollapsed(previous => !previous)}
+          footer={
+            <div
+              className="wk-mini"
+              aria-hidden="true"
+              data-wk-ui
+              onPointerDown={event => {
+                const map = event.currentTarget.querySelector('.wk-mini__map');
+                const box = map?.getBoundingClientRect();
+                if (!box) return;
+                const go = (clientX: number, clientY: number) =>
+                  camera.goToMini(
+                    (clientX - box.left) / MINI_SCALE,
+                    (clientY - box.top) / MINI_SCALE
+                  );
+                go(event.clientX, event.clientY);
+                const target = event.currentTarget;
+                target.setPointerCapture(event.pointerId);
+                const handleMove = (moveEvent: globalThis.PointerEvent) =>
+                  go(moveEvent.clientX, moveEvent.clientY);
+                target.addEventListener('pointermove', handleMove);
+                target.addEventListener(
+                  'pointerup',
+                  () => target.removeEventListener('pointermove', handleMove),
+                  { once: true }
+                );
+              }}
+            >
+              <div
+                className="wk-mini__map"
+                style={{
+                  width: WORK_WORLD.w * MINI_SCALE,
+                  height: WORK_WORLD.h * MINI_SCALE
+                }}
+              >
+                {cases.map((entry, index) => (
+                  <i
+                    key={entry.slug}
+                    className={cn(
+                      'wk-mini__frame',
+                      seen.includes(index) && 'wk-mini__frame--seen',
+                      generation.selected === index &&
+                        'wk-mini__frame--selected',
+                      hidden.includes(index) && 'wk-mini__frame--hidden'
+                    )}
+                    style={{
+                      left: entry.frame.x * MINI_SCALE,
+                      top: entry.frame.y * MINI_SCALE,
+                      width: entry.frame.w * MINI_SCALE,
+                      height: entry.frame.h * MINI_SCALE
+                    }}
+                  />
+                ))}
+                <i
+                  className="wk-mini__frame"
+                  style={{
+                    left: workAbout.frame.x * MINI_SCALE,
+                    top: workAbout.frame.y * MINI_SCALE,
+                    width: workAbout.frame.w * MINI_SCALE,
+                    height: workAbout.frame.h * MINI_SCALE
+                  }}
+                />
+                <i ref={miniViewRef} className="wk-mini__view" />
+              </div>
+              <small>{copy.minimap}</small>
+            </div>
+          }
         />
 
         <div
@@ -512,6 +565,8 @@ export function WorkCanvas() {
                 );
               })}
             </svg>
+
+            <WorkAboutFrame item={workAbout} onClick={handleAboutClick} />
 
             {cases.map((entry, index) => (
               <WorkFrame key={entry.slug} {...frameProps(index)} />
@@ -596,148 +651,75 @@ export function WorkCanvas() {
             ))}
           </div>
 
-          <div
-            className="wk-tools"
-            role="toolbar"
-            aria-label={copy.tools.label}
-            data-wk-ui
-          >
-            {TOOLS.map(entry => {
-              const Icon = entry.icon;
-              return (
-                <button
-                  key={entry.id}
-                  type="button"
-                  className={cn(
-                    'wk-tools__button',
-                    tool === entry.id && 'wk-tools__button--on'
-                  )}
-                  aria-label={entry.label}
-                  aria-pressed={tool === entry.id}
-                  onClick={() => setTool(entry.id)}
-                >
-                  <Icon aria-hidden="true" />
-                  <span className="wk-tools__tip">{entry.label}</span>
-                </button>
-              );
-            })}
-            <span className="wk-tools__sep" />
-            <button
-              type="button"
-              className="wk-tools__button"
-              aria-label={copy.tools.fit}
-              onClick={() => void camera.fit()}
-            >
-              <Maximize aria-hidden="true" />
-              <span className="wk-tools__tip">{copy.tools.fit}</span>
-            </button>
+          {/* Abajo, en una fila: las herramientas y el prompt */}
+          <div className="wk-dock" data-wk-ui>
+            <WorkToolbar copy={copy.tools} tool={tool} onTool={setTool} />
+            <WorkPromptBar
+              copy={copy}
+              item={item}
+              typed={generation.typed}
+              hasChip={generation.hasChip}
+              button={generation.button}
+              progress={generation.progress}
+              isActive={generation.phase !== 'idle'}
+              overrideText={
+                generation.isCascading ? copy.cascadePrompt : undefined
+              }
+              onOpen={handleOpen}
+              className="wk-prompt--canvas"
+            />
           </div>
 
-          <div
-            className="wk-mini"
-            aria-hidden="true"
-            data-wk-ui
-            onPointerDown={event => {
-              const map = event.currentTarget.querySelector('.wk-mini__map');
-              const box = map?.getBoundingClientRect();
-              if (!box) return;
-              const go = (clientX: number, clientY: number) =>
-                camera.goToMini(
-                  (clientX - box.left) / MINI_SCALE,
-                  (clientY - box.top) / MINI_SCALE
-                );
-              go(event.clientX, event.clientY);
-              const target = event.currentTarget;
-              target.setPointerCapture(event.pointerId);
-              const handleMove = (moveEvent: globalThis.PointerEvent) =>
-                go(moveEvent.clientX, moveEvent.clientY);
-              target.addEventListener('pointermove', handleMove);
-              target.addEventListener(
-                'pointerup',
-                () => target.removeEventListener('pointermove', handleMove),
-                { once: true }
-              );
-            }}
-          >
-            <div
-              className="wk-mini__map"
-              style={{
-                width: WORK_WORLD.w * MINI_SCALE,
-                height: WORK_WORLD.h * MINI_SCALE
-              }}
-            >
-              {cases.map((entry, index) => (
-                <i
-                  key={entry.slug}
-                  className={cn(
-                    'wk-mini__frame',
-                    seen.includes(index) && 'wk-mini__frame--seen',
-                    generation.selected === index && 'wk-mini__frame--selected',
-                    hidden.includes(index) && 'wk-mini__frame--hidden'
-                  )}
-                  style={{
-                    left: entry.frame.x * MINI_SCALE,
-                    top: entry.frame.y * MINI_SCALE,
-                    width: entry.frame.w * MINI_SCALE,
-                    height: entry.frame.h * MINI_SCALE
-                  }}
-                />
-              ))}
-              <i ref={miniViewRef} className="wk-mini__view" />
-            </div>
-            <small>{copy.minimap}</small>
-          </div>
+          {/* La ficha del caso: entra desde la derecha mientras la cámara se
+              acerca al frame. «Ver caso» (aquí, en el prompt o un segundo
+              clic al frame) termina el zoom y lo abre */}
+          {item && generation.phase !== 'idle' && (
+            <WorkSpecs
+              copy={copy}
+              cases={cases}
+              item={item}
+              phase={generation.phase}
+              progress={generation.progress}
+              onSelect={generation.select}
+              onDiscard={generation.cancel}
+              onOpen={handleOpen}
+              onLocate={handleLocate}
+              onCopy={handleCopy}
+              hasOpenButton={false}
+              isSheet
+              className="wk-specs--drawer"
+            />
+          )}
 
-          <WorkPromptBar
-            copy={copy}
-            item={item}
-            typed={generation.typed}
-            hasChip={generation.hasChip}
-            button={generation.button}
-            progress={generation.progress}
-            isActive={generation.phase !== 'idle'}
-            overrideText={
-              generation.isCascading ? copy.cascadePrompt : undefined
+          <WorkPanelBar
+            copy={copy.file}
+            zoom={camera.zoom}
+            onPresent={handlePresent}
+            onZoomIn={() => camera.zoomBy(1.2)}
+            onZoomOut={() => camera.zoomBy(1 / 1.2)}
+            onFit={() => void camera.fit()}
+            fileMenu={
+              <WorkPagePanel
+                copy={copy}
+                cases={cases}
+                onSelect={index => {
+                  void camera.panTo(cases[index].frame);
+                  generation.select(index);
+                }}
+                onCopy={handleCopy}
+              />
             }
-            className="wk-prompt--canvas"
           />
         </div>
-
-        <WorkSpecs
-          copy={copy}
-          cases={cases}
-          item={item}
-          phase={generation.phase}
-          progress={generation.progress}
-          onSelect={index => {
-            void camera.panTo(cases[index].frame);
-            generation.select(index);
-          }}
-          onDiscard={generation.cancel}
-          onOpen={handleOpen}
-          onLocate={handleLocate}
-          onCopy={handleCopy}
-          tab={panelTab}
-          toolbar={
-            <WorkPanelBar
-              copy={copy.file}
-              zoom={camera.zoom}
-              tab={panelTab}
-              onTab={setPanelTab}
-              onPresent={handlePresent}
-              onZoomIn={() => camera.zoomBy(1.2)}
-              onZoomOut={() => camera.zoomBy(1 / 1.2)}
-              onFit={() => void camera.fit()}
-            />
-          }
-          className="wk-specs--side"
-        />
       </div>
 
       {/* Celular: los casos en lista, el prompt fijo abajo y las specs */}
       <div className="wk-mobile">
         <p className="wk-mobile__hint">{copy.mobileHint}</p>
         <ul className="wk-mobile__list">
+          <li>
+            <WorkAboutFrame item={workAbout} isInList />
+          </li>
           {cases.map((entry, index) => (
             <li key={entry.slug}>
               <WorkFrame {...frameProps(index)} isInList />

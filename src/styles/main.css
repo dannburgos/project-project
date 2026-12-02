@@ -9,7 +9,6 @@
 @import './components/atoms/case-story-image.css';
 @import './components/atoms/case-story-opener.css';
 @import './components/molecules/showcase-card.css';
-@import './components/molecules/home-media-placeholder.css';
 @import './components/molecules/case-stage.css';
 @import './components/molecules/case-media.css';
 @import './components/molecules/case-block.css';
@@ -58,10 +57,6 @@
 @import './components/molecules/work-presentation-pill.css';
 @import './components/organisms/closing-contact.css';
 @import './components/organisms/page-curtain.css';
-@import './components/organisms/intro.css';
-@import './components/organisms/home-cover.css';
-@import './components/organisms/home-intro.css';
-@import './components/organisms/home-journey-teaser.css';
 @import './components/organisms/journey-timeline.css';
 @import './components/layout/page.css';
 @import './utils/site-ambient.css';

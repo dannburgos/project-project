@@ -1,5 +1,5 @@
 import { Check, Lock, Monitor, Smartphone } from 'lucide-react';
-import type { CSSProperties, PointerEvent } from 'react';
+import type { CSSProperties } from 'react';
 
 import { WorkFrameArt } from '@/components/atoms/work-frame-art';
 import {
@@ -36,8 +36,6 @@ type WorkFrameProps = {
   isInList?: boolean;
   onSelect: (index: number) => void;
   onHover: (index: number | null) => void;
-  onTilt: (event: PointerEvent<HTMLButtonElement>) => void;
-  onTiltEnd: (event: PointerEvent<HTMLButtonElement>) => void;
 };
 
 // Un caso como frame del archivo: su etiqueta encima, la ilustración con el
@@ -63,9 +61,7 @@ export function WorkFrame({
   located = null,
   isInList = false,
   onSelect,
-  onHover,
-  onTilt,
-  onTiltEnd
+  onHover
 }: WorkFrameProps) {
   const isPhone = item.kind === 'app';
   const DeviceIcon = isPhone ? Smartphone : Monitor;
@@ -103,11 +99,7 @@ export function WorkFrame({
       aria-label={ariaLabel}
       onClick={() => onSelect(index)}
       onPointerEnter={() => onHover(index)}
-      onPointerLeave={event => {
-        onHover(null);
-        onTiltEnd(event);
-      }}
-      onPointerMove={onTilt}
+      onPointerLeave={() => onHover(null)}
     >
       <span className="wk-frame__label">
         <DeviceIcon aria-hidden="true" />

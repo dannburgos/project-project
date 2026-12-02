@@ -53,6 +53,8 @@ export type WorkCase = {
   platform: string;
   // La idea central del caso
   summary: string;
+  // Lo que se va a encontrar al abrirlo: los capítulos del caso
+  chapters: readonly string[];
   // Lo que se escribe en el prompt después del nombre
   brief: string;
   // Solo si el caso tiene una cifra real
@@ -64,7 +66,7 @@ export type WorkCase = {
   hero?: WorkHero;
   // Tablero del prototipo navegable, si el caso lo tiene
   prototype?: string;
-  // Lo que dicen Ana y Leo sobre este caso (datos reales o reacciones)
+  // Lo que dicen Ana y Leo al pasar por el caso: invitan a verlo
   comments: readonly [string, string];
   isFeatured?: boolean;
   isInProgress?: boolean;
@@ -72,6 +74,24 @@ export type WorkCase = {
 
 export type WorkSection = WorkBox & {
   label: string;
+};
+
+// Una página más del archivo, encima de los casos: «Sobre mí» dibujada como
+// un frame web que lleva a About. No es un caso: no se genera ni se cuenta
+export type WorkAboutFrame = {
+  href: string;
+  name: string;
+  category: string;
+  ariaLabel: string;
+  frame: WorkBox;
+  eyebrow: string;
+  title: string;
+  text: string;
+  tags: readonly string[];
+  photoLabel: string;
+  action: string;
+  // Lo que dicen Ana y Leo al pasar por «Sobre mí»
+  comments: readonly [string, string];
 };
 
 // Conexión entre dos frames: «r» sale por la derecha, «b» por abajo
@@ -88,6 +108,12 @@ export type WorkCollaborator = {
   color: string;
 };
 
+export type WorkRailTool = {
+  name: string;
+  // Atajo de teclado, si lo tiene
+  key?: string;
+};
+
 export type WorkCanvasCopy = {
   title: string;
   casesCount: string;
@@ -95,13 +121,18 @@ export type WorkCanvasCopy = {
   layersTitle: string;
   framesCount: string;
   layerGroups: readonly { label: string; slugs: readonly string[] }[];
+  // Herramientas junto al prompt (mover, mano, comentar) y el chat junto a
+  // los avatares: cada una con su nombre y su atajo
   tools: {
     label: string;
-    move: string;
-    hand: string;
-    comment: string;
-    fit: string;
+    move: WorkRailTool;
+    hand: WorkRailTool;
+    comment: WorkRailTool;
+    chat: WorkRailTool;
   };
+  // Plegar y abrir el panel de Capas
+  collapseLayers: string;
+  expandLayers: string;
   zoomIn: string;
   zoomOut: string;
   minimap: string;
@@ -122,6 +153,7 @@ export type WorkCanvasCopy = {
   generate: string;
   generating: string;
   done: string;
+  viewCase: string;
   draft: string;
   ready: string;
   rendering: string;
@@ -139,6 +171,7 @@ export type WorkCanvasCopy = {
     devicesTitle: string;
     devices: Record<WorkDevice, string>;
     problemTitle: string;
+    chaptersTitle: string;
     componentsTitle: string;
     componentsHint: string;
     locate: string;
@@ -192,6 +225,8 @@ export type WorkFileCopy = {
   linkedin: WorkLinkTarget;
   cv: WorkLinkTarget;
   tabs: { design: string; prototype: string };
+  // Botón de la barra flotante que abre los datos del archivo (la «página»)
+  fileMenu: string;
   zoomMenu: { zoomIn: string; zoomOut: string; fit: string };
   pageTitle: string;
   fileName: string;

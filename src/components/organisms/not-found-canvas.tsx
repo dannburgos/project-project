@@ -73,9 +73,6 @@ export function NotFoundCanvas() {
             <ArrowLeft aria-hidden="true" />
             {copy.back.label}
           </Link>
-          <Link href={copy.home.href} className="nf__button">
-            {copy.home.label}
-          </Link>
         </div>
       </div>
 

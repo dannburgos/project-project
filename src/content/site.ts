@@ -1,9 +1,8 @@
 // Contenido de ejemplo del prototipo. Todo el texto del sitio vive aquí,
 // separado de los componentes, para poder cambiarlo sin tocar el diseño.
-// Salvo Trayectoria (ver journey.ts) y la presentación del Home, todo es
-// contenido de ejemplo. La presentación del Home es el borrador elegido por
-// Dann (dirección "problema → concepto"); se puede afinar. El correo del
-// cierre de contacto sale del CV de Dann.
+// Ya no hay Home: el sitio abre en Work, y la presentación que vivía en el
+// Home ahora es el frame «Sobre mí» de Work (ver work-canvas.ts). El correo
+// del cierre de contacto sale del CV de Dann.
 
 export const siteContent = {
   brand: 'Daniela Burgos',
@@ -11,7 +10,6 @@ export const siteContent = {
   // "description" solo se muestra en el menú móvil, para que quede claro a
   // dónde lleva cada opción.
   navigation: [
-    { label: 'Home', href: '/', description: 'Inicio y presentación.' },
     {
       label: 'Work',
       href: '/work',
@@ -33,80 +31,10 @@ export const siteContent = {
     close: 'Cerrar menú',
     title: 'Menú'
   },
-  home: {
-    role: 'UX/UI & Product Designer',
-    title: 'Diseño productos que parten de entender el problema.',
-    // Borrador anterior de la presentación; el Home ahora usa "presentation".
-    lead: 'Conecto lo que necesitan las personas con los objetivos del negocio y lo que la tecnología permite, y lo convierto en soluciones con una idea propia.',
-    // Módulo 1: portada a pantalla completa (referencia: midu.design).
-    cover: {
-      word: 'texto aquí',
-      scrollHint: 'Desplázate para explorar'
-    },
-    // Módulo 2: frase grande y presentación. En "about", lo que lleva
-    // isKey se resalta (el resto va en gris).
-    presentation: {
-      statement:
-        'Convierto problemas reales en productos claros, útiles y con una idea detrás.',
-      about: [
-        { text: 'Sobre mí.', isKey: true },
-        {
-          text: 'Soy diseñadora UX/UI con mirada de producto. Antes de abrir Figma, pregunto: quién lo va a usar, qué necesita el negocio y qué se puede construir.'
-        },
-        {
-          text: 'El resultado: experiencias claras, que se pueden construir y que cumplen su propósito.',
-          isKey: true
-        }
-      ],
-      secondary:
-        'He diseñado para fintech, e-commerce y agencias: de la investigación y los flujos al prototipo, los sistemas de diseño y el trabajo con desarrollo, con IA integrada al proceso.',
-      action: { label: 'Ver mi trayectoria', href: '/journey' }
-    },
-    // Módulo 3: bloque de proyectos. Tres tarjetas que juntas forman un solo
-    // rectángulo (ley de cierre) y un botón que lleva a Work.
-    projects: {
-      count: 3,
-      cta: { label: 'Ver todo mi trabajo', href: '/work' }
-    },
-    // Módulo 4: espacio de imagen a pantalla completa, de borde a borde. El
-    // recurso (imagen, video o animación) se define después.
-    mediaModule: {
-      number: 4,
-      title: 'Imagen a pantalla completa',
-      note: 'Aquí irá una imagen, un video o una animación que ocupa toda la pantalla.'
-    },
-    // Módulo 5: invitación a Trayectoria (sin repetir la línea de tiempo).
-    // Los datos se cuentan a partir del contenido real de Trayectoria.
-    journeyTeaser: {
-      statement: [
-        { text: 'Mi recorrido se construyó entre la' },
-        { text: 'práctica', isKey: true },
-        { text: 'y el' },
-        { text: 'aprendizaje constante.', isKey: true }
-      ],
-      stats: {
-        years: 'Años diseñando',
-        companies: 'Empresas y equipos',
-        studies: 'Cursos y estudios'
-      },
-      action: { label: 'Ver mi trayectoria', href: '/journey' }
-    },
-    moduleLabel: 'Módulo',
-    accessMediaLabel: 'Imagen o visual de la sección',
-    // Ya no se usa en el Home (ahora muestra el bloque de proyectos); queda
-    // como referencia de la tarjeta de acceso anterior. "action" reemplazaba
-    // al título al pasar el mouse sobre la tarjeta.
-    accesses: [
-      {
-        label: 'Work',
-        description: 'Proyectos y casos de estudio.',
-        action: 'Ver proyectos',
-        href: '/work'
-      }
-    ]
+  // Cursor de todo el sitio: la flecha naranja con tu nombre, como en Work
+  cursor: {
+    you: 'Tú'
   },
-  // Cierre de contacto al final de Home y Work: queda fijo detrás y la página
-  // sube como una cortina para descubrirlo (referencia: karolinahess.com).
   // Página 404 con el lenguaje del archivo de /work: un frame seleccionado
   // pero vacío, Ana y Leo preguntándose qué pasó y el prompt que no logra
   // generar la dirección pedida y sugiere las páginas reales
@@ -119,15 +47,13 @@ export const siteContent = {
     title: 'Este frame no existe',
     text: 'La página que buscas se movió, cambió de nombre o nunca estuvo en el archivo.',
     back: { label: 'Volver al archivo', href: '/work' },
-    home: { label: 'Ir al inicio', href: '/' },
     promptVerb: 'Genera la página',
     promptError: 'No encontrada',
     suggestionsLabel: 'Quizás buscabas',
     suggestions: [
       { label: 'Work', href: '/work' },
       { label: 'About', href: '/about' },
-      { label: 'Trayectoria', href: '/journey' },
-      { label: 'Home', href: '/' }
+      { label: 'Trayectoria', href: '/journey' }
     ],
     you: 'Tú',
     // Lo que dicen Ana y Leo, y a qué milisegundo aparece cada mensaje

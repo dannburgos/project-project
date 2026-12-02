@@ -8,7 +8,11 @@ import {
   type RefObject
 } from 'react';
 
-import type { WorkCase, WorkCollaborator } from '@/content/work-canvas.types';
+import type {
+  WorkBox,
+  WorkCase,
+  WorkCollaborator
+} from '@/content/work-canvas.types';
 
 export type WorkPin = { id: number; x: number; y: number; text?: string };
 export type WorkGap = {
@@ -20,9 +24,17 @@ export type WorkGap = {
 };
 export type WorkPeer = { frame: number; collaborator: number } | null;
 
+// Un frame que no es caso (como «Sobre mí») y que Ana y Leo también visitan
+export type WorkPresenceStop = {
+  frame: WorkBox;
+  comments: readonly [string, string];
+};
+
 type UseWorkPresenceOptions = {
   vpRef: RefObject<HTMLDivElement | null>;
   cases: readonly WorkCase[];
+  // Frames extra que visitan además de los casos
+  extraStops?: readonly WorkPresenceStop[];
   collaborators: readonly WorkCollaborator[];
   hidden: readonly number[];
   isBusy: boolean;
@@ -38,6 +50,7 @@ const isReducedMotion = () =>
 export function useWorkPresence({
   vpRef,
   cases,
+  extraStops = [],
   collaborators,
   hidden,
   isBusy,
@@ -71,15 +84,20 @@ export function useWorkPresence({
     timers.current.push(window.setTimeout(fn, ms));
   }, []);
 
-  // Lleva el cursor de un colaborador a un punto del frame (en fracciones)
-  const moveTo = useCallback(
-    (collaborator: number, frame: number, fx: number, fy: number) => {
+  // Lleva el cursor de un colaborador a un punto de un frame (en fracciones)
+  const moveToBox = useCallback(
+    (collaborator: number, box: WorkBox, fx: number, fy: number) => {
       const element = cursorRefs.current[collaborator];
-      const box = cases[frame].frame;
       if (!element) return;
       element.style.transform = `translate(${box.x + box.w * fx}px, ${box.y + box.h * fy}px)`;
     },
-    [cases]
+    []
+  );
+
+  const moveTo = useCallback(
+    (collaborator: number, frame: number, fx: number, fy: number) =>
+      moveToBox(collaborator, cases[frame].frame, fx, fy),
+    [cases, moveToBox]
   );
 
   // Un colaborador escribe (puntos) y luego muestra su mensaje
@@ -132,21 +150,41 @@ export function useWorkPresence({
 
   const clearPeer = useCallback(() => setPeer(null), []);
 
-  // Cada tanto, Ana y Leo se mueven a otro frame y a veces comentan algo
+  // Cada tanto, Ana y Leo se mueven a otro frame y a veces invitan a verlo.
+  // No visitan los casos en proceso (aún no hay qué ver) ni los ocultos; sí
+  // los frames extra, como «Sobre mí».
   useEffect(() => {
     // En pantallas táctiles no hay cursores que simular
     if (window.matchMedia('(pointer: coarse)').matches) return;
     const wander = () => {
       if (!collabRef.current || busyRef.current || document.hidden) return;
+      const caseStops = cases
+        .map((entry, index) => ({ entry, index }))
+        .filter(
+          ({ entry, index }) =>
+            !entry.isInProgress && !hiddenRef.current.includes(index)
+        )
+        .map(({ index }) => index);
+      const total = caseStops.length + extraStops.length;
+      if (total === 0) return;
       collaborators.forEach((_, collaborator) => {
-        const frame = Math.floor(Math.random() * cases.length);
-        if (hiddenRef.current.includes(frame)) return;
-        moveTo(
-          collaborator,
-          frame,
-          0.25 + Math.random() * 0.5,
-          0.3 + Math.random() * 0.5
-        );
+        const pick = Math.floor(Math.random() * total);
+        const fx = 0.25 + Math.random() * 0.5;
+        const fy = 0.3 + Math.random() * 0.5;
+        const shouldSay = Math.random() < 0.32;
+
+        // Un frame extra: solo pasan y, a veces, comentan
+        if (pick >= caseStops.length) {
+          const stop = extraStops[pick - caseStops.length];
+          moveToBox(collaborator, stop.frame, fx, fy);
+          if (shouldSay) {
+            later(() => say(collaborator, stop.comments[collaborator]), 1900);
+          }
+          return;
+        }
+
+        const frame = caseStops[pick];
+        moveTo(collaborator, frame, fx, fy);
         if (Math.random() < 0.3) {
           later(() => {
             setPeer({ frame, collaborator });
@@ -157,7 +195,7 @@ export function useWorkPresence({
             );
           }, 1700);
         }
-        if (Math.random() < 0.32) {
+        if (shouldSay) {
           later(
             () => say(collaborator, cases[frame].comments[collaborator]),
             1900
@@ -173,7 +211,7 @@ export function useWorkPresence({
       window.clearInterval(interval);
       pendingTimers.forEach(timer => window.clearTimeout(timer));
     };
-  }, [cases, collaborators, later, moveTo, say]);
+  }, [cases, extraStops, collaborators, later, moveTo, moveToBox, say]);
 
   // Tu cursor: una flecha naranja con «Tú» que sigue al mouse en todo el
   // archivo. Marca si está sobre el lienzo para que la mano la reemplace ahí.

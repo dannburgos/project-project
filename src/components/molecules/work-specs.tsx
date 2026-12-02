@@ -36,6 +36,12 @@ type WorkSpecsProps = {
   // Barra de arriba al estilo de Figma (solo en el panel de escritorio)
   toolbar?: ReactNode;
   tab?: WorkPanelTab;
+  // En escritorio el caso se abre desde el prompt («Ver caso») o con un
+  // segundo clic al frame, así que la ficha no repite el botón
+  hasOpenButton?: boolean;
+  // Ficha técnica corta (escritorio): sin nombre ni número arriba, sin la
+  // línea «Caso 02 · …» y sin componentes; solo lo esencial del caso
+  isSheet?: boolean;
   className?: string;
 };
 
@@ -47,9 +53,10 @@ const DEVICE_ICONS: Record<WorkDevice, typeof Monitor> = {
 // Hasta qué punto de la generación cada fila sigue en esqueleto
 const ROW_AT = [0.05, 0.15, 0.3, 0.45, 0.58, 0.68, 0.8, 0.92];
 
-// Panel derecho. Sin caso elegido: la «página» del archivo, como Figma sin
-// selección. Con un caso: sus specs y abajo «Abrir caso». En la pestaña
-// Prototipo, el prototipo navegable del caso.
+// Specs de un caso. En escritorio son la respuesta del prompt (flotan encima
+// de la barra); en el celular van debajo del caso tocado. Abajo, «Abrir
+// caso»; en la pestaña Prototipo, el prototipo navegable del caso. Sin caso,
+// muestra la «página» del archivo.
 export function WorkSpecs({
   copy,
   cases,
@@ -63,6 +70,8 @@ export function WorkSpecs({
   onCopy,
   toolbar,
   tab = 'design',
+  hasOpenButton = true,
+  isSheet = false,
   className
 }: WorkSpecsProps) {
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
@@ -88,14 +97,22 @@ export function WorkSpecs({
       className={cn('wk-specs', className)}
       data-state={isIdle ? 'idle' : phase}
       aria-label={copy.panel.specsTitle}
+      data-wk-ui
+      data-wk-scroll
     >
       {toolbar}
       {!isIdle && item && (
-        <div className="wk-specs__head">
-          <span>{item.name}</span>
-          <span className="wk-specs__count">
-            {item.number} {copy.panel.of}
-          </span>
+        <div
+          className={cn('wk-specs__head', isSheet && 'wk-specs__head--sheet')}
+        >
+          {!isSheet && (
+            <>
+              <span>{item.name}</span>
+              <span className="wk-specs__count">
+                {item.number} {copy.panel.of}
+              </span>
+            </>
+          )}
           <button
             type="button"
             className="wk-specs__discard"
@@ -137,9 +154,11 @@ export function WorkSpecs({
               </div>
             </div>
             <div className={cn(rowClass(1), 'wk-specs__title')}>
-              <small>
-                {copy.panel.eyebrow} {item.number} · {item.type}
-              </small>
+              {!isSheet && (
+                <small>
+                  {copy.panel.eyebrow} {item.number} · {item.type}
+                </small>
+              )}
               <h3>{item.name}</h3>
             </div>
             {item.metric && (
@@ -193,37 +212,52 @@ export function WorkSpecs({
               <p className="wk-specs__label">{copy.panel.problemTitle}</p>
               <p className="wk-specs__idea">{item.summary}</p>
             </div>
-            <div className={rowClass(6)}>
-              <p className="wk-specs__label">
-                {copy.panel.componentsTitle}
-                <span>{copy.panel.componentsHint}</span>
-              </p>
-              <div className="wk-specs__components">
-                {(item.hero
-                  ? getHeroPieces(item).map(piece => ({
-                      key: piece.label,
-                      label: piece.label
-                    }))
-                  : workComponents[item.kind].map(entry => ({
-                      key: entry.part,
-                      label: entry.label
-                    }))
-                ).map(entry => (
-                  <button
-                    key={entry.key}
-                    type="button"
-                    onPointerEnter={() => onLocate(entry.key)}
-                    onPointerLeave={() => onLocate(null)}
-                    onFocus={() => onLocate(entry.key)}
-                    onBlur={() => onLocate(null)}
-                  >
-                    <Component aria-hidden="true" />
-                    {entry.label}
-                    <em>{copy.panel.locate}</em>
-                  </button>
-                ))}
+            {item.chapters.length > 0 && (
+              <div className={rowClass(5)}>
+                <p className="wk-specs__label">{copy.panel.chaptersTitle}</p>
+                <ol className="wk-specs__chapters">
+                  {item.chapters.map((chapter, index) => (
+                    <li key={chapter}>
+                      <b>{String(index + 1).padStart(2, '0')}</b>
+                      {chapter}
+                    </li>
+                  ))}
+                </ol>
               </div>
-            </div>
+            )}
+            {!isSheet && (
+              <div className={rowClass(6)}>
+                <p className="wk-specs__label">
+                  {copy.panel.componentsTitle}
+                  <span>{copy.panel.componentsHint}</span>
+                </p>
+                <div className="wk-specs__components">
+                  {(item.hero
+                    ? getHeroPieces(item).map(piece => ({
+                        key: piece.label,
+                        label: piece.label
+                      }))
+                    : workComponents[item.kind].map(entry => ({
+                        key: entry.part,
+                        label: entry.label
+                      }))
+                  ).map(entry => (
+                    <button
+                      key={entry.key}
+                      type="button"
+                      onPointerEnter={() => onLocate(entry.key)}
+                      onPointerLeave={() => onLocate(null)}
+                      onFocus={() => onLocate(entry.key)}
+                      onBlur={() => onLocate(null)}
+                    >
+                      <Component aria-hidden="true" />
+                      {entry.label}
+                      <em>{copy.panel.locate}</em>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
             <div className={rowClass(7)}>
               <p className="wk-specs__label">
                 {copy.panel.tokensTitle}
@@ -256,7 +290,7 @@ export function WorkSpecs({
         )}
       </div>
 
-      {!isIdle && (
+      {!isIdle && hasOpenButton && (
         <div className="wk-specs__foot">
           <button
             type="button"

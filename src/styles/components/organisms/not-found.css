@@ -16,7 +16,8 @@
   padding: 112px 16px 200px;
   overflow: hidden;
   background-color: var(--nf-bg);
-  background-image: radial-gradient(rgb(0 0 0 / 0.1) 1px, transparent 1.2px);
+  /* Los mismos puntos tenues del lienzo de Work */
+  background-image: radial-gradient(rgb(0 0 0 / 0.06) 1px, transparent 1.2px);
   background-size: 24px 24px;
   color: var(--nf-ink);
 }

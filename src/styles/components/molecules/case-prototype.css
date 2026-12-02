@@ -62,8 +62,9 @@
   @apply md:hidden;
 }
 
-/* Sobre el prototipo activo, el cursor del portafolio se esconde: adentro
-   manda el del prototipo */
+/* Sobre el prototipo activo, el cursor del portafolio se esconde (no puede
+   seguir al mouse dentro del marco): adentro dibuja el suyo el prototipo, la
+   misma flecha con «Tú» */
 html:has(.case-prototype__screen--active:hover) .custom-cursor {
   @apply opacity-0;
 }

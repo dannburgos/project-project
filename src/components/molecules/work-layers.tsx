@@ -1,5 +1,7 @@
 import {
   ChevronRight,
+  ChevronsLeft,
+  ChevronsRight,
   Eye,
   EyeOff,
   Lock,
@@ -7,7 +9,7 @@ import {
   Smartphone,
   Unlock
 } from 'lucide-react';
-import { useState, type CSSProperties } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 
 import type { WorkCanvasCopy, WorkCase } from '@/content/work-canvas.types';
 import { cn } from '@/lib/utils';
@@ -26,6 +28,11 @@ type WorkLayersProps = {
   onHover: (index: number | null) => void;
   onToggleHidden: (index: number) => void;
   onToggleLocked: (index: number) => void;
+  // Plegado, el panel muestra solo su encabezado
+  isCollapsed: boolean;
+  onToggleCollapsed: () => void;
+  // Lo que va al pie del panel (el minimapa)
+  footer?: ReactNode;
 };
 
 // Círculo de progreso de una capa mientras se genera su caso
@@ -33,6 +40,8 @@ const RING = 31.4;
 
 // Panel de Capas: los casos agrupados como en un archivo de diseño. Cada capa
 // se puede ocultar o bloquear, y su punto se llena cuando el caso ya se vio.
+// Flota a la izquierda del lienzo; se pliega desde su encabezado y al pie
+// lleva el minimapa.
 export function WorkLayers({
   cases,
   copy,
@@ -46,15 +55,36 @@ export function WorkLayers({
   onSelect,
   onHover,
   onToggleHidden,
-  onToggleLocked
+  onToggleLocked,
+  isCollapsed,
+  onToggleCollapsed,
+  footer
 }: WorkLayersProps) {
   const [closed, setClosed] = useState<readonly string[]>([]);
 
   return (
-    <aside className="wk-layers" aria-label={copy.layersTitle}>
+    <aside
+      className={cn('wk-layers', isCollapsed && 'wk-layers--collapsed')}
+      aria-label={copy.layersTitle}
+      data-wk-ui
+    >
       <div className="wk-layers__head">
         <span>{copy.layersTitle}</span>
         <span className="wk-layers__count">{copy.framesCount}</span>
+        <button
+          type="button"
+          className="wk-layers__toggle"
+          aria-expanded={!isCollapsed}
+          aria-label={isCollapsed ? copy.expandLayers : copy.collapseLayers}
+          title={isCollapsed ? copy.expandLayers : copy.collapseLayers}
+          onClick={onToggleCollapsed}
+        >
+          {isCollapsed ? (
+            <ChevronsRight aria-hidden="true" />
+          ) : (
+            <ChevronsLeft aria-hidden="true" />
+          )}
+        </button>
       </div>
       <div className="wk-layers__list">
         {copy.layerGroups.map(group => {
@@ -178,6 +208,7 @@ export function WorkLayers({
           );
         })}
       </div>
+      {footer}
       <div className="wk-layers__foot">
         {copy.layerShortcuts.map(shortcut => (
           <span key={shortcut.key} className="wk-layers__shortcut">

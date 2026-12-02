@@ -46,7 +46,13 @@
 }
 
 /* ---------- Barra superior ---------- */
+/* La barra de arriba flota sobre el lienzo, que ocupa toda la vista */
 .wk-top {
+  position: relative;
+  z-index: 18;
+  grid-row: 1;
+  grid-column: 1;
+  pointer-events: none;
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -54,6 +60,7 @@
 }
 
 .wk-top__right {
+  pointer-events: auto;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -159,26 +166,74 @@
 }
 
 /* ---------- Distribución ---------- */
+/* El lienzo de puntos ocupa toda la vista, como un archivo de Figma: sin
+   marco ni corte. Encima flotan el riel, las barras, el prompt, su respuesta
+   y el minimapa. Las medidas de lo que flota van a la par con
+   use-work-camera.ts, que deja los frames en el espacio libre. */
 .wk__main {
-  display: grid;
-  grid-template-columns: 236px minmax(0, 1fr) 352px;
-  gap: 8px;
+  position: relative;
+  grid-row: 1 / -1;
+  grid-column: 1;
   min-height: 0;
-  padding: 8px;
 }
 
 /* ---------- Capas ---------- */
-.wk-layers,
-.wk-specs--side {
+/* Fijo a la izquierda, flotando sobre los puntos. Plegado, solo queda su
+   encabezado. Su ancho va a la par con LAYERS_SPACE en work-canvas.tsx
+   (12 + 236 + 16). */
+.wk-layers {
+  position: absolute;
+  left: 12px;
+  top: 88px;
+  bottom: 16px;
+  z-index: 16;
   display: flex;
   flex-direction: column;
+  width: 236px;
   min-height: 0;
   overflow: hidden;
   border-radius: 12px;
   background: var(--wk-panel);
   box-shadow:
     0 0 0 1px rgb(0 0 0 / 0.06),
-    0 2px 10px rgb(0 0 0 / 0.05);
+    0 4px 16px rgb(0 0 0 / 0.08);
+}
+
+.wk-layers--collapsed {
+  bottom: auto;
+}
+
+.wk-layers--collapsed .wk-layers__head {
+  border-bottom: 0;
+}
+
+.wk-layers--collapsed .wk-layers__list,
+.wk-layers--collapsed .wk-layers__foot,
+.wk-layers--collapsed .wk-mini {
+  display: none;
+}
+
+.wk-layers__toggle {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: -4px -6px -4px 0;
+  border-radius: 6px;
+  color: var(--wk-muted);
+  transition:
+    background 150ms,
+    color 150ms;
+}
+
+.wk-layers__toggle:hover {
+  background: var(--wk-bg);
+  color: var(--wk-ink);
+}
+
+.wk-layers__toggle svg {
+  width: 14px;
+  height: 14px;
 }
 
 .wk-layers__head,
@@ -195,6 +250,7 @@
 
 .wk-layers__count,
 .wk-specs__count {
+  margin-left: auto;
   color: var(--wk-muted-2);
   font-weight: 500;
 }
@@ -419,15 +475,14 @@
   --gs: 24px;
   --mx: 50%;
   --my: 50%;
-  position: relative;
-  min-width: 0;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
-  border-radius: 12px;
   background-color: var(--wk-bg);
-  background-image: radial-gradient(rgb(0 0 0 / 0.1) 1px, transparent 1.2px);
+  /* Puntos tenues: acompañan sin competir con los frames */
+  background-image: radial-gradient(rgb(0 0 0 / 0.06) 1px, transparent 1.2px);
   background-position: var(--gx) var(--gy);
   background-size: var(--gs) var(--gs);
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06);
   cursor: none;
   touch-action: none;
 }
@@ -595,10 +650,6 @@ html:has(.wk:hover) .custom-cursor {
   transition: transform 500ms var(--wk-ease);
 }
 
-.wk-frame--hot .wk-frame__stage {
-  transition: transform 120ms linear;
-}
-
 .wk-frame__fb {
   position: absolute;
   inset: 0;
@@ -631,6 +682,125 @@ html:has(.wk:hover) .custom-cursor {
 
 .wk-frame--selected .wk-frame__fb {
   outline: 0;
+}
+
+/* «Sobre mí»: una página más del archivo, dibujada como un frame web. Sus
+   medidas van en cqw para que se lea igual a cualquier zoom */
+.wk-about {
+  cursor: pointer;
+}
+
+.wk-about:hover .wk-frame__label,
+.wk-about:focus-visible .wk-frame__label {
+  color: var(--wk-accent);
+}
+
+.wk-about:hover .wk-frame__fb {
+  outline: 1.5px solid var(--wk-accent);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.08),
+    0 12px 30px rgb(0 0 0 / 0.12);
+}
+
+.wk-about__page {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34%;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 4cqw;
+  padding: 4cqw 5cqw 5cqw;
+  color: var(--wk-ink);
+}
+
+.wk-about__nav {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 2cqw;
+  justify-content: flex-end;
+}
+
+.wk-about__nav i {
+  width: 8cqw;
+  height: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--wk-line);
+}
+
+.wk-about__nav i:first-child {
+  margin-right: auto;
+  width: 6cqw;
+  background: var(--wk-ink);
+}
+
+.wk-about__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6cqw;
+  min-height: 0;
+}
+
+.wk-about__eyebrow {
+  color: var(--wk-accent);
+  font-size: 2cqw;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.wk-about__title {
+  font-size: 4cqw;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.wk-about__text {
+  color: var(--wk-muted);
+  font-size: 2.2cqw;
+  line-height: 1.4;
+}
+
+.wk-about__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2cqw;
+}
+
+.wk-about__tags span {
+  padding: 0.6cqw 2cqw;
+  border: 1px solid var(--wk-line-2);
+  border-radius: 4cqw;
+  font-size: 1.8cqw;
+}
+
+.wk-about__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 1cqw;
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 1cqw 2.6cqw;
+  border-radius: 4cqw;
+  background: var(--wk-accent);
+  color: #fff;
+  font-size: 2.4cqw;
+  font-weight: 600;
+}
+
+.wk-about__action svg {
+  width: 2.8cqw;
+  height: 2.8cqw;
+}
+
+.wk-about__photo {
+  display: grid;
+  place-items: center;
+  padding: 2cqw;
+  border-radius: 2cqw;
+  background: var(--wk-bg);
+  color: var(--wk-muted);
+  font-size: 2.2cqw;
+  text-align: center;
 }
 
 .wk-frame__selection,
@@ -1992,88 +2162,17 @@ html:has(.wk:hover) .custom-cursor {
   translate: 0 -50%;
 }
 
-/* ---------- Controles flotantes del lienzo ---------- */
-.wk-tools {
-  position: absolute;
-  left: 16px;
-  top: 16px;
-  z-index: 14;
-  display: flex;
-  gap: 2px;
-  padding: 2px;
-  border: 1px solid var(--wk-line);
-  border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 2px 10px rgb(0 0 0 / 0.06);
-}
-
-.wk-tools__button {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 28px;
-  border-radius: 5px;
-  color: var(--wk-ink);
-}
-
-.wk-tools__button:hover {
-  background: var(--wk-bg);
-}
-
-.wk-tools__button svg {
-  width: 16px;
-  height: 16px;
-}
-
-.wk-tools__button--on,
-.wk-tools__button--on:hover {
-  background: var(--wk-accent);
-  color: #fff;
-}
-
-.wk-tools__tip {
-  position: absolute;
-  left: 50%;
-  top: calc(100% + 8px);
-  padding: 4px 8px;
-  border-radius: 6px;
-  background: var(--wk-ink);
-  color: #fff;
-  font-size: 11px;
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  translate: -50% -4px;
-  transition:
-    opacity 150ms,
-    translate 200ms var(--wk-ease);
-}
-
-.wk-tools__button:hover .wk-tools__tip,
-.wk-tools__button:focus-visible .wk-tools__tip {
-  opacity: 1;
-  translate: -50% 0;
-}
-
-.wk-tools__sep {
-  width: 1px;
-  margin: 5px 4px;
-  background: var(--wk-line);
-}
-
+/* ---------- Minimapa ---------- */
+/* Al pie del panel de Capas, sobre los atajos */
 .wk-mini {
-  position: absolute;
-  left: 16px;
-  bottom: 16px;
-  z-index: 12;
-  width: 132px;
+  position: relative;
+  flex: none;
   height: 92px;
+  margin: 0 12px 12px;
   overflow: hidden;
   border: 1px solid var(--wk-line);
   border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 2px 10px rgb(0 0 0 / 0.08);
+  background: var(--wk-bg);
 }
 
 .wk-mini__map {
@@ -2131,15 +2230,173 @@ html:has(.wk:hover) .custom-cursor {
     box-shadow 300ms;
 }
 
-/* Abajo, en una sola fila: minimapa, prompt y zoom, alineados por la base */
-.wk-prompt--canvas {
+/* Abajo, en una fila: las herramientas y el prompt, al lado de Capas. Si
+   Capas está plegado, la fila usa todo el ancho */
+.wk-dock {
   position: absolute;
-  left: 160px;
+  left: 264px;
   right: 16px;
   bottom: 16px;
   z-index: 14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.wk__main:has(.wk-layers--collapsed) .wk-dock {
+  left: 16px;
+}
+
+.wk-prompt--canvas {
+  flex: 1;
+  min-width: 0;
   max-width: 880px;
-  margin-inline: auto;
+}
+
+/* Herramientas junto al prompt (como en Figma): mover, mano y comentar */
+.wk-toolbar {
+  display: flex;
+  gap: 2px;
+  padding: 6px;
+  border: 1px solid var(--wk-line);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 24px rgb(0 0 0 / 0.1);
+}
+
+.wk-toolbar__button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  color: var(--wk-ink);
+  transition:
+    background 150ms,
+    color 150ms;
+}
+
+.wk-toolbar__button:hover {
+  background: var(--wk-bg);
+}
+
+.wk-toolbar__button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.wk-toolbar__button--on,
+.wk-toolbar__button--on:hover {
+  background: var(--wk-accent);
+  color: #fff;
+}
+
+/* Al pasar: el nombre de la herramienta con su atajo, encima */
+.wk-toolbar__tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--wk-ink);
+  color: #fff;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  translate: -50% 4px;
+  transition:
+    opacity 150ms,
+    translate 150ms;
+}
+
+.wk-toolbar__tip kbd {
+  border-color: rgb(255 255 255 / 0.2);
+  background: transparent;
+  color: rgb(255 255 255 / 0.7);
+}
+
+.wk-toolbar__button:hover .wk-toolbar__tip,
+.wk-toolbar__button:focus-visible .wk-toolbar__tip {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+/* La ficha del caso: una tarjeta larga que entra desde la derecha mientras la
+   cámara se acerca al frame. Va bajo la barra de zoom y encima del prompt; si
+   es larga, se desplaza por dentro. Su ancho va a la par con
+   use-work-camera.ts (DRAWER_SPACE_PX = 16 + 320 + 16). */
+.wk-specs--drawer {
+  position: absolute;
+  right: 16px;
+  top: 144px;
+  bottom: 88px;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  overflow: hidden;
+  border: 1px solid var(--wk-line);
+  border-radius: 14px;
+  background: var(--wk-panel);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.14);
+  animation: wk-drawer-in 520ms var(--wk-ease) both;
+}
+
+@keyframes wk-drawer-in {
+  from {
+    opacity: 0;
+    translate: 48px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wk-specs--drawer {
+    animation-duration: 1ms;
+  }
+}
+
+/* En la ficha técnica, arriba solo queda la ✕ para cerrarla */
+.wk-specs__head--sheet {
+  justify-content: flex-end;
+  padding: 10px 10px 0;
+  border-bottom: 0;
+}
+
+/* Lo que vas a encontrar: los capítulos del caso, numerados */
+.wk-specs__chapters {
+  display: grid;
+  gap: 2px;
+  counter-reset: none;
+}
+
+.wk-specs__chapters li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.wk-specs__chapters li:nth-child(odd) {
+  background: var(--wk-bg);
+}
+
+.wk-specs__chapters b {
+  color: var(--wk-accent);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* «Ver caso» en el prompt: el botón listo se puede pulsar */
+.wk-prompt__button--open {
+  cursor: pointer;
 }
 
 .wk-prompt--active {
@@ -2864,16 +3121,8 @@ html:has(.wk:hover) .custom-cursor {
 }
 
 @media (max-width: 1180px) {
-  .wk__main {
-    grid-template-columns: 200px minmax(0, 1fr) 316px;
-  }
-
   .wk-mini {
     display: none;
-  }
-
-  .wk-prompt--canvas {
-    left: 16px;
   }
 }
 
@@ -3082,10 +3331,8 @@ html:has(.wk:hover) .custom-cursor {
    entra suave desde los bordes en lugar de aparecer de golpe */
 .wk--returning .wk-top,
 .wk--returning .wk-layers,
-.wk--returning .wk-specs--side,
-.wk--returning .wk-tools,
-.wk--returning .wk-mini,
-.wk--returning .wk-prompt--canvas {
+.wk--returning .wk-bar,
+.wk--returning .wk-dock {
   animation: wk-ui-in 700ms var(--wk-ease) 420ms both;
 }
 
@@ -3093,7 +3340,7 @@ html:has(.wk:hover) .custom-cursor {
   --from: -16px 0;
 }
 
-.wk--returning .wk-specs--side {
+.wk--returning .wk-bar {
   --from: 16px 0;
 }
 
@@ -3101,8 +3348,7 @@ html:has(.wk:hover) .custom-cursor {
   --from: 0 -12px;
 }
 
-.wk--returning .wk-prompt--canvas,
-.wk--returning .wk-mini {
+.wk--returning .wk-dock {
   --from: 0 12px;
 }
 
@@ -3207,31 +3453,44 @@ html:has(.wk:hover) .custom-cursor {
   background: color-mix(in srgb, var(--wk-accent) 14%, #e4e4e4);
 }
 
-/* ---------- Panel derecho al estilo de Figma ---------- */
-/* Barra de arriba: avatar, ▶, Compartir; debajo, pestañas y zoom */
+/* ---------- Barra flotante al estilo de Figma ---------- */
+/* Arriba a la derecha del lienzo: zoom, ▶, Archivo y Compartir */
 .wk-bar {
-  position: relative;
-  z-index: 3;
-  border-bottom: 1px solid var(--wk-line);
-}
-
-.wk-bar__top {
+  position: absolute;
+  right: 16px;
+  top: 88px;
+  z-index: 16;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 12px 8px 16px;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--wk-line);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.06);
 }
 
-.wk-bar__avatar {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--wk-accent);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 600;
+.wk-bar__sep {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background: var(--wk-line);
+}
+
+.wk-bar__file {
+  position: relative;
+}
+
+/* Los datos del archivo: la «página» de Figma, en un menú que se desplaza */
+.wk-bar__menu--file {
+  width: 320px;
+  max-height: min(560px, calc(100svh - 220px));
+  padding: 16px;
+  overflow: auto;
+}
+
+.wk-bar__share-button {
+  margin-left: 2px;
 }
 
 .wk-bar__icon {
@@ -3239,7 +3498,6 @@ html:has(.wk:hover) .custom-cursor {
   place-items: center;
   width: 32px;
   height: 32px;
-  margin-left: auto;
   border-radius: 6px;
   color: var(--wk-ink);
   transition: background 150ms;
@@ -3337,13 +3595,6 @@ html:has(.wk:hover) .custom-cursor {
 
 .wk-bar__item kbd {
   margin-left: auto;
-}
-
-.wk-bar__tabs {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 12px 10px 12px;
 }
 
 .wk-bar__tablist {

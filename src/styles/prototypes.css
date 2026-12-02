@@ -1,6 +1,7 @@
 /* Estilos de los prototipos de los proyectos (ruta /prototypes). Van aparte de
    los del portafolio: cada prototipo trae su propio sistema de diseño. */
 @import 'tailwindcss';
+@import './components/atoms/custom-cursor.css';
 @import './domains/planti/planti.css';
 @import './domains/planti/planti-stage.css';
 @import './domains/planti/planti-button.css';

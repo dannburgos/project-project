@@ -1,41 +1,41 @@
 'use client';
 
-import { Check, ChevronDown, Copy, Mail, Play } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { Check, ChevronDown, Copy, FileText, Mail, Play } from 'lucide-react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 import type { WorkFileCopy } from '@/content/work-canvas.types';
-import { cn } from '@/lib/utils';
 
 export type WorkPanelTab = 'design' | 'prototype';
 
 type WorkPanelBarProps = {
   copy: WorkFileCopy;
   zoom: number;
-  tab: WorkPanelTab;
-  onTab: (tab: WorkPanelTab) => void;
+  // Los datos del archivo (la «página» de Figma sin selección)
+  fileMenu: ReactNode;
   onPresent: () => void;
   onZoomIn: () => void;
   onZoomOut: () => void;
   onFit: () => void;
 };
 
+type WorkBarMenu = 'zoom' | 'file' | 'share';
+
 // Un enlace solo se muestra si ya tiene dirección real
 const hasLink = (href: string) => Boolean(href) && href !== '#';
 
-// Barra de arriba del panel derecho, como la de Figma: tu avatar, ▶ para
-// presentar, «Compartir» (los datos de contacto), las pestañas Diseño y
-// Prototipo y el zoom del lienzo con su menú.
+// Barra flotante arriba a la derecha del lienzo, como la de Figma: el zoom
+// con su menú, ▶ para presentar, «Archivo» (los datos de la página) y
+// «Compartir» (los datos de contacto).
 export function WorkPanelBar({
   copy,
   zoom,
-  tab,
-  onTab,
+  fileMenu,
   onPresent,
   onZoomIn,
   onZoomOut,
   onFit
 }: WorkPanelBarProps) {
-  const [menu, setMenu] = useState<'share' | 'zoom' | null>(null);
+  const [menu, setMenu] = useState<WorkBarMenu | null>(null);
   const [isCopied, setIsCopied] = useState(false);
   const barRef = useRef<HTMLDivElement>(null);
 
@@ -56,6 +56,9 @@ export function WorkPanelBar({
     };
   }, [menu]);
 
+  const handleToggle = (next: WorkBarMenu) =>
+    setMenu(menu === next ? null : next);
+
   const handleCopyEmail = () => {
     void navigator.clipboard?.writeText(copy.email).catch(() => undefined);
     setIsCopied(true);
@@ -69,121 +72,126 @@ export function WorkPanelBar({
 
   return (
     <div ref={barRef} className="wk-bar" data-wk-ui>
-      <div className="wk-bar__top">
-        <span className="wk-bar__avatar" aria-label={copy.avatarLabel}>
-          {copy.avatar}
-        </span>
+      <div className="wk-bar__zoom">
+        <button
+          type="button"
+          className="wk-bar__zoom-button"
+          aria-expanded={menu === 'zoom'}
+          onClick={() => handleToggle('zoom')}
+        >
+          {zoom}%
+          <ChevronDown aria-hidden="true" />
+        </button>
+        {menu === 'zoom' && (
+          <div className="wk-bar__menu wk-bar__menu--zoom" role="menu">
+            <button
+              type="button"
+              role="menuitem"
+              className="wk-bar__item"
+              onClick={() => runZoom(onZoomIn)}
+            >
+              {copy.zoomMenu.zoomIn}
+              <kbd>+</kbd>
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              className="wk-bar__item"
+              onClick={() => runZoom(onZoomOut)}
+            >
+              {copy.zoomMenu.zoomOut}
+              <kbd>−</kbd>
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              className="wk-bar__item"
+              onClick={() => runZoom(onFit)}
+            >
+              {copy.zoomMenu.fit}
+              <kbd>0</kbd>
+            </button>
+          </div>
+        )}
+      </div>
+
+      <span className="wk-bar__sep" />
+
+      <button
+        type="button"
+        className="wk-bar__icon"
+        aria-label={copy.present}
+        title={copy.present}
+        onClick={onPresent}
+      >
+        <Play aria-hidden="true" />
+      </button>
+
+      <div className="wk-bar__file">
         <button
           type="button"
           className="wk-bar__icon"
-          aria-label={copy.present}
-          title={copy.present}
-          onClick={onPresent}
+          aria-label={copy.fileMenu}
+          title={copy.fileMenu}
+          aria-expanded={menu === 'file'}
+          onClick={() => handleToggle('file')}
         >
-          <Play aria-hidden="true" />
+          <FileText aria-hidden="true" />
         </button>
-        <div className="wk-bar__share">
-          <button
-            type="button"
-            className="wk-bar__share-button"
-            aria-expanded={menu === 'share'}
-            onClick={() => setMenu(menu === 'share' ? null : 'share')}
+        {menu === 'file' && (
+          <div
+            className="wk-bar__menu wk-bar__menu--file"
+            role="dialog"
+            data-wk-scroll
           >
-            {copy.share}
-          </button>
-          {menu === 'share' && (
-            <div className="wk-bar__menu wk-bar__menu--share" role="dialog">
-              <p className="wk-bar__menu-title">{copy.shareTitle}</p>
-              <a className="wk-bar__mail" href={`mailto:${copy.email}`}>
-                <Mail aria-hidden="true" />
-                {copy.email}
-              </a>
-              <button
-                type="button"
-                className="wk-bar__item"
-                onClick={handleCopyEmail}
-              >
-                {isCopied ? (
-                  <Check aria-hidden="true" />
-                ) : (
-                  <Copy aria-hidden="true" />
-                )}
-                {isCopied ? copy.emailCopied : copy.copyEmail}
-              </button>
-              {[copy.linkedin, copy.cv]
-                .filter(link => hasLink(link.href))
-                .map(link => (
-                  <a
-                    key={link.label}
-                    className="wk-bar__item"
-                    href={link.href}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {link.label}
-                  </a>
-                ))}
-            </div>
-          )}
-        </div>
+            {fileMenu}
+          </div>
+        )}
       </div>
-      <div className="wk-bar__tabs">
-        <div className="wk-bar__tablist" role="tablist">
-          {(['design', 'prototype'] as const).map(entry => (
+
+      <div className="wk-bar__share">
+        <button
+          type="button"
+          className="wk-bar__share-button"
+          aria-expanded={menu === 'share'}
+          onClick={() => handleToggle('share')}
+        >
+          {copy.share}
+        </button>
+        {menu === 'share' && (
+          <div className="wk-bar__menu wk-bar__menu--share" role="dialog">
+            <p className="wk-bar__menu-title">{copy.shareTitle}</p>
+            <a className="wk-bar__mail" href={`mailto:${copy.email}`}>
+              <Mail aria-hidden="true" />
+              {copy.email}
+            </a>
             <button
-              key={entry}
               type="button"
-              role="tab"
-              aria-selected={tab === entry}
-              className={cn('wk-bar__tab', tab === entry && 'wk-bar__tab--on')}
-              onClick={() => onTab(entry)}
+              className="wk-bar__item"
+              onClick={handleCopyEmail}
             >
-              {copy.tabs[entry]}
+              {isCopied ? (
+                <Check aria-hidden="true" />
+              ) : (
+                <Copy aria-hidden="true" />
+              )}
+              {isCopied ? copy.emailCopied : copy.copyEmail}
             </button>
-          ))}
-        </div>
-        <div className="wk-bar__zoom">
-          <button
-            type="button"
-            className="wk-bar__zoom-button"
-            aria-expanded={menu === 'zoom'}
-            onClick={() => setMenu(menu === 'zoom' ? null : 'zoom')}
-          >
-            {zoom}%
-            <ChevronDown aria-hidden="true" />
-          </button>
-          {menu === 'zoom' && (
-            <div className="wk-bar__menu wk-bar__menu--zoom" role="menu">
-              <button
-                type="button"
-                role="menuitem"
-                className="wk-bar__item"
-                onClick={() => runZoom(onZoomIn)}
-              >
-                {copy.zoomMenu.zoomIn}
-                <kbd>+</kbd>
-              </button>
-              <button
-                type="button"
-                role="menuitem"
-                className="wk-bar__item"
-                onClick={() => runZoom(onZoomOut)}
-              >
-                {copy.zoomMenu.zoomOut}
-                <kbd>−</kbd>
-              </button>
-              <button
-                type="button"
-                role="menuitem"
-                className="wk-bar__item"
-                onClick={() => runZoom(onFit)}
-              >
-                {copy.zoomMenu.fit}
-                <kbd>0</kbd>
-              </button>
-            </div>
-          )}
-        </div>
+            {[copy.linkedin, copy.cv]
+              .filter(link => hasLink(link.href))
+              .map(link => (
+                <a
+                  key={link.label}
+                  className="wk-bar__item"
+                  href={link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {link.label}
+                </a>
+              ))}
+          </div>
+        )}
       </div>
     </div>
   );
