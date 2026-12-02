@@ -44,6 +44,42 @@ export function SiteHeader() {
   );
   const [isPillReady, setIsPillReady] = useState(false);
 
+  // Píldora de hover: la misma forma de la activa, en naranja muy claro y
+  // translúcido, bajo la opción que tiene el mouse. Se desliza entre opciones;
+  // al entrar al menú aparece en su lugar, sin viajar desde otra.
+  const [hoverPill, setHoverPill] = useState<{
+    left: number;
+    width: number;
+    isVisible: boolean;
+    isInstant: boolean;
+  }>({ left: 0, width: 0, isVisible: false, isInstant: true });
+
+  const handleLinkEnter = (link: HTMLElement, isActive: boolean) => {
+    // Sobre la opción activa basta su píldora naranja
+    if (isActive) {
+      setHoverPill(previous => ({ ...previous, isVisible: false }));
+      return;
+    }
+    setHoverPill(previous => ({
+      left: link.offsetLeft,
+      width: link.offsetWidth,
+      isVisible: true,
+      isInstant: !previous.isVisible
+    }));
+  };
+
+  const handleNavLeave = () =>
+    setHoverPill(previous => ({ ...previous, isVisible: false }));
+
+  // Después de aparecer en su lugar, ya puede deslizarse
+  useEffect(() => {
+    if (!hoverPill.isInstant || !hoverPill.isVisible) return;
+    const frameId = requestAnimationFrame(() =>
+      setHoverPill(previous => ({ ...previous, isInstant: false }))
+    );
+    return () => cancelAnimationFrame(frameId);
+  }, [hoverPill.isInstant, hoverPill.isVisible]);
+
   // Cada opción queda activa en su ruta y en sus subrutas
   const checkIsActive = (href: string) => pathname.startsWith(href);
 
@@ -113,7 +149,18 @@ export function SiteHeader() {
               ref={navRef}
               aria-label="Principal"
               className="site-header__nav"
+              onPointerLeave={handleNavLeave}
             >
+              <span
+                aria-hidden="true"
+                className="site-header__hover"
+                data-visible={hoverPill.isVisible}
+                data-instant={hoverPill.isInstant}
+                style={{
+                  width: hoverPill.width,
+                  translate: `${hoverPill.left}px 0`
+                }}
+              />
               {siteContent.navigation.map(item => {
                 const isActive = checkIsActive(item.href);
                 return (
@@ -126,6 +173,9 @@ export function SiteHeader() {
                       'site-header__link',
                       isActive && 'site-header__link--active'
                     )}
+                    onPointerEnter={event =>
+                      handleLinkEnter(event.currentTarget, isActive)
+                    }
                   >
                     {item.label}
                   </Link>

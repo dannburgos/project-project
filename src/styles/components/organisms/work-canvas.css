@@ -498,6 +498,13 @@
     transparent 70%
   );
   pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+/* Sobre el menú de arriba el brillo se apaga: a través de su vidrio se veía
+   como un degradado naranja dentro de la cápsula */
+html:has(.site-header__inner:hover) .wk-vp::before {
+  opacity: 0;
 }
 
 /* En todo el archivo el puntero es tu flecha naranja con «Tú»: se esconden
