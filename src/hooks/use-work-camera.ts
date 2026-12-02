@@ -23,7 +23,7 @@ type Camera = { x: number; y: number; s: number };
 // work-canvas.css.
 const PROMPT_SPACE_PX = 88;
 const TOP_SPACE_PX = 88;
-const DRAWER_SPACE_PX = 352;
+const DRAWER_SPACE_PX = 264;
 // Cuánto del espacio libre ocupa el frame al acercarse, y el zoom máximo
 const FOCUS_SHARE = 0.94;
 const FOCUS_MAX_ZOOM = 2.2;
@@ -33,9 +33,6 @@ const FIT_PAD_PX = 24;
 type UseWorkCameraOptions = {
   vpRef: RefObject<HTMLDivElement | null>;
   worldRef: RefObject<HTMLDivElement | null>;
-  miniViewRef: RefObject<HTMLElement | null>;
-  // Escala del minimapa: px del minimapa por px del mundo
-  miniScale: number;
   tool: WorkTool;
   isSpaceHand: boolean;
   // Al volver de un caso, la cámara arranca donde estaba antes de abrirlo
@@ -60,8 +57,6 @@ const isReducedMotion = () =>
 export function useWorkCamera({
   vpRef,
   worldRef,
-  miniViewRef,
-  miniScale,
   tool,
   isSpaceHand,
   initialCamera = null,
@@ -93,14 +88,7 @@ export function useWorkCamera({
     vp.style.setProperty('--gy', `${y}px`);
     vp.style.setProperty('--gs', `${24 * s}px`);
     setZoom(Math.round(s * 100));
-    const view = miniViewRef.current;
-    if (view) {
-      view.style.left = `${(-x / s) * miniScale}px`;
-      view.style.top = `${(-y / s) * miniScale}px`;
-      view.style.width = `${(vp.clientWidth / s) * miniScale}px`;
-      view.style.height = `${(vp.clientHeight / s) * miniScale}px`;
-    }
-  }, [vpRef, worldRef, miniViewRef, miniScale]);
+  }, [vpRef, worldRef]);
 
   const getFit = useCallback((): Camera => {
     const vp = vpRef.current;
@@ -307,23 +295,6 @@ export function useWorkCamera({
     [vpRef]
   );
 
-  // Mueve la cámara al punto del minimapa
-  const goToMini = useCallback(
-    (wx: number, wy: number) => {
-      const vp = vpRef.current;
-      if (!vp) return;
-      animId.current++;
-      const { s } = cam.current;
-      cam.current = {
-        s,
-        x: vp.clientWidth / 2 - wx * s,
-        y: vp.clientHeight / 2 - wy * s
-      };
-      apply();
-    },
-    [vpRef, apply]
-  );
-
   // El clic que termina un arrastre no debe abrir un frame
   const consumeSuppressedClick = useCallback(() => {
     if (!shouldSuppressClick.current) return false;
@@ -452,7 +423,6 @@ export function useWorkCamera({
     focusOn,
     zoomInto,
     toWorld,
-    goToMini,
     consumeSuppressedClick,
     getCamera: () => ({ ...cam.current }),
     getZoomInto,

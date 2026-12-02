@@ -1,8 +1,10 @@
 'use client';
 
-import { Check, ChevronDown, Copy, FileText, Mail, Play } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Mail } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
+import { LinkedinLogo } from '@/components/atoms/linkedin-logo';
+import { WhatsappLogo } from '@/components/atoms/whatsapp-logo';
 import type { WorkFileCopy } from '@/content/work-canvas.types';
 
 export type WorkPanelTab = 'design' | 'prototype';
@@ -11,32 +13,30 @@ type WorkPanelBarProps = {
   copy: WorkFileCopy;
   zoom: number;
   // Los datos del archivo (la «página» de Figma sin selección)
-  fileMenu: ReactNode;
-  onPresent: () => void;
+  // Las herramientas del archivo (mover, mano y comentar)
+  tools: ReactNode;
   onZoomIn: () => void;
   onZoomOut: () => void;
   onFit: () => void;
 };
 
-type WorkBarMenu = 'zoom' | 'file' | 'share';
+type WorkBarMenu = 'zoom' | 'share';
 
 // Un enlace solo se muestra si ya tiene dirección real
 const hasLink = (href: string) => Boolean(href) && href !== '#';
 
 // Barra flotante arriba a la derecha del lienzo, como la de Figma: el zoom
-// con su menú, ▶ para presentar, «Archivo» (los datos de la página) y
-// «Compartir» (los datos de contacto).
+// con su menú, las herramientas y «Contáctame» (correo, LinkedIn y
+// WhatsApp).
 export function WorkPanelBar({
   copy,
   zoom,
-  fileMenu,
-  onPresent,
+  tools,
   onZoomIn,
   onZoomOut,
   onFit
 }: WorkPanelBarProps) {
   const [menu, setMenu] = useState<WorkBarMenu | null>(null);
-  const [isCopied, setIsCopied] = useState(false);
   const barRef = useRef<HTMLDivElement>(null);
 
   // Clic afuera o Esc cierran el menú abierto
@@ -58,12 +58,6 @@ export function WorkPanelBar({
 
   const handleToggle = (next: WorkBarMenu) =>
     setMenu(menu === next ? null : next);
-
-  const handleCopyEmail = () => {
-    void navigator.clipboard?.writeText(copy.email).catch(() => undefined);
-    setIsCopied(true);
-    window.setTimeout(() => setIsCopied(false), 1400);
-  };
 
   const runZoom = (action: () => void) => {
     action();
@@ -117,37 +111,9 @@ export function WorkPanelBar({
 
       <span className="wk-bar__sep" />
 
-      <button
-        type="button"
-        className="wk-bar__icon"
-        aria-label={copy.present}
-        title={copy.present}
-        onClick={onPresent}
-      >
-        <Play aria-hidden="true" />
-      </button>
+      {tools}
 
-      <div className="wk-bar__file">
-        <button
-          type="button"
-          className="wk-bar__icon"
-          aria-label={copy.fileMenu}
-          title={copy.fileMenu}
-          aria-expanded={menu === 'file'}
-          onClick={() => handleToggle('file')}
-        >
-          <FileText aria-hidden="true" />
-        </button>
-        {menu === 'file' && (
-          <div
-            className="wk-bar__menu wk-bar__menu--file"
-            role="dialog"
-            data-wk-scroll
-          >
-            {fileMenu}
-          </div>
-        )}
-      </div>
+      <span className="wk-bar__sep" />
 
       <div className="wk-bar__share">
         <button
@@ -161,35 +127,56 @@ export function WorkPanelBar({
         {menu === 'share' && (
           <div className="wk-bar__menu wk-bar__menu--share" role="dialog">
             <p className="wk-bar__menu-title">{copy.shareTitle}</p>
-            <a className="wk-bar__mail" href={`mailto:${copy.email}`}>
-              <Mail aria-hidden="true" />
-              {copy.email}
+            <a className="wk-bar__contact" href={`mailto:${copy.email}`}>
+              <span className="wk-bar__badge wk-bar__badge--mail">
+                <Mail aria-hidden="true" />
+              </span>
+              <span className="wk-bar__contact-text">
+                <small>{copy.emailLabel}</small>
+                {copy.email}
+              </span>
+              <ArrowUpRight className="wk-bar__go" aria-hidden="true" />
             </a>
-            <button
-              type="button"
-              className="wk-bar__item"
-              onClick={handleCopyEmail}
+            <a
+              className="wk-bar__contact"
+              href={copy.linkedin.href}
+              target="_blank"
+              rel="noreferrer"
             >
-              {isCopied ? (
-                <Check aria-hidden="true" />
-              ) : (
-                <Copy aria-hidden="true" />
-              )}
-              {isCopied ? copy.emailCopied : copy.copyEmail}
-            </button>
-            {[copy.linkedin, copy.cv]
-              .filter(link => hasLink(link.href))
-              .map(link => (
-                <a
-                  key={link.label}
-                  className="wk-bar__item"
-                  href={link.href}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {link.label}
-                </a>
-              ))}
+              <span className="wk-bar__badge wk-bar__badge--linkedin">
+                <LinkedinLogo />
+              </span>
+              <span className="wk-bar__contact-text">
+                <small>{copy.linkedin.label}</small>
+                {copy.linkedinProfile}
+              </span>
+              <ArrowUpRight className="wk-bar__go" aria-hidden="true" />
+            </a>
+            <a
+              className="wk-bar__contact"
+              href={copy.whatsapp.href}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span className="wk-bar__badge wk-bar__badge--whatsapp">
+                <WhatsappLogo />
+              </span>
+              <span className="wk-bar__contact-text">
+                <small>{copy.whatsapp.label}</small>
+                {copy.whatsappAction}
+              </span>
+              <ArrowUpRight className="wk-bar__go" aria-hidden="true" />
+            </a>
+            {hasLink(copy.cv.href) && (
+              <a
+                className="wk-bar__item"
+                href={copy.cv.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {copy.cv.label}
+              </a>
+            )}
           </div>
         )}
       </div>

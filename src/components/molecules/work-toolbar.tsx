@@ -8,6 +8,8 @@ type WorkToolbarProps = {
   copy: WorkCanvasCopy['tools'];
   tool: WorkTool;
   onTool: (tool: WorkTool) => void;
+  // Dentro de la barra de arriba: sin marco propio y con el nombre debajo
+  isInline?: boolean;
 };
 
 const TOOLS = [
@@ -16,11 +18,20 @@ const TOOLS = [
   { id: 'comment', icon: MessageSquare }
 ] as const;
 
-// Herramientas del archivo junto al prompt, abajo, como en Figma: mover,
-// mano y comentar. Al pasar aparece su nombre con el atajo.
-export function WorkToolbar({ copy, tool, onTool }: WorkToolbarProps) {
+// Herramientas del archivo (mover, mano y comentar), en la barra flotante de
+// arriba junto al zoom. Al pasar aparece su nombre con el atajo.
+export function WorkToolbar({
+  copy,
+  tool,
+  onTool,
+  isInline = false
+}: WorkToolbarProps) {
   return (
-    <div className="wk-toolbar" role="toolbar" aria-label={copy.label}>
+    <div
+      className={cn('wk-toolbar', isInline && 'wk-toolbar--inline')}
+      role="toolbar"
+      aria-label={copy.label}
+    >
       {TOOLS.map(({ id, icon: Icon }) => {
         const entry = copy[id];
         return (

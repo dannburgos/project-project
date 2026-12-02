@@ -8,7 +8,7 @@
    sobre fondos claros y blanco sobre superficies oscuras (las que llevan
    data-surface="dark"). */
 .site-header__logo {
-  @apply text-foreground fixed top-4 left-4 z-50 flex h-12 items-center gap-2.5 font-semibold transition-colors duration-300 md:left-12;
+  @apply text-foreground fixed top-4 left-4 z-50 flex h-12 items-center md:h-10 gap-2.5 font-semibold transition-colors duration-300 md:left-12;
 }
 
 .site-header__logo[data-surface-dark='true'] {
@@ -34,14 +34,15 @@
   @apply pointer-events-auto relative md:absolute md:left-1/2 md:-translate-x-1/2;
 }
 
-/* En celular solo lleva el botón del menú: un círculo exacto de 48 px con el
-   botón centrado */
+/* En escritorio mide 40 px de alto. En celular solo lleva el botón del menú:
+   un círculo exacto de 48 px con el botón centrado */
 .site-header__inner {
-  @apply bg-background/85 border-border flex h-12 items-center justify-between gap-6 rounded-full border px-3 shadow-sm backdrop-blur-md max-md:w-12 max-md:justify-center max-md:px-0;
+  @apply bg-background/85 border-border flex h-12 items-center justify-between gap-6 rounded-full border px-1 md:h-10 shadow-sm backdrop-blur-md max-md:w-12 max-md:justify-center max-md:px-0;
 }
 
+/* 4 px entre opciones: la píldora activa y la de hover nunca se tocan */
 .site-header__nav {
-  @apply relative hidden items-center text-sm md:flex;
+  @apply relative hidden items-center gap-1 text-sm md:flex;
 }
 
 /* Píldora de exclusión: blanca y con mezcla "exclusion", así se ve oscura sobre
@@ -99,9 +100,10 @@
   transform: rotate(-45deg);
 }
 
-/* 20 px a cada lado: 40 px entre una palabra y la siguiente */
+/* 16 px a cada lado: 32 px entre una palabra y la siguiente. La píldora
+   activa mide 30 px de alto */
 .site-header__link {
-  @apply text-muted-foreground hover:text-foreground relative flex h-8 items-center rounded-full px-5 transition-colors;
+  @apply text-muted-foreground hover:text-foreground relative flex h-7.5 items-center rounded-full px-4 transition-colors;
 }
 
 /* La opción activa ya la marca la píldora */

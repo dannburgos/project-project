@@ -105,6 +105,7 @@ export function WorkSpecs({
         <div
           className={cn('wk-specs__head', isSheet && 'wk-specs__head--sheet')}
         >
+          {isSheet && <h3 className="wk-specs__sheet-title">{item.name}</h3>}
           {!isSheet && (
             <>
               <span>{item.name}</span>
@@ -153,15 +154,18 @@ export function WorkSpecs({
                 <span className="wk-specs__chip">{item.category}</span>
               </div>
             </div>
-            <div className={cn(rowClass(1), 'wk-specs__title')}>
-              {!isSheet && (
+            {/* En la ficha el título va arriba, junto a la ✕ */}
+            {!isSheet && (
+              <div className={cn(rowClass(1), 'wk-specs__title')}>
                 <small>
                   {copy.panel.eyebrow} {item.number} · {item.type}
                 </small>
-              )}
-              <h3>{item.name}</h3>
-            </div>
-            {item.metric && (
+                <h3>{item.name}</h3>
+              </div>
+            )}
+            {/* La ficha es igual para todos los casos: título, portada,
+                datos, dispositivos y lo que vas a encontrar */}
+            {!isSheet && item.metric && (
               <div className={cn(rowClass(2), 'wk-specs__metric')}>
                 <b>{metric}</b>
                 <span>{item.metric.label}</span>
@@ -208,10 +212,12 @@ export function WorkSpecs({
                 })}
               </ul>
             </div>
-            <div className={rowClass(5)}>
-              <p className="wk-specs__label">{copy.panel.problemTitle}</p>
-              <p className="wk-specs__idea">{item.summary}</p>
-            </div>
+            {!isSheet && (
+              <div className={rowClass(5)}>
+                <p className="wk-specs__label">{copy.panel.problemTitle}</p>
+                <p className="wk-specs__idea">{item.summary}</p>
+              </div>
+            )}
             {item.chapters.length > 0 && (
               <div className={rowClass(5)}>
                 <p className="wk-specs__label">{copy.panel.chaptersTitle}</p>
@@ -258,34 +264,36 @@ export function WorkSpecs({
                 </div>
               </div>
             )}
-            <div className={rowClass(7)}>
-              <p className="wk-specs__label">
-                {copy.panel.tokensTitle}
-                <span>{copy.panel.tokensHint}</span>
-              </p>
-              <div className="wk-specs__tokens">
-                {item.colors.map(swatch => (
-                  <button
-                    key={swatch.hex}
-                    type="button"
-                    aria-label={`${copy.panel.copied} ${swatch.hex}`}
-                    className={cn(
-                      copiedHex === swatch.hex && 'wk-specs__token--copied'
-                    )}
-                    onClick={() => handleCopy(swatch.hex)}
-                  >
-                    <i style={{ background: swatch.hex }}>
-                      <Check aria-hidden="true" />
-                    </i>
-                    <span>
-                      {swatch.name}
-                      <br />
-                      {swatch.hex}
-                    </span>
-                  </button>
-                ))}
+            {!isSheet && (
+              <div className={rowClass(7)}>
+                <p className="wk-specs__label">
+                  {copy.panel.tokensTitle}
+                  <span>{copy.panel.tokensHint}</span>
+                </p>
+                <div className="wk-specs__tokens">
+                  {item.colors.map(swatch => (
+                    <button
+                      key={swatch.hex}
+                      type="button"
+                      aria-label={`${copy.panel.copied} ${swatch.hex}`}
+                      className={cn(
+                        copiedHex === swatch.hex && 'wk-specs__token--copied'
+                      )}
+                      onClick={() => handleCopy(swatch.hex)}
+                    >
+                      <i style={{ background: swatch.hex }}>
+                        <Check aria-hidden="true" />
+                      </i>
+                      <span>
+                        {swatch.name}
+                        <br />
+                        {swatch.hex}
+                      </span>
+                    </button>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
           </div>
         )}
       </div>
