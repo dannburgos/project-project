@@ -41,6 +41,11 @@ type UseWorkPresenceOptions = {
   toWorld: (clientX: number, clientY: number) => { x: number; y: number };
 };
 
+// Para revisar que el camino de un cursor no pase por el frame del otro:
+// cuántos puntos de la línea se miran y cuánto aire se deja alrededor
+const PATH_SAMPLES = 24;
+const PATH_MARGIN = 24;
+
 const isReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -84,27 +89,61 @@ export function useWorkPresence({
     timers.current.push(window.setTimeout(fn, ms));
   }, []);
 
+  // Dónde está cada uno («case:2», «extra:0»): nunca comparten frame
+  const stopsRef = useRef<(string | null)[]>(collaborators.map(() => null));
+  // Dónde está cada cursor (en px del mundo) y el frame donde se quedó
+  const pointsRef = useRef<({ x: number; y: number } | null)[]>(
+    collaborators.map(() => null)
+  );
+  const boxesRef = useRef<(WorkBox | null)[]>(collaborators.map(() => null));
+  // Quién habló por última vez: los mensajes se turnan
+  const lastSpeakerRef = useRef<number | null>(null);
+
   // Lleva el cursor de un colaborador a un punto de un frame (en fracciones)
   const moveToBox = useCallback(
-    (collaborator: number, box: WorkBox, fx: number, fy: number) => {
+    (
+      collaborator: number,
+      box: WorkBox,
+      fx: number,
+      fy: number,
+      stop: string | null = null
+    ) => {
       const element = cursorRefs.current[collaborator];
       if (!element) return;
-      element.style.transform = `translate(${box.x + box.w * fx}px, ${box.y + box.h * fy}px)`;
+      const x = box.x + box.w * fx;
+      const y = box.y + box.h * fy;
+      stopsRef.current[collaborator] = stop;
+      pointsRef.current[collaborator] = { x, y };
+      boxesRef.current[collaborator] = box;
+      element.style.transform = `translate(${x}px, ${y}px)`;
     },
     []
   );
 
   const moveTo = useCallback(
     (collaborator: number, frame: number, fx: number, fy: number) =>
-      moveToBox(collaborator, cases[frame].frame, fx, fy),
+      moveToBox(collaborator, cases[frame].frame, fx, fy, `case:${frame}`),
     [cases, moveToBox]
+  );
+
+  // Si el otro ya está en ese frame, no se acerca (nunca están juntos)
+  const isTakenByOther = useCallback(
+    (collaborator: number, stop: string) =>
+      stopsRef.current.some(
+        (current, index) => index !== collaborator && current === stop
+      ),
+    []
   );
 
   // Un colaborador escribe (puntos) y luego muestra su mensaje
   const say = useCallback(
     (collaborator: number, text: string, frame?: number, isTyping = true) => {
       if (!collabRef.current) return;
-      if (frame !== undefined) {
+      lastSpeakerRef.current = collaborator;
+      if (
+        frame !== undefined &&
+        !isTakenByOther(collaborator, `case:${frame}`)
+      ) {
         moveTo(
           collaborator,
           frame,
@@ -134,77 +173,124 @@ export function useWorkPresence({
         later(show, 800);
       } else show();
     },
-    [later, moveTo]
+    [isTakenByOther, later, moveTo]
   );
 
-  // Ana se acerca a mirar el frame que se está generando
+  // Ana se acerca a mirar el frame que se está generando, salvo que Leo ya
+  // esté ahí: nunca comparten frame
   const watch = useCallback(
     (frame: number, watchingText: string) => {
       if (!collabRef.current) return;
+      if (isTakenByOther(0, `case:${frame}`)) return;
       setPeer({ frame, collaborator: 0 });
       say(0, watchingText, frame, false);
-      later(() => moveTo(1, frame, 0.86, 0.86), 250);
     },
-    [later, moveTo, say]
+    [isTakenByOther, say]
   );
 
   const clearPeer = useCallback(() => setPeer(null), []);
 
-  // Cada tanto, Ana y Leo se mueven a otro frame y a veces invitan a verlo.
-  // No visitan los casos en proceso (aún no hay qué ver) ni los ocultos; sí
-  // los frames extra, como «Sobre mí».
+  // Ana y Leo se turnan: en cada paso se mueve uno solo, a un frame donde no
+  // esté el otro (así no se cruzan ni coinciden en un proyecto), y a veces
+  // invita a verlo, siempre que el último mensaje no haya sido suyo. No
+  // visitan los casos en proceso ni los ocultos; sí los frames extra, como
+  // «Sobre mí».
   useEffect(() => {
     // En pantallas táctiles no hay cursores que simular
     if (window.matchMedia('(pointer: coarse)').matches) return;
+    let turn = 0;
     const wander = () => {
       if (!collabRef.current || busyRef.current || document.hidden) return;
-      const caseStops = cases
-        .map((entry, index) => ({ entry, index }))
-        .filter(
-          ({ entry, index }) =>
-            !entry.isInProgress && !hiddenRef.current.includes(index)
-        )
-        .map(({ index }) => index);
-      const total = caseStops.length + extraStops.length;
-      if (total === 0) return;
-      collaborators.forEach((_, collaborator) => {
-        const pick = Math.floor(Math.random() * total);
-        const fx = 0.25 + Math.random() * 0.5;
-        const fy = 0.3 + Math.random() * 0.5;
-        const shouldSay = Math.random() < 0.32;
+      const mover = turn;
+      turn = (turn + 1) % collaborators.length;
+      const stops = [
+        ...cases
+          .map((entry, index) => ({ entry, index }))
+          .filter(
+            ({ entry, index }) =>
+              !entry.isInProgress && !hiddenRef.current.includes(index)
+          )
+          .map(({ index }) => `case:${index}`),
+        ...extraStops.map((_, index) => `extra:${index}`)
+      ].filter(
+        stop =>
+          stop !== stopsRef.current[mover] &&
+          !stopsRef.current.some(
+            (current, index) => index !== mover && current === stop
+          )
+      );
+      if (!stops.length) return;
+      const fx = 0.25 + Math.random() * 0.5;
+      const fy = 0.3 + Math.random() * 0.5;
 
-        // Un frame extra: solo pasan y, a veces, comentan
-        if (pick >= caseStops.length) {
-          const stop = extraStops[pick - caseStops.length];
-          moveToBox(collaborator, stop.frame, fx, fy);
-          if (shouldSay) {
-            later(() => say(collaborator, stop.comments[collaborator]), 1900);
+      // El camino tampoco pasa por el frame del otro: se descartan los
+      // destinos cuya línea recta lo atraviesa (si no queda ninguno, vale
+      // cualquiera)
+      const boxOf = (key: string) => {
+        const [kind, value] = key.split(':');
+        return kind === 'extra'
+          ? extraStops[Number(value)].frame
+          : cases[Number(value)].frame;
+      };
+      const from = pointsRef.current[mover];
+      const others = boxesRef.current.filter(
+        (box, owner): box is WorkBox => owner !== mover && box !== null
+      );
+      const isPathClear = (key: string) => {
+        if (!from) return true;
+        const box = boxOf(key);
+        const to = { x: box.x + box.w * fx, y: box.y + box.h * fy };
+        return others.every(other => {
+          for (let step = 0; step <= PATH_SAMPLES; step++) {
+            const k = step / PATH_SAMPLES;
+            const x = from.x + (to.x - from.x) * k;
+            const y = from.y + (to.y - from.y) * k;
+            if (
+              x > other.x - PATH_MARGIN &&
+              x < other.x + other.w + PATH_MARGIN &&
+              y > other.y - PATH_MARGIN &&
+              y < other.y + other.h + PATH_MARGIN
+            ) {
+              return false;
+            }
           }
-          return;
-        }
+          return true;
+        });
+      };
+      const clear = stops.filter(isPathClear);
+      const pool = clear.length ? clear : stops;
+      const stop = pool[Math.floor(Math.random() * pool.length)];
+      const [kind, value] = stop.split(':');
+      const index = Number(value);
+      const shouldSay = lastSpeakerRef.current !== mover && Math.random() < 0.6;
 
-        const frame = caseStops[pick];
-        moveTo(collaborator, frame, fx, fy);
-        if (Math.random() < 0.3) {
-          later(() => {
-            setPeer({ frame, collaborator });
-            later(
-              () =>
-                setPeer(current => (current?.frame === frame ? null : current)),
-              2200
-            );
-          }, 1700);
-        }
+      // Un frame extra: solo pasa y, a veces, comenta
+      if (kind === 'extra') {
+        const extra = extraStops[index];
+        moveToBox(mover, extra.frame, fx, fy, stop);
         if (shouldSay) {
-          later(
-            () => say(collaborator, cases[frame].comments[collaborator]),
-            1900
-          );
+          later(() => say(mover, extra.comments[mover]), 1900);
         }
-      });
+        return;
+      }
+
+      moveTo(mover, index, fx, fy);
+      if (Math.random() < 0.3) {
+        later(() => {
+          setPeer({ frame: index, collaborator: mover });
+          later(
+            () =>
+              setPeer(current => (current?.frame === index ? null : current)),
+            2200
+          );
+        }, 1700);
+      }
+      if (shouldSay) {
+        later(() => say(mover, cases[index].comments[mover]), 1900);
+      }
     };
     const first = window.setTimeout(wander, 600);
-    const interval = window.setInterval(wander, 3600);
+    const interval = window.setInterval(wander, 2400);
     const pendingTimers = timers.current;
     return () => {
       window.clearTimeout(first);
