@@ -189,9 +189,12 @@ html:not(:has(.work-page, .case-page)) .site-ambient {
   }
 }
 
-/* La opción activa: texto blanco y en negrita sobre su píldora naranja */
+/* La opción activa: texto blanco y en negrita sobre su píldora naranja,
+   también al pasar el mouse */
 .site-header__link--active,
-.site-header[data-surface-light='true'] .site-header__link--active {
+.site-header__link--active:hover,
+.site-header[data-surface-light='true'] .site-header__link--active,
+.site-header[data-surface-light='true'] .site-header__link--active:hover {
   color: #fff;
   font-weight: 700;
 }
