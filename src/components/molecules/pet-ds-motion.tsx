@@ -4,14 +4,14 @@ import type { PetDesignSystem } from '@/content/pet-design-system.types';
 import { cn } from '@/lib/utils';
 
 type PetDsMotionProps = {
-  motion: PetDesignSystem['foundations']['motion'];
+  motion: PetDesignSystem['behavior']['motion'];
 };
 
 // Tres reglas de movimiento, cada una con su duración, su curva y una demo
 // que se repite sola
 export function PetDsMotion({ motion }: PetDsMotionProps) {
   return (
-    <PetDsSheet title={motion.title} note={motion.note} isWide>
+    <PetDsSheet isSample title={motion.title} note={motion.note} isWide>
       <ul className="pet-ds__demos">
         {motion.rules.map(rule => (
           <li key={rule.id} className="pet-ds__demo">

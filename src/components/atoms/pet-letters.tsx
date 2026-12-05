@@ -9,9 +9,9 @@ type PetLettersProps = {
   trigger?: 'load' | 'scroll';
 };
 
-// Texto partido en letras para que suban una por una. Las letras van
-// agrupadas por palabra para que nunca se corte una palabra al bajar de
-// línea. Un salto de línea (\n) en el texto parte el título en dos renglones. El
+// Texto partido en palabras y letras. Al llegar con el scroll sube cada
+// palabra completa; al cargar la página (la portada), letra por letra. Así
+// nunca se corta una palabra al bajar de línea. Un salto de línea (\n) en el texto parte el título en dos renglones. El
 // lector de pantalla lee el texto completo.
 export function PetLetters({
   text,
@@ -27,11 +27,13 @@ export function PetLetters({
             {lineIndex > 0 && <br />}
             {line.split(' ').map((word, wordIndex) => (
               <span key={`${word}-${wordIndex}`} className="pet-letters__word">
-                {Array.from(word).map((letter, index) => (
-                  <span key={`${letter}-${index}`} className="pet-letter">
-                    {letter}
-                  </span>
-                ))}
+                <span className="pet-letters__rise">
+                  {Array.from(word).map((letter, index) => (
+                    <span key={`${letter}-${index}`} className="pet-letter">
+                      {letter}
+                    </span>
+                  ))}
+                </span>
               </span>
             ))}
           </Fragment>

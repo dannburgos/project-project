@@ -11,10 +11,15 @@ import {
   queryAll,
   watchCounterVisibility
 } from '@/lib/case-story/motion';
+import {
+  animateAccordion,
+  BENCHMARK_ACCORDION,
+  DESIGN_SYSTEM_ACCORDION
+} from '@/lib/case-story/petride-accordion';
 
 // Movimiento del caso de PetRide (scroll libre; referencias: fineacts.co,
 // carnilove, neutomni y gpg). Todo se arma desde el HTML con data-pet-*:
-// - letters: el título sube letra por letra con rebote
+// - letters: el título sube con rebote (palabra por palabra al bajar)
 // - fill: el párrafo se pinta palabra por palabra con el scroll
 // - rise / pop / shape / slide: piezas que entran al llegar a la vista
 // - speed / spin: parallax ligado al scroll
@@ -183,24 +188,46 @@ function curtainJump(root: HTMLElement, index: number) {
     .set(curtain, { autoAlpha: 0 });
 }
 
-function splitLetters(root: HTMLElement) {
+// En celular el contenido está más apretado: los títulos y sus textos se
+// revelan antes, apenas asoman por el borde de abajo de la pantalla
+const PHONE_QUERY = '(max-width: 767px)';
+
+// Títulos: suben desde abajo con giro y rebote. El de la portada, al cargar,
+// letra por letra; los demás, palabra por palabra y rápido, para que se
+// alcancen a ver aunque se baje de prisa
+function revealTitles(root: HTMLElement) {
+  const isPhone = window.matchMedia(PHONE_QUERY).matches;
   queryAll(root, '[data-pet-letters]').forEach(title => {
-    const letters = queryAll(title, '.pet-letter');
-    gsap.from(letters, {
+    if (title.dataset.petLetters === 'load') {
+      gsap.from(queryAll(title, '.pet-letter'), {
+        yPercent: 110,
+        rotate: (index: number) => (index % 2 === 0 ? 14 : -10),
+        duration: 1.1,
+        ease: EASE_BOUNCE,
+        stagger: 0.045
+      });
+      return;
+    }
+    gsap.from(queryAll(title, '.pet-letters__rise'), {
       yPercent: 110,
-      rotate: (index: number) => (index % 2 === 0 ? 14 : -10),
-      duration: 1.1,
-      ease: EASE_BOUNCE,
-      stagger: 0.045,
-      scrollTrigger:
-        title.dataset.petLetters === 'load'
-          ? undefined
-          : { trigger: title, start: ENTER }
+      rotate: (index: number) => (index % 2 === 0 ? 6 : -6),
+      duration: 0.55,
+      ease: 'back.out(1.6)',
+      stagger: 0.07,
+      scrollTrigger: {
+        trigger: title,
+        // En celular arranca un poco antes de asomar por el borde de abajo
+        start: isPhone ? 'top 110%' : ENTER,
+        end: 'bottom 10%',
+        // Si ya se pasó de largo, el título queda completo de una vez
+        onLeave: self => self.animation?.progress(1)
+      }
     });
   });
 }
 
 function fillWords(root: HTMLElement) {
+  const isPhone = window.matchMedia(PHONE_QUERY).matches;
   queryAll(root, '[data-pet-fill]').forEach(text => {
     gsap.from(queryAll(text, '.pet-word'), {
       opacity: 0.18,
@@ -211,8 +238,9 @@ function fillWords(root: HTMLElement) {
         // Se pinta mientras entra y termina cuando el texto completo ya está en
         // la parte de abajo de la pantalla: así, cuando se baja a leer el
         // módulo, todo el texto ya está encendido
-        start: 'top 95%',
-        end: 'bottom 80%',
+        // En celular ya está encendido cuando su título asoma abajo
+        start: isPhone ? 'top 130%' : 'top 95%',
+        end: isPhone ? 'top 100%' : 'bottom 80%',
         scrub: true
       }
     });
@@ -220,8 +248,13 @@ function fillWords(root: HTMLElement) {
 }
 
 function revealOnEnter(root: HTMLElement) {
+  // En celular el contenido arranca antes de asomar por el borde de abajo
+  // (a un tercio de pantalla de distancia): cuando el título ya está a la vista,
+  // lo de abajo ya llegó y no queda un hueco vacío mientras se anima
+  const isPhone = window.matchMedia(PHONE_QUERY).matches;
+  const enter = isPhone ? 'top 135%' : ENTER;
   ScrollTrigger.batch(queryAll(root, '[data-pet-rise]'), {
-    start: ENTER,
+    start: enter,
     once: true,
     onEnter: batch =>
       gsap.fromTo(
@@ -243,9 +276,9 @@ function revealOnEnter(root: HTMLElement) {
       y: 40,
       autoAlpha: 0,
       duration: 0.9,
-      delay: 0.7,
+      delay: isPhone ? 0.1 : 0.7,
       ease: EASE_OUT,
-      scrollTrigger: { trigger: title, start: ENTER, once: true }
+      scrollTrigger: { trigger: title, start: enter, once: true }
     });
   });
 
@@ -256,7 +289,7 @@ function revealOnEnter(root: HTMLElement) {
       duration: 0.7,
       ease: EASE_BOUNCE,
       stagger: { each: 0.05, from: 'start' },
-      scrollTrigger: { trigger: group, start: ENTER }
+      scrollTrigger: { trigger: group, start: enter }
     });
   });
 
@@ -268,7 +301,7 @@ function revealOnEnter(root: HTMLElement) {
       duration: 0.9,
       ease: EASE_OUT,
       stagger: 0.08,
-      scrollTrigger: { trigger: group, start: 'top 80%' }
+      scrollTrigger: { trigger: group, start: isPhone ? 'top 135%' : 'top 80%' }
     });
   });
 
@@ -277,16 +310,18 @@ function revealOnEnter(root: HTMLElement) {
       scale: 0,
       rotate: (index: number) => (index % 2 === 0 ? -30 : 24),
       transformOrigin: '50% 50%',
-      duration: 1.1,
+      duration: isPhone ? 0.8 : 1.1,
       ease: 'elastic.out(1, 0.6)',
       // Arranca cuando el grupo completo ya está a la vista; si es más alto que
       // la pantalla, cuando su parte de arriba llega a la mitad
       scrollTrigger: {
         trigger: group,
         start: () =>
-          group.offsetHeight < window.innerHeight * 0.85
-            ? 'bottom 92%'
-            : 'top 50%'
+          isPhone
+            ? 'top 135%'
+            : group.offsetHeight < window.innerHeight * 0.85
+              ? 'bottom 92%'
+              : 'top 50%'
       }
     });
   });
@@ -298,7 +333,7 @@ function revealOnEnter(root: HTMLElement) {
       duration: 0.9,
       ease: EASE_OUT,
       stagger: 0.1,
-      scrollTrigger: { trigger: group, start: ENTER }
+      scrollTrigger: { trigger: group, start: enter }
     });
   });
 
@@ -308,7 +343,10 @@ function revealOnEnter(root: HTMLElement) {
       autoAlpha: 0,
       duration: 1.3,
       ease: 'elastic.out(1, 0.7)',
-      scrollTrigger: { trigger: circle, start: 'top 85%' }
+      scrollTrigger: {
+        trigger: circle,
+        start: isPhone ? 'top 135%' : 'top 85%'
+      }
     });
   });
 
@@ -317,7 +355,7 @@ function revealOnEnter(root: HTMLElement) {
       clipPath: 'inset(100% 0% 0% 0% round 999px 999px 0px 0px)',
       duration: 1.4,
       ease: 'expo.inOut',
-      scrollTrigger: { trigger: media, start: 'top 80%' }
+      scrollTrigger: { trigger: media, start: isPhone ? 'top 135%' : 'top 80%' }
     });
   });
 }
@@ -358,19 +396,25 @@ function scrubOnScroll(root: HTMLElement) {
   // La imagen principal sube y crece con el scroll, sin cambiar su borde: la
   // esquina siempre se ve de 32 px, así que el radio se compensa mientras
   // escala (a 80 % de tamaño, 40 px; a 100 %, 32 px)
+  // En celular no crece ni sube: nace a ancho completo y en su lugar, a los
+  // mismos 20 px de los bordes que el logo, el menú y el texto, y a 24 px de
+  // la descripción
+  const isPhone = window.matchMedia('(max-width: 767px)').matches;
+  const startScale = isPhone ? 1 : 0.8;
+
   queryAll(root, '[data-pet-expand]').forEach(media => {
     gsap.fromTo(
       media,
       {
-        scale: 0.8,
-        y: 48,
+        scale: startScale,
+        y: isPhone ? 0 : 48,
         transformOrigin: 'center top',
-        '--cover-radius': '40px'
+        '--cover-radius': isPhone ? '24px' : '40px'
       },
       {
         scale: 1,
         y: 0,
-        '--cover-radius': '32px',
+        '--cover-radius': isPhone ? '24px' : '32px',
         ease: 'none',
         scrollTrigger: {
           trigger: media,
@@ -534,7 +578,56 @@ function revealJourney(root: HTMLElement) {
     });
   });
 
-  media.add('(max-width: 1023px)', () => {
+  // Celular: línea de tiempo vertical. La línea crece con el scroll de un
+  // número al siguiente y cada etapa aparece cuando la línea llega a ella
+  media.add(PHONE_QUERY, () => {
+    queryAll(root, '[data-pet-journey-stage]').forEach(stage => {
+      const number = stage.querySelector('.pet-curve__number');
+      const details = queryAll(
+        stage,
+        '.pet-curve__name, .pet-curve__chip, .pet-curve__opportunity'
+      );
+      const link = stage.querySelector('[data-pet-journey-link]');
+      const timeline = gsap.timeline({
+        scrollTrigger: { trigger: stage, start: 'top 88%', once: true }
+      });
+      timeline.fromTo(
+        number,
+        { scale: 0 },
+        { scale: 1, duration: 0.5, ease: 'back.out(2.5)' }
+      );
+      timeline.fromTo(
+        details,
+        { autoAlpha: 0, x: 16 },
+        {
+          autoAlpha: 1,
+          x: 0,
+          duration: 0.5,
+          ease: 'power3.out',
+          stagger: 0.08
+        },
+        0.1
+      );
+      if (link) {
+        gsap.fromTo(
+          link,
+          { scaleY: 0, transformOrigin: '50% 0%' },
+          {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: link,
+              start: 'top 85%',
+              end: 'bottom 85%',
+              scrub: true
+            }
+          }
+        );
+      }
+    });
+  });
+
+  media.add('(min-width: 768px) and (max-width: 1023px)', () => {
     queryAll(root, '[data-pet-journey]').forEach(journey => {
       const stages = queryAll(journey, '[data-pet-journey-stage]');
       if (stages.length === 0) return;
@@ -562,19 +655,30 @@ function revealJourney(root: HTMLElement) {
 function growDiagrams(root: HTMLElement) {
   const cleanups: (() => void)[] = [];
 
-  queryAll(root, '[data-pet-diagram]').forEach(diagram => {
-    diagram.setAttribute('data-pending', '');
+  // En celular el diagrama es una columna larga: además del arranque, cada
+  // rama se dibuja cuando llega a la pantalla
+  const isPhone = window.matchMedia(PHONE_QUERY).matches;
+  const drawOnEnter = (element: HTMLElement, start: string) => {
     const trigger = ScrollTrigger.create({
-      trigger: diagram,
-      start: 'top 75%',
+      trigger: element,
+      start,
       once: true,
-      onEnter: () => diagram.setAttribute('data-drawn', '')
+      onEnter: () => element.setAttribute('data-drawn', '')
     });
     cleanups.push(() => {
       trigger.kill();
-      diagram.removeAttribute('data-pending');
-      diagram.removeAttribute('data-drawn');
+      element.removeAttribute('data-drawn');
     });
+  };
+
+  queryAll(root, '[data-pet-diagram]').forEach(diagram => {
+    diagram.setAttribute('data-pending', '');
+    cleanups.push(() => diagram.removeAttribute('data-pending'));
+    drawOnEnter(diagram, isPhone ? 'top 90%' : 'top 75%');
+    if (!isPhone) return;
+    queryAll(diagram, '[data-pet-diagram-step]').forEach(step =>
+      drawOnEnter(step, 'top 88%')
+    );
   });
 
   const context = gsap.context(() => {
@@ -612,7 +716,7 @@ function growDiagrams(root: HTMLElement) {
 // Con animación: todo el movimiento del caso y saltos con cortina
 export function setupPetrideMotion(root: HTMLElement) {
   const stopWires = watchWires(root);
-  splitLetters(root);
+  revealTitles(root);
   fillWords(root);
   revealOnEnter(root);
   scrubOnScroll(root);
@@ -621,10 +725,14 @@ export function setupPetrideMotion(root: HTMLElement) {
   const triggers = trackChapters(root);
   const counter = watchCounterVisibility(root);
   const stopJumps = listenJumps(root, index => curtainJump(root, index));
+  const stopBenchmark = animateAccordion(root, BENCHMARK_ACCORDION);
+  const stopDesignSystem = animateAccordion(root, DESIGN_SYSTEM_ACCORDION);
   ScrollTrigger.refresh();
 
   return () => {
     stopJumps();
+    stopBenchmark();
+    stopDesignSystem();
     stopWires();
     journey.revert();
     diagrams();

@@ -10,6 +10,8 @@ import { PetPlaceholder } from '@/components/atoms/pet-placeholder';
 import { PetChapterHead } from '@/components/molecules/pet-chapter-head';
 import { PetJourneyCurve } from '@/components/molecules/pet-journey-curve';
 import { PetFlowChart } from '@/components/molecules/pet-flow-chart';
+import { PetFlowShow } from '@/components/molecules/pet-flow-show';
+import { PetFlowSteps } from '@/components/molecules/pet-flow-steps';
 import { PetModuleTitle } from '@/components/molecules/pet-module-title';
 import { PetSideNav } from '@/components/molecules/pet-side-nav';
 import { PetDesignSystem } from '@/components/organisms/pet-design-system';
@@ -63,39 +65,41 @@ export function PetrideStory({ story }: PetrideStoryProps) {
         data-pet-chapter="0"
         aria-labelledby="petride-title"
       >
-        <div className="pet-hero">
-          <h1
-            id="petride-title"
-            className="pet-hero__title"
-            tabIndex={-1}
-            data-pet-focus
-          >
-            <PetLetters text={intro.wordmark} trigger="load" />
-          </h1>
-          <Image
-            src={intro.logo.src}
-            alt={intro.logo.alt}
-            width={193}
-            height={224}
-            priority
-            unoptimized
-            className="pet-hero__logo"
-          />
-          <p className="pet-hero__tagline" data-pet-rise>
-            {intro.tagline}
-          </p>
-        </div>
+        <div className="pet-intro">
+          <div className="pet-hero">
+            <h1
+              id="petride-title"
+              className="pet-hero__title"
+              tabIndex={-1}
+              data-pet-focus
+            >
+              <PetLetters text={intro.wordmark} trigger="load" />
+            </h1>
+            <Image
+              src={intro.logo.src}
+              alt={intro.logo.alt}
+              width={193}
+              height={224}
+              priority
+              unoptimized
+              className="pet-hero__logo"
+            />
+            <p className="pet-hero__tagline" data-pet-rise>
+              {intro.tagline}
+            </p>
+          </div>
 
-        <div className="pet-cover" data-pet-expand>
-          <Image
-            src={intro.cover.src}
-            alt={intro.cover.alt}
-            width={1672}
-            height={941}
-            priority
-            unoptimized
-            className="pet-cover__media pet-cover__photo"
-          />
+          <div className="pet-cover" data-pet-expand>
+            <Image
+              src={intro.cover.src}
+              alt={intro.cover.alt}
+              width={1672}
+              height={941}
+              priority
+              unoptimized
+              className="pet-cover__media pet-cover__photo"
+            />
+          </div>
         </div>
 
         <div className="pet-process">
@@ -220,6 +224,60 @@ export function PetrideStory({ story }: PetrideStoryProps) {
               </tbody>
             </table>
           </div>
+          {/* Celular: en vez de la tabla, un criterio por desplegable. El
+              primero llega abierto y al abrir otro, el anterior se cierra */}
+          <div className="pet-benchlist" data-pet-after-title>
+            {research.benchmark.map((row, rowIndex) => (
+              <details
+                key={row.feature}
+                name="petride-benchmark"
+                open={rowIndex === 0}
+                data-expanded={rowIndex === 0}
+                className="pet-benchlist__item"
+              >
+                <summary className="pet-benchlist__summary">
+                  {row.shortFeature}
+                </summary>
+                <ul className="pet-benchlist__cells">
+                  {row.cells.map((cell, index) => {
+                    const logo = research.competitorLogos[index];
+                    return (
+                      <li
+                        key={research.competitors[index]}
+                        className="pet-benchlist__cell"
+                      >
+                        <span
+                          className={cn(
+                            'pet-bench__logo',
+                            `pet-bench__logo--${logo.tone}`
+                          )}
+                        >
+                          <Image
+                            src={logo.src}
+                            alt={logo.alt}
+                            width={192}
+                            height={144}
+                            className="pet-bench__logo-img"
+                          />
+                        </span>
+                        <span className="pet-benchlist__body">
+                          <span
+                            className={cn(
+                              'pet-bench__badge',
+                              `pet-bench__badge--${cell.state}`
+                            )}
+                          >
+                            {research.benchmarkStates[cell.state]}
+                          </span>
+                          <span className="pet-bench__note">{cell.note}</span>
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </details>
+            ))}
+          </div>
         </div>
 
         <div className="pet-module">
@@ -237,7 +295,10 @@ export function PetrideStory({ story }: PetrideStoryProps) {
                 )}
                 data-pet-shape
               >
-                {finding}
+                <span className="pet-collage__full">{finding}</span>
+                <span className="pet-collage__short">
+                  {research.shortFindings[index]}
+                </span>
               </li>
             ))}
             {research.findingsPhotos.map((photo, index) => (
@@ -273,7 +334,12 @@ export function PetrideStory({ story }: PetrideStoryProps) {
               <span className="pet-collage__number">
                 {research.opportunity.title}
               </span>
-              {research.findingsOpportunity}
+              <span className="pet-collage__full">
+                {research.findingsOpportunity}
+              </span>
+              <span className="pet-collage__short">
+                {research.shortFindingsOpportunity}
+              </span>
             </li>
             <li
               className="pet-collage__photo pet-collage__photo--portrait"
@@ -382,8 +448,13 @@ export function PetrideStory({ story }: PetrideStoryProps) {
               >
                 <h4 className="pet-empathy__title">{block.title}</h4>
                 <ul className="pet-empathy__items">
-                  {block.items.map(item => (
-                    <li key={item}>{item}</li>
+                  {block.items.map((item, itemIndex) => (
+                    <li key={item}>
+                      <span className="pet-empathy__full">{item}</span>
+                      <span className="pet-empathy__short">
+                        {block.shortItems[itemIndex]}
+                      </span>
+                    </li>
                   ))}
                 </ul>
               </div>
@@ -424,7 +495,11 @@ export function PetrideStory({ story }: PetrideStoryProps) {
             </div>
             <div className="pet-sitemap__branches">
               {architecture.siteMap.map(group => (
-                <div key={group.name} className="pet-sitemap__group">
+                <div
+                  key={group.name}
+                  className="pet-sitemap__group"
+                  data-pet-diagram-step
+                >
                   <h4 className="pet-sitemap__node">{group.name}</h4>
                   <ul className="pet-sitemap__screens">
                     {group.screens.map(screen => (
@@ -450,65 +525,49 @@ export function PetrideStory({ story }: PetrideStoryProps) {
             yesLabel={architecture.flowYes}
             noLabel={architecture.flowNo}
           />
+          <PetFlowSteps
+            flows={architecture.flows}
+            switchLabel={architecture.flowsSwitchLabel}
+            yesLabel={architecture.flowYes}
+            noLabel={architecture.flowNo}
+          />
         </div>
       </section>
 
-      {/* 05 · Diseño */}
-      <section
-        className="pet-chapter pet-chapter--execution"
-        id="petride-4"
-        data-pet-chapter="4"
-        aria-label={story.sections[4]}
-      >
+      {/* 05 · Sistema de diseño y 06 · Prototipo: comparten el fondo de la
+          ejecución, pero cada uno es un capítulo del submenú */}
+      <section className="pet-chapter pet-chapter--execution">
         <span className="pet-seam" data-pet-seam aria-hidden="true">
           <span className="pet-seam__glow" />
           <span className="pet-seam__veil" />
         </span>
 
-        <PetDesignSystem system={design.system} />
+        <div
+          className="pet-part"
+          id="petride-4"
+          data-pet-chapter="4"
+          role="group"
+          aria-label={story.sections[4]}
+        >
+          <PetDesignSystem system={design.system} />
+        </div>
 
-        {design.flowShows.map(flow => (
-          <div key={flow.title} className="pet-flowshow" data-pet-flowshow>
-            <div className="pet-flowshow__intro">
-              <h3 className="pet-module__title">
-                <PetLetters text={flow.title} />
-              </h3>
-            </div>
-            <svg className="pet-flowshow__wires" aria-hidden="true">
-              {flow.screens.slice(1).map(screen => (
-                <path
-                  key={screen.key}
-                  className="pet-flowshow__wire"
-                  pathLength={1}
-                  data-pet-wire
-                />
-              ))}
-            </svg>
-            <ol className="pet-flowshow__steps">
-              {flow.screens.map(screen => (
-                <li key={screen.key} className="pet-flowshow__step">
-                  <div
-                    className="pet-flowshow__phone"
-                    data-pet-rise
-                    data-pet-wire-node
-                  >
-                    <iframe
-                      src={`${FLOW_SCREEN_SRC}/${screen.key}`}
-                      title={screen.label}
-                      loading="lazy"
-                      tabIndex={-1}
-                      className="pet-flowshow__screen"
-                    />
-                  </div>
-                  <div className="pet-flowshow__text" data-pet-rise>
-                    <h4 className="pet-flowshow__title">{screen.title}</h4>
-                    <p className="pet-flowshow__body">{screen.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        ))}
+        <div
+          className="pet-part"
+          id="petride-5"
+          data-pet-chapter="5"
+          role="group"
+          aria-label={story.sections[5]}
+        >
+          {design.flowShows.map(flow => (
+            <PetFlowShow
+              key={flow.title}
+              flow={flow}
+              screenSrc={FLOW_SCREEN_SRC}
+              labels={design.flowShowLabels}
+            />
+          ))}
+        </div>
       </section>
     </div>
   );

@@ -22,7 +22,6 @@ export type PetDsSwatch = {
   id: PetDsSwatchId;
   name: string;
   hex: string;
-  use: string;
 };
 
 export type PetDsColorGroup = {
@@ -102,6 +101,7 @@ export type PetDesignSystem = {
   groups: {
     foundations: string;
     components: string;
+    behavior: string;
   };
   foundations: {
     color: PetDsSheetHead & {
@@ -120,13 +120,8 @@ export type PetDesignSystem = {
       spacing: readonly number[];
       radiusTitle: string;
       radii: readonly PetDsToken[];
-      shadowTitle: string;
-      shadows: readonly PetDsToken[];
     };
     icons: PetDsSheetHead & { icons: readonly PetDsIcon[] };
-    motion: PetDsSheetHead & {
-      rules: readonly PetDsMotionDemo[];
-    };
   };
   components: {
     buttons: PetDsSheetHead & {
@@ -159,6 +154,11 @@ export type PetDesignSystem = {
       previousLabel: string;
       nextLabel: string;
       tabs: readonly string[];
+    };
+  };
+  behavior: {
+    motion: PetDsSheetHead & {
+      rules: readonly PetDsMotionDemo[];
     };
     feedback: PetDsSheetHead & {
       screenTitle: string;

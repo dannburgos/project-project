@@ -1,14 +1,14 @@
 /* Pastilla flotante y centrada: sin franja de fondo, el contenido pasa por
    debajo. El contenedor no bloquea clics; solo la pastilla. */
 .site-header {
-  @apply pointer-events-none fixed inset-x-0 top-0 z-50 flex items-start justify-end px-4 pt-4 md:px-12;
+  @apply pointer-events-none fixed inset-x-0 top-0 z-50 flex items-start justify-end px-5 pt-4 md:px-12;
 }
 
 /* Logo fuera de la pastilla, en el borde izquierdo de la pantalla. Es oscuro
    sobre fondos claros y blanco sobre superficies oscuras (las que llevan
    data-surface="dark"). */
 .site-header__logo {
-  @apply text-foreground fixed top-4 left-4 z-50 flex h-12 items-center md:h-10 gap-2.5 font-semibold transition-colors duration-300 md:left-12;
+  @apply text-foreground fixed top-4 left-5 z-50 flex h-12 items-center md:h-10 gap-2.5 font-semibold transition-colors duration-300 md:left-12;
 }
 
 .site-header__logo[data-surface-dark='true'] {
@@ -195,4 +195,21 @@
 
 .site-header[data-surface-light='true'] .menu-icon__bar {
   @apply bg-neutral-900;
+}
+
+/* Celular: al bajar, el logo y el menú suben y se desvanecen; al devolver el
+   scroll vuelven. En escritorio la barra no se mueve. */
+@media (max-width: 767px) {
+  .site-header,
+  .site-header__logo {
+    transition:
+      color 300ms,
+      transform 300ms cubic-bezier(0.65, 0, 0.35, 1),
+      opacity 300ms ease-out;
+  }
+
+  .site-header[data-hidden='true'],
+  .site-header__logo[data-hidden='true'] {
+    @apply pointer-events-none -translate-y-full opacity-0;
+  }
 }

@@ -54,7 +54,8 @@ function buildPath(stages: readonly PetJourneyStage[]) {
 // Customer journey como curva de emoción: la línea sube y baja según cómo se
 // siente la persona en cada etapa, y debajo de cada punto va la etapa con su
 // oportunidad. En pantallas chicas no hay curva: la emoción va como etiqueta
-// dentro de cada etapa.
+// dentro de cada etapa, y en celular los números se unen en una línea de
+// tiempo vertical.
 export function PetJourneyCurve({
   stages,
   opportunityLabel
@@ -110,6 +111,14 @@ export function PetJourneyCurve({
             className="pet-curve__stage"
             data-pet-journey-stage
           >
+            {/* Celular: tramo de línea que une este número con el siguiente */}
+            {index < stages.length - 1 && (
+              <span
+                className="pet-curve__link"
+                aria-hidden="true"
+                data-pet-journey-link
+              />
+            )}
             <span className="pet-curve__number">{index + 1}</span>
             <h4 className="pet-curve__name">{stage.name}</h4>
             <span className="pet-curve__chip">{stage.emotion}</span>

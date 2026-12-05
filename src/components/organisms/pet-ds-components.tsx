@@ -7,11 +7,10 @@ import {
   MapPin,
   PawPrint,
   Route,
-  Star,
-  Wifi
+  Star
 } from 'lucide-react';
+import { Fragment } from 'react';
 
-import { PetDsLiveFeedback } from '@/components/molecules/pet-ds-live-feedback';
 import { PetDsLiveField } from '@/components/molecules/pet-ds-live-field';
 import { PetDsSheet } from '@/components/molecules/pet-ds-sheet';
 import type { PetDesignSystem } from '@/content/pet-design-system.types';
@@ -29,13 +28,13 @@ type PetDsComponentsProps = {
 // Componentes base de la app, con sus variantes y estados. Los de prueba se
 // pueden tocar
 export function PetDsComponents({ components }: PetDsComponentsProps) {
-  const { buttons, fields, cards, navigation, feedback, screens } = components;
+  const { buttons, fields, cards, navigation } = components;
   const { loadingId, handlePress } = usePetDsPress();
   const nav = usePetDsNavigation(navigation.stepCount);
 
   return (
     <div className="pet-ds__grid">
-      <PetDsSheet title={buttons.title} note={buttons.note} isWide>
+      <PetDsSheet isSample title={buttons.title} note={buttons.note} isWide>
         <div className="pet-ds__matrix">
           <span />
           {buttons.states.map(state => (
@@ -71,9 +70,8 @@ export function PetDsComponents({ components }: PetDsComponentsProps) {
                     {buttons.label}
                   </>
                 );
-                return isLive ? (
+                const control = isLive ? (
                   <button
-                    key={state.id}
                     type="button"
                     className={cn(className, 'pet-ds__button--live')}
                     onClick={() => handlePress(variant.id)}
@@ -82,9 +80,16 @@ export function PetDsComponents({ components }: PetDsComponentsProps) {
                     {content}
                   </button>
                 ) : (
-                  <span key={state.id} className={className}>
-                    {content}
-                  </span>
+                  <span className={className}>{content}</span>
+                );
+                return (
+                  <Fragment key={state.id}>
+                    {/* En celular la matriz va en vertical: cada botón lleva su estado al lado */}
+                    <span className="pet-ds__label pet-ds__label--state">
+                      {state.name}
+                    </span>
+                    {control}
+                  </Fragment>
                 );
               })}
             </div>
@@ -92,7 +97,7 @@ export function PetDsComponents({ components }: PetDsComponentsProps) {
         </div>
       </PetDsSheet>
 
-      <PetDsSheet title={fields.title}>
+      <PetDsSheet isSample title={fields.title}>
         <PetDsLiveField fields={fields} />
         <ul className="pet-ds__fields">
           {fields.samples.map(sample => (
@@ -122,11 +127,7 @@ export function PetDsComponents({ components }: PetDsComponentsProps) {
         </ul>
       </PetDsSheet>
 
-      <PetDsSheet title={feedback.title} note={feedback.note}>
-        <PetDsLiveFeedback feedback={feedback} />
-      </PetDsSheet>
-
-      <PetDsSheet title={cards.title}>
+      <PetDsSheet isSample title={cards.title}>
         <div className="pet-ds__stack">
           <div className="pet-ds__card">
             <span className="pet-ds__avatar pet-ds__avatar--pet">
@@ -170,7 +171,12 @@ export function PetDsComponents({ components }: PetDsComponentsProps) {
         </div>
       </PetDsSheet>
 
-      <PetDsSheet title={navigation.title} note={navigation.note}>
+      <PetDsSheet
+        isSample
+        title={navigation.title}
+        note={navigation.note}
+        isWide
+      >
         <div className="pet-ds__stack">
           <div className="pet-ds__header">
             <span className="pet-ds__round" aria-label={navigation.back}>
@@ -236,38 +242,6 @@ export function PetDsComponents({ components }: PetDsComponentsProps) {
                 </button>
               );
             })}
-          </div>
-        </div>
-      </PetDsSheet>
-
-      <PetDsSheet title={screens.title} isWide>
-        <div className="pet-ds__screens">
-          <div className="pet-ds__screen">
-            <span className="pet-ds__screen-icon">
-              <PawPrint aria-hidden="true" />
-            </span>
-            <span className="pet-ds__card-title">{screens.empty.title}</span>
-            <span className="pet-ds__card-text">{screens.empty.text}</span>
-            <span className="pet-ds__button pet-ds__button--primary">
-              {screens.empty.action}
-            </span>
-          </div>
-          <div className="pet-ds__screen">
-            <span className="pet-ds__screen-icon pet-ds__screen-icon--pulse">
-              <LoaderCircle className="pet-ds__spinner" aria-hidden="true" />
-            </span>
-            <span className="pet-ds__card-title">{screens.loading.title}</span>
-            <span className="pet-ds__card-text">{screens.loading.text}</span>
-          </div>
-          <div className="pet-ds__screen">
-            <span className="pet-ds__screen-icon pet-ds__screen-icon--error">
-              <Wifi aria-hidden="true" />
-            </span>
-            <span className="pet-ds__card-title">{screens.error.title}</span>
-            <span className="pet-ds__card-text">{screens.error.text}</span>
-            <span className="pet-ds__button pet-ds__button--secondary">
-              {screens.error.action}
-            </span>
           </div>
         </div>
       </PetDsSheet>

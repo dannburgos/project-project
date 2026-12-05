@@ -703,6 +703,7 @@ export function WorkCanvas() {
           progress={generation.progress}
           isActive={generation.phase !== 'idle'}
           overrideText={generation.isCascading ? copy.cascadePrompt : undefined}
+          onOpen={handleOpen}
           className="wk-prompt--mobile"
         />
       </div>

@@ -18,7 +18,6 @@ import {
   type LucideIcon
 } from 'lucide-react';
 
-import { PetDsMotion } from '@/components/molecules/pet-ds-motion';
 import { PetDsSheet } from '@/components/molecules/pet-ds-sheet';
 import type {
   PetDesignSystem,
@@ -48,9 +47,9 @@ type PetDsFoundationsProps = {
   foundations: PetDesignSystem['foundations'];
 };
 
-// Color, tipografía, forma, iconografía y motion de la app
+// Color, tipografía, forma e iconografía de la app
 export function PetDsFoundations({ foundations }: PetDsFoundationsProps) {
-  const { color, type, shape, icons, motion } = foundations;
+  const { color, type, shape, icons } = foundations;
   const { copiedId, handleCopy } = usePetDsCopy();
   const { field, sample, maxLength } = useTypeSample();
 
@@ -90,7 +89,6 @@ export function PetDsFoundations({ foundations }: PetDsFoundationsProps) {
                         <span className="pet-ds__swatch-hex">
                           {isCopied ? color.copiedLabel : swatch.hex}
                         </span>
-                        <span className="pet-ds__swatch-use">{swatch.use}</span>
                       </button>
                     </li>
                   );
@@ -163,18 +161,6 @@ export function PetDsFoundations({ foundations }: PetDsFoundationsProps) {
               </li>
             ))}
           </ul>
-          <h5 className="pet-ds__subtitle">{shape.shadowTitle}</h5>
-          <ul className="pet-ds__shadows">
-            {shape.shadows.map((shadow, index) => (
-              <li
-                key={shadow.name}
-                className={cn('pet-ds__shadow', `pet-ds__shadow--${index}`)}
-              >
-                <span className="pet-ds__radius-name">{shadow.name}</span>
-                <span className="pet-ds__spec">{shadow.value}</span>
-              </li>
-            ))}
-          </ul>
         </div>
       </PetDsSheet>
 
@@ -193,8 +179,6 @@ export function PetDsFoundations({ foundations }: PetDsFoundationsProps) {
           })}
         </ul>
       </PetDsSheet>
-
-      <PetDsMotion motion={motion} />
     </div>
   );
 }

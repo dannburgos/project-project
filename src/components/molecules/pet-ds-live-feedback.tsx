@@ -7,7 +7,7 @@ import { usePetDsOverlay } from '@/hooks/use-pet-ds-overlay';
 import { cn } from '@/lib/utils';
 
 type PetDsLiveFeedbackProps = {
-  feedback: PetDesignSystem['components']['feedback'];
+  feedback: PetDesignSystem['behavior']['feedback'];
 };
 
 // Mini celular con los cuatro avisos: cada botón abre el suyo en la pantalla

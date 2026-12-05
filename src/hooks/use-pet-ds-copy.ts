@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react';
 
+import { copyText } from '@/lib/case-story/copy-text.util';
+
 const COPIED_RESET_MS = 1600;
 
 // Copia el código de un color y marca cuál se copió durante un momento
@@ -18,11 +20,7 @@ export function usePetDsCopy() {
   }, [copiedId]);
 
   const handleCopy = async (id: string, value: string) => {
-    try {
-      await navigator.clipboard.writeText(value);
-    } finally {
-      setCopiedId(id);
-    }
+    if (await copyText(value)) setCopiedId(id);
   };
 
   return { copiedId, handleCopy };

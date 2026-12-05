@@ -8,7 +8,7 @@ type PetModuleTitleProps = {
 };
 
 // Título importante de un módulo de PetRide, con el estilo de las aperturas
-// de capítulo: grueso, letra por letra, y el mismo texto gigante y tenue
+// de capítulo: grueso, palabra por palabra, y el mismo texto gigante y tenue
 // detrás, que se desliza con el scroll
 export function PetModuleTitle({
   text,
