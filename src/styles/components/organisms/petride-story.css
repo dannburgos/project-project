@@ -68,6 +68,13 @@
   @apply pt-0;
 }
 
+/* Partes de un mismo capítulo visual. El relleno compensado hace que, al
+   saltar desde el submenú, el título no quede pegado al borde de arriba */
+.pet-part {
+  @apply relative -mt-24 flex flex-col pt-24;
+  gap: var(--pet-module-gap);
+}
+
 /* Desde Diseño empieza la ejecución: fondo azul oscuro con manchas
    saturadas de índigo y azul repartidas a lo largo del capítulo, que es muy largo */
 .pet-chapter--execution {
@@ -126,6 +133,8 @@
 .pet-seam {
   @apply pointer-events-none absolute inset-x-0 top-0 -z-10 h-[1120px];
   --pet-seam: 1;
+  /* El resplandor se desvanece antes de terminar, sin dejar un borde */
+  mask-image: linear-gradient(black 62%, transparent);
 }
 
 .pet-seam__glow,
@@ -168,7 +177,7 @@
   background: linear-gradient(var(--pet-night), transparent);
 }
 
-/* Títulos que suben letra por letra: cada palabra es una máscara */
+/* Títulos que suben desde abajo: cada palabra es una máscara */
 .pet-letters__word {
   @apply inline-block whitespace-nowrap;
   /* Recorta solo arriba y abajo (las letras suben desde abajo); a los lados
@@ -183,6 +192,7 @@
   margin-inline-end: 0;
 }
 
+.pet-letters__rise,
 .pet-letter {
   @apply inline-block;
   transform-origin: 50% 100%;
@@ -400,7 +410,7 @@
 
 @media (max-width: 767px) {
   .pet-nav {
-    @apply bottom-4 left-1 size-12;
+    @apply bottom-4 left-3 size-12;
     --petal-x: -24px;
   }
 
@@ -433,6 +443,11 @@
 }
 
 /* ───────── 01 · Introducción ───────── */
+/* Agrupa el nombre y la portada; en pantallas grandes no cambia el diseño */
+.pet-intro {
+  @apply contents;
+}
+
 .pet-hero {
   /* Sin altura de pantalla completa: el nombre queda arriba, justo bajo la
      barra, y la imagen principal ya asoma al entrar */
@@ -1651,10 +1666,11 @@
   }
 }
 
-/* Celular: el submenú queda más pegado al borde */
+/* Celular: todo el caso a 20 px de los bordes, como la barra; el submenú no
+   cuenta */
 @media (max-width: 767px) {
   .pet-chapter {
-    @apply pl-16;
+    @apply px-5;
   }
 }
 
@@ -1700,4 +1716,944 @@
 
 .pet-bench__logo--uber .pet-bench__logo-img {
   @apply object-contain;
+}
+
+/* Benchmark en celular: lista de desplegables, oculta en pantallas grandes */
+.pet-benchlist {
+  @apply hidden;
+}
+
+/* Cada hallazgo trae su texto completo y una versión corta para celular */
+.pet-collage__short {
+  @apply hidden;
+}
+
+/* Mapa de empatía: texto completo y versión corta para celular */
+.pet-empathy__short {
+  @apply hidden;
+}
+
+/* Tramo de la línea de tiempo del journey: solo en celular */
+.pet-curve__link {
+  @apply hidden;
+}
+
+/* Vista vertical de los user flows: solo en celular */
+.pet-flowsteps {
+  @apply hidden;
+}
+
+@media (max-width: 767px) {
+  /* Benchmark: sin tabla. Cada criterio es un desplegable con una fila por
+     app, identificada por su logo; solo uno abierto a la vez */
+  .pet-bench {
+    @apply hidden;
+  }
+
+  .pet-benchlist {
+    @apply flex flex-col gap-3;
+  }
+
+  .pet-benchlist__item {
+    @apply rounded-[28px] border p-4;
+    border-color: var(--pet-line);
+    background: linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--pet-indigo) 55%, var(--pet-night)) 0%,
+      color-mix(in srgb, var(--pet-indigo) 18%, var(--pet-night)) 100%
+    );
+  }
+
+  .pet-benchlist__summary {
+    @apply flex cursor-pointer list-none items-center justify-between gap-3 text-[20px] leading-tight font-extrabold;
+  }
+
+  .pet-benchlist__summary::-webkit-details-marker {
+    @apply hidden;
+  }
+
+  /* Flecha con microinteracción: se encoge al tocar, gira con rebote y da un
+     salto corto hacia donde va la lista (abajo al abrir, arriba al cerrar) */
+  .pet-benchlist__summary::after,
+  .pet-ds__summary::after {
+    @apply size-3 shrink-0 border-r-2 border-b-2 content-[''];
+    rotate: 45deg;
+    transition:
+      rotate 0.6s var(--pet-spring),
+      scale 0.18s ease;
+    border-color: var(--pet-lime);
+  }
+
+  .pet-benchlist__summary:active::after,
+  .pet-ds__summary:active::after {
+    scale: 0.7;
+  }
+
+  .pet-benchlist__item[data-expanded='true'] .pet-benchlist__summary::after,
+  .pet-ds__block[data-expanded='true'] .pet-ds__summary::after {
+    rotate: 225deg;
+    animation: pet-chevron-open 0.6s ease-out;
+  }
+
+  .pet-benchlist__item[data-expanded='false'] .pet-benchlist__summary::after,
+  .pet-ds__block[data-expanded='false'] .pet-ds__summary::after {
+    animation: pet-chevron-close 0.6s ease-out;
+  }
+
+  .pet-benchlist__cells {
+    @apply flex flex-col gap-5 pt-4;
+  }
+
+  .pet-benchlist__cell {
+    @apply grid grid-cols-[52px_1fr] items-center gap-3;
+  }
+
+  .pet-benchlist .pet-bench__logo {
+    @apply m-0 h-[52px] w-[52px] rounded-xl;
+  }
+
+  .pet-benchlist__body {
+    @apply flex flex-col items-start;
+  }
+
+  /* Tags de estado: 24 px de alto y texto de 14 px, con el ancho que pida su
+     texto */
+  .pet-benchlist .pet-bench__badge {
+    @apply h-6 px-2.5 py-0 text-sm;
+  }
+
+  /* «Sí» y «No» son idénticas: mismas medidas (36 × 24 px) */
+  .pet-benchlist .pet-bench__badge--yes,
+  .pet-benchlist .pet-bench__badge--no {
+    @apply w-9 justify-center px-0;
+  }
+
+  .pet-benchlist .pet-bench__note {
+    @apply mt-1 text-base;
+  }
+
+  /* User flows: el dibujo conserva su tamaño real (a 760 px el texto bajaba
+     de 9 px) y se recorre de lado */
+  .pet-flowchart__svg {
+    @apply min-w-[1016px];
+  }
+
+  /* Portada: el espacio hasta la descripción lo da el gap de .pet-intro */
+  .pet-hero + .pet-cover {
+    margin-top: 0;
+  }
+
+  /* Introducción: el icono (de 80 px de alto) va a la derecha del nombre y la
+     descripción queda debajo, a todo el ancho */
+  .pet-hero {
+    @apply grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-6 pb-0;
+  }
+
+  .pet-hero__title {
+    @apply col-start-1 row-start-1;
+    font-size: 68px;
+  }
+
+  .pet-hero__logo {
+    @apply order-none col-start-2 row-start-1 h-[80px] self-center;
+  }
+
+  .pet-hero__tagline {
+    @apply col-span-2 row-start-2;
+  }
+
+  /* Primera pantalla: el nombre, el icono, la descripción y la imagen llenan
+     la pantalla (sea del alto que sea) y nada más se ve hasta hacer scroll.
+     La imagen ocupa el espacio que sobra: como mínimo 4:3, para no perder el
+     carro ni los perros, y como máximo 4:5. */
+  .pet-intro {
+    @apply flex flex-col gap-6;
+    min-height: calc(100svh - 24px);
+  }
+
+  .pet-cover {
+    @apply relative aspect-auto flex-auto;
+    min-height: calc((100vw - 40px) * 0.75);
+    max-height: calc((100vw - 40px) * 1.25);
+  }
+
+  .pet-cover__media {
+    @apply absolute inset-0;
+  }
+
+  /* Espaciado estándar en celular: 96 px entre módulos y 24 px entre un
+     título y su información (la apertura de capítulo también) */
+  .pet-story {
+    --pet-module-gap: 96px;
+    --pet-title-gap: 24px;
+    /* Títulos de sección (módulos y aperturas de capítulo) */
+    --pet-title-size: 40px;
+  }
+
+  .pet-head {
+    padding-top: var(--pet-title-gap);
+  }
+
+  .pet-module__lead {
+    font-size: 18px;
+  }
+
+  /* Customer journey y los flujos: su título también queda a 24 px del
+     contenido */
+  .pet-journey,
+  .pet-flowshow {
+    gap: var(--pet-title-gap);
+  }
+
+  .pet-process__bento,
+  .pet-module > .pet-module__title + :not(.pet-module__lead),
+  .pet-module > .pet-module__lead + * {
+    @apply mt-0;
+  }
+
+  /* Cartas del proceso: sin alto mínimo, así no queda aire sobre la
+     información y caben más cartas en pantalla */
+  .pet-process__tile {
+    @apply min-h-0 justify-start gap-0 p-3;
+  }
+
+  /* Dos columnas de tres filas, con los mismos 12 px entre cartas; todas del
+     alto de la que lleva más texto */
+  .pet-process__bento {
+    @apply grid-cols-2;
+    grid-auto-rows: 1fr;
+  }
+
+  .pet-process__stage-title {
+    /* 22 px, pero se achica en pantallas angostas para que la palabra más
+       larga («Investigación», ~5,9 veces el tamaño) siempre quepa en la
+       carta: el espacio útil es la mitad de la pantalla menos 50 px (20 de
+       margen por lado, 12 entre columnas y 12 de relleno por lado) */
+    font-size: clamp(12px, calc((50vw - 50px) / 6), 22px);
+    letter-spacing: -0.03em;
+  }
+
+  .pet-process__stage-text {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
+  /* Cards con texto: 16 px de relleno por todos los lados, títulos de 22 px y
+     subtítulos de 16 px */
+  .pet-card {
+    @apply gap-0 p-4;
+  }
+
+  .pet-card__title {
+    font-size: 22px;
+  }
+
+  .pet-card__text {
+    font-size: 16px;
+    line-height: 1.375;
+  }
+
+  .pet-collage__item {
+    padding: 16px;
+    font-size: 16px;
+  }
+
+  .pet-collage__item--finding-3 {
+    font-size: 16px;
+  }
+
+  /* La carta con borde recibe un gradiente suave del azul de la marca para no
+     perderse con el fondo oscuro */
+  .pet-card--outline {
+    background: linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--pet-indigo) 55%, var(--pet-night)) 0%,
+      color-mix(in srgb, var(--pet-indigo) 18%, var(--pet-night)) 100%
+    );
+  }
+
+  /* Esquinas en celular: imágenes de 24 px, cards de 12 px y fichas de logos
+     de 10 px */
+  .pet-cover,
+  .pet-flowshow__phone {
+    border-radius: 24px;
+  }
+
+  .pet-process__tile,
+  .pet-card,
+  .pet-collage__item,
+  .pet-collage__photo,
+  .pet-persona__photo,
+  .pet-benchlist__item {
+    border-radius: 12px;
+  }
+
+  .pet-benchlist .pet-bench__logo {
+    border-radius: 10px;
+  }
+
+  /* El texto de «¿Qué pasa hoy?» a 20 px */
+  .pet-problem__text {
+    font-size: 20px;
+    line-height: 1.35;
+  }
+
+  /* Hallazgos en celular: mosaico de dos columnas que alterna texto y foto,
+     como en escritorio; el hallazgo largo y la oportunidad van a todo el
+     ancho */
+  .pet-collage {
+    @apply grid grid-cols-2 gap-3;
+  }
+
+  .pet-collage__item--finding-0 {
+    grid-area: 1 / 1;
+  }
+
+  .pet-collage__photo--0 {
+    grid-area: 1 / 2;
+  }
+
+  .pet-collage__photo--1 {
+    grid-area: 2 / 1;
+  }
+
+  .pet-collage__item--finding-1 {
+    grid-area: 2 / 2;
+  }
+
+  .pet-collage__item--finding-2 {
+    grid-area: 3 / 1;
+  }
+
+  .pet-collage__photo--portrait {
+    grid-area: 3 / 2;
+  }
+
+  .pet-collage__item--finding-3 {
+    grid-area: 4 / 1 / 5 / 3;
+  }
+
+  .pet-collage__item--opportunity {
+    grid-area: 5 / 1 / 6 / 3;
+  }
+
+  /* Media columna: 16 px de relleno arriba y abajo, 12 px a los lados (para
+     darle ancho al texto) y texto de 16 px, como en las cartas anchas */
+  .pet-collage__item--finding-0,
+  .pet-collage__item--finding-1,
+  .pet-collage__item--finding-2 {
+    padding: 16px 12px;
+    font-size: 16px;
+  }
+
+  /* Textos cortos: máximo 3 líneas por card */
+  .pet-collage__full {
+    @apply hidden;
+  }
+
+  .pet-collage__short {
+    @apply block;
+  }
+
+  /* La fila mide lo que pide su texto más el relleno de la card, y la foto de
+     al lado toma esa misma altura */
+  .pet-collage__photo {
+    aspect-ratio: auto;
+  }
+
+  .pet-collage__photo .pet-collage__img {
+    @apply absolute inset-0;
+  }
+
+  /* Persona: foto, nombre, datos, descripción y luego los bloques */
+  .pet-persona {
+    @apply flex flex-col items-stretch gap-6;
+  }
+
+  .pet-persona__body {
+    @apply contents;
+  }
+
+  /* Los tres datos en una sola fila, a 16 px del nombre y de la descripción
+     (el resto del módulo va a 24 px) */
+  .pet-persona__tags {
+    @apply -my-2 flex-nowrap gap-2;
+  }
+
+  .pet-persona__tags .pet-chip {
+    @apply px-3.5 py-1.5 text-sm whitespace-nowrap;
+  }
+
+  /* Foto más baja y acercada: se corta a la altura del brazo para que manden
+     las caras */
+  .pet-persona__photo {
+    @apply aspect-auto h-[240px] w-full shrink-0;
+  }
+
+  .pet-persona__media {
+    object-position: 50% 0;
+    transform: translateY(12px) scale(1.78);
+    transform-origin: 50% 0;
+  }
+
+  .pet-persona__bio {
+    font-size: 16px;
+  }
+
+  /* Bajo la línea: 24 px hasta «Comportamiento» y entre categorías */
+  .pet-persona__blocks {
+    @apply gap-6 pt-6;
+  }
+
+  /* Mapa de empatía en celular: sin la flor con la huella y con textos cortos */
+  .pet-empathy__center,
+  .pet-empathy__full {
+    @apply hidden;
+  }
+
+  .pet-empathy__short {
+    @apply inline;
+  }
+
+  /* Mapa de empatía: 32 px entre preguntas, 8 px del título al primer punto y
+     4 px entre puntos */
+  .pet-empathy {
+    @apply gap-8;
+  }
+
+  .pet-empathy__block {
+    @apply gap-2 py-0;
+  }
+
+  .pet-empathy__items {
+    @apply gap-1;
+  }
+
+  /* Customer journey en celular: línea de tiempo vertical numerada */
+  .pet-curve__stages {
+    @apply flex flex-col gap-8;
+  }
+
+  .pet-curve__stage {
+    @apply relative grid grid-cols-[32px_1fr] items-start gap-x-4 gap-y-2;
+  }
+
+  .pet-curve__number {
+    @apply col-start-1 row-start-1;
+  }
+
+  .pet-curve__name,
+  .pet-curve__chip,
+  .pet-curve__opportunity {
+    @apply col-start-2;
+  }
+
+  .pet-curve__name {
+    @apply row-start-1 self-center text-[20px] leading-tight;
+  }
+
+  .pet-curve__chip {
+    @apply inline-flex h-6 items-center justify-self-start px-2.5 py-0 text-sm;
+  }
+
+  .pet-curve__opportunity {
+    @apply text-base leading-snug;
+  }
+
+  /* Va de la base de un número al borde del siguiente */
+  .pet-curve__link {
+    @apply absolute top-8 -bottom-8 left-[15px] block w-0.5;
+    background: var(--pet-lime);
+  }
+
+  /* Capítulos con el título oculto (solo para lectores de pantalla): su
+     apertura no ocupa nada, para que entre módulos queden los mismos 96 px */
+  .pet-head:has(> .pet-head__title.sr-only:only-child) {
+    padding-top: 0;
+  }
+
+  /* Site map en celular: sin la flor grande; la línea baja directo de PetRide
+     a las ramas */
+  .pet-sitemap {
+    @apply gap-0;
+  }
+
+  .pet-sitemap__stem {
+    @apply mt-2 h-6 py-0;
+  }
+
+  .pet-sitemap__stem .pet-flower {
+    @apply hidden;
+  }
+
+  /* El título de cada rama mide lo mismo que las pills de sus pantallas (mismo
+     relleno, texto y borde) y se distingue por el morado y la negrita */
+  .pet-sitemap__node {
+    @apply border px-4 py-1.5 text-base;
+    border-color: var(--pet-indigo);
+  }
+
+  /* Las pantallas internas se separan del fondo con un tinte lima suave: ni
+     azul ni morado, para que los títulos sigan siendo lo que más resalta */
+  .pet-sitemap__screen {
+    border-color: color-mix(in srgb, var(--pet-lime) 45%, var(--pet-night));
+    background: color-mix(in srgb, var(--pet-lime) 16%, var(--pet-night));
+    color: #fff;
+  }
+
+  /* User flows en celular: un interruptor a todo el ancho y un solo flujo a la
+     vez, de arriba hacia abajo */
+  .pet-flowchart {
+    @apply hidden;
+  }
+
+  .pet-flowsteps {
+    @apply flex flex-col gap-6;
+  }
+
+  .pet-flowsteps__switch {
+    @apply relative grid w-full grid-cols-2 rounded-full border p-1;
+    border-color: var(--pet-line);
+  }
+
+  /* Microinteracción: la pastilla morada se desliza hasta la opción elegida,
+     se estira mientras viaja y asienta con un rebote corto; el texto elegido
+     da un salto y la opción tocada se encoge un poco */
+  .pet-flowsteps__switch::before {
+    @apply absolute top-1 bottom-1 left-1 rounded-full content-[''];
+    width: calc(50% - 4px);
+    background: var(--pet-indigo);
+    transition: translate 0.5s cubic-bezier(0.34, 1.2, 0.64, 1);
+    animation: pet-switch-left 0.5s ease-out;
+  }
+
+  .pet-flowsteps__switch[data-selected='1']::before {
+    @apply translate-x-full;
+    animation-name: pet-switch-right;
+  }
+
+  .pet-flowsteps__option {
+    @apply relative h-11 rounded-full text-[15px] font-bold whitespace-nowrap;
+    color: var(--pet-mute);
+    transition:
+      color 0.3s ease,
+      scale 0.18s ease;
+  }
+
+  .pet-flowsteps__option:active {
+    scale: 0.94;
+  }
+
+  .pet-flowsteps__option[aria-pressed='true'] {
+    color: #fff;
+    animation: pet-switch-pop 0.5s ease-out;
+  }
+
+  .pet-flowsteps__flow {
+    @apply m-0 flex justify-center;
+    animation: pet-flowsteps-in 0.45s ease both;
+  }
+
+  .pet-flowsteps__flow[hidden] {
+    @apply hidden;
+  }
+
+  /* El dibujo se calcula en píxeles reales: tiene un ancho propio y no se
+     estira ni se encoge con la pantalla */
+  .pet-flowsteps__flow .pet-flowchart__svg {
+    @apply h-auto w-[335px] min-w-0 shrink-0;
+  }
+
+  .pet-flowsteps__flow
+    :is(.pet-flowchart__label, .pet-flowchart__tag, .pet-flowchart__leaf-text) {
+    font-size: 14px;
+  }
+
+  /* Trazos en la misma proporción que el resto del dibujo vertical */
+  .pet-flowsteps__flow
+    :is(
+      .pet-flowchart__link,
+      .pet-flowchart__alt,
+      .pet-flowchart__head,
+      .pet-flowchart__decision
+    ) {
+    stroke-width: 1.7;
+  }
+
+  .pet-flowsteps__flow :is(.pet-flowchart__step, .pet-flowchart__leaf) {
+    stroke-width: 1.2;
+  }
+
+  .pet-flowsteps__flow .pet-flowchart__alt {
+    stroke-dasharray: 4.8 4.8;
+  }
+
+  .pet-flowsteps__flow .pet-flowchart__leaf {
+    stroke-dasharray: 4.8 3.6;
+  }
+
+  /* Antes del sistema de diseño queda el mismo espacio que entre módulos
+     (96 px): se suma al relleno de abajo del capítulo anterior */
+  .pet-chapter--execution {
+    padding-top: calc((var(--pet-module-gap) + var(--pet-title-gap)) / 2);
+  }
+
+  /* Entre desplegables, los mismos 12 px del benchmark: se descuentan de la
+     separación de 24 px del módulo */
+  .pet-ds .pet-ds__block + .pet-ds__block {
+    @apply -mt-3;
+  }
+
+  /* Las hojas del sistema de diseño usan el mismo radio que las demás cartas;
+     lo de adentro conserva sus formas */
+  .pet-ds .pet-ds__sheet {
+    @apply rounded-[12px] px-4;
+  }
+
+  /* Forma: las barras de espaciado se reparten todo el ancho de la card */
+  .pet-ds .pet-ds__space {
+    @apply flex-1;
+  }
+
+  .pet-ds .pet-ds__space-bar {
+    @apply w-full;
+  }
+
+  /* Cada radio en una línea: nombre · valor */
+  .pet-ds .pet-ds__radius {
+    @apply flex-row flex-wrap items-baseline gap-x-1.5;
+  }
+
+  .pet-ds .pet-ds__radius-box {
+    @apply basis-full;
+  }
+
+  .pet-ds .pet-ds__radius .pet-ds__spec::before {
+    content: '·';
+    @apply mr-1.5;
+  }
+
+  /* Motion: solo el nombre, sin sus valores */
+  .pet-ds .pet-ds__demo .pet-ds__spec {
+    @apply hidden;
+  }
+
+  /* Botones en vertical: un bloque por variante, con un estado por fila */
+  .pet-ds .pet-ds__matrix {
+    @apply flex flex-col gap-6 overflow-visible;
+  }
+
+  .pet-ds .pet-ds__matrix > span {
+    @apply hidden;
+  }
+
+  .pet-ds .pet-ds__matrix-row {
+    @apply grid items-center gap-3;
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+
+  .pet-ds .pet-ds__matrix-row + .pet-ds__matrix-row {
+    @apply border-t pt-6;
+    border-color: var(--app-border);
+  }
+
+  .pet-ds .pet-ds__matrix-row > .pet-ds__label:first-child {
+    @apply col-span-2 text-lg font-semibold;
+    color: var(--app-night);
+  }
+
+  .pet-ds .pet-ds__matrix .pet-ds__label--state {
+    @apply block text-sm;
+  }
+
+  /* La card de Color va directo a las muestras, sin la nota */
+  .pet-ds__sheet:has(.pet-ds__palette) .pet-ds__sheet-note {
+    @apply hidden;
+  }
+
+  /* Site map: cada categoría se revela sola, con sus pantallas, cuando llega a
+     la pantalla. Sus tiempos ya no dependen de las otras ramas */
+  .pet-sitemap .pet-sitemap__group {
+    --g: 0;
+    --lines-end: 0s;
+  }
+
+  .pet-sitemap .pet-sitemap__group:first-child {
+    --lines-end: 0.35s;
+  }
+
+  .pet-sitemap .pet-sitemap__screens::before {
+    transition-duration: 0.6s;
+  }
+
+  .pet-sitemap[data-pending]
+    .pet-sitemap__group:not([data-drawn])
+    .pet-sitemap__node {
+    opacity: 0;
+    scale: 0.8;
+  }
+
+  .pet-sitemap[data-pending]
+    .pet-sitemap__group:not([data-drawn])
+    .pet-sitemap__screens::before {
+    transform: scaleY(0);
+  }
+
+  .pet-sitemap[data-pending]
+    .pet-sitemap__group:not([data-drawn])
+    .pet-sitemap__screen {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+@keyframes pet-flowsteps-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-flowsteps__flow {
+    animation: none !important;
+  }
+}
+
+@keyframes pet-chevron-open {
+  30% {
+    translate: 0 6px;
+    scale: 1.35;
+  }
+
+  62% {
+    translate: 0 -3px;
+    scale: 0.92;
+  }
+}
+
+@keyframes pet-chevron-close {
+  30% {
+    translate: 0 -6px;
+    scale: 1.35;
+  }
+
+  62% {
+    translate: 0 3px;
+    scale: 0.92;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-benchlist__summary::after,
+  .pet-ds__summary::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Dos animaciones iguales con distinto nombre: así se repite en cada cambio */
+@keyframes pet-switch-left {
+  40% {
+    scale: 1.1 0.84;
+  }
+
+  72% {
+    scale: 0.97 1.05;
+  }
+}
+
+@keyframes pet-switch-right {
+  40% {
+    scale: 1.1 0.84;
+  }
+
+  72% {
+    scale: 0.97 1.05;
+  }
+}
+
+@keyframes pet-switch-pop {
+  45% {
+    translate: 0 -2px;
+    scale: 1.08;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-flowsteps__switch::before,
+  .pet-flowsteps__option {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Carrusel de pantallas y pantalla completa: solo en celular */
+.pet-flowshow__controls,
+.pet-flowshow__caption {
+  @apply hidden;
+}
+
+@media (max-width: 767px) {
+  /* Cada pantalla llena el ancho del teléfono, sin marco, y se pasa
+     deslizando. El texto de la pantalla a la vista va debajo */
+  .pet-flowshow__steps {
+    @apply w-screen flex-row gap-0 overflow-x-auto overscroll-x-contain;
+    margin-inline: calc(50% - 50vw);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .pet-flowshow__steps::-webkit-scrollbar {
+    @apply hidden;
+  }
+
+  .pet-flowshow__step {
+    --pet-flow-scale: var(--pet-flow-fit, 0.96);
+    @apply w-full shrink-0 gap-0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .pet-flowshow__phone {
+    @apply rounded-none border-0;
+    width: calc(390px * var(--pet-flow-scale));
+    height: calc(844px * var(--pet-flow-scale));
+    box-shadow: none;
+  }
+
+  .pet-flowshow__step .pet-flowshow__text {
+    @apply hidden;
+  }
+
+  .pet-flowshow__controls {
+    @apply -mt-2 flex items-center gap-4;
+  }
+
+  .pet-flowshow__count {
+    @apply min-w-12 text-base font-bold tabular-nums;
+  }
+
+  .pet-flowshow__dots {
+    @apply flex flex-1 items-center gap-1.5;
+  }
+
+  /* Cada punto tiene 24 px de área táctil; se ve de 8 px */
+  .pet-flowshow__dot {
+    @apply relative flex h-6 w-2 cursor-pointer items-center justify-center;
+    transition: width 0.4s var(--pet-spring);
+  }
+
+  .pet-flowshow__dot::before {
+    @apply block h-2 w-full rounded-full content-[''];
+    background: color-mix(in srgb, var(--pet-peri) 40%, transparent);
+  }
+
+  .pet-flowshow__dot--on {
+    @apply w-6;
+  }
+
+  .pet-flowshow__dot--on::before {
+    background: var(--pet-lime);
+  }
+
+  .pet-flowshow__expand {
+    @apply flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border;
+    border-color: var(--pet-line);
+    color: var(--pet-lime);
+  }
+
+  .pet-flowshow__expand:active {
+    scale: 0.92;
+  }
+
+  .pet-flowshow__expand svg {
+    @apply size-5;
+  }
+
+  .pet-flowshow__caption {
+    @apply -mt-2 flex flex-col gap-2;
+    animation: pet-caption-in 0.4s ease-out;
+  }
+
+  .pet-flowshow__caption .pet-flowshow__title {
+    @apply text-2xl;
+  }
+
+  .pet-flowshow__caption .pet-flowshow__body {
+    @apply text-base;
+  }
+}
+
+/* Pantalla completa: la pantalla tan grande como quepa, sobre fondo noche */
+.pet-flowshow__dialog {
+  @apply m-0 h-dvh max-h-none w-screen max-w-none border-0 p-0;
+  --pet-flow-scale: var(--pet-flow-fit, 1);
+  background: var(--pet-night);
+  color: var(--pet-cloud, #f5f9ff);
+}
+
+.pet-flowshow__dialog::backdrop {
+  background: var(--pet-night);
+}
+
+html:has(.pet-flowshow__dialog[open]) {
+  @apply overflow-hidden;
+}
+
+.pet-flowshow__bar {
+  @apply pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between px-4 pt-3;
+}
+
+.pet-flowshow__pill,
+.pet-flowshow__close {
+  @apply pointer-events-auto rounded-full;
+  background: color-mix(in srgb, var(--pet-night) 82%, transparent);
+}
+
+.pet-flowshow__pill {
+  @apply px-3 py-1.5 text-sm font-bold tabular-nums;
+}
+
+.pet-flowshow__close {
+  @apply flex size-10 cursor-pointer items-center justify-center;
+}
+
+.pet-flowshow__close svg {
+  @apply size-5;
+}
+
+.pet-flowshow__full {
+  @apply flex h-full overflow-x-auto overscroll-contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.pet-flowshow__full::-webkit-scrollbar {
+  @apply hidden;
+}
+
+.pet-flowshow__slide {
+  @apply flex h-full w-full shrink-0 items-center justify-center;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.pet-flowshow__fit {
+  @apply relative overflow-hidden;
+  width: calc(390px * var(--pet-flow-scale));
+  height: calc(844px * var(--pet-flow-scale));
+}
+
+@keyframes pet-caption-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-flowshow__caption {
+    animation: none;
+  }
 }

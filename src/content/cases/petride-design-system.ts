@@ -5,10 +5,11 @@ import type { PetDesignSystem } from '@/content/pet-design-system.types';
 // Los datos de las tarjetas (nombres, placas, precios) son de ejemplo.
 export const petrideDesignSystem: PetDesignSystem = {
   title: 'Sistema de diseño',
-  lead: 'La base visual de la app, en modo claro: fundamentos y componentes. Todo se puede tocar.',
+  lead: 'Un mismo lenguaje para que cada viaje se sienta claro y cercano. Explóralo: aquí todo responde.',
   groups: {
     foundations: 'Fundamentos',
-    components: 'Componentes'
+    components: 'Componentes',
+    behavior: 'Comportamiento'
   },
   foundations: {
     color: {
@@ -23,38 +24,32 @@ export const petrideDesignSystem: PetDesignSystem = {
             {
               id: 'night',
               name: 'Noche',
-              hex: '#0B0C24',
-              use: 'Texto principal'
+              hex: '#0B0C24'
             },
             {
               id: 'indigo',
               name: 'Índigo',
-              hex: '#4849E8',
-              use: 'Botón principal y enlaces'
+              hex: '#4849E8'
             },
             {
               id: 'lime',
               name: 'Lima',
-              hex: '#DDF344',
-              use: 'Acento y resaltado'
+              hex: '#DDF344'
             },
             {
               id: 'peri',
               name: 'Periwinkle',
-              hex: '#ABC4FF',
-              use: 'Bordes activos'
+              hex: '#ABC4FF'
             },
             {
               id: 'lilac',
               name: 'Lila',
-              hex: '#E9EDFF',
-              use: 'Tags de la marca'
+              hex: '#E9EDFF'
             },
             {
               id: 'cloud',
               name: 'Nube',
-              hex: '#F5F9FF',
-              use: 'Fondo de la app'
+              hex: '#F5F9FF'
             }
           ]
         },
@@ -64,32 +59,27 @@ export const petrideDesignSystem: PetDesignSystem = {
             {
               id: 'ink',
               name: 'Tinta',
-              hex: '#4A4B6A',
-              use: 'Texto secundario'
+              hex: '#4A4B6A'
             },
             {
               id: 'hint',
               name: 'Pista',
-              hex: '#8C8DA6',
-              use: 'Placeholder e íconos'
+              hex: '#8C8DA6'
             },
             {
               id: 'border',
               name: 'Borde',
-              hex: '#E3E6F2',
-              use: 'Bordes y divisores'
+              hex: '#E3E6F2'
             },
             {
               id: 'surface',
               name: 'Superficie',
-              hex: '#EEF1F8',
-              use: 'Campos y bloques'
+              hex: '#EEF1F8'
             },
             {
               id: 'card',
               name: 'Tarjeta',
-              hex: '#FFFFFF',
-              use: 'Tarjetas y hojas'
+              hex: '#FFFFFF'
             }
           ]
         },
@@ -99,26 +89,22 @@ export const petrideDesignSystem: PetDesignSystem = {
             {
               id: 'success',
               name: 'Éxito',
-              hex: '#16A36A',
-              use: 'Confirmaciones'
+              hex: '#16A36A'
             },
             {
               id: 'warning',
               name: 'Alerta',
-              hex: '#F2A93B',
-              use: 'Revisar antes de seguir'
+              hex: '#F2A93B'
             },
             {
               id: 'error',
               name: 'Error',
-              hex: '#E5484D',
-              use: 'Fallos y bloqueos'
+              hex: '#E5484D'
             },
             {
               id: 'info',
               name: 'Info',
-              hex: '#4849E8',
-              use: 'Avisos del viaje'
+              hex: '#4849E8'
             }
           ]
         }
@@ -148,11 +134,6 @@ export const petrideDesignSystem: PetDesignSystem = {
         { name: 'Campo', value: '16' },
         { name: 'Tarjeta', value: '24' },
         { name: 'Botón', value: 'Píldora' }
-      ],
-      shadowTitle: 'Sombras',
-      shadows: [
-        { name: 'Tarjeta', value: '0 4 16 · 6%' },
-        { name: 'Flotante', value: '0 12 32 · 12%' }
       ]
     },
     icons: {
@@ -170,26 +151,6 @@ export const petrideDesignSystem: PetDesignSystem = {
         { id: 'shield', name: 'Seguridad' },
         { id: 'bell', name: 'Avisos' },
         { id: 'user', name: 'Perfil' }
-      ]
-    },
-    motion: {
-      title: 'Motion',
-      rules: [
-        {
-          id: 'press',
-          name: 'Responde al toque',
-          spec: 'Rápida · 160 ms · rebote'
-        },
-        {
-          id: 'sheet',
-          name: 'Acompaña el cambio',
-          spec: 'Lenta · 400 ms · entra'
-        },
-        {
-          id: 'arrival',
-          name: 'Celebra lo logrado',
-          spec: 'Media · 240 ms · rebote'
-        }
       ]
     }
   },
@@ -276,6 +237,28 @@ export const petrideDesignSystem: PetDesignSystem = {
       previousLabel: 'Atrás',
       nextLabel: 'Siguiente',
       tabs: ['Inicio', 'Mascotas', 'Viajes']
+    }
+  },
+  behavior: {
+    motion: {
+      title: 'Motion',
+      rules: [
+        {
+          id: 'press',
+          name: 'Responde al toque',
+          spec: 'Rápida · 160 ms · rebote'
+        },
+        {
+          id: 'sheet',
+          name: 'Acompaña el cambio',
+          spec: 'Lenta · 400 ms · entra'
+        },
+        {
+          id: 'arrival',
+          name: 'Celebra lo logrado',
+          spec: 'Media · 240 ms · rebote'
+        }
+      ]
     },
     feedback: {
       title: 'Avisos',

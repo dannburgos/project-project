@@ -10,7 +10,8 @@ export const petrideStory: PetrideStory = {
     'Investigación',
     'Usuario',
     'Arquitectura',
-    'Diseño'
+    'Sistema de diseño',
+    'Prototipo'
   ],
   labels: {
     nav: 'Capítulos del caso',
@@ -32,7 +33,7 @@ export const petrideStory: PetrideStory = {
     },
     processTitle: 'Proceso de diseño',
     process: [
-      { title: 'Investigación', text: 'Investigación secundaria · Benchmark' },
+      { title: 'Investigación', text: 'Benchmark · Hallazgos · Oportunidad' },
       { title: 'Usuario', text: 'Arquetipo · Empatía · Journey' },
       { title: 'Solución', text: 'Propuesta de valor · MVP' },
       { title: 'Arquitectura', text: 'Site map · User flows' },
@@ -79,6 +80,7 @@ export const petrideStory: PetrideStory = {
     benchmark: [
       {
         feature: 'Categoría para mascotas',
+        shortFeature: 'Categoría pet',
         cells: [
           { state: 'yes', note: 'Documentada en Bogotá' },
           { state: 'yes', note: 'Según la ubicación' },
@@ -87,6 +89,7 @@ export const petrideStory: PetrideStory = {
       },
       {
         feature: 'Precio antes de confirmar',
+        shortFeature: 'Precio previo',
         cells: [
           { state: 'unknown', note: 'No se consultó' },
           { state: 'yes', note: 'Antes de pedir' },
@@ -95,6 +98,7 @@ export const petrideStory: PetrideStory = {
       },
       {
         feature: 'Datos del conductor y seguimiento',
+        shortFeature: 'Conductor y ruta',
         cells: [
           { state: 'unknown', note: 'No se consultó' },
           { state: 'yes', note: 'Perfil y recorrido' },
@@ -103,6 +107,7 @@ export const petrideStory: PetrideStory = {
       },
       {
         feature: 'Aceptación clara de la mascota',
+        shortFeature: 'Aceptación clara',
         cells: [
           { state: 'partial', note: 'Depende del conductor' },
           { state: 'partial', note: 'Según la ciudad' },
@@ -111,6 +116,7 @@ export const petrideStory: PetrideStory = {
       },
       {
         feature: 'Varios tipos de animales',
+        shortFeature: 'Otros animales',
         cells: [
           { state: 'partial', note: 'Sobre todo perros y gatos' },
           { state: 'partial', note: 'Según las políticas' },
@@ -141,6 +147,14 @@ export const petrideStory: PetrideStory = {
         }
       }
     ],
+    shortFindings: [
+      'Especializarse deja claro que aceptan mascotas.',
+      'Saber las condiciones antes reduce dudas.',
+      'Tamaño y tipo de animal cambian la compatibilidad.',
+      'Conocer al conductor y su vehículo da confianza y pesa al decidir.'
+    ],
+    shortFindingsOpportunity:
+      'Movilidad pensada para la mascota en todo el viaje.',
     findingsOpportunity:
       'Movilidad pensada para la mascota, de la solicitud al final del viaje.',
     findingsPortrait: {
@@ -198,6 +212,11 @@ export const petrideStory: PetrideStory = {
           'Necesita confiar en que su mascota será bien recibida.',
           'Siente ansiedad al no saber si el conductor aceptará el viaje.',
           'Su mascota es parte de su familia, no una carga.'
+        ],
+        shortItems: [
+          'Quiere que reciban bien a su mascota.',
+          'Le angustia que rechacen el viaje.',
+          'Su mascota es familia, no carga.'
         ]
       },
       {
@@ -206,6 +225,11 @@ export const petrideStory: PetrideStory = {
           'Pregunta antes de iniciar el viaje si aceptan mascotas.',
           'Busca recomendaciones con contactos de confianza.',
           'Está dispuesta a pagar más por un servicio adecuado.'
+        ],
+        shortItems: [
+          'Pregunta antes si aceptan mascotas.',
+          'Pide recomendaciones de confianza.',
+          'Pagaría más por un buen servicio.'
         ]
       },
       {
@@ -214,6 +238,11 @@ export const petrideStory: PetrideStory = {
           'Cancelaciones inesperadas al mencionar que viaja con mascota.',
           'Falta de opciones claras y especializadas.',
           'Tener que justificar a su mascota todo el tiempo.'
+        ],
+        shortItems: [
+          'Que cancelen al saber de su mascota.',
+          'Pocas opciones especializadas.',
+          'Justificar siempre a su mascota.'
         ]
       },
       {
@@ -222,6 +251,11 @@ export const petrideStory: PetrideStory = {
           'Garantizar la seguridad y tranquilidad de su mascota.',
           'Ahorrar tiempo y reducir el estrés del traslado.',
           'Sentirse acompañada por un servicio empático y confiable.'
+        ],
+        shortItems: [
+          'Que su mascota viaje segura y tranquila.',
+          'Ahorrar tiempo y estrés.',
+          'Sentirse acompañada y confiada.'
         ]
       }
     ],
@@ -317,6 +351,7 @@ export const petrideStory: PetrideStory = {
     flowsHint: 'Elige un paso para ver qué pasa en él.',
     flowYes: 'Sí',
     flowNo: 'No',
+    flowsSwitchLabel: 'Elegir user flow',
     flows: [
       {
         name: 'Registrar mascota',
@@ -428,6 +463,12 @@ export const petrideStory: PetrideStory = {
     ]
   },
   design: {
+    flowShowLabels: {
+      counter: '{current} / {total}',
+      goTo: 'Ver pantalla {number}',
+      expand: 'Pantalla completa',
+      close: 'Cerrar pantalla completa'
+    },
     flowShows: [
       {
         title: 'Registrar mascota',

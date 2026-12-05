@@ -137,6 +137,12 @@ export function WorkSpecs({
           />
         ) : (
           <div className="wk-specs__list">
+            {/* En la ficha la categoría va bajo el título, antes de la imagen */}
+            {isSheet && (
+              <span className="wk-specs__chip wk-specs__chip--inline">
+                {item.category}
+              </span>
+            )}
             <div className={rowClass(0)}>
               <div
                 className={cn(
@@ -151,7 +157,9 @@ export function WorkSpecs({
                 ) : (
                   <WorkCaseCover item={item} />
                 )}
-                <span className="wk-specs__chip">{item.category}</span>
+                {!isSheet && (
+                  <span className="wk-specs__chip">{item.category}</span>
+                )}
               </div>
             </div>
             {/* En la ficha el título va arriba, junto a la ✕ */}

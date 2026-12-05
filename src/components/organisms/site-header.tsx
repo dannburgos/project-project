@@ -12,6 +12,7 @@ import {
 } from 'react';
 
 import { BrandSymbol } from '@/components/atoms/brand-symbol';
+import { useHideOnScrollDown } from '@/hooks/use-hide-on-scroll-down';
 import { useSurfaceUnder } from '@/hooks/use-surface-under';
 import { siteContent } from '@/content/site';
 import { cn } from '@/lib/utils';
@@ -27,6 +28,8 @@ export function SiteHeader() {
   // a otra, se cierra solo.
   const [openFor, setOpenFor] = useState<string | null>(null);
   const isMenuOpen = openFor === pathname;
+  // En celular, logo y menú se esconden al bajar y vuelven al subir
+  const isHidden = useHideOnScrollDown(isMenuOpen);
 
   // El logo y la pastilla se adaptan al fondo que tienen debajo: blancos
   // sobre superficies oscuras y oscuros sobre las claras
@@ -128,6 +131,7 @@ export function SiteHeader() {
         ref={logoRef}
         href="/work"
         className="site-header__logo"
+        data-hidden={isHidden}
         data-surface-dark={logoSurface === 'dark'}
         data-surface-light={logoSurface === 'light'}
         aria-label={siteContent.brand}
@@ -141,6 +145,7 @@ export function SiteHeader() {
       </Link>
       <header
         className="site-header"
+        data-hidden={isHidden}
         data-surface-light={barSurface === 'light'}
       >
         <div className="site-header__bar">

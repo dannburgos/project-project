@@ -7,7 +7,7 @@ type PetChapterHeadProps = {
 };
 
 // Apertura de un capítulo de PetRide: palabra gigante de fondo que se desliza
-// con el scroll y título que sube letra por letra. El título recibe
+// con el scroll y título que sube palabra por palabra. El título recibe
 // el foco cuando se llega desde el submenú.
 export function PetChapterHead({ head }: PetChapterHeadProps) {
   return (

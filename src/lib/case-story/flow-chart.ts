@@ -52,6 +52,8 @@ export type FlowChartBranch = {
 export type FlowChartLayout = {
   width: number;
   height: number;
+  // Cuánto se amplían los textos y esquinas respecto al diagrama horizontal
+  scale: number;
   nodes: FlowChartNode[];
   // Flecha que llega a cada paso desde el anterior (el primero no tiene)
   links: (string | null)[];
@@ -175,7 +177,115 @@ export function getFlowChartLayout(flow: PetUserFlow): FlowChartLayout {
 
   return {
     width: FLOW_CHART_WIDTH,
+    scale: 1,
     height: LEAF_Y + LEAF_HEIGHT + BOTTOM,
+    nodes,
+    links,
+    yes,
+    branches
+  };
+}
+
+// El diagrama vertical se calcula en píxeles reales, para que sus textos midan
+// 14 px en celular. Sus piezas son angostas y los desvíos van pegados al borde
+// derecho: así las flechas quedan largas y el «Sí» y el «No» respiran
+const VERTICAL_SCALE = 1.2;
+
+// Ancho de la caja de texto en celular (375 px menos 20 px a cada lado)
+const V_WIDTH = 335;
+const V_PADDING = 2;
+const V_STEP = { width: 104, height: 50 };
+const V_DIAMOND = { width: 132, height: 82 };
+const V_LEAF = { width: 108, height: 44 };
+const V_RETURN_SPREAD = 12;
+// Separación entre un paso y el siguiente
+const COLUMN_GAP = 52;
+
+// El mismo diagrama, con las mismas formas y medidas, leído de arriba hacia
+// abajo: el camino principal en una columna y cada desvío a la derecha de su
+// decisión, con el regreso entrando por el costado del paso donde se corrige.
+export function getVerticalFlowLayout(flow: PetUserFlow): FlowChartLayout {
+  const cx = V_PADDING + V_DIAMOND.width / 2;
+  const leafX = V_WIDTH - V_PADDING - V_LEAF.width;
+  const leafCx = leafX + V_LEAF.width / 2;
+
+  let cursor = V_PADDING;
+  const nodes: FlowChartNode[] = flow.nodes.map(node => {
+    const size = isDecision(node) ? V_DIAMOND : V_STEP;
+    const placed = {
+      label: node.label,
+      lines: wrapLabel(node.label, isDecision(node) ? 10 : 12),
+      kind: node.kind,
+      x: cx - size.width / 2,
+      y: cursor,
+      ...size
+    };
+    cursor += size.height + COLUMN_GAP;
+    return placed;
+  });
+
+  const centerY = (index: number) => nodes[index].y + nodes[index].height / 2;
+
+  const links = nodes.map((node, index) =>
+    index === 0 ? null : `M${cx} ${node.y - COLUMN_GAP} L${cx} ${node.y - 3}`
+  );
+
+  const yes = flow.nodes.flatMap((node, index) =>
+    isDecision(node) && index < nodes.length - 1
+      ? [
+          {
+            x: cx + 14,
+            y: nodes[index].y + nodes[index].height + COLUMN_GAP / 2 + 3,
+            nodeIndex: index
+          }
+        ]
+      : []
+  );
+
+  const targetOf = (node: PetFlowNode) =>
+    node.returnTo
+      ? flow.nodes.findIndex(item => item.label === node.returnTo)
+      : -1;
+
+  const branches = flow.nodes.flatMap((node, index) => {
+    if (!node.branch) return [];
+    const cy = centerY(index);
+    const leafY = cy - V_LEAF.height / 2;
+    const target = targetOf(node);
+    let back: string | null = null;
+    if (target >= 0) {
+      const goesDown = target > index;
+      // Con dos regresos al mismo paso, uno entra más arriba y otro más abajo
+      const isShared =
+        flow.nodes.filter(item => targetOf(item) === target).length > 1;
+      const offset = isShared ? V_RETURN_SPREAD : 0;
+      const targetY = centerY(target) + (goesDown ? -offset : offset);
+      const leafEdge = goesDown ? leafY + V_LEAF.height : leafY;
+      const targetRight = nodes[target].x + nodes[target].width;
+      back = `M${leafCx} ${leafEdge} L${leafCx} ${targetY} L${targetRight + 4} ${targetY}`;
+    }
+    return [
+      {
+        label: node.branch,
+        lines: wrapLabel(node.branch, 14),
+        x: leafX,
+        y: leafY,
+        width: V_LEAF.width,
+        height: V_LEAF.height,
+        arrow: `M${nodes[index].x + nodes[index].width} ${cy} L${leafX - 4} ${cy}`,
+        back,
+        // «No», centrado sobre el tramo de su flecha
+        noX: (nodes[index].x + nodes[index].width + leafX) / 2 - 10,
+        noY: cy - 11,
+        nodeIndex: index
+      }
+    ];
+  });
+
+  return {
+    width: V_WIDTH,
+    height: cursor - COLUMN_GAP + V_PADDING,
+    scale: VERTICAL_SCALE,
     nodes,
     links,
     yes,

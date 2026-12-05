@@ -13,6 +13,11 @@ export type PetListBlock = {
   items: readonly string[];
 };
 
+export type PetEmpathyBlock = PetListBlock & {
+  // Versión corta de cada punto para celular, en el mismo orden que items
+  shortItems: readonly string[];
+};
+
 export type PetChapterHead = {
   title: string;
   // El título puede quedar solo para lectores de pantalla y para el salto del
@@ -48,6 +53,8 @@ export type PetBenchmarkCell = {
 
 export type PetBenchmarkRow = {
   feature: string;
+  /** Versión corta para los desplegables de celular: cabe en una línea */
+  shortFeature: string;
   cells: readonly PetBenchmarkCell[];
 };
 
@@ -97,6 +104,16 @@ export type PetFlowShow = {
   screens: readonly PetFlowScreen[];
 };
 
+// Controles del carrusel de pantallas en celular
+export type PetFlowShowLabels = {
+  // "{current} / {total}"
+  counter: string;
+  // "Ver pantalla {number}"
+  goTo: string;
+  expand: string;
+  close: string;
+};
+
 export type PetrideStory = {
   // Nombres de los capítulos, para el submenú lateral
   sections: readonly string[];
@@ -129,6 +146,10 @@ export type PetrideStory = {
     benchmark: readonly PetBenchmarkRow[];
     findingsTitle: string;
     findings: readonly string[];
+    // Versiones cortas para el mosaico de celular (máximo 3 líneas por card),
+    // en el mismo orden
+    shortFindings: readonly string[];
+    shortFindingsOpportunity: string;
     // Espacios para fotos de mascotas dentro del collage de hallazgos
     findingsPhotos: readonly PetCollagePhoto[];
     // Retrato que cierra el collage, en el lugar de la flor
@@ -144,7 +165,7 @@ export type PetrideStory = {
     personaPhoto: PetImage;
     personaBlocks: readonly PetListBlock[];
     empathyTitle: string;
-    empathy: readonly PetListBlock[];
+    empathy: readonly PetEmpathyBlock[];
     journeyTitle: string;
     journeyLabels: {
       emotion: string;
@@ -164,10 +185,12 @@ export type PetrideStory = {
     flowYes: string;
     flowNo: string;
     flows: readonly PetUserFlow[];
+    flowsSwitchLabel: string;
   };
   design: {
     // Un bloque por flujo, uno debajo del otro
     flowShows: readonly PetFlowShow[];
+    flowShowLabels: PetFlowShowLabels;
     system: PetDesignSystem;
   };
 };

@@ -13,6 +13,9 @@ export function useCustomCursor() {
   useEffect(() => {
     const cursor = cursorRef.current;
     if (!cursor) return;
+    // En desarrollo se deja la flecha del sistema: dentro del previsualizador
+    // el cursor propio puede no aparecer y no se ve dónde se hace clic
+    if (process.env.NODE_ENV === 'development') return;
     if (!window.matchMedia(FINE_POINTER_QUERY).matches) return;
 
     const root = document.documentElement;

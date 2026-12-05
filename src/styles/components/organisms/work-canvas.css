@@ -2550,6 +2550,12 @@ html:has(.wk:hover) .custom-cursor {
   font-weight: 500;
 }
 
+.wk-specs__chip--inline {
+  position: static;
+  align-self: flex-start;
+  margin-bottom: -6px;
+}
+
 .wk-specs__title small {
   display: block;
   color: var(--wk-accent);
@@ -2643,13 +2649,12 @@ html:has(.wk:hover) .custom-cursor {
   gap: 6px;
 }
 
-/* Ícono y nombre en una sola línea, para ahorrar alto */
 .wk-specs__device {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: 6px;
-  padding: 6px;
+  padding: 10px 6px;
   border: 1px solid var(--wk-line);
   border-radius: 6px;
   font-size: 11px;
@@ -2657,8 +2662,8 @@ html:has(.wk:hover) .custom-cursor {
 }
 
 .wk-specs__device svg {
-  width: 14px;
-  height: 14px;
+  width: 18px;
+  height: 18px;
 }
 
 .wk-specs__device--off {

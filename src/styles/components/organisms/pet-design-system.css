@@ -35,7 +35,19 @@
 }
 
 .pet-ds__block {
-  @apply mt-16 flex flex-col gap-6;
+  @apply mt-16 block scroll-mt-24;
+}
+
+.pet-ds__summary {
+  @apply block list-none;
+}
+
+.pet-ds__summary::-webkit-details-marker {
+  @apply hidden;
+}
+
+.pet-ds__panel {
+  @apply pt-6;
 }
 
 .pet-ds__block-title {
@@ -48,6 +60,120 @@
   color: var(--pet-lime);
 }
 
+@media (max-width: 767px) {
+  /* Una sola caja por categoría: el encabezado y lo que despliega */
+  .pet-ds__block {
+    @apply mt-6 overflow-hidden rounded-xl border;
+    border-color: var(--pet-line);
+    background: linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--pet-indigo) 55%, var(--pet-night)) 0,
+      color-mix(in srgb, var(--pet-indigo) 18%, var(--pet-night)) 320px
+    );
+  }
+
+  .pet-ds__summary {
+    @apply flex cursor-pointer items-center justify-between gap-3 p-4;
+  }
+
+  .pet-ds__block-title {
+    @apply gap-3 leading-tight;
+    /* 28 px; en pantallas angostas baja lo justo para que «Comportamiento» y
+       su flecha quepan en la caja */
+    font-size: min(28px, calc((100vw - 100px) / 9.8));
+  }
+
+  .pet-ds__panel {
+    @apply px-2 pt-0;
+  }
+
+  /* El aire de abajo va en la rejilla, para que se recoja con el panel */
+  .pet-ds__panel .pet-ds__grid {
+    @apply gap-0 pb-2;
+  }
+
+  /* Dentro del desplegable no hay cartas: las secciones comparten la caja
+     oscura y las separa una línea */
+  .pet-ds .pet-ds__panel .pet-ds__sheet {
+    @apply rounded-none border-t px-2 py-6;
+    border-color: var(--pet-line);
+    background: transparent;
+    color: var(--app-cloud);
+  }
+
+  .pet-ds__panel :is(.pet-ds__sheet-note, .pet-ds__icon-name),
+  .pet-ds__panel .pet-ds__sheet:not(.pet-ds__sheet--sample) .pet-ds__spec {
+    color: var(--pet-mute);
+  }
+
+  .pet-ds__panel .pet-ds__sheet:not(.pet-ds__sheet--sample) .pet-ds__subtitle {
+    color: var(--app-cloud);
+  }
+
+  .pet-ds__panel .pet-ds__type-row {
+    border-color: var(--pet-line);
+  }
+
+  .pet-ds__panel .pet-ds__space-bar {
+    background: var(--app-peri);
+  }
+
+  /* Lo que ya es claro conserva su texto oscuro */
+  .pet-ds__panel
+    :is(
+      .pet-ds__input,
+      .pet-ds__swatch--lime,
+      .pet-ds__swatch--peri,
+      .pet-ds__swatch--cloud,
+      .pet-ds__swatch--border,
+      .pet-ds__swatch--surface,
+      .pet-ds__swatch--card
+    ) {
+    color: var(--app-night);
+  }
+
+  /* Paleta seguida bajo «Color»: los nombres de grupo quedan solo para
+     lectores de pantalla */
+  .pet-ds__panel .pet-ds__palette {
+    @apply gap-3;
+  }
+
+  .pet-ds__panel .pet-ds__palette .pet-ds__subtitle {
+    @apply sr-only;
+  }
+
+  .pet-ds__panel .pet-ds__swatch {
+    @apply min-h-20 rounded-xl p-3;
+    gap: 0;
+  }
+
+  .pet-ds__panel .pet-ds__swatch-copy {
+    @apply top-2 right-2;
+  }
+
+  /* Iconos: fichas en azul de marca con un degradado sutil y trazo blanco */
+  .pet-ds__panel .pet-ds__icon-box {
+    @apply text-white;
+    background: linear-gradient(
+      160deg,
+      var(--app-indigo),
+      color-mix(in srgb, var(--app-indigo) 55%, var(--app-night))
+    );
+  }
+
+  /* La muestra Noche necesita contorno para no perderse en el fondo */
+  .pet-ds__panel .pet-ds__swatch--night {
+    border-color: color-mix(in srgb, var(--app-peri) 55%, transparent);
+  }
+
+  /* La interfaz de la app es de modo claro: va sobre su propio bloque */
+  .pet-ds__panel .pet-ds__sheet--sample .pet-ds__sheet-body {
+    @apply rounded-lg p-3;
+    background: var(--app-cloud);
+    color: var(--app-night);
+  }
+}
+
 .pet-ds__grid {
   @apply grid grid-cols-1 gap-4 lg:grid-cols-2;
 }
@@ -56,6 +182,10 @@
   @apply flex min-w-0 flex-col gap-6 rounded-[32px] p-6 md:p-8;
   background: var(--app-cloud);
   color: var(--app-night);
+}
+
+.pet-ds__sheet-body {
+  @apply flex min-w-0 flex-col gap-6;
 }
 
 .pet-ds__sheet--wide {
@@ -158,8 +288,7 @@
   @apply text-base font-semibold;
 }
 
-.pet-ds__swatch-hex,
-.pet-ds__swatch-use {
+.pet-ds__swatch-hex {
   @apply text-sm;
 }
 
@@ -312,13 +441,8 @@
   @apply h-12;
 }
 
-.pet-ds__radii,
-.pet-ds__shadows {
+.pet-ds__radii {
   @apply grid grid-cols-2 gap-3 sm:grid-cols-4;
-}
-
-.pet-ds__shadows {
-  @apply sm:grid-cols-2;
 }
 
 .pet-ds__radius {
@@ -349,19 +473,6 @@
 
 .pet-ds__radius-box--3 {
   @apply rounded-full;
-}
-
-.pet-ds__shadow {
-  @apply flex flex-col gap-1 rounded-2xl p-4;
-  background: var(--app-card);
-}
-
-.pet-ds__shadow--0 {
-  box-shadow: var(--app-shadow-card);
-}
-
-.pet-ds__shadow--1 {
-  box-shadow: var(--app-shadow-float);
 }
 
 /* Iconografía */
@@ -486,6 +597,10 @@
 
 .pet-ds__matrix > .pet-ds__label {
   @apply text-center;
+}
+
+.pet-ds__matrix .pet-ds__label--state {
+  @apply hidden;
 }
 
 .pet-ds__button {

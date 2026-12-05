@@ -7,6 +7,8 @@ type PetDsSheetProps = {
   note?: string;
   badge?: string;
   isWide?: boolean;
+  // La hoja muestra interfaz de la app, que va siempre sobre fondo claro
+  isSample?: boolean;
   children: ReactNode;
 };
 
@@ -17,11 +19,16 @@ export function PetDsSheet({
   note,
   badge,
   isWide = false,
+  isSample = false,
   children
 }: PetDsSheetProps) {
   return (
     <article
-      className={cn('pet-ds__sheet', isWide && 'pet-ds__sheet--wide')}
+      className={cn(
+        'pet-ds__sheet',
+        isWide && 'pet-ds__sheet--wide',
+        isSample && 'pet-ds__sheet--sample'
+      )}
       data-pet-rise
     >
       <header className="pet-ds__sheet-head">
@@ -29,7 +36,7 @@ export function PetDsSheet({
         {note && <p className="pet-ds__sheet-note">{note}</p>}
         {badge && <span className="pet-ds__sheet-badge">{badge}</span>}
       </header>
-      {children}
+      <div className="pet-ds__sheet-body">{children}</div>
     </article>
   );
 }

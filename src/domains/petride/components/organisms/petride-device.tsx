@@ -12,6 +12,9 @@ type PetrideDeviceProps = {
   isStatusLight?: boolean;
   // Sin marco: solo la pantalla, para mostrarla dentro de otro celular
   isBare?: boolean;
+  // Sin hora ni isla: cuando la pantalla llena el celular de quien mira, que
+  // ya tiene las suyas
+  hasStatusBar?: boolean;
   children: React.ReactNode;
 };
 
@@ -21,6 +24,7 @@ export function PetrideDevice({
   navActive,
   isStatusLight = false,
   isBare = false,
+  hasStatusBar = true,
   children
 }: PetrideDeviceProps) {
   return (
@@ -28,20 +32,22 @@ export function PetrideDevice({
       <div className="petride-app">
         {children}
         {navActive && <PetrideBottomNav active={navActive} />}
-        <div
-          className={cn(
-            'petride-device__status',
-            isStatusLight && 'petride-device__status--light'
-          )}
-          aria-hidden="true"
-        >
-          <span>{petrideMessages.device.time}</span>
-          <span className="petride-device__icons">
-            <Signal />
-            <Wifi />
-            <BatteryFull />
-          </span>
-        </div>
+        {hasStatusBar && (
+          <div
+            className={cn(
+              'petride-device__status',
+              isStatusLight && 'petride-device__status--light'
+            )}
+            aria-hidden="true"
+          >
+            <span>{petrideMessages.device.time}</span>
+            <span className="petride-device__icons">
+              <Signal />
+              <Wifi />
+              <BatteryFull />
+            </span>
+          </div>
+        )}
         <span
           className={cn(
             'petride-device__home',
@@ -50,7 +56,9 @@ export function PetrideDevice({
           aria-hidden="true"
         />
       </div>
-      <span className="petride-device__island" aria-hidden="true" />
+      {hasStatusBar && (
+        <span className="petride-device__island" aria-hidden="true" />
+      )}
     </div>
   );
 }
