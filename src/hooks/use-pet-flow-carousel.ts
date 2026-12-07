@@ -9,9 +9,19 @@ const MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 const SCREEN_WIDTH = 390;
 const SCREEN_HEIGHT = 844;
 const PHONE_SELECTOR = '.pet-flowshow__phone';
+// Las pantallas empiezan a cargar cuando el carrusel está a esta distancia de
+// la vista, como hace el navegador con la carga diferida vertical
+const NEAR_MARGIN = '1500px 0px';
+
+// Cuánto avanza el carril de una pantalla a la siguiente. En el carrusel es
+// menos que su ancho, porque las vecinas asoman; a pantalla completa, todo
+function stepOf(track: HTMLElement) {
+  const first = track.firstElementChild as HTMLElement | null;
+  return Math.max(first?.offsetWidth ?? track.clientWidth, 1);
+}
 
 function indexOf(track: HTMLElement) {
-  return Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
+  return Math.round(track.scrollLeft / stepOf(track));
 }
 
 function scrollToIndex(
@@ -22,22 +32,44 @@ function scrollToIndex(
   if (!track) return;
   const shouldAnimate = isSmooth && !window.matchMedia(MOTION_QUERY).matches;
   track.scrollTo({
-    left: index * track.clientWidth,
+    left: index * stepOf(track),
     behavior: shouldAnimate ? 'smooth' : 'instant'
   });
 }
 
 // Carrusel de pantallas de un flujo en celular: cada pantalla se contiene en
-// el espacio visible y se pasa deslizando. También se abre a pantalla completa, con
-// la pantalla tan grande como quepa
+// el espacio visible, con las vecinas asomando, y se pasa deslizando. También
+// se abre a pantalla completa, con la pantalla tan grande como quepa
 export function usePetFlowCarousel() {
   const trackRef = useRef<HTMLOListElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const fullTrackRef = useRef<HTMLDivElement>(null);
+  const controlsRef = useRef<HTMLDivElement>(null);
+  // Mientras los controles están a la vista, la flor del submenú (fija abajo
+  // a la izquierda) se esconde para no taparlos
+  const [isControlsVisible, setIsControlsVisible] = useState(false);
   const [isCompact, setIsCompact] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [fullIndex, setFullIndex] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
+  // Cada pantalla es una página aparte. Dentro del carrusel horizontal, el
+  // navegador no empieza a cargar las que están fuera de vista hasta que se
+  // desliza hacia ellas, y entonces se ven tardar. Por eso, ya cerca del
+  // carrusel, se cargan la pantalla a la vista y sus vecinas, y al avanzar se
+  // precarga la siguiente. Las ya cargadas se quedan
+  const [isNear, setIsNear] = useState(false);
+  const [warmIndexes, setWarmIndexes] = useState<ReadonlySet<number>>(
+    () => new Set([0, 1])
+  );
+
+  const warmAround = (index: number) => {
+    setWarmIndexes(current => {
+      const around = [index - 1, index, index + 1].filter(
+        item => item >= 0 && !current.has(item)
+      );
+      return around.length ? new Set([...current, ...around]) : current;
+    });
+  };
 
   useEffect(() => {
     const media = window.matchMedia(COMPACT_QUERY);
@@ -67,6 +99,36 @@ export function usePetFlowCarousel() {
     };
   }, [isCompact]);
 
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track || !isCompact) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setIsNear(true);
+        observer.disconnect();
+      },
+      { rootMargin: NEAR_MARGIN }
+    );
+    observer.observe(track);
+    return () => observer.disconnect();
+  }, [isCompact]);
+
+  useEffect(() => {
+    const controls = controlsRef.current;
+    if (!controls || !isCompact) return;
+    const observer = new IntersectionObserver(([entry]) =>
+      setIsControlsVisible(entry.isIntersecting)
+    );
+    observer.observe(controls);
+    return () => observer.disconnect();
+  }, [isCompact]);
+
+  // En celular, la pantalla se carga ya si está precalentada; si no, el
+  // navegador decide cuándo (en escritorio, al acercarse con el scroll)
+  const loadingOf = (index: number) =>
+    isCompact && isNear && warmIndexes.has(index) ? 'eager' : 'lazy';
+
   // A pantalla completa, lo más grande que quepa sin recortarse
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -87,11 +149,17 @@ export function usePetFlowCarousel() {
   }, [isOpen]);
 
   const handleTrackScroll = () => {
-    if (trackRef.current) setActiveIndex(indexOf(trackRef.current));
+    if (!trackRef.current) return;
+    const index = indexOf(trackRef.current);
+    setActiveIndex(index);
+    warmAround(index);
   };
 
   const handleFullScroll = () => {
-    if (fullTrackRef.current) setFullIndex(indexOf(fullTrackRef.current));
+    if (!fullTrackRef.current) return;
+    const index = indexOf(fullTrackRef.current);
+    setFullIndex(index);
+    warmAround(index);
   };
 
   const handleGoTo = (index: number) => {
@@ -100,6 +168,7 @@ export function usePetFlowCarousel() {
 
   const handleOpen = () => {
     setFullIndex(activeIndex);
+    warmAround(activeIndex);
     setIsOpen(true);
     dialogRef.current?.showModal();
   };
@@ -117,10 +186,14 @@ export function usePetFlowCarousel() {
     trackRef,
     dialogRef,
     fullTrackRef,
+    controlsRef,
     isCompact,
+    // Solo cuenta en celular, donde se ven los controles
+    isControlsVisible: isCompact && isControlsVisible,
     isOpen,
     activeIndex,
     fullIndex,
+    loadingOf,
     handleTrackScroll,
     handleFullScroll,
     handleGoTo,

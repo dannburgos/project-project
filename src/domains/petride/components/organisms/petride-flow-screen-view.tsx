@@ -10,12 +10,15 @@ const SCREENS_WITHOUT_TOUCH = ['listUpdated', 'searching'];
 type PetrideFlowScreenViewProps = {
   screenKey: string;
   hasStatusBar?: boolean;
+  // Pausa antes de las microinteracciones (no hace falta en el carrusel)
+  shouldWait?: boolean;
 };
 
 // Una sola pantalla de los flujos, sin marco, con sus microinteracciones
 export function PetrideFlowScreenView({
   screenKey,
-  hasStatusBar = true
+  hasStatusBar = true,
+  shouldWait = true
 }: PetrideFlowScreenViewProps) {
   const item = findPetrideFlowScreen(screenKey);
   if (!item) notFound();
@@ -24,6 +27,7 @@ export function PetrideFlowScreenView({
     <PetrideScreenMotion
       screen={item.key}
       hasTouch={!SCREENS_WITHOUT_TOUCH.includes(item.key)}
+      shouldWait={shouldWait}
     >
       <PetrideDevice
         navActive={item.navActive}

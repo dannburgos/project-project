@@ -7,6 +7,8 @@ type PetrideScreenMotionProps = {
   screen: string;
   // Si la pantalla muestra un dedo que toca los controles
   hasTouch?: boolean;
+  // Pausa antes de arrancar, mientras el celular termina de aparecer
+  shouldWait?: boolean;
   children: React.ReactNode;
 };
 
@@ -16,9 +18,10 @@ type PetrideScreenMotionProps = {
 export function PetrideScreenMotion({
   screen,
   hasTouch = true,
+  shouldWait = true,
   children
 }: PetrideScreenMotionProps) {
-  const { ref, phase, cycle } = usePetrideScreenReveal();
+  const { ref, phase, cycle } = usePetrideScreenReveal(shouldWait);
 
   return (
     <div
