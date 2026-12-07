@@ -145,16 +145,17 @@
 .pet-seam__glow {
   background:
     radial-gradient(
-      ellipse 36% 40% at 50% 100%,
-      color-mix(in srgb, #2f3bff 70%, transparent),
-      transparent 70%
+      ellipse 60% 55% at 50% 100%,
+      color-mix(in srgb, #2f3bff 38%, transparent),
+      transparent 75%
     ),
     radial-gradient(
-      ellipse 80% 90% at 50% 100%,
-      color-mix(in srgb, var(--pet-indigo) 85%, transparent),
-      transparent 72%
+      ellipse 110% 100% at 50% 100%,
+      color-mix(in srgb, var(--pet-indigo) 60%, transparent),
+      transparent 78%
     );
-  opacity: calc(0.4 + var(--pet-seam) * 0.6);
+  /* Sube poco a poco, sin un foco que se «encienda» */
+  opacity: calc(0.25 + var(--pet-seam) * 0.55);
 }
 
 .pet-seam__veil {
@@ -163,7 +164,7 @@
     radial-gradient(
       ellipse calc(24% + var(--pet-seam) * 176%)
         calc(16% + var(--pet-seam) * 164%) at 50% 100%,
-      transparent 45%,
+      transparent 10%,
       black 100%
     ),
     linear-gradient(black 25%, transparent 100%);
@@ -2509,20 +2510,30 @@
 }
 
 /* Carrusel de pantallas y pantalla completa: solo en celular */
-.pet-flowshow__controls,
-.pet-flowshow__caption {
+.pet-flowshow__controls {
   @apply hidden;
 }
 
 @media (max-width: 767px) {
   /* Carrusel a todo el ancho que se pasa deslizando. Cada pantalla se
      contiene en el espacio visible, como una imagen con object-fit: contain:
-     nunca es más ancha que la pantalla de quien mira (menos su margen) ni más
-     alta que lo que queda bajo el menú, con los puntos del carrusel a la
-     vista. El texto de la pantalla a la vista va debajo */
+     su tamaño lo manda el alto de la pantalla de quien mira (lo que queda
+     bajo el menú, con los controles a la vista) y el ancho sale de la
+     proporción del prototipo, sin deformarlo. El ancho de la pantalla solo
+     pone un tope de seguridad (24 px por lado, para que las vecinas sigan
+     asomando), en celulares muy altos y angostos. La
+     pantalla a la vista queda centrada y las vecinas asoman a los lados */
   .pet-flowshow__steps {
-    /* Menú del sitio (64), aire arriba y abajo y los controles (44) */
-    --pet-flow-reserve: 160px;
+    /* Menú del sitio (64), aire sobre el teléfono (8), aire hasta los
+       controles (8), controles (44) y aire debajo (8) */
+    --pet-flow-reserve: 132px;
+    --pet-flow-phone: min(
+      100vw - 48px,
+      (100svh - var(--pet-flow-reserve)) * 390 / 844
+    );
+    /* Separación entre una pantalla y la siguiente */
+    --pet-flow-gap: 12px;
+    --pet-flow-step: calc(var(--pet-flow-phone) + var(--pet-flow-gap));
     @apply w-screen flex-row gap-0 overflow-x-auto overscroll-x-contain;
     margin-inline: calc(50% - 50vw);
     scroll-snap-type: x mandatory;
@@ -2533,10 +2544,20 @@
     @apply hidden;
   }
 
+  /* Aire a los lados para que la primera y la última también queden al
+     centro. Va como piezas del carril porque algunos navegadores ignoran el
+     relleno final de un carril con scroll */
+  .pet-flowshow__steps::before,
+  .pet-flowshow__steps::after {
+    @apply shrink-0 content-[''];
+    width: calc((100vw - var(--pet-flow-step)) / 2);
+  }
+
   .pet-flowshow__step {
-    --pet-flow-scale: var(--pet-flow-fit, 0.96);
-    @apply w-full shrink-0 gap-0;
-    scroll-snap-align: start;
+    --pet-flow-scale: var(--pet-flow-fit, 0.8);
+    @apply shrink-0 gap-0;
+    width: var(--pet-flow-step);
+    scroll-snap-align: center;
     scroll-snap-stop: always;
   }
 
@@ -2544,7 +2565,7 @@
      la pantalla del prototipo dentro */
   .pet-flowshow__phone {
     @apply h-auto rounded-3xl border-0;
-    width: min(100% - 32px, (100svh - var(--pet-flow-reserve)) * 390 / 844);
+    width: var(--pet-flow-phone);
     aspect-ratio: 390 / 844;
   }
 
@@ -2552,16 +2573,28 @@
     @apply hidden;
   }
 
-  .pet-flowshow__controls {
-    @apply -mt-2 flex items-center gap-4;
+  /* La flor del submenú queda donde van los controles: se aparta mientras
+     están a la vista; el carrusel tiene su propia navegación */
+  .pet-story:has(.pet-flowshow[data-controls-visible]) .pet-nav {
+    @apply pointer-events-none opacity-0;
   }
 
+  .pet-flowshow__controls {
+    @apply -mt-4 flex h-11 items-center gap-4;
+  }
+
+  /* Solo el número de la pantalla, sin descripción ni nombre */
   .pet-flowshow__count {
-    @apply min-w-12 text-base font-bold tabular-nums;
+    @apply flex min-w-0 flex-1 items-baseline;
+  }
+
+  .pet-flowshow__number {
+    @apply shrink-0 text-base font-bold tabular-nums;
+    color: var(--pet-lime);
   }
 
   .pet-flowshow__dots {
-    @apply flex flex-1 items-center gap-1.5;
+    @apply flex shrink-0 items-center gap-1.5;
   }
 
   /* Cada punto tiene 24 px de área táctil; se ve de 8 px */
@@ -2595,19 +2628,6 @@
 
   .pet-flowshow__expand svg {
     @apply size-5;
-  }
-
-  .pet-flowshow__caption {
-    @apply -mt-2 flex flex-col gap-2;
-    animation: pet-caption-in 0.4s ease-out;
-  }
-
-  .pet-flowshow__caption .pet-flowshow__title {
-    @apply text-2xl;
-  }
-
-  .pet-flowshow__caption .pet-flowshow__body {
-    @apply text-base;
   }
 }
 
@@ -2669,17 +2689,4 @@ html:has(.pet-flowshow__dialog[open]) {
   @apply relative overflow-hidden;
   width: calc(390px * var(--pet-flow-scale));
   height: calc(844px * var(--pet-flow-scale));
-}
-
-@keyframes pet-caption-in {
-  from {
-    opacity: 0;
-    translate: 0 8px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pet-flowshow__caption {
-    animation: none;
-  }
 }

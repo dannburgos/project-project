@@ -198,8 +198,17 @@ const V_STEP = { width: 104, height: 50 };
 const V_DIAMOND = { width: 132, height: 82 };
 const V_LEAF = { width: 108, height: 44 };
 const V_RETURN_SPREAD = 12;
-// Separación entre un paso y el siguiente
-const COLUMN_GAP = 52;
+// Flecha de un paso al siguiente: sale del borde del paso, mide 24 px y su
+// punta queda a 4 px del borde del paso de abajo
+const ARROW_LENGTH = 24;
+const ARROW_GAP = 4;
+// Mitad del borde de 1,2 px de las cajas: lo que asoma fuera de su contorno
+const BORDER_HALF = 0.6;
+// La punta de la flecha (el marcador, con su trazo de 1,7 px en celular)
+// sobresale del final de la línea; la línea termina antes para compensarlo
+const ARROW_HEAD_REACH = 1.25;
+// Separación entre pasos: la flecha, su aire y el borde visible de los dos
+const COLUMN_GAP = ARROW_LENGTH + ARROW_GAP + BORDER_HALF * 2;
 
 // El mismo diagrama, con las mismas formas y medidas, leído de arriba hacia
 // abajo: el camino principal en una columna y cada desvío a la derecha de su
@@ -227,7 +236,9 @@ export function getVerticalFlowLayout(flow: PetUserFlow): FlowChartLayout {
   const centerY = (index: number) => nodes[index].y + nodes[index].height / 2;
 
   const links = nodes.map((node, index) =>
-    index === 0 ? null : `M${cx} ${node.y - COLUMN_GAP} L${cx} ${node.y - 3}`
+    index === 0
+      ? null
+      : `M${cx} ${node.y - COLUMN_GAP + BORDER_HALF} L${cx} ${node.y - BORDER_HALF - ARROW_GAP - ARROW_HEAD_REACH}`
   );
 
   const yes = flow.nodes.flatMap((node, index) =>

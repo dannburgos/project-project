@@ -211,118 +211,118 @@
 }
 
 .petride-motion[data-screen='home'] .petride-hero__grid {
-  animation: pm-fade 1.2s var(--pm-ease) 0.3s backwards;
+  animation: pm-fade 1.2s var(--pm-ease) 0.15s backwards;
 }
 
 .petride-motion[data-screen='home'] .petride-nav {
-  animation: pm-nav 0.7s var(--pm-ease) 0.35s backwards;
+  animation: pm-nav 0.7s var(--pm-ease) 0.175s backwards;
 }
 
 .petride-motion[data-screen='home'] .petride-nav__request {
   animation:
-    pm-pop 0.6s var(--pm-spring) 0.8s backwards,
-    pm-glow-lime 1.4s ease-out 1.4s;
+    pm-pop 0.6s var(--pm-spring) 0.4s backwards,
+    pm-glow-lime 1.4s ease-out 0.7s;
 }
 
 .petride-motion[data-screen='home'] .petride-hero__heading {
-  animation: pm-rise 0.6s var(--pm-ease) 0.4s backwards;
+  animation: pm-rise 0.6s var(--pm-ease) 0.2s backwards;
 }
 
 .petride-motion[data-screen='home'] .petride-hero__car {
-  animation: pm-t-car-in 0.7s var(--pm-ease) 0.6s backwards;
+  animation: pm-t-car-in 0.7s var(--pm-ease) 0.3s backwards;
 }
 
 .petride-motion[data-screen='home'] .petride-hero__route {
-  animation: pm-t-reveal 1.1s var(--pm-ease) 0.75s backwards;
+  animation: pm-t-reveal 1.1s var(--pm-ease) 0.375s backwards;
 }
 
 .petride-motion[data-screen='home'] .petride-hero__pin {
-  animation: pm-t-pin 0.7s var(--pm-spring) 1.65s backwards;
+  animation: pm-t-pin 0.7s var(--pm-spring) 0.825s backwards;
 }
 
 .petride-motion[data-screen='home'] .petride-hero__title {
-  animation: pm-rise 0.6s var(--pm-ease) 0.85s backwards;
+  animation: pm-rise 0.6s var(--pm-ease) 0.425s backwards;
 }
 
 .petride-motion[data-screen='home'] .petride-hero__text {
-  animation: pm-rise 0.6s var(--pm-ease) 0.95s backwards;
+  animation: pm-rise 0.6s var(--pm-ease) 0.475s backwards;
 }
 
 .petride-motion[data-screen='home'] .petride-search {
   animation:
-    pm-rise 0.6s var(--pm-ease) 1.05s backwards,
-    pm-press 0.4s var(--pm-ease) 3.3s,
-    pm-glow-lime 0.9s var(--pm-ease) 3.35s;
+    pm-rise 0.6s var(--pm-ease) 0.525s backwards,
+    pm-press 0.4s var(--pm-ease) 1.975s,
+    pm-glow-lime 0.9s var(--pm-ease) 2.025s;
 }
 
 .petride-motion[data-screen='home'] .petride-search__when {
-  animation: pm-pop 0.45s var(--pm-spring) 1.4s backwards;
+  animation: pm-pop 0.45s var(--pm-spring) 0.7s backwards;
 }
 
 .petride-motion[data-screen='home'] .petride-saved__item:nth-child(1) {
-  animation: pm-t-slide 0.6s var(--pm-ease) 1.3s backwards;
+  animation: pm-t-slide 0.6s var(--pm-ease) 0.65s backwards;
 }
 
 .petride-motion[data-screen='home'] .petride-saved__item:nth-child(2) {
-  animation: pm-t-slide 0.6s var(--pm-ease) 1.4s backwards;
+  animation: pm-t-slide 0.6s var(--pm-ease) 0.7s backwards;
 }
 
 .petride-motion[data-screen='home'] .petride-saved__item:nth-child(3) {
-  animation: pm-t-slide 0.6s var(--pm-ease) 1.5s backwards;
+  animation: pm-t-slide 0.6s var(--pm-ease) 0.75s backwards;
 }
 
 .petride-motion[data-screen='home'] .petride-home-pets .petride-section-head {
-  animation: pm-rise 0.5s var(--pm-ease) 1.45s backwards;
+  animation: pm-rise 0.5s var(--pm-ease) 0.725s backwards;
 }
 
 .petride-motion[data-screen='home'] .petride-home-pets__item:nth-child(1) {
-  animation: pm-pop 0.5s var(--pm-spring) 1.55s backwards;
+  animation: pm-pop 0.5s var(--pm-spring) 0.775s backwards;
 }
 
 .petride-motion[data-screen='home'] .petride-home-pets__item:nth-child(2) {
-  animation: pm-pop 0.5s var(--pm-spring) 1.63s backwards;
+  animation: pm-pop 0.5s var(--pm-spring) 0.815s backwards;
 }
 
 .petride-motion[data-screen='home'] .petride-home-pets__item:nth-child(3) {
-  animation: pm-pop 0.5s var(--pm-spring) 1.71s backwards;
+  animation: pm-pop 0.5s var(--pm-spring) 0.855s backwards;
 }
 
 .petride-motion[data-screen='home'] .petride-home-pets__item:nth-child(4) {
-  animation: pm-pop 0.5s var(--pm-spring) 1.79s backwards;
+  animation: pm-pop 0.5s var(--pm-spring) 0.895s backwards;
 }
 
 .petride-motion[data-screen='home'] .petride-home-pets__add {
-  animation: pm-wiggle 0.6s var(--pm-ease) 2.4s;
+  animation: pm-wiggle 0.6s var(--pm-ease) 1.2s;
 }
 
 .petride-motion[data-screen='home']
   .petride-ideas
   .petride-section-head__title {
-  animation: pm-rise 0.5s var(--pm-ease) 1.8s backwards;
+  animation: pm-rise 0.5s var(--pm-ease) 0.9s backwards;
 }
 
 .petride-motion[data-screen='home'] .petride-ideas__list {
-  animation: pm-t-slide 0.8s var(--pm-ease) 1.9s backwards;
+  animation: pm-t-slide 0.8s var(--pm-ease) 0.95s backwards;
 }
 
 .petride-motion[data-screen='home'] .petride-idea--lime .petride-idea__icon {
-  animation: pm-wiggle 0.7s var(--pm-ease) 2.55s;
+  animation: pm-wiggle 0.7s var(--pm-ease) 1.225s;
 }
 
 .petride-motion[data-screen='home'] .petride-ideas__dots {
-  animation: pm-fade 0.5s var(--pm-ease) 2.1s backwards;
+  animation: pm-fade 0.5s var(--pm-ease) 1.05s backwards;
 }
 
 .petride-motion[data-screen='home'] .petride-ideas__dot--on {
-  animation: pm-t-dot 0.5s var(--pm-ease) 2.45s backwards;
+  animation: pm-t-dot 0.5s var(--pm-ease) 1.225s backwards;
 }
 
 .petride-motion[data-screen='home'] .petride-touch {
-  animation: pm-touch-home 4.25s linear 0s backwards;
+  animation: pm-touch-home 4.25s linear -1.325s backwards;
 }
 
 .petride-motion[data-screen='home'] .petride-touch__ripple {
-  animation: pm-tap-home 4.25s linear 0s backwards;
+  animation: pm-tap-home 4.25s linear -1.325s backwards;
 }
 
 @keyframes pm-touch-home {
@@ -401,106 +401,106 @@
 }
 
 .petride-motion[data-screen='places'] .petride-place-search__grid {
-  animation: pm-fade 1.2s var(--pm-ease) 0.3s backwards;
+  animation: pm-fade 1.2s var(--pm-ease) 0.15s backwards;
 }
 
 .petride-motion[data-screen='places'] .petride-place-search__bar {
-  animation: pm-drop 0.5s var(--pm-ease) 0.35s backwards;
+  animation: pm-drop 0.5s var(--pm-ease) 0.175s backwards;
 }
 
 .petride-motion[data-screen='places'] .petride-place-field:nth-child(1) {
-  animation: pm-rise 0.5s var(--pm-ease) 0.45s backwards;
+  animation: pm-rise 0.5s var(--pm-ease) 0.225s backwards;
 }
 
 .petride-motion[data-screen='places'] .petride-place-field--focus {
   animation:
-    pm-rise 0.5s var(--pm-ease) 0.55s backwards,
-    pm-t-focus 0.4s var(--pm-ease) 1.05s backwards;
+    pm-rise 0.5s var(--pm-ease) 0.275s backwards,
+    pm-t-focus 0.4s var(--pm-ease) 0.525s backwards;
 }
 
 .petride-motion[data-screen='places'] .petride-place-field__origin {
   animation:
-    pm-pop 0.4s var(--pm-spring) 0.7s backwards,
-    pm-glow-indigo 1s var(--pm-ease) 0.9s;
+    pm-pop 0.4s var(--pm-spring) 0.35s backwards,
+    pm-glow-indigo 1s var(--pm-ease) 0.45s;
 }
 
 .petride-motion[data-screen='places'] .petride-place-field__value {
-  animation: pm-t-reveal 0.7s steps(6) 1.15s backwards;
+  animation: pm-t-reveal 0.7s steps(6) 0.575s backwards;
 }
 
 .petride-motion[data-screen='places'] .petride-place-search__swap {
   animation:
-    pm-pop 0.4s var(--pm-spring) 0.8s backwards,
-    pm-spin 0.6s var(--pm-swing) 1.9s;
+    pm-pop 0.4s var(--pm-spring) 0.4s backwards,
+    pm-spin 0.6s var(--pm-swing) 0.95s;
 }
 
 .petride-motion[data-screen='places'] .petride-categories__item:nth-child(1) {
-  animation: pm-pop 0.4s var(--pm-spring) 1.3s backwards;
+  animation: pm-pop 0.4s var(--pm-spring) 0.65s backwards;
 }
 
 .petride-motion[data-screen='places'] .petride-categories__item:nth-child(2) {
-  animation: pm-pop 0.4s var(--pm-spring) 1.38s backwards;
+  animation: pm-pop 0.4s var(--pm-spring) 0.69s backwards;
 }
 
 .petride-motion[data-screen='places'] .petride-categories__item:nth-child(3) {
-  animation: pm-pop 0.4s var(--pm-spring) 1.46s backwards;
+  animation: pm-pop 0.4s var(--pm-spring) 0.73s backwards;
 }
 
 .petride-motion[data-screen='places'] .petride-place:nth-child(1) {
   animation:
-    pm-rise 0.6s var(--pm-ease) 1.5s backwards,
-    pm-t-place-pick 0.4s var(--pm-ease) 3.05s backwards,
-    pm-press 0.4s var(--pm-ease) 3s;
+    pm-rise 0.6s var(--pm-ease) 0.75s backwards,
+    pm-t-place-pick 0.4s var(--pm-ease) 1.875s backwards,
+    pm-press 0.4s var(--pm-ease) 1.825s;
 }
 
 .petride-motion[data-screen='places'] .petride-place:nth-child(2) {
-  animation: pm-rise 0.6s var(--pm-ease) 1.6s backwards;
+  animation: pm-rise 0.6s var(--pm-ease) 0.8s backwards;
 }
 
 .petride-motion[data-screen='places'] .petride-place:nth-child(3) {
-  animation: pm-rise 0.6s var(--pm-ease) 1.7s backwards;
+  animation: pm-rise 0.6s var(--pm-ease) 0.85s backwards;
 }
 
 .petride-motion[data-screen='places'] .petride-place:nth-child(4) {
-  animation: pm-rise 0.6s var(--pm-ease) 1.8s backwards;
+  animation: pm-rise 0.6s var(--pm-ease) 0.9s backwards;
 }
 
 .petride-motion[data-screen='places']
   .petride-place:nth-child(1)
   .petride-place__badge {
-  animation: pm-pop 0.4s var(--pm-spring) 1.95s backwards;
+  animation: pm-pop 0.4s var(--pm-spring) 0.975s backwards;
 }
 
 .petride-motion[data-screen='places']
   .petride-place:nth-child(2)
   .petride-place__badge {
-  animation: pm-pop 0.4s var(--pm-spring) 2.05s backwards;
+  animation: pm-pop 0.4s var(--pm-spring) 1.025s backwards;
 }
 
 .petride-motion[data-screen='places']
   .petride-place:nth-child(3)
   .petride-place__badge {
-  animation: pm-pop 0.4s var(--pm-spring) 2.15s backwards;
+  animation: pm-pop 0.4s var(--pm-spring) 1.075s backwards;
 }
 
 .petride-motion[data-screen='places']
   .petride-place:nth-child(4)
   .petride-place__badge {
-  animation: pm-pop 0.4s var(--pm-spring) 2.25s backwards;
+  animation: pm-pop 0.4s var(--pm-spring) 1.075s backwards;
 }
 
 .petride-motion[data-screen='places']
   .petride-place:nth-child(1)
   .petride-place__icon {
-  animation: pm-bump 0.5s var(--pm-spring) 3.15s;
+  animation: pm-bump 0.5s var(--pm-spring) 1.975s;
 }
 
 .petride-motion[data-screen='places'] .petride-touch {
-  animation: pm-touch-places 4.1s linear 0s backwards;
+  animation: pm-touch-places 4.1s linear -1.175s backwards;
 }
 
 .petride-motion[data-screen='places'] .petride-touch__ripple {
-  animation: pm-tap-places 4.1s linear 0s backwards;
+  animation: pm-tap-places 4.1s linear -1.175s backwards;
 }
 
 @keyframes pm-touch-places {
@@ -579,119 +579,119 @@
 }
 
 .petride-motion[data-screen='pets'] .petride-trip-pets__title {
-  animation: pm-rise 0.55s var(--pm-ease) 0.05s backwards;
+  animation: pm-rise 0.55s var(--pm-ease) 0.025s backwards;
 }
 
 .petride-motion[data-screen='pets'] .petride-trip-pets__lead {
-  animation: pm-rise 0.55s var(--pm-ease) 0.15s backwards;
+  animation: pm-rise 0.55s var(--pm-ease) 0.075s backwards;
 }
 
 .petride-motion[data-screen='pets'] .petride-seats {
-  animation: pm-rise 0.6s var(--pm-ease) 0.25s backwards;
+  animation: pm-rise 0.6s var(--pm-ease) 0.125s backwards;
 }
 
 .petride-motion[data-screen='pets'] .petride-seats__stack > *:nth-child(1) {
-  animation: pm-pop 0.45s var(--pm-spring) 0.5s backwards;
+  animation: pm-pop 0.45s var(--pm-spring) 0.25s backwards;
 }
 
 .petride-motion[data-screen='pets'] .petride-seats__stack > *:nth-child(2) {
-  animation: pm-pop 0.45s var(--pm-spring) 2.55s backwards;
+  animation: pm-pop 0.45s var(--pm-spring) 1.425s backwards;
 }
 
 .petride-motion[data-screen='pets'] .petride-seats__free {
-  animation: pm-pop 0.45s var(--pm-spring) 0.66s backwards;
+  animation: pm-pop 0.45s var(--pm-spring) 0.33s backwards;
 }
 
 .petride-motion[data-screen='pets'] .petride-seats__names {
-  animation: pm-ink 0.5s var(--pm-ease) 2.6s backwards;
+  animation: pm-ink 0.5s var(--pm-ease) 1.475s backwards;
 }
 
 .petride-motion[data-screen='pets'] .petride-seats__count {
-  animation: pm-bump 0.5s var(--pm-spring) 2.65s;
+  animation: pm-bump 0.5s var(--pm-spring) 1.525s;
 }
 
 .petride-motion[data-screen='pets'] .petride-seats__fill:nth-child(1) {
-  animation: pm-fill 0.5s var(--pm-ease) 0.75s backwards;
+  animation: pm-fill 0.5s var(--pm-ease) 0.375s backwards;
 }
 
 .petride-motion[data-screen='pets'] .petride-seats__fill:nth-child(2) {
-  animation: pm-t-seat 0.45s var(--pm-ease) 2.6s backwards;
+  animation: pm-t-seat 0.45s var(--pm-ease) 1.475s backwards;
 }
 
 .petride-motion[data-screen='pets'] li:nth-child(1) .petride-trip-pet {
-  animation: pm-rise 0.6s var(--pm-ease) 0.4s backwards;
+  animation: pm-rise 0.6s var(--pm-ease) 0.2s backwards;
 }
 
 .petride-motion[data-screen='pets'] li:nth-child(2) .petride-trip-pet {
-  animation: pm-rise 0.6s var(--pm-ease) 0.5s backwards;
+  animation: pm-rise 0.6s var(--pm-ease) 0.25s backwards;
 }
 
 .petride-motion[data-screen='pets'] li:nth-child(3) .petride-trip-pet {
   animation:
-    pm-rise 0.6s var(--pm-ease) 0.6s backwards,
-    pm-t-pet-pick 0.4s var(--pm-ease) 2.5s backwards,
-    pm-press 0.4s var(--pm-ease) 2.45s;
+    pm-rise 0.6s var(--pm-ease) 0.3s backwards,
+    pm-t-pet-pick 0.4s var(--pm-ease) 1.375s backwards,
+    pm-press 0.4s var(--pm-ease) 1.325s;
 }
 
 .petride-motion[data-screen='pets']
   li:nth-child(1)
   .petride-trip-pet
   .petride-trip-pet__photo {
-  animation: pm-zoom 1.2s var(--pm-ease) 0.4s backwards;
+  animation: pm-zoom 1.2s var(--pm-ease) 0.2s backwards;
 }
 
 .petride-motion[data-screen='pets']
   li:nth-child(2)
   .petride-trip-pet
   .petride-trip-pet__photo {
-  animation: pm-zoom 1.2s var(--pm-ease) 0.5s backwards;
+  animation: pm-zoom 1.2s var(--pm-ease) 0.25s backwards;
 }
 
 .petride-motion[data-screen='pets']
   li:nth-child(3)
   .petride-trip-pet
   .petride-trip-pet__photo {
-  animation: pm-zoom 1.2s var(--pm-ease) 0.6s backwards;
+  animation: pm-zoom 1.2s var(--pm-ease) 0.3s backwards;
 }
 
 .petride-motion[data-screen='pets']
   li:nth-child(1)
   .petride-trip-pet
   .petride-trip-pet__check {
-  animation: pm-t-check 0.45s var(--pm-spring) 1s backwards;
+  animation: pm-t-check 0.45s var(--pm-spring) 0.5s backwards;
 }
 
 .petride-motion[data-screen='pets']
   li:nth-child(3)
   .petride-trip-pet
   .petride-trip-pet__check {
-  animation: pm-t-check 0.45s var(--pm-spring) 2.5s backwards;
+  animation: pm-t-check 0.45s var(--pm-spring) 1.375s backwards;
 }
 
 .petride-motion[data-screen='pets'] .petride-trip-pet__badge {
-  animation: pm-pop 0.4s var(--pm-spring) 1.15s backwards;
+  animation: pm-pop 0.4s var(--pm-spring) 0.575s backwards;
 }
 
 .petride-motion[data-screen='pets'] .petride-together {
-  animation: pm-t-lift 0.6s var(--pm-ease) 2.95s backwards;
+  animation: pm-t-lift 0.6s var(--pm-ease) 1.825s backwards;
 }
 
 .petride-motion[data-screen='pets'] .petride-together__icon {
-  animation: pm-pop 0.45s var(--pm-spring) 3.2s backwards;
+  animation: pm-pop 0.45s var(--pm-spring) 2.075s backwards;
 }
 
 .petride-motion[data-screen='pets'] .petride-screen__footer .petride-button {
   animation:
-    pm-rise 0.5s var(--pm-ease) 0.8s backwards,
-    pm-press 0.4s var(--pm-ease) 3.75s;
+    pm-rise 0.5s var(--pm-ease) 0.4s backwards,
+    pm-press 0.4s var(--pm-ease) 2.625s;
 }
 
 .petride-motion[data-screen='pets'] .petride-touch {
-  animation: pm-touch-pets 4.5s linear 0s backwards;
+  animation: pm-touch-pets 4.5s linear -1.125s backwards;
 }
 
 .petride-motion[data-screen='pets'] .petride-touch__ripple {
-  animation: pm-tap-pets 4.5s linear 0s backwards;
+  animation: pm-tap-pets 4.5s linear -1.125s backwards;
 }
 
 @keyframes pm-touch-pets {
@@ -804,100 +804,100 @@
 .petride-motion[data-screen='fare'] .petride-map__route-shadow,
 .petride-motion[data-screen='fare'] .petride-map__route-casing,
 .petride-motion[data-screen='fare'] .petride-map__route {
-  animation: pm-t-draw-fare 1.2s var(--pm-swing) 0.35s backwards;
+  animation: pm-t-draw-fare 1.2s var(--pm-swing) 0.175s backwards;
 }
 
 .petride-motion[data-screen='fare'] .petride-map__arrow {
-  animation: pm-fade 0.3s var(--pm-ease) 1.45s backwards;
+  animation: pm-fade 0.3s var(--pm-ease) 0.725s backwards;
 }
 
 .petride-motion[data-screen='fare'] .petride-map__origin {
-  animation: pm-pop 0.4s var(--pm-spring) 0.25s backwards;
+  animation: pm-pop 0.4s var(--pm-spring) 0.125s backwards;
 }
 
 .petride-motion[data-screen='fare'] .petride-map__tag--origin {
-  animation: pm-pop 0.4s var(--pm-spring) 0.4s backwards;
+  animation: pm-pop 0.4s var(--pm-spring) 0.2s backwards;
 }
 
 .petride-motion[data-screen='fare'] .petride-map__place--park {
-  animation: pm-pop 0.4s var(--pm-spring) 0.85s backwards;
+  animation: pm-pop 0.4s var(--pm-spring) 0.425s backwards;
 }
 
 .petride-motion[data-screen='fare'] .petride-map__place--vet {
-  animation: pm-pop 0.4s var(--pm-spring) 0.95s backwards;
+  animation: pm-pop 0.4s var(--pm-spring) 0.475s backwards;
 }
 
 .petride-motion[data-screen='fare'] .petride-map__place--cafe {
-  animation: pm-pop 0.4s var(--pm-spring) 1.05s backwards;
+  animation: pm-pop 0.4s var(--pm-spring) 0.525s backwards;
 }
 
 .petride-motion[data-screen='fare'] .petride-map__pin {
-  animation: pm-t-pin 0.7s var(--pm-spring) 1.45s backwards;
+  animation: pm-t-pin 0.7s var(--pm-spring) 0.725s backwards;
 }
 
 .petride-motion[data-screen='fare'] .petride-map__halo {
-  animation: pm-ring-out 1.2s var(--pm-ease) 1.7s backwards;
+  animation: pm-ring-out 1.2s var(--pm-ease) 0.85s backwards;
 }
 
 .petride-motion[data-screen='fare'] .petride-map__callout {
-  animation: pm-pop 0.45s var(--pm-spring) 1.75s backwards;
+  animation: pm-pop 0.45s var(--pm-spring) 0.875s backwards;
 }
 
 .petride-motion[data-screen='fare'] .petride-map__minutes {
-  animation: pm-pop 0.45s var(--pm-spring) 1.55s backwards;
+  animation: pm-pop 0.45s var(--pm-spring) 0.775s backwards;
 }
 
 .petride-motion[data-screen='fare'] .petride-trip__back {
-  animation: pm-fade 0.4s var(--pm-ease) 0.2s backwards;
+  animation: pm-fade 0.4s var(--pm-ease) 0.1s backwards;
 }
 
 .petride-motion[data-screen='fare'] .petride-sheet--fare {
-  animation: pm-t-sheet 0.7s var(--pm-ease) 0.45s backwards;
+  animation: pm-t-sheet 0.7s var(--pm-ease) 0.225s backwards;
 }
 
 .petride-motion[data-screen='fare'] .petride-fare-hero {
-  animation: pm-rise 0.5s var(--pm-ease) 0.85s backwards;
+  animation: pm-rise 0.5s var(--pm-ease) 0.425s backwards;
 }
 
 .petride-motion[data-screen='fare']
   .petride-fare-hero
   .petride-capacity-car__art {
-  animation: pm-t-drive 1.1s var(--pm-ease) 1s backwards;
+  animation: pm-t-drive 1.1s var(--pm-ease) 0.5s backwards;
 }
 
 .petride-motion[data-screen='fare']
   .petride-fare-hero
   .petride-capacity-car__spokes {
-  animation: pm-t-wheel 0.45s linear 1s 2;
+  animation: pm-t-wheel 0.45s linear 0.5s 2;
 }
 
 .petride-motion[data-screen='fare'] .petride-fare-hero__price {
-  animation: pm-pop 0.45s var(--pm-spring) 1.7s backwards;
+  animation: pm-pop 0.45s var(--pm-spring) 0.85s backwards;
 }
 
 .petride-motion[data-screen='fare'] .petride-fare-chips__item:nth-child(1) {
-  animation: pm-pop 0.4s var(--pm-spring) 1.85s backwards;
+  animation: pm-pop 0.4s var(--pm-spring) 0.925s backwards;
 }
 
 .petride-motion[data-screen='fare'] .petride-fare-chips__item:nth-child(2) {
-  animation: pm-pop 0.4s var(--pm-spring) 1.93s backwards;
+  animation: pm-pop 0.4s var(--pm-spring) 0.965s backwards;
 }
 
 .petride-motion[data-screen='fare'] .petride-fare-chips__item:nth-child(3) {
   animation:
-    pm-pop 0.4s var(--pm-spring) 2.01s backwards,
-    pm-glow-lime 0.9s var(--pm-ease) 2.3s;
+    pm-pop 0.4s var(--pm-spring) 1.005s backwards,
+    pm-glow-lime 0.9s var(--pm-ease) 1.15s;
 }
 
 .petride-motion[data-screen='fare'] .petride-stops {
-  animation: pm-rise 0.5s var(--pm-ease) 2s backwards;
+  animation: pm-rise 0.5s var(--pm-ease) 1s backwards;
 }
 
 .petride-motion[data-screen='fare'] .petride-sheet--fare .petride-button {
   animation:
-    pm-rise 0.5s var(--pm-ease) 1.1s backwards,
-    pm-press 0.4s var(--pm-ease) 3.15s,
-    pm-glow-indigo 0.9s var(--pm-ease) 3.2s;
+    pm-rise 0.5s var(--pm-ease) 0.55s backwards,
+    pm-press 0.4s var(--pm-ease) 1.755s,
+    pm-glow-indigo 0.9s var(--pm-ease) 1.805s;
 }
 
 .petride-motion[data-screen='fare'] .petride-map__route-shadow,
@@ -913,11 +913,11 @@
 }
 
 .petride-motion[data-screen='fare'] .petride-touch {
-  animation: pm-touch-fare 4s linear 0s backwards;
+  animation: pm-touch-fare 4s linear -1.395s backwards;
 }
 
 .petride-motion[data-screen='fare'] .petride-touch__ripple {
-  animation: pm-tap-fare 4s linear 0s backwards;
+  animation: pm-tap-fare 4s linear -1.395s backwards;
 }
 
 @keyframes pm-touch-fare {
@@ -997,68 +997,68 @@
 
 .petride-motion[data-screen='searching'] .petride-waiting__ring--inner {
   animation:
-    pm-pop 0.6s var(--pm-ease) 0.1s backwards,
-    pm-t-ring 2.4s var(--pm-swing) 1s infinite;
+    pm-pop 0.6s var(--pm-ease) 0.05s backwards,
+    pm-t-ring 2.4s var(--pm-swing) 0.5s infinite;
 }
 
 .petride-motion[data-screen='searching'] .petride-waiting__ring--middle {
   animation:
-    pm-pop 0.7s var(--pm-ease) 0.2s backwards,
-    pm-t-ring 2.4s var(--pm-swing) 1.3s infinite;
+    pm-pop 0.7s var(--pm-ease) 0.1s backwards,
+    pm-t-ring 2.4s var(--pm-swing) 0.65s infinite;
 }
 
 .petride-motion[data-screen='searching'] .petride-waiting__ring--outer {
   animation:
-    pm-pop 0.8s var(--pm-ease) 0.3s backwards,
-    pm-t-ring 2.4s var(--pm-swing) 1.6s infinite;
+    pm-pop 0.8s var(--pm-ease) 0.15s backwards,
+    pm-t-ring 2.4s var(--pm-swing) 0.8s infinite;
 }
 
 .petride-motion[data-screen='searching'] .petride-waiting__car {
   animation:
-    pm-t-drive 1.2s var(--pm-ease) 0.4s backwards,
-    pm-float 1.8s var(--pm-swing) 1.6s infinite;
+    pm-t-drive 1.2s var(--pm-ease) 0.2s backwards,
+    pm-float 1.8s var(--pm-swing) 0.8s infinite;
 }
 
 .petride-motion[data-screen='searching']
   .petride-waiting__car
   .petride-capacity-car__spokes {
-  animation: pm-t-wheel 0.5s linear 0.4s infinite;
+  animation: pm-t-wheel 0.5s linear 0.2s infinite;
 }
 
 .petride-motion[data-screen='searching'] .petride-capacity-car__window--back {
-  animation: pm-pop 0.4s var(--pm-spring) 1.35s backwards;
+  animation: pm-pop 0.4s var(--pm-spring) 0.675s backwards;
 }
 
 .petride-motion[data-screen='searching'] .petride-capacity-car__window--middle {
-  animation: pm-pop 0.4s var(--pm-spring) 1.45s backwards;
+  animation: pm-pop 0.4s var(--pm-spring) 0.725s backwards;
 }
 
 .petride-motion[data-screen='searching'] .petride-capacity-car__window--front {
-  animation: pm-pop 0.4s var(--pm-spring) 1.55s backwards;
+  animation: pm-pop 0.4s var(--pm-spring) 0.775s backwards;
 }
 
 .petride-motion[data-screen='searching'] .petride-waiting__status {
-  animation: pm-pop 0.5s var(--pm-spring) 1.2s backwards;
+  animation: pm-pop 0.5s var(--pm-spring) 0.6s backwards;
 }
 
 .petride-motion[data-screen='searching'] .petride-waiting__dot {
-  animation: pm-t-blink 1s var(--pm-swing) 1.6s infinite;
+  animation: pm-t-blink 1s var(--pm-swing) 0.8s infinite;
 }
 
 .petride-motion[data-screen='searching'] .petride-waiting__title {
-  animation: pm-rise 0.6s var(--pm-ease) 0.9s backwards;
+  animation: pm-rise 0.6s var(--pm-ease) 0.45s backwards;
 }
 
 .petride-motion[data-screen='searching'] .petride-waiting__text {
-  animation: pm-rise 0.6s var(--pm-ease) 1.05s backwards;
+  animation: pm-rise 0.6s var(--pm-ease) 0.525s backwards;
 }
 
 .petride-motion[data-screen='searching'] .petride-waiting__trip {
-  animation: pm-rise 0.6s var(--pm-ease) 1.2s backwards;
+  animation: pm-rise 0.6s var(--pm-ease) 0.6s backwards;
 }
 
 .petride-motion[data-screen='searching'] .petride-waiting__cancel {
-  animation: pm-rise 0.6s var(--pm-ease) 1.3s backwards;
+  animation: pm-rise 0.6s var(--pm-ease) 0.65s backwards;
 }
 
 /* 06 · Conductor asignado: Laura llega por la calle hasta el punto de recogida y se la llama */
@@ -1067,119 +1067,119 @@
 }
 
 .petride-motion[data-screen='driver'] .petride-map__ghost {
-  animation: pm-fade 0.6s var(--pm-ease) 0.3s backwards;
+  animation: pm-fade 0.6s var(--pm-ease) 0.15s backwards;
 }
 
 .petride-motion[data-screen='driver'] .petride-map__route-casing,
 .petride-motion[data-screen='driver'] .petride-map__route {
-  animation: pm-t-draw-pickup 0.9s var(--pm-swing) 0.55s backwards;
+  animation: pm-t-draw-pickup 0.9s var(--pm-swing) 0.275s backwards;
 }
 
 .petride-motion[data-screen='driver'] .petride-map__pin {
-  animation: pm-t-pin 0.7s var(--pm-spring) 0.4s backwards;
+  animation: pm-t-pin 0.7s var(--pm-spring) 0.2s backwards;
 }
 
 .petride-motion[data-screen='driver'] .petride-map__place--park {
-  animation: pm-pop 0.4s var(--pm-spring) 0.7s backwards;
+  animation: pm-pop 0.4s var(--pm-spring) 0.35s backwards;
 }
 
 .petride-motion[data-screen='driver'] .petride-map__place--vet {
-  animation: pm-pop 0.4s var(--pm-spring) 0.8s backwards;
+  animation: pm-pop 0.4s var(--pm-spring) 0.4s backwards;
 }
 
 .petride-motion[data-screen='driver'] .petride-map__origin {
-  animation: pm-pop 0.4s var(--pm-spring) 0.3s backwards;
+  animation: pm-pop 0.4s var(--pm-spring) 0.15s backwards;
 }
 
 .petride-motion[data-screen='driver'] .petride-map__wave--inner {
-  animation: pm-t-wave 2s var(--pm-ease) 0.4s infinite;
+  animation: pm-t-wave 2s var(--pm-ease) 0.2s infinite;
 }
 
 .petride-motion[data-screen='driver'] .petride-map__wave--outer {
-  animation: pm-t-wave 2s var(--pm-ease) 1.4s infinite;
+  animation: pm-t-wave 2s var(--pm-ease) 0.7s infinite;
 }
 
 .petride-motion[data-screen='driver'] .petride-map__car--driver {
   animation:
-    pm-t-arrive 1s var(--pm-ease) 0.45s backwards,
-    pm-glow-lime 1.2s var(--pm-ease) 1.5s 2;
+    pm-t-arrive 1s var(--pm-ease) 0.225s backwards,
+    pm-glow-lime 1.2s var(--pm-ease) 0.75s 2;
 }
 
 .petride-motion[data-screen='driver'] .petride-map__tag--pickup {
-  animation: pm-pop 0.45s var(--pm-spring) 1.25s backwards;
+  animation: pm-pop 0.45s var(--pm-spring) 0.625s backwards;
 }
 
 .petride-motion[data-screen='driver'] .petride-sheet--driver {
-  animation: pm-t-sheet 0.7s var(--pm-ease) 0.5s backwards;
+  animation: pm-t-sheet 0.7s var(--pm-ease) 0.25s backwards;
 }
 
 .petride-motion[data-screen='driver'] .petride-driver-card__photo {
   animation:
-    pm-pop 0.55s var(--pm-spring) 1s backwards,
-    pm-glow-lime 1s var(--pm-ease) 1.6s;
+    pm-pop 0.55s var(--pm-spring) 0.5s backwards,
+    pm-glow-lime 1s var(--pm-ease) 0.8s;
 }
 
 .petride-motion[data-screen='driver'] .petride-driver-card__badge {
-  animation: pm-pop 0.45s var(--pm-spring) 1.25s backwards;
+  animation: pm-pop 0.45s var(--pm-spring) 0.625s backwards;
 }
 
 .petride-motion[data-screen='driver'] .petride-driver-card__title {
-  animation: pm-rise 0.55s var(--pm-ease) 1.1s backwards;
+  animation: pm-rise 0.55s var(--pm-ease) 0.55s backwards;
 }
 
 .petride-motion[data-screen='driver'] .petride-driver-card__stat:nth-child(1) {
-  animation: pm-rise 0.5s var(--pm-ease) 1.3s backwards;
+  animation: pm-rise 0.5s var(--pm-ease) 0.65s backwards;
 }
 
 .petride-motion[data-screen='driver'] .petride-driver-card__stat:nth-child(2) {
-  animation: pm-rise 0.5s var(--pm-ease) 1.4s backwards;
+  animation: pm-rise 0.5s var(--pm-ease) 0.7s backwards;
 }
 
 .petride-motion[data-screen='driver'] .petride-driver-card__stat:nth-child(3) {
-  animation: pm-rise 0.5s var(--pm-ease) 1.5s backwards;
+  animation: pm-rise 0.5s var(--pm-ease) 0.75s backwards;
 }
 
 .petride-motion[data-screen='driver']
   .petride-driver-card__stat:nth-child(1)
   svg {
-  animation: pm-wiggle 0.7s var(--pm-ease) 1.9s;
+  animation: pm-wiggle 0.7s var(--pm-ease) 0.95s;
 }
 
 .petride-motion[data-screen='driver'] .petride-car-art {
-  animation: pm-t-car-in 0.7s var(--pm-ease) 1.65s backwards;
+  animation: pm-t-car-in 0.7s var(--pm-ease) 0.825s backwards;
 }
 
 .petride-motion[data-screen='driver'] .petride-car__text {
-  animation: pm-rise 0.5s var(--pm-ease) 1.7s backwards;
+  animation: pm-rise 0.5s var(--pm-ease) 0.85s backwards;
 }
 
 .petride-motion[data-screen='driver'] .petride-car__plate {
   animation:
-    pm-pop 0.5s var(--pm-spring) 1.85s backwards,
-    pm-wiggle 0.6s var(--pm-ease) 2.4s;
+    pm-pop 0.5s var(--pm-spring) 0.925s backwards,
+    pm-wiggle 0.6s var(--pm-ease) 1.2s;
 }
 
 .petride-motion[data-screen='driver']
   .petride-driver-card__actions
   .petride-button:nth-child(1) {
-  animation: pm-rise 0.5s var(--pm-ease) 1.95s backwards;
+  animation: pm-rise 0.5s var(--pm-ease) 0.975s backwards;
 }
 
 .petride-motion[data-screen='driver']
   .petride-driver-card__actions
   .petride-button:nth-child(2) {
   animation:
-    pm-rise 0.5s var(--pm-ease) 2.05s backwards,
-    pm-press 0.4s var(--pm-ease) 3.2s,
-    pm-glow-indigo 0.9s var(--pm-ease) 3.25s;
+    pm-rise 0.5s var(--pm-ease) 1.025s backwards,
+    pm-press 0.4s var(--pm-ease) 1.775s,
+    pm-glow-indigo 0.9s var(--pm-ease) 1.825s;
 }
 
 .petride-motion[data-screen='driver'] .petride-touch {
-  animation: pm-touch-driver 4.1s linear 0s backwards;
+  animation: pm-touch-driver 4.1s linear -1.425s backwards;
 }
 
 .petride-motion[data-screen='driver'] .petride-touch__ripple {
-  animation: pm-tap-driver 4.1s linear 0s backwards;
+  animation: pm-tap-driver 4.1s linear -1.425s backwards;
 }
 
 @keyframes pm-touch-driver {
@@ -1258,154 +1258,154 @@
 }
 
 .petride-motion[data-screen='rating'] .petride-arrived__close {
-  animation: pm-fade 0.4s var(--pm-ease) 0.6s backwards;
+  animation: pm-fade 0.4s var(--pm-ease) 0.3s backwards;
 }
 
 .petride-motion[data-screen='rating'] .petride-arrived__eyebrow {
-  animation: pm-rise 0.5s var(--pm-ease) 0.1s backwards;
+  animation: pm-rise 0.5s var(--pm-ease) 0.05s backwards;
 }
 
 .petride-motion[data-screen='rating'] .petride-arrived__eyebrow svg {
-  animation: pm-pop 0.45s var(--pm-spring) 0.35s backwards;
+  animation: pm-pop 0.45s var(--pm-spring) 0.175s backwards;
 }
 
 .petride-motion[data-screen='rating'] .petride-arrived__title {
-  animation: pm-rise 0.55s var(--pm-ease) 0.2s backwards;
+  animation: pm-rise 0.55s var(--pm-ease) 0.1s backwards;
 }
 
 .petride-motion[data-screen='rating'] .petride-arrived__meta {
-  animation: pm-rise 0.55s var(--pm-ease) 0.3s backwards;
+  animation: pm-rise 0.55s var(--pm-ease) 0.15s backwards;
 }
 
 .petride-motion[data-screen='rating'] .petride-arrived__fact:nth-child(1) {
-  animation: pm-rise 0.5s var(--pm-ease) 0.45s backwards;
+  animation: pm-rise 0.5s var(--pm-ease) 0.225s backwards;
 }
 
 .petride-motion[data-screen='rating'] .petride-arrived__fact:nth-child(2) {
-  animation: pm-rise 0.5s var(--pm-ease) 0.55s backwards;
+  animation: pm-rise 0.5s var(--pm-ease) 0.275s backwards;
 }
 
 .petride-motion[data-screen='rating']
   .petride-arrived__fact
   .petride-avatars__item:nth-child(1) {
-  animation: pm-pop 0.45s var(--pm-spring) 0.65s backwards;
+  animation: pm-pop 0.45s var(--pm-spring) 0.325s backwards;
 }
 
 .petride-motion[data-screen='rating']
   .petride-arrived__fact
   .petride-avatars__item:nth-child(2) {
-  animation: pm-pop 0.45s var(--pm-spring) 0.73s backwards;
+  animation: pm-pop 0.45s var(--pm-spring) 0.365s backwards;
 }
 
 .petride-motion[data-screen='rating'] .petride-rate {
-  animation: pm-t-lift 0.7s var(--pm-ease) 0.35s backwards;
+  animation: pm-t-lift 0.7s var(--pm-ease) 0.175s backwards;
 }
 
 .petride-motion[data-screen='rating'] .petride-rate__photo {
-  animation: pm-pop 0.5s var(--pm-spring) 0.7s backwards;
+  animation: pm-pop 0.5s var(--pm-spring) 0.35s backwards;
 }
 
 .petride-motion[data-screen='rating'] .petride-rate__question {
-  animation: pm-rise 0.5s var(--pm-ease) 0.75s backwards;
+  animation: pm-rise 0.5s var(--pm-ease) 0.375s backwards;
 }
 
 .petride-motion[data-screen='rating'] .petride-rate__paw:nth-child(1) {
   animation:
-    pm-pop 0.4s var(--pm-spring) 0.9s backwards,
-    pm-t-paw-on 0.3s var(--pm-ease) 1.95s backwards;
+    pm-pop 0.4s var(--pm-spring) 0.45s backwards,
+    pm-t-paw-on 0.3s var(--pm-ease) 1.32s backwards;
 }
 
 .petride-motion[data-screen='rating'] .petride-rate__paw:nth-child(2) {
   animation:
-    pm-pop 0.4s var(--pm-spring) 0.96s backwards,
-    pm-t-paw-on 0.3s var(--pm-ease) 2.03s backwards;
+    pm-pop 0.4s var(--pm-spring) 0.48s backwards,
+    pm-t-paw-on 0.3s var(--pm-ease) 1.4s backwards;
 }
 
 .petride-motion[data-screen='rating'] .petride-rate__paw:nth-child(3) {
   animation:
-    pm-pop 0.4s var(--pm-spring) 1.02s backwards,
-    pm-t-paw-on 0.3s var(--pm-ease) 2.11s backwards;
+    pm-pop 0.4s var(--pm-spring) 0.51s backwards,
+    pm-t-paw-on 0.3s var(--pm-ease) 1.48s backwards;
 }
 
 .petride-motion[data-screen='rating'] .petride-rate__paw:nth-child(4) {
   animation:
-    pm-pop 0.4s var(--pm-spring) 1.08s backwards,
-    pm-t-paw-on 0.3s var(--pm-ease) 2.19s backwards,
-    pm-t-paw-choose 0.55s var(--pm-spring) 2.25s backwards;
+    pm-pop 0.4s var(--pm-spring) 0.54s backwards,
+    pm-t-paw-on 0.3s var(--pm-ease) 1.56s backwards,
+    pm-t-paw-choose 0.55s var(--pm-spring) 1.62s backwards;
 }
 
 .petride-motion[data-screen='rating'] .petride-rate__paw:nth-child(5) {
-  animation: pm-pop 0.4s var(--pm-spring) 1.14s backwards;
+  animation: pm-pop 0.4s var(--pm-spring) 0.57s backwards;
 }
 
 .petride-motion[data-screen='rating'] .petride-rate__read {
-  animation: pm-rise 0.45s var(--pm-ease) 2.4s backwards;
+  animation: pm-rise 0.45s var(--pm-ease) 1.77s backwards;
 }
 
 .petride-motion[data-screen='rating'] .petride-rate__tags-title {
-  animation: pm-rise 0.45s var(--pm-ease) 2.5s backwards;
+  animation: pm-rise 0.45s var(--pm-ease) 1.87s backwards;
 }
 
 .petride-motion[data-screen='rating'] .petride-rate__tag:nth-child(1) {
   animation:
-    pm-pop 0.4s var(--pm-spring) 2.6s backwards,
-    pm-t-tag-pick 0.35s var(--pm-ease) 3.05s backwards,
-    pm-press 0.35s var(--pm-ease) 3s;
+    pm-pop 0.4s var(--pm-spring) 1.97s backwards,
+    pm-t-tag-pick 0.35s var(--pm-ease) 2.42s backwards,
+    pm-press 0.35s var(--pm-ease) 2.37s;
 }
 
 .petride-motion[data-screen='rating'] .petride-rate__tag:nth-child(2) {
-  animation: pm-pop 0.4s var(--pm-spring) 2.66s backwards;
+  animation: pm-pop 0.4s var(--pm-spring) 2.03s backwards;
 }
 
 .petride-motion[data-screen='rating'] .petride-rate__tag:nth-child(3) {
   animation:
-    pm-pop 0.4s var(--pm-spring) 2.72s backwards,
-    pm-t-tag-pick 0.35s var(--pm-ease) 3.55s backwards,
-    pm-press 0.35s var(--pm-ease) 3.5s;
+    pm-pop 0.4s var(--pm-spring) 2.09s backwards,
+    pm-t-tag-pick 0.35s var(--pm-ease) 2.92s backwards,
+    pm-press 0.35s var(--pm-ease) 2.87s;
 }
 
 .petride-motion[data-screen='rating'] .petride-rate__tag:nth-child(4) {
-  animation: pm-pop 0.4s var(--pm-spring) 2.78s backwards;
+  animation: pm-pop 0.4s var(--pm-spring) 2.15s backwards;
 }
 
 .petride-motion[data-screen='rating'] .petride-rate__card--optional {
-  animation: pm-rise 0.55s var(--pm-ease) 1.3s backwards;
+  animation: pm-rise 0.55s var(--pm-ease) 0.67s backwards;
 }
 
 .petride-motion[data-screen='rating'] .petride-rate__tip:nth-child(1) {
-  animation: pm-pop 0.4s var(--pm-spring) 1.5s backwards;
+  animation: pm-pop 0.4s var(--pm-spring) 0.87s backwards;
 }
 
 .petride-motion[data-screen='rating'] .petride-rate__tip:nth-child(2) {
-  animation: pm-pop 0.4s var(--pm-spring) 1.56s backwards;
+  animation: pm-pop 0.4s var(--pm-spring) 0.93s backwards;
 }
 
 .petride-motion[data-screen='rating'] .petride-rate__tip:nth-child(3) {
-  animation: pm-pop 0.4s var(--pm-spring) 1.62s backwards;
+  animation: pm-pop 0.4s var(--pm-spring) 0.99s backwards;
 }
 
 .petride-motion[data-screen='rating'] .petride-rate__tip:nth-child(4) {
-  animation: pm-pop 0.4s var(--pm-spring) 1.68s backwards;
+  animation: pm-pop 0.4s var(--pm-spring) 1.05s backwards;
 }
 
 .petride-motion[data-screen='rating'] .petride-rate__message {
-  animation: pm-rise 0.5s var(--pm-ease) 1.6s backwards;
+  animation: pm-rise 0.5s var(--pm-ease) 0.97s backwards;
 }
 
 .petride-motion[data-screen='rating'] .petride-rate > .petride-button {
   animation:
-    pm-rise 0.5s var(--pm-ease) 1.2s backwards,
-    pm-t-enable 0.35s var(--pm-ease) 2.2s backwards,
-    pm-press 0.4s var(--pm-ease) 4.35s,
-    pm-glow-indigo 0.9s var(--pm-ease) 4.4s;
+    pm-rise 0.5s var(--pm-ease) 0.57s backwards,
+    pm-t-enable 0.35s var(--pm-ease) 1.57s backwards,
+    pm-press 0.4s var(--pm-ease) 3.72s,
+    pm-glow-indigo 0.9s var(--pm-ease) 3.77s;
 }
 
 .petride-motion[data-screen='rating'] .petride-touch {
-  animation: pm-touch-rating 5s linear 0s backwards;
+  animation: pm-touch-rating 5s linear -0.63s backwards;
 }
 
 .petride-motion[data-screen='rating'] .petride-touch__ripple {
-  animation: pm-tap-rating 5s linear 0s backwards;
+  animation: pm-tap-rating 5s linear -0.63s backwards;
 }
 
 @keyframes pm-touch-rating {

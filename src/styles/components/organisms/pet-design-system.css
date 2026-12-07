@@ -78,9 +78,9 @@
 
   .pet-ds__block-title {
     @apply gap-3 leading-tight;
-    /* 28 px; en pantallas angostas baja lo justo para que «Comportamiento» y
-       su flecha quepan en la caja */
-    font-size: min(28px, calc((100vw - 100px) / 9.8));
+    /* 24 px; en pantallas muy angostas baja lo justo para que
+       «Comportamiento» y su flecha quepan en la caja */
+    font-size: min(24px, calc((100vw - 100px) / 9.8));
   }
 
   .pet-ds__panel {
@@ -168,9 +168,125 @@
 
   /* La interfaz de la app es de modo claro: va sobre su propio bloque */
   .pet-ds__panel .pet-ds__sheet--sample .pet-ds__sheet-body {
-    @apply rounded-lg p-3;
+    @apply rounded-lg p-3 pb-4;
     background: var(--app-cloud);
     color: var(--app-night);
+  }
+
+  /* Botones: las filas usan todo el ancho de la card y cada botón ocupa el
+     espacio junto a su estado, como en la app */
+  .pet-ds__panel .pet-ds__matrix {
+    @apply items-stretch;
+  }
+
+  .pet-ds__panel .pet-ds__matrix-row .pet-ds__button {
+    @apply w-full;
+  }
+
+  /* Campos: cada muestra es una carta blanca con borde, que se separa del
+     fondo gris; el campo vacío (gris) contrasta sobre el blanco */
+  .pet-ds__panel :is(.pet-ds__live-field, .pet-ds__field-sample) {
+    @apply rounded-2xl border bg-white p-4;
+    border-color: var(--app-border);
+    box-shadow: var(--app-shadow-card);
+  }
+
+  .pet-ds__panel .pet-ds__fields {
+    @apply gap-3;
+  }
+
+  .pet-ds__panel .pet-ds__field-sample {
+    @apply gap-3;
+  }
+
+  .pet-ds__panel .pet-ds__field-sample > .pet-ds__label {
+    @apply text-xs font-semibold tracking-wide uppercase;
+    color: var(--app-hint);
+  }
+
+  /* Motion, avisos y estados: el mismo contraste de las cartas de Campos,
+     con borde y sombra para separarse del fondo gris */
+  .pet-ds__panel
+    :is(.pet-ds__demo-stage, .pet-ds__phone-card, .pet-ds__screen) {
+    @apply border;
+    border-color: var(--app-border);
+    box-shadow: var(--app-shadow-card);
+  }
+
+  /* Avisos: los cuatro botones caben en una sola fila */
+  .pet-ds__panel .pet-ds__triggers {
+    @apply w-full flex-nowrap gap-1;
+  }
+
+  .pet-ds__panel .pet-ds__triggers .pet-ds__chip {
+    @apply flex-auto px-2 text-xs whitespace-nowrap;
+  }
+
+  /* Banner: más compacto y en una sola línea. El aire se cuenta desde lo
+     que se ve de los iconos, no desde la caja táctil de la X */
+  .pet-ds__panel .pet-ds__phone-banner {
+    @apply inset-x-2 gap-2 px-3 py-2.5;
+    text-wrap: nowrap;
+  }
+
+  .pet-ds__panel .pet-ds__phone-banner .pet-ds__icon-button {
+    @apply -mr-1;
+  }
+
+  /* En celulares muy angostos no cabe todo: los botones se aprietan un poco
+     más y el banner vuelve a partir su texto antes que salirse */
+  @media (max-width: 359px) {
+    .pet-ds__panel .pet-ds__triggers {
+      @apply gap-0.5;
+    }
+
+    .pet-ds__panel .pet-ds__triggers .pet-ds__chip {
+      @apply px-1;
+    }
+
+    .pet-ds__panel .pet-ds__phone-banner {
+      text-wrap: balance;
+    }
+  }
+
+  /* Estados de pantalla: icono, título, texto y acción en proporción. El
+     título manda, la acción acompaña sin pesar más que el mensaje */
+  .pet-ds__panel .pet-ds__screen {
+    @apply gap-1 rounded-2xl px-5 py-6;
+  }
+
+  .pet-ds__panel .pet-ds__screen-icon {
+    @apply mb-3 size-16;
+  }
+
+  .pet-ds__panel .pet-ds__screen-icon svg {
+    @apply size-7;
+  }
+
+  .pet-ds__panel .pet-ds__screen .pet-ds__card-title {
+    @apply text-lg leading-snug;
+  }
+
+  .pet-ds__panel .pet-ds__screen .pet-ds__card-text {
+    @apply max-w-60 leading-relaxed;
+  }
+
+  .pet-ds__panel .pet-ds__screen .pet-ds__button {
+    @apply mt-4 h-10 px-5 text-sm;
+  }
+
+  /* Buscando conductor: su anillo pulsa hacia afuera y necesita aire arriba */
+  .pet-ds__panel .pet-ds__screen:has(.pet-ds__screen-icon--pulse) {
+    @apply pt-8;
+  }
+
+  /* Tarjetas: van directo sobre la caja oscura, sin el fondo gris de por
+     medio, para que tengan el ancho que tienen en la pantalla diseñada */
+  .pet-ds__panel
+    .pet-ds__sheet--sample
+    .pet-ds__sheet-body:has(> .pet-ds__stack > .pet-ds__card) {
+    @apply p-0;
+    background: transparent;
   }
 }
 

@@ -20,17 +20,20 @@ type PetFlowShowProps = {
 
 // Un flujo del prototipo. En pantallas grandes, las pantallas en zigzag unidas
 // por líneas; en celular, un carrusel donde cada pantalla cabe entera en la
-// pantalla de quien mira, con su texto debajo y la opción de verla a
-// pantalla completa
+// pantalla de quien mira y las vecinas asoman a los lados. Sin descripción
+// ni nombre de pantalla, solo el contador, y se puede ver a pantalla completa
 export function PetFlowShow({ flow, screenSrc, labels }: PetFlowShowProps) {
   const {
     trackRef,
     dialogRef,
     fullTrackRef,
+    controlsRef,
     isCompact,
+    isControlsVisible,
     isOpen,
     activeIndex,
     fullIndex,
+    loadingOf,
     handleTrackScroll,
     handleFullScroll,
     handleGoTo,
@@ -39,13 +42,16 @@ export function PetFlowShow({ flow, screenSrc, labels }: PetFlowShowProps) {
     handleDialogClose
   } = usePetFlowCarousel();
   const total = flow.screens.length;
-  const active = flow.screens[activeIndex] ?? flow.screens[0];
   // En celular, la pantalla sin su barra de estado: la pone el teléfono
   const srcOf = (key: string, isFull: boolean) =>
     `${screenSrc}/${key}${isFull ? '/full' : ''}`;
 
   return (
-    <div className="pet-flowshow" data-pet-flowshow>
+    <div
+      className="pet-flowshow"
+      data-pet-flowshow
+      data-controls-visible={isControlsVisible || undefined}
+    >
       <div className="pet-flowshow__intro">
         <h3 className="pet-module__title">
           <PetLetters text={flow.title} />
@@ -66,7 +72,7 @@ export function PetFlowShow({ flow, screenSrc, labels }: PetFlowShowProps) {
         className="pet-flowshow__steps"
         onScroll={handleTrackScroll}
       >
-        {flow.screens.map(screen => (
+        {flow.screens.map((screen, index) => (
           <li key={screen.key} className="pet-flowshow__step">
             <div
               className="pet-flowshow__phone"
@@ -76,7 +82,7 @@ export function PetFlowShow({ flow, screenSrc, labels }: PetFlowShowProps) {
               <iframe
                 src={srcOf(screen.key, isCompact)}
                 title={screen.label}
-                loading="lazy"
+                loading={loadingOf(index)}
                 tabIndex={-1}
                 className="pet-flowshow__screen"
               />
@@ -89,12 +95,14 @@ export function PetFlowShow({ flow, screenSrc, labels }: PetFlowShowProps) {
         ))}
       </ol>
 
-      <div className="pet-flowshow__controls">
+      <div ref={controlsRef} className="pet-flowshow__controls">
         <p className="pet-flowshow__count" aria-live="polite">
-          {fillTemplate(labels.counter, {
-            current: activeIndex + 1,
-            total
-          })}
+          <span className="pet-flowshow__number">
+            {fillTemplate(labels.counter, {
+              current: activeIndex + 1,
+              total
+            })}
+          </span>
         </p>
         <div className="pet-flowshow__dots">
           {flow.screens.map((screen, index) => (
@@ -119,10 +127,6 @@ export function PetFlowShow({ flow, screenSrc, labels }: PetFlowShowProps) {
         >
           <Maximize2 aria-hidden="true" />
         </button>
-      </div>
-      <div key={active.key} className="pet-flowshow__caption">
-        <h4 className="pet-flowshow__title">{active.title}</h4>
-        <p className="pet-flowshow__body">{active.text}</p>
       </div>
 
       <dialog
@@ -154,12 +158,13 @@ export function PetFlowShow({ flow, screenSrc, labels }: PetFlowShowProps) {
               className="pet-flowshow__full"
               onScroll={handleFullScroll}
             >
-              {flow.screens.map(screen => (
+              {flow.screens.map((screen, index) => (
                 <div key={screen.key} className="pet-flowshow__slide">
                   <div className="pet-flowshow__fit">
                     <iframe
                       src={srcOf(screen.key, true)}
                       title={screen.label}
+                      loading={loadingOf(index)}
                       tabIndex={-1}
                       className="pet-flowshow__screen"
                     />

@@ -8,7 +8,8 @@ import { queryAll } from '@/lib/case-story/motion';
 // el anterior se recoge a la vez, con la misma duración y la misma curva, para
 // que la lista se acomode en un solo gesto. En el sistema de diseño cada
 // categoría se abre y se cierra por su cuenta, y el encabezado tocado se queda
-// en su sitio mientras su panel se mueve. Si se toca a mitad de camino, sigue
+// en su sitio mientras su panel se mueve; su contenido no aparece ni se
+// desvanece: ya está ahí y el panel solo se pliega. Si se toca a mitad de camino, sigue
 // desde donde iba. Sin animación, el desplegable nativo funciona igual.
 const ACCORDION_TIME = 0.55;
 const ACCORDION_EASE = 'power3.inOut';
@@ -27,6 +28,8 @@ type AccordionConfig = {
   shouldFollow?: boolean;
   // Abrir uno cierra el que estaba abierto
   isExclusive: boolean;
+  // Las filas suben una tras otra al abrir y se desvanecen al cerrar
+  shouldAnimateRows: boolean;
 };
 
 export const BENCHMARK_ACCORDION: AccordionConfig = {
@@ -36,7 +39,8 @@ export const BENCHMARK_ACCORDION: AccordionConfig = {
   row: '.pet-benchlist__cell',
   logo: '.pet-bench__logo',
   padding: 16,
-  isExclusive: true
+  isExclusive: true,
+  shouldAnimateRows: true
 };
 
 export const DESIGN_SYSTEM_ACCORDION: AccordionConfig = {
@@ -46,7 +50,8 @@ export const DESIGN_SYSTEM_ACCORDION: AccordionConfig = {
   row: '.pet-ds__sheet',
   padding: 0,
   shouldFollow: true,
-  isExclusive: false
+  isExclusive: false,
+  shouldAnimateRows: false
 };
 
 export function animateAccordion(root: HTMLElement, config: AccordionConfig) {
@@ -92,6 +97,7 @@ export function animateAccordion(root: HTMLElement, config: AccordionConfig) {
       clearProps: 'height,paddingTop,overflow',
       onComplete: () => ScrollTrigger.refresh()
     });
+    if (!config.shouldAnimateRows) return;
     gsap.from(rows, {
       y: 20,
       autoAlpha: 0,
@@ -120,13 +126,14 @@ export function animateAccordion(root: HTMLElement, config: AccordionConfig) {
     gsap.killTweensOf([cells, ...rows, ...logos]);
     item.dataset.expanded = 'false';
     gsap.set(cells, { overflow: 'hidden' });
-    gsap.to(rows, {
-      y: -10,
-      autoAlpha: 0,
-      duration: 0.28,
-      stagger: { each: 0.04, from: 'end' },
-      ease: 'power2.in'
-    });
+    if (config.shouldAnimateRows)
+      gsap.to(rows, {
+        y: -10,
+        autoAlpha: 0,
+        duration: 0.28,
+        stagger: { each: 0.04, from: 'end' },
+        ease: 'power2.in'
+      });
     gsap.to(cells, {
       height: 0,
       paddingTop: 0,

@@ -16,10 +16,12 @@ function setExpanded(block: HTMLDetailsElement, isExpanded: boolean) {
 // por su cuenta, sin cerrar las que ya están abiertas
 export function collapseDesignSystem(root: HTMLElement) {
   const blocks = blocksOf(root);
-  // Dentro de un desplegable, el movimiento lo pone el desplegable: las hojas
-  // no esperan al scroll para aparecer
+  // Los encabezados y las hojas de los desplegables ya están a la vista: no
+  // esperan al scroll para aparecer. El único movimiento es el del panel
   const sheets = Array.from(
-    root.querySelectorAll('.pet-ds__panel [data-pet-rise]')
+    root.querySelectorAll(
+      '.pet-ds__summary[data-pet-rise], .pet-ds__panel [data-pet-rise]'
+    )
   );
   sheets.forEach(sheet => sheet.removeAttribute('data-pet-rise'));
 
