@@ -9,9 +9,9 @@ const MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 const SCREEN_WIDTH = 390;
 const SCREEN_HEIGHT = 844;
 const PHONE_SELECTOR = '.pet-flowshow__phone';
-// Las pantallas empiezan a cargar cuando el carrusel está a esta distancia de
-// la vista, como hace el navegador con la carga diferida vertical
-const NEAR_MARGIN = '1500px 0px';
+// Las pantallas empiezan a cargar cuando el flujo está a dos pantallas de
+// distancia, antes de que la persona llegue: así ya están listas al verlas
+const NEAR_MARGIN = '200% 0px';
 
 // Cuánto avanza el carril de una pantalla a la siguiente. En el carrusel es
 // menos que su ancho, porque las vecinas asoman; a pantalla completa, todo
@@ -101,7 +101,7 @@ export function usePetFlowCarousel() {
 
   useEffect(() => {
     const track = trackRef.current;
-    if (!track || !isCompact) return;
+    if (!track) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
@@ -112,7 +112,7 @@ export function usePetFlowCarousel() {
     );
     observer.observe(track);
     return () => observer.disconnect();
-  }, [isCompact]);
+  }, []);
 
   useEffect(() => {
     const controls = controlsRef.current;
@@ -124,10 +124,14 @@ export function usePetFlowCarousel() {
     return () => observer.disconnect();
   }, [isCompact]);
 
-  // En celular, la pantalla se carga ya si está precalentada; si no, el
-  // navegador decide cuándo (en escritorio, al acercarse con el scroll)
-  const loadingOf = (index: number) =>
-    isCompact && isNear && warmIndexes.has(index) ? 'eager' : 'lazy';
+  // Ya cerca del flujo, en escritorio se cargan todas sus pantallas (van una
+  // debajo de otra); en celular, solo la que se ve y sus vecinas del carrusel.
+  // Lo demás queda en manos de la carga diferida del navegador
+  const loadingOf = (index: number) => {
+    if (!isNear) return 'lazy';
+    if (!isCompact) return 'eager';
+    return warmIndexes.has(index) ? 'eager' : 'lazy';
+  };
 
   // A pantalla completa, lo más grande que quepa sin recortarse
   useEffect(() => {
