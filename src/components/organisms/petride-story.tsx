@@ -14,6 +14,7 @@ import { PetFlowShow } from '@/components/molecules/pet-flow-show';
 import { PetFlowSteps } from '@/components/molecules/pet-flow-steps';
 import { PetModuleTitle } from '@/components/molecules/pet-module-title';
 import { PetSideNav } from '@/components/molecules/pet-side-nav';
+import { PetWireframes } from '@/components/molecules/pet-wireframes';
 import { PetDesignSystem } from '@/components/organisms/pet-design-system';
 import type { PetrideStory as PetrideStoryContent } from '@/content/petride-story.types';
 import { usePetrideStory } from '@/hooks/use-petride-story';
@@ -483,6 +484,34 @@ export function PetrideStory({ story }: PetrideStoryProps) {
         <PetChapterHead head={architecture.head} />
 
         <div className="pet-module">
+          <PetModuleTitle text={architecture.proposalTitle} />
+          <div className="pet-proposal">
+            <PetFillText
+              text={architecture.proposal}
+              className="pet-proposal__text"
+            />
+            <h4 className="pet-module__subtitle" data-pet-rise>
+              {architecture.mvpTitle}
+            </h4>
+            <ol className="pet-proposal__cards">
+              {architecture.mvp.map((item, index) => (
+                <li
+                  key={item.title}
+                  className="pet-card pet-card--outline"
+                  data-pet-rise
+                >
+                  <span className="pet-proposal__step">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <h5 className="pet-card__title">{item.title}</h5>
+                  <p className="pet-card__text">{item.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+
+        <div className="pet-module">
           <PetModuleTitle text={architecture.siteMapTitle} />
           <div className="pet-sitemap" data-pet-diagram>
             <div className="pet-sitemap__root">
@@ -531,6 +560,14 @@ export function PetrideStory({ story }: PetrideStoryProps) {
             yesLabel={architecture.flowYes}
             noLabel={architecture.flowNo}
           />
+        </div>
+
+        <div className="pet-module">
+          <PetModuleTitle text={architecture.wireframesTitle} />
+          <p className="pet-module__lead" data-pet-rise>
+            {architecture.wireframesLead}
+          </p>
+          <PetWireframes wireframes={architecture.wireframes} />
         </div>
       </section>
 

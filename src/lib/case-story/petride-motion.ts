@@ -16,6 +16,7 @@ import {
   BENCHMARK_ACCORDION,
   DESIGN_SYSTEM_ACCORDION
 } from '@/lib/case-story/petride-accordion';
+import { drawWireframes } from '@/lib/case-story/petride-wireframes';
 
 // Movimiento del caso de PetRide (scroll libre; referencias: fineacts.co,
 // carnilove, neutomni y gpg). Todo se arma desde el HTML con data-pet-*:
@@ -426,7 +427,8 @@ function scrubOnScroll(root: HTMLElement) {
     );
   });
 
-  // Paso al capítulo de diseño: el azul se abre desde abajo con el scroll
+  // Paso al capítulo de diseño: el azul gana un poco de intensidad mientras
+  // el paso entero cruza la pantalla, para que el cambio casi no se note
   queryAll(root, '[data-pet-seam]').forEach(seam => {
     gsap.fromTo(
       seam,
@@ -437,7 +439,7 @@ function scrubOnScroll(root: HTMLElement) {
         scrollTrigger: {
           trigger: seam,
           start: 'top bottom',
-          end: 'top top',
+          end: 'bottom top',
           scrub: true
         }
       }
@@ -722,6 +724,7 @@ export function setupPetrideMotion(root: HTMLElement) {
   scrubOnScroll(root);
   const journey = revealJourney(root);
   const diagrams = growDiagrams(root);
+  const stopWireframes = drawWireframes(root);
   const triggers = trackChapters(root);
   const counter = watchCounterVisibility(root);
   const stopJumps = listenJumps(root, index => curtainJump(root, index));
@@ -736,6 +739,7 @@ export function setupPetrideMotion(root: HTMLElement) {
     stopWires();
     journey.revert();
     diagrams();
+    stopWireframes();
     triggers.forEach(trigger => trigger.kill());
     counter.kill();
     root.removeAttribute('data-counter-hidden');

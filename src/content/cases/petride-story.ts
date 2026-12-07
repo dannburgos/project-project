@@ -37,8 +37,8 @@ export const petrideStory: PetrideStory = {
       { title: 'Usuario', text: 'Arquetipo · Empatía · Journey' },
       { title: 'Solución', text: 'Propuesta de valor · MVP' },
       { title: 'Arquitectura', text: 'Site map · User flows' },
-      { title: 'Wireframes', text: 'Baja y media fidelidad' },
-      { title: 'Diseño visual', text: 'Flujos · Sistema de diseño' }
+      { title: 'Wireframes', text: 'Baja fidelidad' },
+      { title: 'Diseño visual', text: 'Sistema de diseño · Prototipo' }
     ]
   },
   research: {
@@ -308,6 +308,24 @@ export const petrideStory: PetrideStory = {
       title: 'Cómo se organiza',
       hideTitle: true
     },
+    proposalTitle: 'La propuesta',
+    proposal:
+      'Pedir un carro sin preguntar si aceptan a tu mascota: PetRide te conecta con conductores preparados para ella, desde la solicitud hasta la llegada.',
+    mvpTitle: 'Lo que entra en el MVP',
+    mvp: [
+      {
+        title: 'Registrar mascota',
+        text: 'Un perfil con lo que el conductor necesita saber: especie, tamaño y cuidados.'
+      },
+      {
+        title: 'Solicitar viaje',
+        text: 'Elegir quién viaja, confirmar que el carro es compatible y ver la tarifa antes de pedir.'
+      },
+      {
+        title: 'Gestionar viaje',
+        text: 'Saber quién llega y en qué carro, y calificar el viaje al terminar.'
+      }
+    ],
     siteMapTitle: 'Site map',
     siteMapCenter: 'PetRide',
     siteMap: [
@@ -352,6 +370,14 @@ export const petrideStory: PetrideStory = {
     flowYes: 'Sí',
     flowNo: 'No',
     flowsSwitchLabel: 'Elegir user flow',
+    wireframesTitle: 'Wireframes',
+    wireframesLead: 'Primero la estructura, después el color.',
+    wireframes: [
+      { key: 'home', name: 'Inicio' },
+      { key: 'identity', name: 'Registro' },
+      { key: 'fare', name: 'Tarifa' },
+      { key: 'rating', name: 'Reseña' }
+    ],
     flows: [
       {
         name: 'Registrar mascota',
