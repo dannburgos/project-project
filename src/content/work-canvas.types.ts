@@ -214,6 +214,8 @@ export type WorkCanvasCopy = {
 export type WorkPresentationCopy = {
   back: string;
   backLabel: string;
+  // En celular la vuelta es solo una flecha: sin tecla Esc que mencionar
+  backShortLabel: string;
   you: string;
   progressLabel: string;
 };

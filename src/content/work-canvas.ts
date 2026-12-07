@@ -731,6 +731,7 @@ export const workCanvasCopy: WorkCanvasCopy = {
 export const workPresentationCopy: WorkPresentationCopy = {
   back: 'Archivo',
   backLabel: 'Volver al archivo de Work (Esc)',
+  backShortLabel: 'Volver a Work',
   you: 'Tú',
   progressLabel: 'Avance del caso'
 };
