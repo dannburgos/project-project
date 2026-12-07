@@ -97,7 +97,6 @@ export type PetDsOverlayId = 'toast' | 'banner' | 'modal' | 'sheet';
 // Los textos con {llaves} son plantillas: se llenan con fillTemplate
 export type PetDesignSystem = {
   title: string;
-  lead: string;
   groups: {
     foundations: string;
     components: string;
@@ -106,8 +105,6 @@ export type PetDesignSystem = {
   foundations: {
     color: PetDsSheetHead & {
       groups: readonly PetDsColorGroup[];
-      copyLabel: string;
-      copiedLabel: string;
     };
     type: PetDsSheetHead & {
       family: string;

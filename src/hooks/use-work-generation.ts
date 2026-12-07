@@ -507,6 +507,8 @@ export function useWorkGeneration({
       setIsOpening(true);
       onBeforeOpen?.(index);
       const item = cases[index];
+      // La página del caso empieza a cargar ya, mientras la cámara se acerca
+      router.prefetch(`/work/${item.slug}`);
       await zoomInto(item.frame);
       // El frame se vuelve la pantalla y, debajo, carga la página del caso
       const screen =

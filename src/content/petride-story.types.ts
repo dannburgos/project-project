@@ -114,6 +114,15 @@ export type PetFlowShowLabels = {
   close: string;
 };
 
+// Pantallas que tienen wireframe: su dibujo vive en el código y aquí solo va
+// el nombre que se lee debajo de cada hoja
+export type PetWireframeKey = 'home' | 'identity' | 'fare' | 'rating';
+
+export type PetWireframe = {
+  key: PetWireframeKey;
+  name: string;
+};
+
 export type PetrideStory = {
   // Nombres de los capítulos, para el submenú lateral
   sections: readonly string[];
@@ -175,6 +184,12 @@ export type PetrideStory = {
   };
   architecture: {
     head: PetChapterHead;
+    // La solución antes de la estructura: propuesta de valor y lo que entra
+    // en el MVP, una tarjeta por flujo del prototipo
+    proposalTitle: string;
+    proposal: string;
+    mvpTitle: string;
+    mvp: readonly PetLabeledText[];
     siteMapTitle: string;
     siteMapCenter: string;
     siteMap: readonly PetSiteGroup[];
@@ -186,6 +201,9 @@ export type PetrideStory = {
     flowNo: string;
     flows: readonly PetUserFlow[];
     flowsSwitchLabel: string;
+    wireframesTitle: string;
+    wireframesLead: string;
+    wireframes: readonly PetWireframe[];
   };
   design: {
     // Un bloque por flujo, uno debajo del otro

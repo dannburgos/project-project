@@ -79,8 +79,10 @@
    saturadas de índigo y azul repartidas a lo largo del capítulo, que es muy largo */
 .pet-chapter--execution {
   @apply isolate;
-  /* Más aire entre los user flows y el arranque del sistema de diseño */
-  padding-top: calc((var(--pet-module-gap) - var(--pet-title-gap)) / 2 + 256px);
+  /* Antes del sistema de diseño queda el mismo espacio que entre módulos: se
+     suma al relleno de abajo del capítulo anterior. Su título no trae los
+     64 px de arriba que tienen las aperturas de capítulo, por eso van aquí */
+  padding-top: calc((var(--pet-module-gap) + var(--pet-title-gap)) / 2);
   --pet-blob-indigo: color-mix(in srgb, var(--pet-indigo) 70%, transparent);
   --pet-blob-blue: color-mix(in srgb, #2f3bff 45%, transparent);
   background:
@@ -127,9 +129,10 @@
     linear-gradient(180deg, var(--pet-deep), #10113a);
 }
 
-/* Paso de la investigación al diseño, sin línea: arriba el azul arranca en el
-   oscuro del capítulo anterior y, con el scroll, nace como un brillo abajo en
-   el centro y se abre como tinta hasta cubrir. --pet-seam va de 0 a 1 */
+/* Paso de la arquitectura al diseño, sin línea: el fondo noche se vuelve azul
+   de a poco, de arriba hacia abajo, como un cambio de tono y no como una luz
+   que se prende. Con el scroll el azul solo gana un poco de intensidad, a lo
+   largo de un recorrido largo. --pet-seam va de 0 a 1 */
 .pet-seam {
   @apply pointer-events-none absolute inset-x-0 top-0 -z-10 h-[1120px];
   --pet-seam: 1;
@@ -145,34 +148,29 @@
 .pet-seam__glow {
   background:
     radial-gradient(
-      ellipse 60% 55% at 50% 100%,
-      color-mix(in srgb, #2f3bff 38%, transparent),
-      transparent 75%
+      ellipse 120% 70% at 50% 100%,
+      color-mix(in srgb, #2f3bff 24%, transparent),
+      transparent 80%
     ),
-    radial-gradient(
-      ellipse 110% 100% at 50% 100%,
-      color-mix(in srgb, var(--pet-indigo) 60%, transparent),
-      transparent 78%
-    );
-  /* Sube poco a poco, sin un foco que se «encienda» */
-  opacity: calc(0.25 + var(--pet-seam) * 0.55);
-}
-
-.pet-seam__veil {
-  background: var(--pet-night);
-  mask-image:
-    radial-gradient(
-      ellipse calc(24% + var(--pet-seam) * 176%)
-        calc(16% + var(--pet-seam) * 164%) at 50% 100%,
+    linear-gradient(
+      180deg,
       transparent 10%,
-      black 100%
-    ),
-    linear-gradient(black 25%, transparent 100%);
-  mask-composite: intersect;
+      color-mix(in srgb, var(--pet-indigo) 45%, transparent) 100%
+    );
+  /* Apenas sube: de la mitad a tres cuartos de su fuerza */
+  opacity: calc(0.5 + var(--pet-seam) * 0.25);
 }
 
-/* Al final del recorrido el velo se va, pero el borde de arriba sigue
-   fundido con el capítulo anterior */
+/* Fija: funde la parte de arriba con el oscuro del capítulo anterior */
+.pet-seam__veil {
+  background: linear-gradient(
+    var(--pet-night) 0%,
+    var(--pet-night) 12%,
+    transparent 70%
+  );
+}
+
+/* El borde de arriba sigue fundido con el capítulo anterior */
 .pet-seam::before {
   @apply absolute inset-x-0 top-0 h-40 content-[''];
   background: linear-gradient(var(--pet-night), transparent);
@@ -759,6 +757,21 @@
 
 .pet-card__text {
   @apply text-lg leading-relaxed;
+}
+
+/* La propuesta: la frase que resume la solución y, debajo, una tarjeta por
+   cada flujo que entra en el MVP */
+.pet-proposal {
+  @apply flex flex-col gap-8;
+}
+
+.pet-proposal__cards {
+  @apply m-0 grid list-none gap-6 p-0 md:grid-cols-3;
+}
+
+.pet-proposal__step {
+  @apply text-lg font-extrabold;
+  color: var(--pet-lime);
 }
 
 /* Benchmark: tabla real, con desplazamiento lateral en pantallas chicas */
@@ -1915,6 +1928,11 @@
     padding-top: var(--pet-title-gap);
   }
 
+  /* Los títulos de módulo, un poco más chicos que las aperturas de capítulo */
+  .pet-module__title {
+    font-size: 34px;
+  }
+
   .pet-module__lead {
     font-size: 18px;
   }
@@ -2311,12 +2329,6 @@
 
   .pet-flowsteps__flow .pet-flowchart__leaf {
     stroke-dasharray: 4.8 3.6;
-  }
-
-  /* Antes del sistema de diseño queda el mismo espacio que entre módulos
-     (96 px): se suma al relleno de abajo del capítulo anterior */
-  .pet-chapter--execution {
-    padding-top: calc((var(--pet-module-gap) + var(--pet-title-gap)) / 2);
   }
 
   /* Entre desplegables, los mismos 12 px del benchmark: se descuentan de la

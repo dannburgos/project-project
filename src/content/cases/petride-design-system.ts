@@ -5,7 +5,6 @@ import type { PetDesignSystem } from '@/content/pet-design-system.types';
 // Los datos de las tarjetas (nombres, placas, precios) son de ejemplo.
 export const petrideDesignSystem: PetDesignSystem = {
   title: 'Sistema de diseño',
-  lead: 'Un mismo lenguaje para que cada viaje se sienta claro y cercano. Explóralo: aquí todo responde.',
   groups: {
     foundations: 'Fundamentos',
     components: 'Componentes',
@@ -14,9 +13,7 @@ export const petrideDesignSystem: PetDesignSystem = {
   foundations: {
     color: {
       title: 'Color',
-      note: 'Toca una muestra para copiar su código. El lima va solo como fondo, nunca como texto.',
-      copyLabel: 'Copiar el código de {name}',
-      copiedLabel: 'Copiado',
+      note: 'El lima va solo como fondo, nunca como texto.',
       groups: [
         {
           title: 'Marca',

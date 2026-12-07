@@ -43,6 +43,7 @@
 /* Sistema de diseño de Sonopizza (módulo 04 del caso) */
 @import './components/organisms/sono-design-system.css';
 @import './components/organisms/petride-story.css';
+@import './components/molecules/pet-wireframes.css';
 @import './components/organisms/toyota-story.css';
 @import './components/molecules/toyota-blocks.css';
 @import './components/molecules/toyota-design.css';

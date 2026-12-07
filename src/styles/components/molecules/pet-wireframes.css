@@ -1,0 +1,94 @@
+/* Wireframes de PetRide: cuatro hojas de papel con la estructura de las
+   pantallas a lápiz. Dos por fila en celular y las cuatro juntas en pantallas
+   grandes. El dibujo trazo por trazo lo arma el movimiento del caso; sin él
+   (reducir movimiento) las hojas quedan dibujadas */
+
+.pet-wire {
+  --wire-paper: #f4efe4;
+  --wire-graphite: #2c2b36;
+  --wire-accent: #4849e8;
+  @apply m-0 grid list-none grid-cols-2 gap-x-4 gap-y-10 p-0;
+}
+
+@media (min-width: 1024px) {
+  .pet-wire {
+    @apply grid-cols-4 gap-x-8;
+  }
+}
+
+/* Cada hoja cae un poco torcida, como papeles sueltos sobre la mesa */
+.pet-wire__item:nth-child(4n + 1) .pet-wire__sheet {
+  rotate: -1.6deg;
+}
+
+.pet-wire__item:nth-child(4n + 2) .pet-wire__sheet {
+  rotate: 1.2deg;
+}
+
+.pet-wire__item:nth-child(4n + 3) .pet-wire__sheet {
+  rotate: -0.6deg;
+}
+
+.pet-wire__item:nth-child(4n + 4) .pet-wire__sheet {
+  rotate: 1.8deg;
+}
+
+.pet-wire__sheet {
+  @apply m-0 flex flex-col gap-3 rounded-sm p-3 sm:p-5;
+  background-color: var(--wire-paper);
+  /* Cuadrícula tenue de libreta */
+  background-image:
+    linear-gradient(rgb(72 73 232 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(72 73 232 / 0.07) 1px, transparent 1px);
+  background-size: 16px 16px;
+  box-shadow:
+    0 1px 0 rgb(0 0 0 / 0.08),
+    0 24px 48px -16px rgb(0 0 0 / 0.55);
+}
+
+.pet-wire__art {
+  @apply block h-auto w-full overflow-visible;
+}
+
+.pet-wire__stroke {
+  fill: none;
+  stroke: var(--wire-graphite);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.pet-wire__stroke--faint {
+  stroke-opacity: 0.38;
+  stroke-width: 1.2;
+}
+
+/* Un texto no se escribe: se marca su lugar con una barra suave */
+.pet-wire__stroke--text {
+  stroke-opacity: 0.32;
+  stroke-width: 6;
+}
+
+.pet-wire__stroke--heading {
+  stroke-opacity: 0.6;
+  stroke-width: 10;
+}
+
+/* Lo importante de la pantalla va con el lápiz azul de la marca */
+.pet-wire__stroke--accent {
+  stroke: var(--wire-accent);
+  stroke-width: 2.2;
+}
+
+.pet-wire__caption {
+  @apply flex items-baseline gap-2 font-semibold;
+  color: var(--wire-graphite);
+  font-size: clamp(13px, 1.1vw, 16px);
+}
+
+.pet-wire__step {
+  @apply font-extrabold;
+  color: var(--wire-accent);
+}
