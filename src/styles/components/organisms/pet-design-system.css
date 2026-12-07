@@ -147,10 +147,6 @@
     gap: 0;
   }
 
-  .pet-ds__panel .pet-ds__swatch-copy {
-    @apply top-2 right-2;
-  }
-
   /* Iconos: fichas en azul de marca con un degradado sutil y trazo blanco */
   .pet-ds__panel .pet-ds__icon-box {
     @apply text-white;
@@ -365,39 +361,8 @@
 }
 
 .pet-ds__swatch {
-  @apply relative flex min-h-32 w-full cursor-pointer flex-col items-start justify-end gap-1 rounded-2xl border p-4 text-left;
+  @apply relative flex min-h-32 w-full flex-col items-start justify-end gap-1 rounded-2xl border p-4 text-left;
   border-color: var(--app-border);
-  transition:
-    scale var(--app-fast) var(--app-bounce),
-    box-shadow var(--app-base) var(--app-ease-in);
-}
-
-.pet-ds__swatch:hover {
-  box-shadow: var(--app-shadow-float);
-}
-
-.pet-ds__swatch:active {
-  scale: 0.96;
-}
-
-.pet-ds__swatch-copy {
-  @apply absolute top-3 right-3 flex size-8 items-center justify-center rounded-full opacity-0;
-  background: rgb(255 255 255 / 0.24);
-  transition: opacity var(--app-base) var(--app-ease-in);
-}
-
-.pet-ds__swatch-copy svg {
-  @apply size-4;
-}
-
-.pet-ds__swatch:hover .pet-ds__swatch-copy,
-.pet-ds__swatch:focus-visible .pet-ds__swatch-copy,
-.pet-ds__swatch.is-copied .pet-ds__swatch-copy {
-  @apply opacity-100;
-}
-
-.pet-ds__swatch.is-copied .pet-ds__swatch-copy {
-  animation: pet-ds-pop var(--app-slow) var(--app-bounce);
 }
 
 .pet-ds__swatch-name {
@@ -485,6 +450,11 @@
 .pet-ds__type-row {
   @apply flex items-baseline justify-between gap-4 border-b py-3;
   border-color: var(--app-border);
+}
+
+/* La línea solo separa una fila de la siguiente: la última no la lleva */
+.pet-ds__type-row:last-child {
+  @apply border-b-0;
 }
 
 .pet-ds__type-sample--display {

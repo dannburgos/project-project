@@ -29,9 +29,6 @@ export function PetDesignSystem({ system }: PetDesignSystemProps) {
   return (
     <div className="pet-module pet-ds">
       <PetModuleTitle text={system.title} />
-      <p className="pet-module__lead" data-pet-rise>
-        {system.lead}
-      </p>
       {blocks.map((block, index) => (
         <details
           key={block.title}

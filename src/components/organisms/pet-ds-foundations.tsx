@@ -4,9 +4,7 @@ import {
   Bell,
   Car,
   Cat,
-  Check,
   Clock,
-  Copy,
   Dog,
   MapPin,
   MessageCircle,
@@ -23,9 +21,7 @@ import type {
   PetDesignSystem,
   PetDsIconId
 } from '@/content/pet-design-system.types';
-import { usePetDsCopy } from '@/hooks/use-pet-ds-copy';
 import { useTypeSample } from '@/hooks/use-type-sample';
-import { fillTemplate } from '@/lib/case-story/fill-template.util';
 import { cn } from '@/lib/utils';
 
 const ICONS: Record<PetDsIconId, LucideIcon> = {
@@ -50,7 +46,6 @@ type PetDsFoundationsProps = {
 // Color, tipografía, forma e iconografía de la app
 export function PetDsFoundations({ foundations }: PetDsFoundationsProps) {
   const { color, type, shape, icons } = foundations;
-  const { copiedId, handleCopy } = usePetDsCopy();
   const { field, sample, maxLength } = useTypeSample();
 
   return (
@@ -61,38 +56,19 @@ export function PetDsFoundations({ foundations }: PetDsFoundationsProps) {
             <div key={group.title} className="pet-ds__palette-group">
               <h5 className="pet-ds__subtitle">{group.title}</h5>
               <ul className="pet-ds__swatches">
-                {group.swatches.map(swatch => {
-                  const isCopied = copiedId === swatch.id;
-                  return (
-                    <li key={swatch.id}>
-                      <button
-                        type="button"
-                        className={cn(
-                          'pet-ds__swatch',
-                          `pet-ds__swatch--${swatch.id}`,
-                          isCopied && 'is-copied'
-                        )}
-                        onClick={() => handleCopy(swatch.id, swatch.hex)}
-                        aria-label={fillTemplate(color.copyLabel, {
-                          name: swatch.name
-                        })}
-                      >
-                        <span
-                          className="pet-ds__swatch-copy"
-                          aria-hidden="true"
-                        >
-                          {isCopied ? <Check /> : <Copy />}
-                        </span>
-                        <span className="pet-ds__swatch-name">
-                          {swatch.name}
-                        </span>
-                        <span className="pet-ds__swatch-hex">
-                          {isCopied ? color.copiedLabel : swatch.hex}
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
+                {group.swatches.map(swatch => (
+                  <li key={swatch.id}>
+                    <div
+                      className={cn(
+                        'pet-ds__swatch',
+                        `pet-ds__swatch--${swatch.id}`
+                      )}
+                    >
+                      <span className="pet-ds__swatch-name">{swatch.name}</span>
+                      <span className="pet-ds__swatch-hex">{swatch.hex}</span>
+                    </div>
+                  </li>
+                ))}
               </ul>
             </div>
           ))}
