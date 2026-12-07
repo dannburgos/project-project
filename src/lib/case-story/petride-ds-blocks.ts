@@ -12,7 +12,8 @@ function setExpanded(block: HTMLDetailsElement, isExpanded: boolean) {
   block.dataset.expanded = String(isExpanded);
 }
 
-// Celular: solo la primera llega abierta y nunca hay dos a la vez
+// Celular: solo la primera llega abierta; las demás se abren y se cierran
+// por su cuenta, sin cerrar las que ya están abiertas
 export function collapseDesignSystem(root: HTMLElement) {
   const blocks = blocksOf(root);
   // Dentro de un desplegable, el movimiento lo pone el desplegable: las hojas
@@ -26,13 +27,6 @@ export function collapseDesignSystem(root: HTMLElement) {
   const handleToggle = (event: Event) => {
     const block = event.currentTarget as HTMLDetailsElement;
     block.dataset.expanded = String(block.open);
-    if (!block.open) return;
-    const others = blocks.filter(
-      other => other !== block && other.dataset.expanded === 'true'
-    );
-    if (!others.length) return;
-    others.forEach(other => setExpanded(other, false));
-    block.scrollIntoView({ block: 'start', behavior: 'instant' });
   };
 
   blocks.forEach((block, index) => {

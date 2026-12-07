@@ -19,8 +19,9 @@ type PetFlowShowProps = {
 };
 
 // Un flujo del prototipo. En pantallas grandes, las pantallas en zigzag unidas
-// por líneas; en celular, un carrusel donde cada pantalla llena el ancho del
-// teléfono, con su texto debajo y la opción de verla a pantalla completa
+// por líneas; en celular, un carrusel donde cada pantalla cabe entera en la
+// pantalla de quien mira, con su texto debajo y la opción de verla a
+// pantalla completa
 export function PetFlowShow({ flow, screenSrc, labels }: PetFlowShowProps) {
   const {
     trackRef,

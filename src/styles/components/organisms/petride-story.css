@@ -242,7 +242,7 @@
   @apply pointer-events-none absolute bottom-0 left-0 h-[380px] w-[240px];
 }
 
-.pet-nav:is(:hover, :focus-within, [data-open]) .pet-nav__pad {
+.pet-nav:is([data-open], :has(:focus-visible)) .pet-nav__pad {
   @apply pointer-events-auto;
 }
 
@@ -263,16 +263,12 @@
   transition: rotate 0.9s var(--pet-spring);
 }
 
-.pet-nav__flower:hover .pet-nav__bloom {
-  scale: 1.08;
-}
-
-.pet-nav:is(:hover, :focus-within, [data-open]) .pet-nav__bloom {
+.pet-nav:is([data-open], :has(:focus-visible)) .pet-nav__bloom {
   rotate: calc(var(--pet-turn) + 90deg);
   scale: 0.92;
 }
 
-.pet-nav:is(:hover, :focus-within, [data-open])
+.pet-nav:is([data-open], :has(:focus-visible))
   .pet-nav__bloom
   .pet-flower__paw {
   rotate: calc((var(--pet-turn) + 90deg) * -1);
@@ -315,6 +311,7 @@
      orden contrario (la de arriba primero), y se desvanecen al final, ya
      junto a la flor. --close-delay escalona cada opción */
   --close-delay: 0ms;
+  --open-delay: 0ms;
   transition:
     translate 0.7s var(--pet-glide) var(--close-delay),
     scale 0.7s var(--pet-glide) var(--close-delay),
@@ -327,55 +324,45 @@
    (40 px de alto y 8 px entre una y otra) */
 .pet-nav__petal:nth-child(1) {
   --close-delay: 0ms;
+  --open-delay: 200ms;
   --petal-y: -304px;
 }
 .pet-nav__petal:nth-child(2) {
   --close-delay: 40ms;
+  --open-delay: 160ms;
   --petal-y: -256px;
 }
 .pet-nav__petal:nth-child(3) {
   --close-delay: 80ms;
+  --open-delay: 120ms;
   --petal-y: -208px;
 }
 .pet-nav__petal:nth-child(4) {
   --close-delay: 120ms;
+  --open-delay: 80ms;
   --petal-y: -160px;
 }
 .pet-nav__petal:nth-child(5) {
   --close-delay: 160ms;
+  --open-delay: 40ms;
   --petal-y: -112px;
 }
 .pet-nav__petal:nth-child(6) {
   --close-delay: 200ms;
+  --open-delay: 0ms;
   --petal-y: -64px;
 }
 
-.pet-nav:is(:hover, :focus-within, [data-open]) .pet-nav__petal {
+.pet-nav:is([data-open], :has(:focus-visible)) .pet-nav__petal {
   @apply visible opacity-100;
   translate: var(--petal-x) calc(var(--petal-y) - 50%);
   scale: 1;
+  /* Brotan desde la flor hacia arriba (el 06 primero) y se recogen al revés */
   transition:
-    translate 0.7s var(--pet-spring),
-    scale 0.7s var(--pet-spring),
-    opacity 0.3s ease,
-    visibility 0s;
-}
-
-/* Brotan desde la flor hacia arriba (el 06 primero) y se recogen al revés */
-.pet-nav:is(:hover, :focus-within, [data-open]) .pet-nav__petal:nth-child(5) {
-  transition-delay: 40ms;
-}
-.pet-nav:is(:hover, :focus-within, [data-open]) .pet-nav__petal:nth-child(4) {
-  transition-delay: 80ms;
-}
-.pet-nav:is(:hover, :focus-within, [data-open]) .pet-nav__petal:nth-child(3) {
-  transition-delay: 120ms;
-}
-.pet-nav:is(:hover, :focus-within, [data-open]) .pet-nav__petal:nth-child(2) {
-  transition-delay: 160ms;
-}
-.pet-nav:is(:hover, :focus-within, [data-open]) .pet-nav__petal:nth-child(1) {
-  transition-delay: 200ms;
+    translate 0.7s var(--pet-spring) var(--open-delay),
+    scale 0.7s var(--pet-spring) var(--open-delay),
+    opacity 0.3s ease var(--open-delay),
+    visibility 0s var(--open-delay);
 }
 
 .pet-nav__item {
@@ -394,6 +381,39 @@
   @apply translate-x-1.5;
   border-color: var(--pet-peri);
   color: var(--pet-cloud);
+}
+
+/* Con cursor, el abanico también se abre al pasar por encima. En pantallas
+   táctiles el navegador deja el hover pegado tras un toque, así que ahí solo
+   lo abre y lo cierra el toque (data-open); con teclado, el foco visible */
+@media (hover: hover) {
+  .pet-nav__flower:hover .pet-nav__bloom {
+    scale: 1.08;
+  }
+
+  .pet-nav:hover .pet-nav__pad {
+    @apply pointer-events-auto;
+  }
+
+  .pet-nav:hover .pet-nav__bloom {
+    rotate: calc(var(--pet-turn) + 90deg);
+    scale: 0.92;
+  }
+
+  .pet-nav:hover .pet-nav__bloom .pet-flower__paw {
+    rotate: calc((var(--pet-turn) + 90deg) * -1);
+  }
+
+  .pet-nav:hover .pet-nav__petal {
+    @apply visible opacity-100;
+    translate: var(--petal-x) calc(var(--petal-y) - 50%);
+    scale: 1;
+    transition:
+      translate 0.7s var(--pet-spring) var(--open-delay),
+      scale 0.7s var(--pet-spring) var(--open-delay),
+      opacity 0.3s ease var(--open-delay),
+      visibility 0s var(--open-delay);
+  }
 }
 
 .pet-nav__item:active {
@@ -2495,9 +2515,14 @@
 }
 
 @media (max-width: 767px) {
-  /* Cada pantalla llena el ancho del teléfono, sin marco, y se pasa
-     deslizando. El texto de la pantalla a la vista va debajo */
+  /* Carrusel a todo el ancho que se pasa deslizando. Cada pantalla se
+     contiene en el espacio visible, como una imagen con object-fit: contain:
+     nunca es más ancha que la pantalla de quien mira (menos su margen) ni más
+     alta que lo que queda bajo el menú, con los puntos del carrusel a la
+     vista. El texto de la pantalla a la vista va debajo */
   .pet-flowshow__steps {
+    /* Menú del sitio (64), aire arriba y abajo y los controles (44) */
+    --pet-flow-reserve: 160px;
     @apply w-screen flex-row gap-0 overflow-x-auto overscroll-x-contain;
     margin-inline: calc(50% - 50vw);
     scroll-snap-type: x mandatory;
@@ -2515,11 +2540,12 @@
     scroll-snap-stop: always;
   }
 
+  /* El CSS decide el tamaño; el hook mide el ancho resultante para escalar
+     la pantalla del prototipo dentro */
   .pet-flowshow__phone {
-    @apply rounded-none border-0;
-    width: calc(390px * var(--pet-flow-scale));
-    height: calc(844px * var(--pet-flow-scale));
-    box-shadow: none;
+    @apply h-auto rounded-3xl border-0;
+    width: min(100% - 32px, (100svh - var(--pet-flow-reserve)) * 390 / 844);
+    aspect-ratio: 390 / 844;
   }
 
   .pet-flowshow__step .pet-flowshow__text {
