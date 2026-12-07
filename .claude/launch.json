@@ -32,6 +32,15 @@
       ],
       "port": 3000,
       "autoPort": true
+    },
+    {
+      "name": "prod-local",
+      "runtimeExecutable": "/bin/sh",
+      "runtimeArgs": [
+        "-c",
+        "export PATH=\"/Users/danielaburgos/.local/share/project-project-tools/node-v24.23.0-darwin-arm64/bin:$PATH\"; pnpm run build && exec pnpm exec next start -p 3001"
+      ],
+      "port": 3001
     }
   ]
 }
