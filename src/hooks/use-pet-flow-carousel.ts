@@ -8,6 +8,7 @@ const MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 // Tamaño real de cada pantalla del prototipo
 const SCREEN_WIDTH = 390;
 const SCREEN_HEIGHT = 844;
+const PHONE_SELECTOR = '.pet-flowshow__phone';
 
 function indexOf(track: HTMLElement) {
   return Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
@@ -26,8 +27,8 @@ function scrollToIndex(
   });
 }
 
-// Carrusel de pantallas de un flujo en celular: cada pantalla llena el ancho
-// del teléfono y se pasa deslizando. También se abre a pantalla completa, con
+// Carrusel de pantallas de un flujo en celular: cada pantalla se contiene en
+// el espacio visible y se pasa deslizando. También se abre a pantalla completa, con
 // la pantalla tan grande como quepa
 export function usePetFlowCarousel() {
   const trackRef = useRef<HTMLOListElement>(null);
@@ -46,17 +47,20 @@ export function usePetFlowCarousel() {
     return () => media.removeEventListener('change', handleChange);
   }, []);
 
-  // En el carrusel, la pantalla mide lo mismo que el ancho del teléfono
+  // En el carrusel, el CSS contiene el teléfono en el espacio visible; aquí
+  // solo se mide su ancho para escalar la pantalla del prototipo dentro.
+  // Todos los teléfonos miden lo mismo: basta con observar el primero
   useEffect(() => {
     const track = trackRef.current;
-    if (!track || !isCompact) return;
+    const phone = track?.querySelector<HTMLElement>(PHONE_SELECTOR);
+    if (!track || !phone || !isCompact) return;
     const observer = new ResizeObserver(([entry]) => {
       track.style.setProperty(
         '--pet-flow-fit',
         String(entry.contentRect.width / SCREEN_WIDTH)
       );
     });
-    observer.observe(track);
+    observer.observe(phone);
     return () => {
       observer.disconnect();
       track.style.removeProperty('--pet-flow-fit');
