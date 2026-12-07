@@ -37,7 +37,10 @@ import { useWorkGeneration } from '@/hooks/use-work-generation';
 import { useWorkPresence } from '@/hooks/use-work-presence';
 import { useWorkShortcuts } from '@/hooks/use-work-shortcuts';
 import { cn } from '@/lib/utils';
-import { playReturnTransition } from '@/lib/work-open-transition';
+import {
+  playReturnTransition,
+  releaseOpenTransition
+} from '@/lib/work-open-transition';
 import {
   clearWorkReturn,
   getWorkRevealed,
@@ -219,14 +222,23 @@ export function WorkCanvas() {
   const { jumpTo, getZoomInto, restore } = camera;
   const hasReturned = useRef(false);
   useEffect(() => {
-    if (!returning || hasReturned.current) return;
+    if (hasReturned.current) return;
     hasReturned.current = true;
+    // Si no hay vuelta que animar (se entró al caso por un enlace, se
+    // recargó o pasó demasiado), la portada que cubre la pantalla se va
+    if (!returning) {
+      releaseOpenTransition(0);
+      return;
+    }
     clearWorkReturn();
     const index = cases.findIndex(entry => entry.slug === returning.slug);
     const entry = cases[index];
     const screen = getFrame(index)?.querySelector<HTMLElement>('.wk-frame__fb');
     const hero = entry?.hero;
-    if (!hero || !screen) return;
+    if (!hero || !screen) {
+      releaseOpenTransition(0);
+      return;
+    }
     // La cámara arranca con el frame llenando la pantalla y hace zoom out
     // hasta donde estaba; la portada la acompaña encima
     jumpTo(getZoomInto(entry.frame));

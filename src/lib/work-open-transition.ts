@@ -18,6 +18,23 @@ const EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
 
 let current: HTMLElement | null = null;
 
+// Si la página siguiente tarda en llegar una vez cubierta la pantalla, la
+// capa muestra que está cargando: sin esto, la portada quieta parece un error
+const WAITING_DELAY_MS = 400;
+const WAITING_CLASS = 'wk-open--waiting';
+
+function showWaitingLater(layer: HTMLElement) {
+  window.setTimeout(() => {
+    if (layer === current && layer.isConnected) {
+      layer.classList.add(WAITING_CLASS);
+    }
+  }, WAITING_DELAY_MS);
+}
+
+function stopWaiting(layer: HTMLElement) {
+  layer.classList.remove(WAITING_CLASS);
+}
+
 function createImage(src: string, className: string) {
   const image = document.createElement('img');
   image.src = src;
@@ -77,6 +94,7 @@ export async function playOpenTransition({
       borderRadius: '0px'
     });
     mobile?.remove();
+    showWaitingLater(layer);
     return;
   }
 
@@ -107,6 +125,7 @@ export async function playOpenTransition({
     fill: 'forwards'
   });
   await stretch.finished;
+  showWaitingLater(layer);
 }
 
 // Cuando la página del caso ya está debajo, la capa se desvanece
@@ -114,6 +133,7 @@ export function releaseOpenTransition(delay = 450) {
   const layer = current;
   if (!layer) return;
   current = null;
+  stopWaiting(layer);
   window.setTimeout(() => {
     layer
       .animate([{ opacity: 1 }, { opacity: 0 }], {
@@ -166,7 +186,10 @@ export async function playLeaveTransition({
   await desktop.decode().catch(() => undefined);
   document.body.appendChild(layer);
   current = layer;
-  if (isReduced()) return;
+  if (isReduced()) {
+    showWaitingLater(layer);
+    return;
+  }
   const isAtCover = window.scrollY < 48;
   await layer.animate(
     isAtCover
@@ -181,6 +204,7 @@ export async function playLeaveTransition({
       fill: 'forwards'
     }
   ).finished;
+  showWaitingLater(layer);
 }
 
 type ReturnTransitionOptions = OpenTransitionOptions & {
@@ -210,6 +234,7 @@ export async function playReturnTransition({
   }
   current = null;
   const target = layer;
+  stopWaiting(target);
   target.getAnimations().forEach(animation => {
     animation.commitStyles();
     animation.cancel();

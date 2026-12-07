@@ -3104,6 +3104,42 @@ html:has(.wk:hover) .custom-cursor {
   object-position: top;
 }
 
+/* Si la página tarda, un indicador de carga sobre la portada: un círculo
+   oscuro translúcido (se lee igual sobre portadas claras y oscuras) con un
+   arco blanco que gira */
+.wk-open::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 48px;
+  width: 40px;
+  height: 40px;
+  margin-left: -20px;
+  border: 3px solid rgb(255 255 255 / 0.28);
+  border-top-color: #fff;
+  border-radius: 50%;
+  background: rgb(17 17 17 / 0.5);
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+  animation: wk-open-spin 0.8s linear infinite;
+}
+
+.wk-open--waiting::after {
+  opacity: 1;
+}
+
+@keyframes wk-open-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wk-open::after {
+    animation: none;
+  }
+}
+
 /* Pieza del hero señalada desde «Componentes», como la selección de un
    componente en Figma: borde morado y su nombre encima */
 .wk-frame__locate {

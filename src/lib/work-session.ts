@@ -14,8 +14,8 @@ type WorkSession = {
 };
 
 // Tiempo máximo entre salir del caso y que el archivo cargue para contar
-// como «volver»
-const RETURN_WINDOW_MS = 4000;
+// como «volver». Holgado: si la carga tarda, igual se anima la vuelta
+const RETURN_WINDOW_MS = 15000;
 
 const session: WorkSession = {
   seen: [],
