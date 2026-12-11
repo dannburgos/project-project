@@ -1,29 +1,34 @@
-/* Prototipo «Encuentra tu Toyota»: tokens (los del sistema de diseño del
-   caso), el tablero de revisión, la card de recurso visual y los botones.
-   Tamaños en múltiplos de 2 */
+/* Prototipo «Encuentra tu Toyota» (lienzo 5): tokens, tablero, tipografía,
+   botones, chips, imágenes pendientes y el sitio (encabezado y pie).
+   Rojo: acción principal, selección y un acento por pantalla. Texto: 14 ·
+   16 · 18 · 20 · 24 · 32 · 40 · 56 px, nada por debajo de 14 */
 .ta-board {
   --ta-red: #eb0a1e;
-  --ta-red-deep: #b80818;
-  --ta-ink: #000;
-  --ta-panel: #0c0d0f;
-  --ta-panel-deep: #070809;
   --ta-gray: #58595b;
-  --ta-paper: #fff;
-  --ta-mist: #f4f4f4;
-  --ta-line: rgb(0 0 0 / 0.12);
-  --ta-line-dark: rgb(255 255 255 / 0.14);
-  --ta-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --ta-ease-in: cubic-bezier(0.7, 0, 0.84, 0);
-  font-family: var(--font-toyota), sans-serif;
+  --ta-k90: #1a1a1a;
+  --ta-k04: #f5f5f5;
+  --ta-od2: rgb(255 255 255 / 0.74);
+  --ta-od3: rgb(255 255 255 / 0.6);
+  --ta-odl: rgb(255 255 255 / 0.24);
+  --ta-odl2: rgb(255 255 255 / 0.12);
+  --ta-line: rgb(0 0 0 / 0.14);
+  --ta-line2: rgb(0 0 0 / 0.08);
+  font-family: var(--font-toyota), Arial, sans-serif;
   @apply min-h-screen min-w-[1536px] px-12 py-16 antialiased;
-  background: #1c1c1e;
-  color: var(--ta-paper);
+  background: #cfcfcf;
+  color: #000;
+}
+
+/* Sin especificidad: los botones heredan y cada componente decide */
+.ta-board :where(button) {
+  font: inherit;
+  color: inherit;
 }
 
 /* ─── Tablero ─────────────────────────────────────────────────────── */
 
 .ta-board__head {
-  @apply mx-auto mb-12 flex w-[1440px] flex-col gap-3;
+  @apply mx-auto mb-16 flex w-[1440px] flex-col gap-3;
 }
 
 .ta-board__eyebrow {
@@ -37,7 +42,7 @@
 
 .ta-board__hint {
   @apply max-w-3xl text-lg;
-  color: rgb(255 255 255 / 0.64);
+  color: #555;
 }
 
 .ta-board__frames {
@@ -45,201 +50,200 @@
 }
 
 .ta-board__frame {
-  @apply flex w-[1440px] flex-col gap-5;
+  @apply flex w-[1440px] scroll-mt-10 flex-col;
 }
 
 .ta-board__label {
-  @apply grid items-baseline gap-x-4 gap-y-1;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-}
-
-.ta-board__step {
-  @apply border px-2 py-0.5 text-sm font-bold tabular-nums;
-  border-color: var(--ta-red);
-  color: var(--ta-red);
-}
-
-.ta-board__name {
-  @apply text-2xl font-bold;
-}
-
-.ta-board__size {
-  @apply text-sm tabular-nums;
-  color: rgb(255 255 255 / 0.4);
+  @apply mb-5 text-[32px] font-bold;
+  color: #1d1d1d;
 }
 
 .ta-board__note {
-  @apply col-start-2 max-w-3xl text-base;
-  color: rgb(255 255 255 / 0.6);
+  @apply ml-2 font-normal;
+  color: #555;
 }
 
 .ta-board__screen {
-  @apply relative w-[1440px] overflow-hidden;
-  background: var(--ta-paper);
-  color: var(--ta-ink);
-  box-shadow: 0 40px 80px rgb(0 0 0 / 0.5);
+  @apply overflow-hidden bg-white;
+  box-shadow: 0 4px 40px rgb(0 0 0 / 0.14);
 }
 
-.ta-board__screen--fixed {
-  @apply h-[900px];
+.ta-screen {
+  @apply relative bg-white;
 }
 
-/* ─── Recurso visual: card gris con su rótulo ─────────────────────── */
-
-.ta-visual {
-  @apply flex items-center justify-center p-6 text-center;
-  background:
-    repeating-linear-gradient(
-      135deg,
-      transparent 0 14px,
-      rgb(0 0 0 / 0.025) 14px 16px
-    ),
-    #dedede;
-  outline: 1px dashed rgb(0 0 0 / 0.18);
-  outline-offset: -1px;
-}
-
-.ta-visual__label {
-  @apply max-w-[34ch] text-sm leading-[1.4] font-semibold;
-  color: #6a6a6c;
-}
-
-.ta-visual--dark {
-  background:
-    repeating-linear-gradient(
-      135deg,
-      transparent 0 14px,
-      rgb(255 255 255 / 0.025) 14px 16px
-    ),
-    #26272a;
-  outline-color: rgb(255 255 255 / 0.16);
-}
-
-.ta-visual--dark .ta-visual__label {
-  color: #8c8d91;
-}
-
-/* ─── Botones: rojo plano; al pasar el cursor el negro sube desde abajo
-   (regla de movimiento del sistema) y la flecha avanza ──────────────── */
-
-.ta-button {
-  @apply relative inline-flex h-[52px] cursor-pointer items-center justify-center gap-3 px-7 text-base font-bold whitespace-nowrap;
-  transition:
-    background-size 400ms var(--ta-ease),
-    border-color 200ms ease,
-    color 200ms ease,
-    scale 160ms ease;
-}
-
-.ta-button:active {
-  scale: 0.98;
-}
-
-.ta-button:focus-visible {
-  outline: 2px solid var(--ta-red);
-  outline-offset: 3px;
-}
-
-.ta-button__arrow {
-  transition: translate 320ms var(--ta-ease);
-}
-
-.ta-button:hover .ta-button__arrow {
-  translate: 4px 0;
-}
-
-.ta-button--primary {
-  background-color: var(--ta-red);
-  background-image: linear-gradient(var(--ta-ink), var(--ta-ink));
-  background-position: bottom;
-  background-repeat: no-repeat;
-  background-size: 100% 0;
-  color: var(--ta-paper);
-}
-
-.ta-button--primary:hover {
-  background-size: 100% 100%;
-}
-
-.ta-button--primary:disabled {
-  @apply cursor-not-allowed;
-  background: #2c2d30;
-  color: rgb(255 255 255 / 0.4);
-}
-
-.ta-button--outline {
-  @apply border-[1.5px];
-  border-color: currentcolor;
-}
-
-.ta-button--outline:hover {
-  background: var(--ta-ink);
-  border-color: var(--ta-ink);
-  color: var(--ta-paper);
-}
-
-.ta-button--ghost {
-  @apply border-[1.5px];
-  border-color: rgb(255 255 255 / 0.28);
-  color: var(--ta-paper);
-}
-
-.ta-button--ghost:hover {
-  border-color: var(--ta-paper);
-}
-
-.ta-button--text {
-  @apply h-auto border-b-[1.5px] px-0 py-1.5;
-  border-color: currentcolor;
-}
-
-.ta-button--text:hover {
-  color: var(--ta-red);
-}
-
-.ta-button--small {
-  @apply h-11 px-5 text-sm;
-}
-
-.ta-button--large {
-  @apply h-[60px] px-9 text-lg;
-}
-
-/* ─── Antetítulo e índice de sección ──────────────────────────────── */
+/* ─── Tipografía ──────────────────────────────────────────────────── */
 
 .ta-eyebrow {
-  @apply flex items-center gap-3 text-sm font-semibold tracking-[0.14em] uppercase;
+  @apply mb-[18px] block text-sm leading-none font-semibold tracking-[0.1em] uppercase;
 }
 
-.ta-eyebrow__line {
-  @apply block h-0.5 w-8;
-  background: currentcolor;
+.ta-eyebrow--soft {
+  color: var(--ta-od2);
 }
 
-.ta-eyebrow--red {
-  color: var(--ta-red);
+.ta-d1 {
+  @apply text-[56px] leading-[0.98] font-bold tracking-[-0.01em];
 }
 
-.ta-index {
-  @apply flex items-center gap-4 text-sm font-semibold tracking-[0.14em] uppercase;
+.ta-d2 {
+  @apply text-[40px] leading-[1.04] font-semibold tracking-[-0.005em];
+}
+
+.ta-lead {
+  @apply text-lg leading-normal;
+}
+
+.ta-note {
+  @apply text-sm leading-[1.45];
   color: var(--ta-gray);
 }
 
-.ta-index b {
-  @apply tabular-nums;
-  color: var(--ta-red);
+.ta-panel .ta-note,
+.ta-panel .ta-lead {
+  color: var(--ta-od2);
 }
 
-.ta-index__line {
-  @apply block h-px w-12;
-  background: currentcolor;
+.ta-legal {
+  @apply mt-8 text-sm;
+  color: var(--ta-gray);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ta-board *,
-  .ta-board *::before,
-  .ta-board *::after {
-    animation: none !important;
-    transition: none !important;
+/* ─── Botones ─────────────────────────────────────────────────────── */
+
+.ta-btn {
+  @apply inline-flex h-[52px] cursor-pointer items-center gap-3 px-7 text-sm font-bold tracking-[0.08em] whitespace-nowrap uppercase;
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.ta-btn--primary {
+  background: var(--ta-red);
+  color: #fff;
+}
+
+.ta-btn--primary:hover {
+  background: #b80818;
+}
+
+.ta-btn--outline {
+  border: 1.5px solid #000;
+}
+
+.ta-btn--outline-dark {
+  border: 1.5px solid var(--ta-odl);
+  color: #fff;
+}
+
+.ta-btn:disabled {
+  @apply cursor-not-allowed opacity-35;
+  background: none;
+  border: 1.5px solid currentColor;
+  color: inherit;
+}
+
+.ta-text-button {
+  @apply inline-flex cursor-pointer items-center gap-2 py-1.5 text-sm font-bold tracking-[0.08em] uppercase;
+  border-bottom: 1.5px solid currentColor;
+}
+
+.ta-row {
+  @apply flex flex-wrap items-center gap-4;
+}
+
+.ta-row--wide {
+  @apply gap-8;
+}
+
+.ta-ai {
+  @apply inline-flex h-7 items-center gap-2 px-2.5 text-sm;
+  border: 1px dashed var(--ta-odl);
+  color: var(--ta-od2);
+}
+
+.ta-ai::before {
+  content: '';
+  @apply size-1.5;
+  border: 1.5px solid currentColor;
+}
+
+/* ─── Imagen pendiente ────────────────────────────────────────────── */
+
+.ta-img {
+  @apply relative flex items-end p-[18px] text-sm leading-[1.4];
+  background: #c7c7c7;
+  color: #3b3b3b;
+}
+
+.ta-img__code {
+  @apply absolute top-4 left-[18px] text-sm font-bold tracking-[0.08em];
+  color: #1f1f1f;
+}
+
+.ta-img--dark {
+  background: #2a2a2a;
+  color: #9c9c9c;
+}
+
+.ta-img--dark .ta-img__code {
+  color: #e5e5e5;
+}
+
+/* ─── Sitio ───────────────────────────────────────────────────────── */
+
+.ta-site {
+  @apply flex h-[72px] items-center gap-14 bg-white px-[72px];
+  border-bottom: 1px solid var(--ta-line2);
+}
+
+.ta-site__wordmark {
+  @apply text-lg font-extrabold tracking-[0.22em];
+}
+
+.ta-site__nav {
+  @apply flex gap-8 text-sm font-semibold tracking-[0.06em] uppercase;
+}
+
+.ta-site__link {
+  @apply pt-[27px] pb-[25px];
+  border-bottom: 2px solid transparent;
+}
+
+.ta-site__link--on {
+  border-color: var(--ta-red);
+}
+
+.ta-foot {
+  @apply flex justify-between gap-12 px-[72px] py-8 text-sm;
+  background: #000;
+  color: var(--ta-od2);
+}
+
+.ta-foot__wordmark {
+  @apply font-extrabold tracking-[0.22em];
+  color: #fff;
+}
+
+/* Sección gris donde vive el módulo */
+.ta-msec {
+  @apply px-[72px] pt-12 pb-[72px];
+  background: var(--ta-k04);
+}
+
+/* Skeleton */
+
+@keyframes ta-shimmer {
+  to {
+    background-position: -200% 0;
   }
+}
+
+/* Con foto: la imagen llena el lugar, recortada al centro */
+.ta-img--photo {
+  @apply overflow-hidden p-0;
+}
+
+.ta-img__photo {
+  @apply absolute inset-0 size-full object-cover;
 }

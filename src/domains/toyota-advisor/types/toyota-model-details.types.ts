@@ -37,7 +37,13 @@ export type ToyotaSpec = {
 
 export type ToyotaModelDetail = {
   id: ToyotaModelId;
+  // Tipo y motor en una línea («Automóvil · Hatchback · Híbrido»)
+  summary: string;
+  // La misma línea con todas sus versiones, para el detalle
+  lineup: string;
   reasons: readonly ToyotaReason[];
+  // Lo que le falta frente al perfil de ejemplo, cuando es alternativa
+  gap?: string;
   versions: readonly ToyotaVersion[];
   specs: Readonly<Record<ToyotaSpecKey, ToyotaSpec>>;
 };

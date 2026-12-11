@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 
-import { buildRail, buildScanner, toggleAnswer } from '../toyota-view.util';
+import { buildSaid, toggleAnswer } from '../toyota-view.util';
+import { TOYOTA_QUESTIONS } from '../toyota-questions';
 import type {
   ToyotaAnswers,
   ToyotaQuestion,
@@ -11,8 +12,8 @@ import type {
 
 const MAX_PRIORITIES = 3;
 
-// Estado de una pantalla de pregunta: lo que la persona elige en cada parte
-// y lo que el sistema entiende con eso (etiquetas que suman, ranking, avance)
+// Estado de una pantalla de pregunta: lo que la persona elige en cada parte,
+// y lo que ya respondió antes
 export function useAdvisorQuestion(
   question: ToyotaQuestion,
   initialAnswers: ToyotaAnswers
@@ -25,28 +26,19 @@ export function useAdvisorQuestion(
     part.kind === 'upToThree' && getSelected(part.id).length >= MAX_PRIORITIES;
 
   const handleToggle = (part: ToyotaQuestionPart, optionId: string) =>
-    setAnswers(current => ({
-      ...current,
-      [part.id]: toggleAnswer(part, current[part.id] ?? [], optionId)
-    }));
+    setAnswers(current => {
+      const selected = current[part.id] ?? [];
+      const isAdding = !selected.includes(optionId);
+      if (isAdding && isLimitReached(part)) return current;
+      return {
+        ...current,
+        [part.id]: toggleAnswer(part, selected, optionId)
+      };
+    });
 
-  // Lo elegido en esta pantalla entra como nuevo en «Lo que suma»
-  const ownLabels = new Set(
-    question.parts.flatMap(part =>
-      part.options
-        .filter(option => getSelected(part.id).includes(option.id))
-        .map(option => option.label)
-    )
-  );
-  const scanner = buildScanner(answers, ownLabels);
-
-  const notice = question.parts
-    .flatMap(part =>
-      part.options.filter(option => getSelected(part.id).includes(option.id))
-    )
-    .find(option => option.noScoreReason)?.noScoreReason;
-
-  const rail = buildRail(question.number);
+  const previousBlocks = TOYOTA_QUESTIONS.filter(
+    item => item.number < question.number
+  ).map(item => item.block);
 
   const canContinue = question.parts.every(
     part => part.isOptional || getSelected(part.id).length > 0
@@ -56,9 +48,8 @@ export function useAdvisorQuestion(
     getSelected,
     isLimitReached,
     handleToggle,
-    scanner,
-    notice,
-    rail,
-    canContinue
+    said: buildSaid(answers, previousBlocks),
+    canContinue,
+    maxPriorities: MAX_PRIORITIES
   };
 }

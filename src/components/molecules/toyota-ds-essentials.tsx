@@ -26,8 +26,6 @@ export function ToyotaDsEssential({ item, sample }: ToyotaDsEssentialProps) {
       return <ChipSpecimen sample={sample.chip} />;
     case 'question':
       return <QuestionSpecimen sample={sample.question} />;
-    case 'card':
-      return <CardSpecimen cards={sample.cards} />;
     default:
       return null;
   }
@@ -169,23 +167,5 @@ function QuestionProgress({
         />
       ))}
     </ol>
-  );
-}
-
-// Un destacado y dos alternativas, con su etiqueta de coincidencia
-function CardSpecimen({ cards }: { cards: ToyotaDesignSample['cards'] }) {
-  return (
-    <ul className="ty-dsx-cards">
-      {cards.map((card, index) => (
-        <li
-          key={card.model}
-          className={cn('ty-dsx-card', index === 0 && 'ty-dsx-card--main')}
-        >
-          <span className="ty-dsx-tag">{card.tag}</span>
-          <p className="ty-dsx-card__model">{card.model}</p>
-          <p className="ty-dsx-card__price">{card.price}</p>
-        </li>
-      ))}
-    </ul>
   );
 }

@@ -614,26 +614,3 @@
   @apply text-sm font-semibold;
   color: var(--ds-gray);
 }
-/* Tarjetas de modelo */
-.ty-dsx-cards {
-  @apply grid gap-3 md:grid-cols-3;
-}
-
-.ty-dsx-card {
-  @apply flex flex-col items-start gap-3 border p-6;
-  border-color: var(--ds-line);
-}
-
-.ty-dsx-card--main {
-  border-color: var(--ty-red);
-  border-width: 2px;
-}
-
-.ty-dsx-card__model {
-  @apply mt-2 text-3xl leading-[0.9] font-bold uppercase;
-}
-
-.ty-dsx-card__price {
-  @apply text-base;
-  color: var(--ds-gray);
-}

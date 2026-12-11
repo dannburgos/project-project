@@ -409,16 +409,16 @@ export const toyotaStory: ToyotaStory = {
       ],
       steps: [
         { label: 'Menú o Home' },
-        { label: 'Inicio' },
-        { label: 'Asesoría' },
-        { label: 'Tu perfil' },
-        { label: 'Evaluación' },
+        { label: 'Inicio', text: 'Empezar asesoría.' },
+        { label: 'Asesoría', text: '4 preguntas.' },
+        { label: 'Tu perfil', text: 'Se puede editar.' },
+        { label: 'Búsqueda' },
         {
           label: 'Resultado',
           text: 'Siempre hay una respuesta.',
           isHighlight: true
         },
-        { label: 'Detalle y comparación', text: 'Hasta 3 modelos.' },
+        { label: 'Comparación', text: 'En la misma página.' },
         { label: 'Continuar en Toyota' }
       ],
       exitsLabel: 'Ya existen en Toyota',
@@ -528,34 +528,17 @@ export const toyotaStory: ToyotaStory = {
             tag: 'Coincidencia total'
           },
           question: {
-            step: 'Paso 2 de 9',
-            title: '¿Para qué vas a usar tu Toyota?',
-            progressTotal: 9,
+            step: 'Pregunta 2 de 4',
+            title: '¿Cómo te imaginas tu carro?',
+            progressTotal: 4,
             progressCurrent: 2,
             statesLabel: 'Avance',
             states: [
               { label: 'Al empezar', current: 1 },
-              { label: 'A la mitad', current: 5 },
-              { label: 'Al terminar', current: 9 }
+              { label: 'A la mitad', current: 2 },
+              { label: 'Al terminar', current: 4 }
             ]
-          },
-          cards: [
-            {
-              tag: 'Coincidencia total',
-              model: 'Corolla Cross',
-              price: 'Desde $139.900.000'
-            },
-            {
-              tag: 'Similar a tu perfil',
-              model: 'Yaris HB',
-              price: 'Desde $89.900.000'
-            },
-            {
-              tag: 'Con ventajas',
-              model: 'RAV4',
-              price: 'Desde $207.500.000'
-            }
-          ]
+          }
         },
         items: [
           {
@@ -586,7 +569,7 @@ export const toyotaStory: ToyotaStory = {
               },
               {
                 label: 'Líneas',
-                value: 'Negro al 14 % en fondo claro · blanco al 22 % en oscuro'
+                value: 'Negro al 14 % en fondo claro · blanco al 24 % en oscuro'
               }
             ]
           },
@@ -651,12 +634,6 @@ export const toyotaStory: ToyotaStory = {
             group: 'essential',
             number: '03',
             name: 'Panel de pregunta'
-          },
-          {
-            id: 'card',
-            group: 'essential',
-            number: '04',
-            name: 'Tarjeta de modelo'
           }
         ]
       }

@@ -24,7 +24,7 @@ export const TOYOTA_QUESTIONS: readonly ToyotaQuestion[] = [
     number: 1,
     block: 'use',
     title: '¿Cómo te mueves?',
-    help: 'Elige todas las que apliquen',
+    help: 'Elige todas las que apliquen.',
     parts: [
       {
         id: 'use',
@@ -33,6 +33,7 @@ export const TOYOTA_QUESTIONS: readonly ToyotaQuestion[] = [
           {
             id: 'city',
             label: 'Día a día en ciudad',
+            shortLabel: 'Ciudad',
             icon: 'city',
             tag: 'city'
           },
@@ -46,12 +47,14 @@ export const TOYOTA_QUESTIONS: readonly ToyotaQuestion[] = [
           {
             id: 'offroad',
             label: 'Destapado o terreno difícil',
+            shortLabel: 'Destapado',
             icon: 'terrain',
             tag: 'terrain'
           },
           {
             id: 'work',
             label: 'Trabajo o carga pesada',
+            shortLabel: 'Trabajo',
             icon: 'cargo',
             tag: 'cargo'
           },
@@ -71,7 +74,7 @@ export const TOYOTA_QUESTIONS: readonly ToyotaQuestion[] = [
     number: 2,
     block: 'car',
     title: '¿Cómo te imaginas tu carro?',
-    help: 'Tipo y motor son opcionales',
+    help: 'Tipo y motor, solo si ya lo tienes claro.',
     parts: [
       {
         id: 'people',
@@ -91,7 +94,13 @@ export const TOYOTA_QUESTIONS: readonly ToyotaQuestion[] = [
         isOptional: true,
         options: [
           { id: 'car', label: 'Automóvil', icon: 'car', tag: 'car' },
-          { id: 'suv', label: 'Camioneta o SUV', icon: 'car', tag: 'suv' },
+          {
+            id: 'suv',
+            label: 'Camioneta o SUV',
+            shortLabel: 'SUV',
+            icon: 'car',
+            tag: 'suv'
+          },
           { id: 'pickup', label: 'Pick-up', icon: 'cargo', tag: 'pickup' },
           NO_PREFERENCE
         ]
@@ -119,7 +128,7 @@ export const TOYOTA_QUESTIONS: readonly ToyotaQuestion[] = [
     number: 3,
     block: 'priorities',
     title: '¿Qué es lo que más te importa?',
-    help: 'Elige hasta 3',
+    help: 'Elige hasta 3.',
     parts: [
       {
         id: 'priorities',
@@ -136,11 +145,12 @@ export const TOYOTA_QUESTIONS: readonly ToyotaQuestion[] = [
             id: 'safety',
             label: 'Seguridad',
             icon: 'shield',
-            noScoreReason: 'Seguridad no suma puntos: los 6 modelos la cumplen.'
+            noScoreReason: 'Seguridad no suma puntos: los 5 modelos la cumplen.'
           },
           {
             id: 'saving',
             label: 'Ahorro de combustible',
+            shortLabel: 'Ahorro',
             icon: 'saving',
             tag: 'saving'
           },
@@ -167,7 +177,7 @@ export const TOYOTA_QUESTIONS: readonly ToyotaQuestion[] = [
     number: 4,
     block: 'budget',
     title: '¿Cuánto tienes pensado invertir?',
-    help: 'Usamos el precio sugerido de cada modelo',
+    help: 'Comparamos con el precio desde el que arranca cada modelo.',
     isOptional: true,
     parts: [
       {
@@ -175,10 +185,26 @@ export const TOYOTA_QUESTIONS: readonly ToyotaQuestion[] = [
         kind: 'single',
         isOptional: true,
         options: [
-          { id: 'upTo100', label: 'Hasta $100 millones' },
-          { id: 'from100to150', label: '$100 a $150 millones' },
-          { id: 'from150to220', label: '$150 a $220 millones' },
-          { id: 'over220', label: 'Más de $220 millones' },
+          {
+            id: 'upTo100',
+            label: 'Hasta $100 millones',
+            shortLabel: 'Hasta $100 M'
+          },
+          {
+            id: 'from100to150',
+            label: '$100 a $150 millones',
+            shortLabel: '$100 a $150 M'
+          },
+          {
+            id: 'from150to220',
+            label: '$150 a $220 millones',
+            shortLabel: '$150 a $220 M'
+          },
+          {
+            id: 'over220',
+            label: 'Más de $220 millones',
+            shortLabel: 'Más de $220 M'
+          },
           { id: 'unsure', label: 'Prefiero no decirlo', isUnsure: true }
         ]
       }
@@ -199,6 +225,6 @@ export const TOYOTA_SAMPLE_ANSWERS = {
   people: ['five'],
   body: ['suv'],
   engine: ['hybrid'],
-  priorities: ['space', 'saving'],
+  priorities: ['space', 'comfort'],
   budget: ['from100to150']
 } as const;

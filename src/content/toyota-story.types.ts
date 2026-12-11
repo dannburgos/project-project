@@ -309,7 +309,6 @@ export type ToyotaDesignSample = {
     statesLabel: string;
     states: readonly { label: string; current: number }[];
   };
-  cards: readonly { tag: string; model: string; price: string }[];
 };
 
 export type ToyotaDesignSystem = {

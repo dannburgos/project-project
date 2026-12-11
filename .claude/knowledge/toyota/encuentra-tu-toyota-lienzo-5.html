@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<title>Encuentra tu Toyota · Pantallas del prototipo</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ══ TOKENS ═══════════════════════════════════════════════════════
+   Rojo: acción principal, selección y un acento por pantalla.
+   Texto: 14 · 16 · 18 · 20 · 24 · 32 · 40 · 56 px. Nada por debajo de 14.
+   En el módulo, mayúsculas solo en botones y eyebrows.
+   Hechos en sólido; interpretación del sistema con borde punteado. */
+:root{
+  --red:#EB0A1E;--black:#000;--white:#fff;--gray:#58595B;
+  --k90:#1A1A1A;--k85:#222;--k80:#333;--k12:#E0E0E0;--k06:#EFEFEF;--k04:#F5F5F5;
+  --od2:rgba(255,255,255,.74);--od3:rgba(255,255,255,.6);--odl:rgba(255,255,255,.24);--odl2:rgba(255,255,255,.12);
+  --line:rgba(0,0,0,.14);--line2:rgba(0,0,0,.08);
+  --font:"Toyota Type","Figtree",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+body{margin:0;background:#CFCFCF;font-family:var(--font);color:#000;-webkit-font-smoothing:antialiased}
+p,h1,h2,h3,h4,ul,ol,dl,dd{margin:0}
+ul,ol{list-style:none;padding:0}
+
+/* ══ Disposición de las pantallas ═════════════════════════════════ */
+.canvas{display:flex;gap:96px;align-items:flex-start;width:max-content;padding:96px;zoom:.5}
+.fl{font-size:32px;font-weight:700;color:#1d1d1d;margin-bottom:20px}
+.fl span{font-weight:400;color:#555}
+.frame{width:1440px;background:#fff;box-shadow:0 4px 40px rgba(0,0,0,.14);overflow:hidden}
+
+/* ══ Tipografía ═══════════════════════════════════════════════════ */
+.eb{font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;line-height:1}
+.d1{font-size:56px;font-weight:700;line-height:.98;letter-spacing:-.01em}
+.d2{font-size:40px;font-weight:600;line-height:1.04;letter-spacing:-.005em}
+.d3{font-size:24px;font-weight:600;line-height:1.2}
+.t20{font-size:20px;line-height:1.35}
+.lead{font-size:18px;line-height:1.5}
+.b16{font-size:16px;line-height:1.5}
+.note{font-size:14px;line-height:1.45;color:var(--gray)}
+.dark .note,.dark .lead{color:var(--od2)}
+.mute{color:var(--gray)} .dark .mute{color:var(--od3)}
+
+/* ══ Componentes ══════════════════════════════════════════════════ */
+.btn{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 28px;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.btn-p{background:var(--red);color:#fff}
+.btn-o{border:1.5px solid #000}
+.dark .btn-o{border-color:var(--odl);color:#fff}
+.btn[disabled]{background:none;border:1.5px solid currentColor;opacity:.35}
+.btn-t{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 0;border-bottom:1.5px solid currentColor}
+.row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;height:32px;padding:0 12px;border:1px solid var(--line);font-size:14px;font-weight:600}
+.dark .chip{border-color:var(--odl);color:var(--od2)}
+.tag{display:inline-flex;align-items:center;height:30px;padding:0 12px;background:#000;color:#fff;font-size:14px;font-weight:600}
+.tag.red{background:var(--red)}
+.tag.ln{background:none;border:1px solid var(--line);color:#000}
+.ai{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 10px;border:1px dashed var(--line);font-size:14px;color:var(--gray)}
+.dark .ai{border-color:var(--odl);color:var(--od2)}
+.ai::before{content:"";width:6px;height:6px;border:1.5px solid currentColor}
+.interp{border:1px dashed var(--line);padding:20px 24px;display:grid;gap:10px}
+.dark .interp{border-color:var(--odl)}
+.icon{font-size:18px;line-height:1}
+
+/* Imagen pendiente */
+.img{position:relative;background:#C7C7C7;display:flex;align-items:flex-end;padding:18px;font-size:14px;line-height:1.4;color:#3b3b3b}
+.img::before{content:attr(data-n);position:absolute;top:16px;left:18px;font-size:14px;font-weight:700;letter-spacing:.08em;color:#1f1f1f}
+.dark .img,.img.dk{background:#2A2A2A;color:#9C9C9C}
+.dark .img::before,.img.dk::before{color:#E5E5E5}
+
+/* ══ Sitio Toyota ═════════════════════════════════════════════════ */
+.hdr{display:flex;align-items:center;gap:56px;height:72px;padding:0 72px;border-bottom:1px solid var(--line2);background:#fff}
+.wm{font-weight:800;letter-spacing:.22em;font-size:18px}
+.nav{display:flex;gap:32px;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.nav span{padding:27px 0 25px;border-bottom:2px solid transparent}
+.nav .on{border-color:var(--red)}
+.ix{display:flex;align-items:center;gap:16px;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:28px}
+.ix b{font-weight:600} .ix i{width:72px;height:1px;background:currentColor;opacity:.35}
+.msec{background:var(--k04);padding:48px 72px 72px}
+.foot{background:#000;color:var(--od2);font-size:14px;display:flex;justify-content:space-between;gap:48px;padding:32px 72px}
+.foot b{color:#fff;letter-spacing:.22em;font-weight:800}
+
+/* ══ Panel de asesoría (oscuro) ═══════════════════════════════════ */
+.panel{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);min-height:760px;background:#000;color:#fff;position:relative}
+.panel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--red)}
+.pm{padding:52px 56px 44px;display:flex;flex-direction:column}
+.ps{background:var(--k90);margin:20px 20px 20px 0;padding:32px;display:flex;flex-direction:column}
+/* Avance con íconos: el nombre del paso queda solo para lector de pantalla */
+.rail{display:flex;gap:6px;align-items:center;margin-bottom:24px}
+.rail div{font-size:0}
+.rail i{display:block;width:10px;height:10px;border:1.5px solid var(--od3)}
+.rail .done i{background:#fff;border-color:#fff}
+.rail .cur i{width:24px;background:var(--red);border-color:var(--red)}
+/* Skeleton */
+.sk{background:linear-gradient(90deg,#ECECEC 0,#F6F6F6 40%,#ECECEC 80%);background-size:200% 100%;animation:sh 1.4s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+.qc{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
+.qfoot{margin-top:auto;padding-top:24px;border-top:1px solid var(--odl2);display:flex;justify-content:space-between;align-items:center;gap:16px}
+
+/* Opciones */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{position:relative;display:flex;align-items:center;min-height:64px;padding:14px 18px 14px 54px;border:1px solid var(--odl);font-size:18px;line-height:1.25;text-align:left;color:#fff}
+.opt .mk{position:absolute;left:18px;top:50%;width:20px;height:20px;margin-top:-10px;border:1.5px solid var(--od2)}
+.opt.on{background:#fff;color:#000;border-color:#fff}
+.opt.on .mk{background:var(--red);border-color:var(--red)}
+.opt.on .mk::after{content:"";position:absolute;left:5px;top:1px;width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.opt.r.on .mk::after{left:4px;top:4px;width:9px;height:9px;border:0;background:#fff;transform:none}
+.opt.soft{border-style:dashed}
+.seg{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center;padding:22px 0;border-top:1px solid var(--odl2)}
+.seg .opts{grid-template-columns:repeat(4,1fr)}
+.seg .opt{min-height:56px;font-size:16px;padding-left:48px}
+.seg .opt .mk{left:16px;width:18px;height:18px;margin-top:-9px}
+.seg .opt.r.on .mk::after{left:3px;top:3px;width:9px;height:9px}
+
+/* Panel derecho en vivo */
+.ps h4{font-size:18px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.map{display:grid;margin-bottom:28px}
+.map div{display:grid;grid-template-columns:1fr auto;gap:12px;padding:11px 0;border-bottom:1px solid var(--odl2);font-size:16px}
+.map dt{color:var(--od2)} .map dd{font-weight:600}
+.map dd.no{font-weight:400;color:var(--od3)}
+.known{font-size:14px;color:var(--od3);margin:-8px 0 24px;line-height:1.6}
+.known b{color:var(--od2);font-weight:600}
+.rank{display:grid}
+.rank li{display:grid;grid-template-columns:32px 1fr 96px 24px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--odl2);font-size:16px;color:var(--od2)}
+.rank li b{font-size:14px;font-weight:600;color:var(--od3)}
+.rank em{height:4px;background:var(--odl2);display:block}
+.rank em i{display:block;height:100%;background:#fff}
+.rank strong{font-weight:600;text-align:right}
+.rank li:first-child{color:#fff;font-weight:600}
+.rank li.out{opacity:.38}
+.rank li.out span::after{content:" · Fuera de tu presupuesto";font-size:14px;font-weight:400}
+.ps .note{margin-top:auto;padding-top:20px}
+
+/* Regla de presupuesto */
+.ruler{margin:8px 0 28px}
+.ruler .bands{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.band{border:1px solid var(--odl);padding:16px 16px 18px;min-height:88px;display:flex;flex-direction:column;justify-content:space-between;font-size:18px;text-align:left;color:#fff}
+.band small{font-size:14px;color:var(--od3)}
+.band.on{background:#fff;color:#000;border-color:#fff}
+.band.on small{color:var(--gray)}
+.band.on::before{content:"";width:12px;height:12px;background:var(--red);margin-bottom:10px}
+.track{position:relative;height:96px;margin-top:16px;border-top:1px solid var(--odl)}
+.pin{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;color:var(--od2);white-space:nowrap}
+.pin::before{content:"";width:1px;height:14px;background:currentColor}
+.pin i{width:10px;height:10px;background:#fff}
+.pin.dim{color:rgba(255,255,255,.4)} .pin.dim i{background:none;border:1.5px solid currentColor}
+.pin.lo{top:40px} .pin.lo::before{height:0}
+
+/* ══ Perfil ═══════════════════════════════════════════════════════ */
+.plist{border-top:1px solid var(--odl2);margin:8px 0 32px}
+.prow{display:grid;grid-template-columns:200px 1fr auto auto;gap:24px;align-items:center;padding:16px 0;border-bottom:1px solid var(--odl2)}
+.prow dt{font-size:14px;font-weight:600;color:var(--od3)}
+.prow dd{font-size:18px;font-weight:600}
+.prow .cr{font-size:14px;color:var(--od3);text-align:right}
+.prow .btn-t{font-size:14px;color:#fff;border-bottom-width:1px}
+.prow.ed{background:rgba(255,255,255,.06);box-shadow:-56px 0 0 rgba(255,255,255,.06),24px 0 0 rgba(255,255,255,.06)}
+.prow.ed dt{color:#fff}
+
+/* ══ Superficie clara (resultados, detalle, comparación) ══════════ */
+.mod{background:#fff;border:1px solid var(--line2);position:relative}
+.lt{padding:52px 56px}
+.rh{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;padding-bottom:28px;border-bottom:1px solid var(--line2);margin-bottom:32px}
+.feat{display:grid;grid-template-columns:1.08fr .92fr;border:1px solid #000;margin-bottom:56px}
+.feat .img{min-height:560px}
+.fb{padding:40px 44px;display:flex;flex-direction:column}
+.mn{font-size:52px;font-weight:700;text-transform:uppercase;line-height:.92;letter-spacing:-.01em}
+.price{display:flex;align-items:baseline;gap:10px;margin:14px 0 20px}
+.price b{font-size:24px;font-weight:700}
+.price span{font-size:14px;color:var(--gray)}
+.match{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;background:var(--k04);border-left:2px solid #000;font-size:16px;font-weight:600;align-self:flex-start;margin-bottom:28px}
+.rt{font-size:14px;font-weight:600;color:var(--gray);margin-bottom:14px}
+.rs{display:grid;gap:0;margin-bottom:28px}
+.rs li{display:grid;grid-template-columns:20px 1fr auto;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line2);font-size:16px;line-height:1.4}
+.rs li::before{content:"";width:10px;height:10px;background:#000;transform:translateY(1px)}
+.rs li span.p{font-size:14px;color:var(--gray);white-space:nowrap}
+.rs li.miss::before{background:none;border:1.5px solid var(--gray)}
+.rs li.miss{color:var(--gray)}
+.cmp{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.cmp i{width:20px;height:20px;border:1.5px solid #000;position:relative}
+.cmp.on i{background:var(--red);border-color:var(--red)}
+.cmp.on i::after{content:"";position:absolute;left:5px;top:1px;width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.alts{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{border:1px solid var(--line);display:flex;flex-direction:column}
+.card .img{aspect-ratio:16/9}
+.cb{padding:28px;display:flex;flex-direction:column;flex:1}
+.card .mn{font-size:36px}
+.cf{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:8px}
+.legal{font-size:14px;color:var(--gray);margin-top:32px}
+.cbar{background:#000;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:16px 56px}
+.cbar .slots{display:flex;gap:8px}
+.cbar .slots span{height:40px;min-width:168px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--odl);font-size:16px;font-weight:600}
+.cbar .slots span.e{border-style:dashed;color:var(--od3);font-weight:400}
+
+/* Variantes */
+.ask{display:grid;grid-template-columns:220px 1fr 1fr;border-top:1px solid #000;margin-bottom:40px}
+.ask>div{padding:14px 20px 14px 0;border-bottom:1px solid var(--line2);font-size:16px;display:flex;align-items:center;gap:10px}
+.ask .h{font-size:14px;font-weight:600;color:var(--gray)}
+.yes::before,.no::before{content:"";width:12px;height:12px;flex:0 0 auto}
+.yes::before{background:#000}
+.no::before{border:1.5px solid var(--gray)}
+.no{color:var(--gray)}
+.trade{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.bud{margin:8px 0 32px}
+.bud .bar{position:relative;height:56px;display:grid;grid-template-columns:70fr 22.9fr 7.1fr}
+.bud .bar div{border-top:2px solid #000;padding-top:10px;font-size:14px}
+.bud .bar .in{background:var(--k04)}
+.bud .bar .over{border-top-color:var(--red);color:var(--red);font-weight:600}
+.bud .bar .rest{border-top:1px dashed var(--line)}
+.bud .scale{display:flex;justify-content:space-between;font-size:14px;color:var(--gray);margin-top:6px}
+
+/* Detalle */
+.back{display:inline-flex;gap:8px;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:28px}
+.dtop{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;margin-bottom:64px}
+.dtop .img{min-height:600px}
+.hs{position:absolute;display:flex;align-items:center;gap:10px}
+.hs b{width:32px;height:32px;display:grid;place-items:center;background:#000;color:#fff;font-size:14px;font-weight:700}
+.hs span{background:#fff;padding:6px 10px;font-size:14px;font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.hs span em{font-style:normal;font-weight:400;color:var(--gray)}
+.sec{display:flex;align-items:center;gap:16px;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:20px}
+.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+table{width:100%;border-collapse:collapse}
+.vt{margin-bottom:56px}
+.vt th,.vt td{text-align:left;padding:16px 20px 16px 0;border-bottom:1px solid var(--line2);font-size:16px}
+.vt th{font-size:14px;font-weight:600;color:var(--gray);border-bottom:1px solid #000}
+.vt td.n{font-weight:700;white-space:nowrap}
+.fit{display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.fit::before{content:"";width:10px;height:10px;background:#000}
+.fit.x{color:var(--gray)} .fit.x::before{background:none;border:1.5px solid var(--gray)}
+.specs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #000;margin-bottom:16px}
+.spec{padding:18px 18px 18px 0;border-bottom:1px solid var(--line2)}
+.spec dt{font-size:14px;font-weight:600;color:var(--gray);margin-bottom:6px}
+.spec dd{font-size:18px;font-weight:600}
+.spec dd.na{font-size:16px;font-weight:400;color:var(--gray)}
+.cta-band{background:#000;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:32px;padding:40px 44px;margin-top:48px}
+
+/* Comparación */
+.ct th,.ct td{text-align:left;vertical-align:top;padding:16px 24px 16px 0;border-bottom:1px solid var(--line2);font-size:16px}
+.ct thead th{border-bottom:1px solid #000;padding-bottom:24px;width:28%}
+.ct thead th:first-child{width:16%}
+.ct tbody th{font-size:14px;font-weight:600;color:var(--gray)}
+.ct .best{font-weight:700;box-shadow:inset 2px 0 0 #000;padding-left:12px}
+.ct .na{color:var(--gray)}
+.ct tr.pr td{font-weight:600;background:var(--k04)}
+.ct tr.pr th{background:var(--k04);color:#000;padding-left:12px}
+.ct .img{aspect-ratio:4/3;margin-bottom:16px}
+.ct .mn{font-size:32px;margin-bottom:10px}
+.tgl{display:inline-flex;align-items:center;gap:12px;font-size:16px;font-weight:600}
+.tgl i{width:44px;height:24px;background:#000;position:relative}
+.tgl i::after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;background:#fff}
+
+/* ══ RADAR (referencia: vitrina Honda) ════════════════════════════
+   Muestra siempre al modelo que va primero según la lógica real.
+   Modos: .rest (reposo, barrido lento) · .scan (busca, barrido rápido, 1 pasada por clic)
+          .lock (blanco fijado, sin barrido) · .off (error, gris).
+   Con reducir movimiento: sin barrido, el carro cambia con fundido. */
+.panel{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
+.rw{padding:20px 20px 20px 0;display:flex}
+.rw .rdr{flex:1}
+.rdr{position:relative;overflow:hidden;color:#fff;min-height:520px;border:1px solid rgba(255,255,255,.12);
+  background-color:#111114;background-image:
+  radial-gradient(64% 74% at 50% 106%,rgba(235,10,30,.17),transparent 72%),
+  radial-gradient(46% 56% at 80% 14%,rgba(235,10,30,.08),transparent 72%),
+  radial-gradient(120% 120% at 50% 50%,#18181f 0%,#101015 55%,#0a0a0e 100%)}
+.rdr::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;z-index:1;background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 1px,transparent 1px 10px)}
+.rdr::after{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;z-index:1;background:repeating-linear-gradient(0deg,rgba(255,255,255,.22) 0 1px,transparent 1px 10px)}
+.car{position:absolute;left:50%;top:48%;width:62%;aspect-ratio:16/9;transform:translate(-50%,-50%);border:1px dashed rgba(255,255,255,.28);display:flex;align-items:flex-end;padding:14px;font-size:14px;line-height:1.4;color:#9C9C9C}
+.car b{position:absolute;top:12px;left:14px;color:#E5E5E5;letter-spacing:.08em}
+.car i{position:absolute;width:32px;height:32px;border:2px solid var(--red)}
+.car i:nth-of-type(1){top:-24px;left:-24px;border-right:0;border-bottom:0}
+.car i:nth-of-type(2){top:-24px;right:-24px;border-left:0;border-bottom:0}
+.car i:nth-of-type(3){bottom:-24px;left:-24px;border-right:0;border-top:0}
+.car i:nth-of-type(4){bottom:-24px;right:-24px;border-left:0;border-top:0}
+.rdr.off .car i{border-color:rgba(255,255,255,.3)}
+.rdr.off{filter:saturate(0)}
+.sw{position:absolute;inset:0;pointer-events:none;z-index:2;animation:sw 2.4s cubic-bezier(.65,.05,.36,1) infinite}
+.sw::after{content:"";position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--red);box-shadow:0 0 18px 4px rgba(235,10,30,.4)}
+.sw::before{content:"";position:absolute;top:0;bottom:0;right:100%;width:100%;transform-origin:right center;animation:trail 2.4s linear infinite;
+  background:linear-gradient(90deg,rgba(235,10,30,0) 0%,rgba(235,10,30,.04) 42%,rgba(235,10,30,.1) 66%,rgba(235,10,30,.18) 84%,rgba(235,10,30,.32) 100%)}
+.rdr.scan .sw,.rdr.scan .sw::before{animation-duration:.95s}
+.rdr.rest .sw,.rdr.rest .sw::before{animation-duration:8.4s}
+.rdr.rest .sw::before{opacity:.6}
+.rdr.lock .sw,.rdr.off .sw{display:none}
+@keyframes sw{0%{transform:translateX(0)}50%{transform:translateX(calc(100% - 2px))}100%{transform:translateX(0)}}
+@keyframes trail{0%{transform:scaleX(0)}25%{transform:scaleX(1)}50%{transform:scaleX(0)}75%{transform:scaleX(-1)}100%{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.sw{display:none}}
+.mira{position:absolute;z-index:2;width:0;height:0}
+.mira::before{content:"";position:absolute;left:-2000px;width:4000px;top:0;height:1px;background:rgba(235,10,30,.55)}
+.mira::after{content:"";position:absolute;top:-2000px;height:4000px;left:0;width:1px;background:rgba(235,10,30,.55)}
+.mira i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border:2px solid var(--red);z-index:1}
+.mira span{position:absolute;left:18px;top:-48px;z-index:1;background:#fff;color:#000;padding:7px 10px;font-size:14px;font-weight:600;white-space:nowrap}
+.mira span em{font-style:normal;font-weight:400;color:var(--gray)}
+.rtop{position:absolute;top:28px;left:32px;right:28px;z-index:3;display:flex;justify-content:space-between;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--od2)}
+.rbot{position:absolute;left:32px;right:28px;bottom:28px;z-index:3}
+.rbot .nm{font-size:44px;font-weight:700;text-transform:uppercase;line-height:.92;letter-spacing:-.01em}
+.rbot p{font-size:16px;color:var(--od2);margin-top:10px;line-height:1.45}
+.st{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-bottom:12px;color:#fff}
+.st::before{content:"";width:10px;height:10px;background:var(--red)}
+.st.same::before{background:#fff}
+.delta{position:absolute;top:72px;right:28px;z-index:3;background:#fff;color:#000;padding:14px 16px;display:grid;gap:6px;font-size:14px;min-width:220px}
+.delta b{font-size:14px;font-weight:600}
+
+/* Titular en dos pesos y resumen como dato (no como control) */
+.lk{font-size:48px;font-weight:600;line-height:1.02;letter-spacing:-.005em}
+.lk .alt{display:block;font-weight:300;font-size:24px;margin-top:12px;color:var(--od2)}
+.said{display:flex;flex-wrap:wrap;gap:8px 24px;padding:18px 0 0;margin:28px 0 20px;border-top:1px solid var(--odl2)}
+.said span{display:inline-flex;align-items:baseline;gap:9px;font-size:14px;line-height:1.45;color:var(--od2)}
+.said span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--red);transform:translateY(-2px);flex:0 0 auto}
+.said b{color:#fff;font-weight:600}
+.lt .said{border-color:var(--line2);margin:0}
+.lt .said span{color:var(--gray)} .lt .said b{color:#000}
+.chipo{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 18px;border:1px solid var(--odl);font-size:16px;font-weight:500;color:#fff}
+.chipo.on{background:#fff;color:#000;border-color:#fff}
+.chipo.on::before{content:"";width:10px;height:10px;background:var(--red)}
+.chipo.soft{border-style:dashed}
+.crow{display:grid;gap:10px;padding:16px 0;border-top:1px solid var(--odl2)}
+.crow p{font-size:14px;color:var(--od3)}
+.crow p b{color:#fff;font-weight:600;font-size:16px;margin-right:6px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:24px}
+.slot{background:#fff;color:#000;padding:16px;min-height:108px;display:flex;flex-direction:column;justify-content:space-between}
+.slot::before{content:"";width:10px;height:10px;background:var(--red)}
+.slot p{font-size:20px;font-weight:700}.slot small{font-size:14px;color:var(--gray)}
+.slot.e{background:none;border:1.5px dashed var(--odl);color:var(--od3);justify-content:flex-end}
+.slot.e::before{display:none}
+.pr2{display:grid;grid-template-columns:150px 1fr auto;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--odl2)}
+.pr2 dt{font-size:14px;font-weight:600;color:var(--od3)}
+.pr2 dd{font-size:18px;font-weight:600;line-height:1.35}
+.pr2 dd small{display:block;font-size:14px;font-weight:400;color:var(--od3);margin-top:2px}
+.pr2 .btn-t{font-size:14px;border-bottom-width:1px}
+.off-col{opacity:.4;filter:saturate(.35)}
+.think{display:grid;gap:16px}
+.think li{display:flex;gap:16px;align-items:center;font-size:20px;color:var(--od3)}
+.think li::before{content:"";width:12px;height:12px;border:1.5px solid currentColor;flex:0 0 auto}
+.think li.ok{color:var(--od2)} .think li.ok::before{background:#fff;border-color:#fff}
+.think li.now{color:#fff;font-weight:600} .think li.now::before{background:var(--red);border-color:var(--red)}
+/* Puntos del detalle con el lenguaje de la mira */
+.hs b{background:#fff;color:#000;border:2px solid var(--red)}
+</style>
+</head>
+<body>
+<div class="canvas">
+
+<!-- ═══════════════ 01 · HOME CON EL INICIO DEL MÓDULO ═══════════════ -->
+<section>
+<p class="fl">01 · Home <span>con el inicio del módulo</span></p>
+<div class="frame">
+  <header class="hdr"><b class="wm">TOYOTA</b><nav class="nav"><span>Vehículos</span><span class="on">Encuentra tu Toyota</span><span>Cotizador</span><span>Concesionarios</span></nav></header>
+  <div class="img dk" data-n="IMG 01" style="min-height:680px;align-items:flex-end;justify-content:flex-end;padding:0;display:grid;grid-template-columns:1fr 1fr">
+    <div style="grid-column:1;align-self:end;padding:0 72px 72px;color:#fff;position:relative;z-index:1">
+      <h1 style="font-size:88px;font-weight:700;line-height:.88;text-transform:uppercase;letter-spacing:-.01em">Vehículos<br>nuevos</h1>
+      <p style="font-size:32px;font-weight:300;margin:16px 0 32px">Toyota en Colombia</p>
+      <div class="row dark"><span class="btn btn-p">Ver catálogo</span><span class="btn btn-o">Cotizar</span></div>
+    </div>
+    <p style="grid-column:2;align-self:end;padding:0 72px 72px;font-size:14px;line-height:1.4">Foto de campaña a todo el ancho: Toyota en carretera de montaña colombiana, de día, el auto a la derecha y espacio libre abajo a la izquierda para el texto · 16:9 · mín. 2880 × 1620 px</p>
+  </div>
+  <div style="background:#000;color:var(--od2);border-top:1px solid var(--odl2);padding:18px 72px;display:flex;gap:28px;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;overflow:hidden">
+    <span>Automóviles</span><span style="color:var(--red)">■</span><span>Camionetas y SUV</span><span style="color:var(--red)">■</span><span>Pick-ups</span><span style="color:var(--red)">■</span><span>Híbridos</span><span style="color:var(--red)">■</span><span>Encuentra tu Toyota</span><span style="color:var(--red)">■</span><span>Automóviles</span><span style="color:var(--red)">■</span><span>Camionetas y SUV</span>
+  </div>
+
+  <section class="msec" style="padding-top:88px">
+    <div class="ix"><b>01</b><i></i><span>Encuentra tu Toyota</span></div>
+    <div class="panel dark" style="min-height:640px">
+      <div class="pm" style="padding:64px 56px 48px">
+        <span class="eb" style="color:var(--od2)">Asesoría en línea</span>
+        <h2 class="d1" style="margin:24px 0 22px;max-width:11em;font-size:64px">Encuentra el Toyota que se adapta a tu vida</h2>
+        <p class="lead" style="max-width:32em;margin-bottom:28px">Cuéntanos cómo te mueves y qué te importa. Te mostramos los modelos que mejor te sirven y por qué.</p>
+        <div class="row" style="gap:8px;margin-bottom:40px"><span class="chip">4 preguntas</span><span class="chip">1 minuto</span><span class="chip">Sin registrarte</span></div>
+        <div class="row" style="gap:32px"><span class="btn btn-p">Empezar asesoría <span class="icon">→</span></span><span class="btn-t">Ver catálogo</span></div>
+        <ol style="margin-top:auto;padding-top:28px;border-top:1px solid var(--odl2);display:grid;grid-template-columns:repeat(3,1fr);gap:32px">
+          <li><p class="mute" style="font-size:14px;font-weight:600;margin-bottom:10px">01</p><p class="t20" style="font-weight:600">Cuéntanos cómo te mueves</p><p class="note" style="margin-top:6px">Uso, carro, prioridades y presupuesto</p></li>
+          <li><p class="mute" style="font-size:14px;font-weight:600;margin-bottom:10px">02</p><p class="t20" style="font-weight:600">Revisa tu perfil</p><p class="note" style="margin-top:6px">Confirma o cambia tus respuestas</p></li>
+          <li><p class="mute" style="font-size:14px;font-weight:600;margin-bottom:10px">03</p><p class="t20" style="font-weight:600">Descubre tus opciones</p><p class="note" style="margin-top:6px">Cada una con sus razones</p></li>
+        </ol>
+      </div>
+      <div class="rw"><div class="rdr rest"><div class="rtop"><span>Asesoría</span><span>6 modelos</span></div><div class="car"><b>IMG 03 → 08</b><i></i><i></i><i></i><i></i>En reposo pasa por los 6 modelos, uno cada 3 s, con fundido</div><div class="sw"></div><div class="rbot"><p class="nm" style="font-size:32px">6 modelos.<br>Uno es para ti.</p></div></div></div>
+    </div>
+    <p class="note" style="margin-top:16px">Las recomendaciones salen del catálogo de vehículos nuevos de Toyota Colombia.</p>
+  </section>
+
+  <section style="padding:88px 72px">
+    <div class="ix"><b>02</b><i></i><span>Catálogo</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:36px"><h2 class="d2">Explora los modelos</h2><span class="btn-t">Ver catálogo completo ↗</span></div>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:16px">
+      <div><div class="img" data-n="IMG 03" style="aspect-ratio:4/3;margin-bottom:14px">Yaris HB</div><p style="font-weight:700;text-transform:uppercase">Yaris HB</p><p class="note">Desde $89.900.000</p></div>
+      <div><div class="img" data-n="IMG 04" style="aspect-ratio:4/3;margin-bottom:14px">Corolla</div><p style="font-weight:700;text-transform:uppercase">Corolla</p><p class="note">Desde $109.900.000</p></div>
+      <div><div class="img" data-n="IMG 05" style="aspect-ratio:4/3;margin-bottom:14px">Corolla Cross</div><p style="font-weight:700;text-transform:uppercase">Corolla Cross</p><p class="note">Desde $139.900.000</p></div>
+      <div><div class="img" data-n="IMG 06" style="aspect-ratio:4/3;margin-bottom:14px">Hilux</div><p style="font-weight:700;text-transform:uppercase">Hilux</p><p class="note">Desde $196.500.000</p></div>
+      <div><div class="img" data-n="IMG 07" style="aspect-ratio:4/3;margin-bottom:14px">RAV4</div><p style="font-weight:700;text-transform:uppercase">RAV4</p><p class="note">Desde $207.500.000</p></div>
+      <div><div class="img" data-n="IMG 08" style="aspect-ratio:4/3;margin-bottom:14px">Fortuner</div><p style="font-weight:700;text-transform:uppercase">Fortuner</p><p class="note">Desde $242.900.000</p></div>
+    </div>
+  </section>
+  <footer class="foot"><b>TOYOTA</b><span>Concepto de diseño para portafolio. No es un sitio oficial de Toyota. Datos y precios sugeridos de toyota.com.co, consultados el 18 de noviembre de 2026.</span></footer>
+</div>
+</section>
+
+<!-- ═══════════════ 02 · PREGUNTA 1 · AL MARCAR CIUDAD ═══════════════ -->
+<section>
+<p class="fl">02 · Pregunta 1 <span>al marcar «Día a día en ciudad»</span></p>
+<div class="frame">
+  <header class="hdr"><b class="wm">TOYOTA</b><nav class="nav"><span>Vehículos</span><span class="on">Encuentra tu Toyota</span><span>Cotizador</span><span>Concesionarios</span></nav></header>
+  <section class="msec"><div class="panel dark">
+    <div class="pm">
+      <div class="rail"><div class="cur"><i></i>Tu uso</div><div><i></i>Tu carro</div><div><i></i>Tus prioridades</div><div><i></i>Tu presupuesto</div></div>
+      <span class="eb" style="color:var(--od2);margin-bottom:18px">Pregunta 1 de 4 · Tu uso</span>
+      <h3 class="lk" style="margin-bottom:32px">¿Cómo te mueves?<span class="alt">Elige todas las que apliquen.</span></h3>
+      <div class="opts">
+        <button class="opt on"><span class="mk"></span>Día a día en ciudad</button>
+        <button class="opt"><span class="mk"></span>Viajes en familia</button>
+        <button class="opt"><span class="mk"></span>Carretera</button>
+        <button class="opt"><span class="mk"></span>Destapado o terreno difícil</button>
+        <button class="opt"><span class="mk"></span>Trabajo o carga pesada</button>
+        <button class="opt"><span class="mk"></span>Un poco de todo</button>
+        <button class="opt soft"><span class="mk"></span>Aún no lo sé</button>
+      </div>
+      <div class="qfoot"><span class="btn-t">← Inicio</span><span class="note">1 elegida</span><span class="btn btn-p">Siguiente →</span></div>
+    </div>
+    <div class="rw"><div class="rdr scan">
+      <div class="rtop"><span>Por ahora va primero</span><span>1 coincidencia</span></div>
+      <div class="car"><b>IMG 03</b><i></i><i></i><i></i><i></i>Yaris HB · PNG sin fondo</div>
+      <div class="mira" style="left:22%;top:56%"><i></i><span>3.955 mm de largo <em>· Ciudad</em></span></div>
+      <div class="sw"></div>
+      <div class="rbot"><span class="st">Ahora va primero</span><p class="nm">Yaris HB</p><p>Empata con Corolla y Corolla Cross. Va primero el de menor precio.</p></div>
+    </div></div>
+  </div></section>
+</div>
+</section>
+
+<!-- ═══════════════ 03 · PREGUNTA 1 · AL SUMAR FAMILIA ═══════════════ -->
+<section>
+<p class="fl">03 · Pregunta 1 <span>al sumar «Viajes en familia»: cambia el primer lugar</span></p>
+<div class="frame">
+  <header class="hdr"><b class="wm">TOYOTA</b><nav class="nav"><span>Vehículos</span><span class="on">Encuentra tu Toyota</span><span>Cotizador</span><span>Concesionarios</span></nav></header>
+  <section class="msec"><div class="panel dark">
+    <div class="pm">
+      <div class="rail"><div class="cur"><i></i>Tu uso</div><div><i></i>Tu carro</div><div><i></i>Tus prioridades</div><div><i></i>Tu presupuesto</div></div>
+      <span class="eb" style="color:var(--od2);margin-bottom:18px">Pregunta 1 de 4 · Tu uso</span>
+      <h3 class="lk" style="margin-bottom:32px">¿Cómo te mueves?<span class="alt">Elige todas las que apliquen.</span></h3>
+      <div class="opts">
+        <button class="opt on"><span class="mk"></span>Día a día en ciudad</button>
+        <button class="opt on"><span class="mk"></span>Viajes en familia</button>
+        <button class="opt on"><span class="mk"></span>Carretera</button>
+        <button class="opt"><span class="mk"></span>Destapado o terreno difícil</button>
+        <button class="opt"><span class="mk"></span>Trabajo o carga pesada</button>
+        <button class="opt"><span class="mk"></span>Un poco de todo</button>
+        <button class="opt soft"><span class="mk"></span>Aún no lo sé</button>
+      </div>
+      <div class="qfoot"><span class="btn-t">← Inicio</span><span class="note">3 elegidas</span><span class="btn btn-p">Siguiente →</span></div>
+    </div>
+    <div class="rw"><div class="rdr scan">
+      <div class="rtop"><span>Por ahora va primero</span><span>2 coincidencias</span></div>
+      <div class="car"><b>IMG 05</b><i></i><i></i><i></i><i></i>Corolla Cross · PNG sin fondo</div>
+      <div class="mira" style="left:54%;top:27%"><i></i><span>1.620 mm de alto <em>· Espacio</em></span></div>
+      <div class="sw"></div>
+      <div class="rbot"><span class="st">Ahora va primero</span><p class="nm">Corolla Cross</p><p>Le siguen Yaris HB (1) y Corolla (1). «Carretera» no cambia el orden: no descarta ningún modelo.</p></div>
+    </div></div>
+  </div></section>
+</div>
+</section>
+
+<!-- ═══════════════ 04 · PREGUNTA 2 ═══════════════ -->
+<section>
+<p class="fl">04 · Pregunta 2 <span>Tu carro</span></p>
+<div class="frame">
+  <header class="hdr"><b class="wm">TOYOTA</b><nav class="nav"><span>Vehículos</span><span class="on">Encuentra tu Toyota</span><span>Cotizador</span><span>Concesionarios</span></nav></header>
+  <section class="msec"><div class="panel dark">
+    <div class="pm">
+      <div class="rail"><div class="done"><i></i>Tu uso</div><div class="cur"><i></i>Tu carro</div><div><i></i>Tus prioridades</div><div><i></i>Tu presupuesto</div></div>
+      <span class="eb" style="color:var(--od2);margin-bottom:18px">Pregunta 2 de 4 · Tu carro</span>
+      <h3 class="lk" style="margin-bottom:24px">¿Cómo te imaginas tu carro?<span class="alt">Tipo y motor, solo si ya lo tienes claro.</span></h3>
+      <div class="crow"><p><b>Personas que viajan</b>Contándote a ti</p><div class="row" style="gap:8px"><span class="chipo">1 o 2</span><span class="chipo on">3 a 5</span><span class="chipo">6 o más</span><span class="chipo soft">Aún no lo sé</span></div></div>
+      <div class="crow"><p><b>Tipo de carro</b>Opcional</p><div class="row" style="gap:8px"><span class="chipo">Automóvil</span><span class="chipo on">Camioneta o SUV</span><span class="chipo">Pick-up</span><span class="chipo soft">Sin preferencia</span></div></div>
+      <div class="crow"><p><b>Motor</b>Opcional</p><div class="row" style="gap:8px"><span class="chipo on">Híbrido</span><span class="chipo">Gasolina o diésel</span><span class="chipo soft">Sin preferencia</span></div></div>
+      <div class="said"><span><b>Tu uso</b> Ciudad · Viajes en familia · Carretera</span></div>
+      <div class="qfoot"><span class="btn-t">← Atrás</span><span class="btn btn-p">Siguiente →</span></div>
+    </div>
+    <div class="rw"><div class="rdr scan">
+      <div class="rtop"><span>Por ahora va primero</span><span>4 coincidencias</span></div>
+      <div class="car"><b>IMG 05</b><i></i><i></i><i></i><i></i>Corolla Cross · PNG sin fondo</div>
+      <div class="mira" style="left:38%;top:52%"><i></i><span>Híbrido 1.8 L <em>· Híbrido</em></span></div>
+      <div class="sw"></div>
+      <div class="rbot"><span class="st same">Sigue primero</span><p class="nm">Corolla Cross</p><p>Le siguen RAV4 (3) y Yaris HB (2). Los 6 modelos tienen 5 puestos o más.</p></div>
+    </div></div>
+  </div></section>
+</div>
+</section>
+
+<!-- ═══════════════ 05 · PREGUNTA 3 ═══════════════ -->
+<section>
+<p class="fl">05 · Pregunta 3 <span>Tus prioridades</span></p>
+<div class="frame">
+  <header class="hdr"><b class="wm">TOYOTA</b><nav class="nav"><span>Vehículos</span><span class="on">Encuentra tu Toyota</span><span>Cotizador</span><span>Concesionarios</span></nav></header>
+  <section class="msec"><div class="panel dark">
+    <div class="pm">
+      <div class="rail"><div class="done"><i></i>Tu uso</div><div class="done"><i></i>Tu carro</div><div class="cur"><i></i>Tus prioridades</div><div><i></i>Tu presupuesto</div></div>
+      <span class="eb" style="color:var(--od2);margin-bottom:18px">Pregunta 3 de 4 · Tus prioridades</span>
+      <h3 class="lk" style="margin-bottom:28px">¿Qué es lo que más te importa?<span class="alt">Elige hasta 3.</span></h3>
+      <div class="slots">
+        <div class="slot"><div><p>Espacio</p><small>Alto, largo y altura al piso</small></div></div>
+        <div class="slot"><div><p>Comodidad</p><small>Transmisión automática</small></div></div>
+        <div class="slot e"><p style="font-size:16px;font-weight:400">Te queda 1 · opcional</p></div>
+      </div>
+      <div class="row" style="gap:8px"><span class="chipo">Seguridad</span><span class="chipo">Ahorro de combustible</span><span class="chipo">Tecnología</span><span class="chipo">Potencia</span><span class="chipo">Versatilidad</span><span class="chipo soft">Aún no lo sé</span></div>
+      <div class="said"><span><b>Tu uso</b> Ciudad · Viajes en familia · Carretera</span><span><b>Tu carro</b> 3 a 5 · SUV · Híbrido</span></div>
+      <div class="qfoot"><span class="btn-t">← Atrás</span><span class="note">2 de 3 elegidas</span><span class="btn btn-p">Siguiente →</span></div>
+    </div>
+    <div class="rw"><div class="rdr scan">
+      <div class="rtop"><span>Por ahora va primero</span><span>6 coincidencias</span></div>
+      <div class="car"><b>IMG 05</b><i></i><i></i><i></i><i></i>Corolla Cross · PNG sin fondo</div>
+      <div class="mira" style="left:47%;top:38%"><i></i><span>Transmisión automática <em>· Comodidad</em></span></div>
+      <div class="sw"></div>
+      <div class="rbot"><span class="st same">Sigue primero</span><p class="nm">Corolla Cross</p><p>Le siguen RAV4 (5) y Fortuner (4). Seguridad no cambia el orden: los 6 tienen 7 u 8 bolsas de aire.</p></div>
+    </div></div>
+  </div></section>
+</div>
+</section>
+
+<!-- ═══════════════ 06 · PREGUNTA 4 ═══════════════ -->
+<section>
+<p class="fl">06 · Pregunta 4 <span>Tu presupuesto</span></p>
+<div class="frame">
+  <header class="hdr"><b class="wm">TOYOTA</b><nav class="nav"><span>Vehículos</span><span class="on">Encuentra tu Toyota</span><span>Cotizador</span><span>Concesionarios</span></nav></header>
+  <section class="msec"><div class="panel dark">
+    <div class="pm">
+      <div class="rail"><div class="done"><i></i>Tu uso</div><div class="done"><i></i>Tu carro</div><div class="done"><i></i>Tus prioridades</div><div class="cur"><i></i>Tu presupuesto</div></div>
+      <span class="eb" style="color:var(--od2);margin-bottom:18px">Pregunta 4 de 4 · Opcional</span>
+      <h3 class="lk" style="margin-bottom:28px">¿Cuánto tienes pensado invertir?<span class="alt">Comparamos con el precio desde el que arranca cada modelo.</span></h3>
+      <div class="ruler">
+        <div class="bands">
+          <button class="band"><small>Hasta</small>$100 M</button>
+          <button class="band on"><small>Entre</small>$100 y $150 M</button>
+          <button class="band"><small>Entre</small>$150 y $220 M</button>
+          <button class="band"><small>Más de</small>$220 M</button>
+        </div>
+        <div class="track">
+          <span class="pin" style="left:12.4%"><i></i>Yaris HB</span>
+          <span class="pin lo" style="left:30%"><i></i>Corolla</span>
+          <span class="pin" style="left:45%"><i></i>Corolla Cross</span>
+          <span class="pin dim lo" style="left:62%"><i></i>Hilux</span>
+          <span class="pin dim" style="left:72%"><i></i>RAV4</span>
+          <span class="pin dim lo" style="left:86%"><i></i>Fortuner</span>
+        </div>
+      </div>
+      <button class="chipo soft" style="align-self:flex-start">Prefiero no decirlo</button>
+      <div class="said"><span><b>Tu uso</b> Ciudad · Familia · Carretera</span><span><b>Tu carro</b> 3 a 5 · SUV · Híbrido</span><span><b>Prioridades</b> Espacio · Comodidad</span></div>
+      <div class="qfoot"><span class="btn-t">← Atrás</span><span class="btn btn-p">Ver perfil →</span></div>
+    </div>
+    <div class="rw"><div class="rdr scan">
+      <div class="rtop"><span>Por ahora va primero</span><span>3 de 6 en tu presupuesto</span></div>
+      <div class="car"><b>IMG 05</b><i></i><i></i><i></i><i></i>Corolla Cross · PNG sin fondo</div>
+      <div class="sw"></div>
+      <div class="rbot"><span class="st same">Sigue primero</span><p class="nm">Corolla Cross</p><p>Desde $139.900.000. Quedan fuera de tu presupuesto RAV4, Fortuner y Hilux.</p></div>
+    </div></div>
+  </div></section>
+</div>
+</section>
+
+<!-- ═══════════════ 07 · TU PERFIL ═══════════════ -->
+<section>
+<p class="fl">07 · Tu perfil</p>
+<div class="frame">
+  <header class="hdr"><b class="wm">TOYOTA</b><nav class="nav"><span>Vehículos</span><span class="on">Encuentra tu Toyota</span><span>Cotizador</span><span>Concesionarios</span></nav></header>
+  <section class="msec"><div class="panel dark">
+    <div class="pm">
+      <span class="eb" style="color:var(--od2);margin-bottom:18px">Antes de ver tus resultados</span>
+      <h2 class="lk" style="font-size:56px;margin-bottom:24px">Tu perfil<span class="alt">Si algo no está bien, cámbialo aquí. No tienes que empezar de nuevo.</span></h2>
+      <div class="interp" style="margin-bottom:24px"><div class="row" style="justify-content:space-between"><span class="note">En pocas palabras</span><span class="ai">Interpretación</span></div><p style="font-size:20px;font-weight:600;line-height:1.4">Buscas una SUV híbrida para el día a día en ciudad y viajes en familia, con espacio y comodidad, de hasta $150 millones.</p></div>
+      <dl style="border-top:1px solid var(--odl2);margin-bottom:28px">
+        <div class="pr2"><dt>Tu uso</dt><dd>Ciudad · Viajes en familia · Carretera<small>Cuenta como: tamaño para ciudad, espacio</small></dd><span class="btn-t">Cambiar</span></div>
+        <div class="pr2"><dt>Tu carro</dt><dd>3 a 5 personas · SUV · Híbrido<small>Cuenta como: SUV, motor híbrido</small></dd><span class="btn-t">Cambiar</span></div>
+        <div class="pr2"><dt>Prioridades</dt><dd>Espacio · Comodidad<small>Cuenta como: espacio, transmisión automática</small></dd><span class="btn-t">Cambiar</span></div>
+        <div class="pr2"><dt>Presupuesto</dt><dd>$100 a $150 millones<small>Deja fuera los modelos que arrancan por encima</small></dd><span class="btn-t">Cambiar</span></div>
+      </dl>
+      <div class="qfoot"><span class="btn-t">← Atrás</span><span class="btn btn-p">Ver resultados →</span></div>
+    </div>
+    <div class="rw"><div class="rdr lock">
+      <div class="rtop"><span>Tu perfil está listo</span><span>6 coincidencias</span></div>
+      <div class="car"><b>IMG 05</b><i></i><i></i><i></i><i></i>Corolla Cross · PNG sin fondo</div>
+      <div class="rbot"><span class="st same">Va primero</span><p class="nm">Corolla Cross</p><p>Le siguen Yaris HB (3) y Corolla (3). Al ver tus resultados te explicamos por qué.</p></div>
+    </div></div>
+  </div></section>
+</div>
+</section>
+
+<!-- ═══════════════ 08 · TU PERFIL · CAMBIANDO ═══════════════ -->
+<section>
+<p class="fl">08 · Tu perfil <span>cambiando el presupuesto</span></p>
+<div class="frame">
+  <header class="hdr"><b class="wm">TOYOTA</b><nav class="nav"><span>Vehículos</span><span class="on">Encuentra tu Toyota</span><span>Cotizador</span><span>Concesionarios</span></nav></header>
+  <section class="msec"><div class="panel dark">
+    <div class="pm">
+      <span class="eb" style="color:var(--od2);margin-bottom:18px">Antes de ver tus resultados</span>
+      <h2 class="lk" style="font-size:56px;margin-bottom:24px">Tu perfil<span class="alt">Si algo no está bien, cámbialo aquí. No tienes que empezar de nuevo.</span></h2>
+      <dl style="border-top:1px solid var(--odl2);margin-bottom:28px">
+        <div class="pr2" style="opacity:.45"><dt>Tu uso</dt><dd>Ciudad · Viajes en familia · Carretera</dd><span class="btn-t">Cambiar</span></div>
+        <div class="pr2" style="opacity:.45"><dt>Tu carro</dt><dd>3 a 5 personas · SUV · Híbrido</dd><span class="btn-t">Cambiar</span></div>
+        <div class="pr2" style="opacity:.45"><dt>Prioridades</dt><dd>Espacio · Comodidad</dd><span class="btn-t">Cambiar</span></div>
+        <div style="padding:20px 20px 22px;margin:8px -20px 0;background:rgba(255,255,255,.07);border-left:2px solid var(--red)">
+          <p style="font-size:14px;font-weight:600;color:#fff;margin-bottom:14px">Presupuesto</p>
+          <div class="row" style="gap:8px;margin-bottom:18px"><span class="chipo">Hasta $100 M</span><span class="chipo">$100 a $150 M</span><span class="chipo on">$150 a $220 M</span><span class="chipo">Más de $220 M</span></div>
+          <div class="row" style="justify-content:space-between"><span class="btn-t">Cancelar</span><span class="btn btn-p">Guardar cambio</span></div>
+        </div>
+      </dl>
+      <div class="qfoot" style="opacity:.35"><span class="btn-t">← Atrás</span><span class="btn btn-o">Ver resultados</span></div>
+    </div>
+    <div class="rw"><div class="rdr scan">
+      <div class="rtop"><span>Si guardas este cambio</span><span>5 de 6 en tu presupuesto</span></div>
+      <div class="delta"><b>Qué cambia</b><span>Entra: RAV4 (5 coincidencias)</span><span>Sale: Corolla</span><span style="color:var(--gray)">Hilux entra al presupuesto, pero no coincide con lo que pediste</span></div>
+      <div class="car"><b>IMG 05</b><i></i><i></i><i></i><i></i>Corolla Cross · PNG sin fondo</div>
+      <div class="sw"></div>
+      <div class="rbot"><span class="st same">Sigue primero</span><p class="nm">Corolla Cross</p><p>Le seguirían RAV4 (5) y Yaris HB (3).</p></div>
+    </div></div>
+  </div></section>
+</div>
+</section>
+
+<!-- ═══════════════ 09 · BUSCANDO ═══════════════ -->
+<section>
+<p class="fl">09 · Buscando tu Toyota <span>transición de 1,5 s entre el perfil y el resultado</span></p>
+<div class="frame">
+  <header class="hdr"><b class="wm">TOYOTA</b><nav class="nav"><span>Vehículos</span><span class="on">Encuentra tu Toyota</span><span>Cotizador</span><span>Concesionarios</span></nav></header>
+  <section class="msec"><div class="panel dark">
+    <div class="pm" style="justify-content:center">
+      <div class="off-col" style="margin-bottom:48px"><span class="eb" style="color:var(--od2)">Tu perfil</span><p class="lk" style="font-size:56px;margin-top:18px">Tu perfil</p></div>
+      <h2 class="lk" style="margin-bottom:32px">Buscando tu Toyota</h2>
+      <ol class="think">
+        <li class="ok">Tu presupuesto deja 3 de los 6 modelos</li>
+        <li class="ok">Contamos cuántas respuestas coinciden con cada uno</li>
+        <li class="now">Preparando las razones de cada opción</li>
+      </ol>
+      <p class="note" style="margin-top:40px">Las frases se relevan una a una mientras el radar busca. La columna queda apagada: no hay nada que responder.</p>
+    </div>
+    <div class="rw"><div class="rdr scan">
+      <div class="rtop"><span>Cruzando tu perfil</span><span>6 modelos</span></div>
+      <div class="car"><b>IMG 05</b><i></i><i></i><i></i><i></i>Corolla Cross · PNG sin fondo</div>
+      <div class="mira" style="left:30%;top:68%"><i></i><span>161 mm al piso <em>· Espacio</em></span></div>
+      <div class="sw"></div>
+    </div></div>
+  </div></section>
+</div>
+</section>
+
+<!-- ═══════════════ 09 · RESULTADO ═══════════════ -->
+<section>
+<p class="fl">10 · Resultado <span>coincidencia total</span></p>
+<div class="frame">
+  <header class="hdr"><b class="wm">TOYOTA</b><nav class="nav"><span>Vehículos</span><span class="on">Encuentra tu Toyota</span><span>Cotizador</span><span>Concesionarios</span></nav></header>
+  <section class="msec" style="padding-bottom:0">
+    <div class="mod">
+      <div class="lt">
+        <div class="rh">
+          <div>
+            <span class="eb" style="color:var(--red)">Tus resultados</span>
+            <h2 class="d1" style="margin:18px 0 20px">Estos Toyota se ajustan a lo que buscas</h2>
+            <div class="said"><span><b>Tu uso</b> Ciudad · Viajes en familia</span><span><b>Tu carro</b> SUV · Híbrido</span><span><b>Prioridades</b> Espacio · Comodidad</span><span><b>Presupuesto</b> $100 a $150 M</span></div>
+          </div>
+          <span class="btn-t">Cambiar respuestas</span>
+        </div>
+
+        <article class="feat">
+          <div class="rdr lock" style="min-height:560px"><div class="rtop"><span>Blanco fijado</span><span>6 coincidencias</span></div><div class="car"><b>IMG 05</b><i></i><i></i><i></i><i></i>Corolla Cross · PNG sin fondo</div></div>
+          <div class="fb">
+            <span class="tag" style="align-self:flex-start">La que más se ajusta a ti</span>
+            <h3 class="mn" style="margin-top:22px">Corolla Cross</h3>
+            <p class="mute" style="margin-top:8px">SUV compacta · Híbrida</p>
+            <div class="price"><b>Desde $139.900.000</b><span>Precio sugerido</span></div>
+            <p class="match">Cumple tus 2 prioridades</p>
+            <p class="rt">Por qué te la recomendamos</p>
+            <ul class="rs">
+              <li>SUV de 1.620 mm de alto y 161 mm de altura al piso<span class="p">Pediste espacio</span></li>
+              <li>Versiones híbridas de 1.8 L<span class="p">Pediste híbrido</span></li>
+              <li>Transmisión automática en todas sus versiones<span class="p">Pediste comodidad</span></li>
+            </ul>
+            <div class="row" style="margin-top:auto;justify-content:space-between"><span class="cmp on"><i></i>Comparar</span><span class="btn btn-p">Ver detalle <span class="icon">→</span></span></div>
+          </div>
+        </article>
+
+        <h3 class="d3" style="margin-bottom:20px">También te pueden servir</h3>
+        <div class="alts">
+          <article class="card">
+            <div class="img" data-n="IMG 03">Yaris HB en estudio, misma toma que IMG 05</div>
+            <div class="cb">
+              <p class="mute">Automóvil · Hatchback · Híbrido</p>
+              <h3 class="mn" style="margin-top:8px">Yaris HB</h3>
+              <div class="price"><b>Desde $89.900.000</b><span>Precio sugerido</span></div>
+              <p class="match">Cumple 1 de tus 2 prioridades</p>
+              <ul class="rs">
+                <li>Mide 3.955 mm de largo: el más compacto<span class="p">Pediste ciudad</span></li>
+                <li>Motor híbrido de 1.5 L<span class="p">Pediste híbrido</span></li>
+                <li class="miss">No es SUV y tiene menos espacio que la Corolla Cross<span class="p">Le falta</span></li>
+              </ul>
+              <div class="cf"><span class="cmp on"><i></i>Comparar</span><span class="btn btn-o">Ver detalle</span></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="img" data-n="IMG 04">Corolla en estudio, misma toma que IMG 05</div>
+            <div class="cb">
+              <p class="mute">Automóvil · Sedán · Híbrido</p>
+              <h3 class="mn" style="margin-top:8px">Corolla</h3>
+              <div class="price"><b>Desde $109.900.000</b><span>Precio sugerido</span></div>
+              <p class="match">Cumple 1 de tus 2 prioridades</p>
+              <ul class="rs">
+                <li>Transmisión automática en todas sus versiones<span class="p">Pediste comodidad</span></li>
+                <li>Motor híbrido de 1.8 L<span class="p">Pediste híbrido</span></li>
+                <li class="miss">Es sedán, no SUV: más bajo y con menos altura al piso<span class="p">Le falta</span></li>
+              </ul>
+              <div class="cf"><span class="cmp"><i></i>Comparar</span><span class="btn btn-o">Ver detalle</span></div>
+            </div>
+          </article>
+        </div>
+        <p class="legal">Precios sugeridos al público por Automotores Toyota Colombia, consultados el 18 de noviembre de 2026. Pueden variar según el concesionario.</p>
+      </div>
+      <div class="cbar">
+        <div class="row" style="gap:24px"><b style="font-size:16px">Comparar 2 de 3</b><div class="slots"><span>Corolla Cross <span>×</span></span><span>Yaris HB <span>×</span></span><span class="e">+ Agregar</span></div></div>
+        <span class="btn btn-p">Comparar</span>
+      </div>
+    </div>
+  </section>
+  <div style="height:72px;background:var(--k04)"></div>
+</div>
+</section>
+
+<!-- ═══════════════ 10 · SE ACERCAN ═══════════════ -->
+<section>
+<p class="fl">11 · Resultado <span>se acercan a tu perfil</span></p>
+<div class="frame">
+  <header class="hdr"><b class="wm">TOYOTA</b><nav class="nav"><span>Vehículos</span><span class="on">Encuentra tu Toyota</span><span>Cotizador</span><span>Concesionarios</span></nav></header>
+  <section class="msec">
+    <div class="mod lt">
+      <div class="rh">
+        <div>
+          <span class="eb" style="color:var(--red)">Tus resultados</span>
+          <h2 class="d1" style="margin:18px 0 16px">Estos se acercan a lo que buscas</h2>
+          <p class="lead mute" style="max-width:40em">Ningún modelo reúne 7 puestos y motor híbrido a la vez. Cada uno cumple una parte: tú decides qué pesa más.</p>
+        </div>
+        <span class="btn-t">Cambiar respuestas</span>
+      </div>
+
+      <div class="ask">
+        <div class="h">Lo que pediste</div><div class="h">Fortuner</div><div class="h">RAV4</div>
+        <div>6 o más personas</div><div class="yes">7 puestos en 3 filas</div><div class="no">5 puestos</div>
+        <div>Camioneta o SUV</div><div class="yes">SUV grande</div><div class="yes">SUV mediana</div>
+        <div>Híbrido</div><div class="no">Diésel 2.8 L o gasolina 2.7 L</div><div class="yes">Híbrido 2.5 L</div>
+      </div>
+
+      <div class="trade">
+        <article class="card">
+          <div class="img" data-n="IMG 08">Fortuner en estudio, misma toma que IMG 05</div>
+          <div class="cb">
+            <p class="d3" style="margin-bottom:16px">Si lo más importante son los 7 puestos</p>
+            <h3 class="mn">Fortuner</h3>
+            <div class="price"><b>Desde $242.900.000</b><span>Precio sugerido</span></div>
+            <div class="cf"><span class="cmp"><i></i>Comparar</span><span class="btn btn-o">Ver detalle</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="img" data-n="IMG 07">RAV4 en estudio, misma toma que IMG 05</div>
+          <div class="cb">
+            <p class="d3" style="margin-bottom:16px">Si lo más importante es que sea híbrida</p>
+            <h3 class="mn">RAV4</h3>
+            <div class="price"><b>Desde $207.500.000</b><span>Precio sugerido</span></div>
+            <div class="cf"><span class="cmp"><i></i>Comparar</span><span class="btn btn-o">Ver detalle</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="legal">Precios sugeridos al público por Automotores Toyota Colombia, consultados el 18 de noviembre de 2026.</p>
+    </div>
+  </section>
+</div>
+</section>
+
+<!-- ═══════════════ 11 · LA OPCIÓN MÁS CERCANA ═══════════════ -->
+<section>
+<p class="fl">12 · Resultado <span>la opción más cercana</span></p>
+<div class="frame">
+  <header class="hdr"><b class="wm">TOYOTA</b><nav class="nav"><span>Vehículos</span><span class="on">Encuentra tu Toyota</span><span>Cotizador</span><span>Concesionarios</span></nav></header>
+  <section class="msec">
+    <div class="mod lt">
+      <div class="rh">
+        <div>
+          <span class="eb" style="color:var(--red)">Tus resultados</span>
+          <h2 class="d1" style="margin:18px 0 20px">La opción más cercana a lo que buscas</h2>
+          <div class="said"><span><b>Personas</b> 6 o más</span><span><b>Presupuesto</b> $150 a $220 M</span></div>
+        </div>
+        <span class="btn-t">Cambiar respuestas</span>
+      </div>
+      <article class="feat" style="margin-bottom:0">
+        <div class="rdr lock" style="min-height:560px"><div class="rtop"><span>La más cercana</span><span>7 puestos</span></div><div class="car"><b>IMG 08</b><i></i><i></i><i></i><i></i>Fortuner · PNG sin fondo</div></div>
+        <div class="fb">
+          <span class="tag ln" style="align-self:flex-start">Fortuner SR 2.8 Diésel 4x2 AT</span>
+          <h3 class="mn" style="margin-top:22px">Fortuner</h3>
+          <div class="price"><b>$242.900.000</b><span>Precio sugerido de esta versión</span></div>
+          <p class="rt">Qué cambia</p>
+          <div class="bud">
+            <div class="bar"><div class="in">Tu presupuesto</div><div class="over">+ $22.900.000</div><div class="rest"></div></div>
+            <div class="scale"><span>$150 M</span><span>$220 M</span><span>$242,9 M</span></div>
+          </div>
+          <p class="rt">Lo que ganas</p>
+          <ul class="rs">
+            <li>7 puestos en 3 filas: el único de los 6 modelos<span class="p">Lo pediste</span></li>
+            <li>279 mm de altura al piso</li>
+            <li>201 hp con el motor diésel 2.8 L</li>
+          </ul>
+          <div class="row" style="margin-top:auto;justify-content:space-between"><span class="btn-t">Ver alternativas</span><span class="btn btn-p">Ver detalle <span class="icon">→</span></span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>
+</section>
+
+<!-- ═══════════════ 12 · DETALLE ═══════════════ -->
+<section>
+<p class="fl">13 · Detalle del vehículo</p>
+<div class="frame">
+  <header class="hdr"><b class="wm">TOYOTA</b><nav class="nav"><span>Vehículos</span><span class="on">Encuentra tu Toyota</span><span>Cotizador</span><span>Concesionarios</span></nav></header>
+  <section class="msec">
+    <div class="mod lt">
+      <span class="back">← Tus resultados</span>
+      <div class="dtop">
+        <div class="img" data-n="IMG 09" style="background:#BFBFBF">
+          Corolla Cross de perfil completo (vista lateral izquierda), fondo de estudio gris · 16:10 · mín. 2400 × 1500 px. Los puntos se ubican sobre la foto final.
+          <span class="hs" style="left:12%;top:46%"><b>1</b><span>4.460 mm de largo <em>· Ciudad</em></span></span>
+          <span class="hs" style="left:46%;top:22%"><b>2</b><span>1.620 mm de alto <em>· Espacio</em></span></span>
+          <span class="hs" style="left:58%;top:70%"><b>3</b><span>Híbrido 1.8 L <em>· Híbrido</em></span></span>
+          <span class="hs" style="left:22%;top:78%"><b>4</b><span>161 mm al piso <em>· Espacio</em></span></span>
+        </div>
+        <div style="display:flex;flex-direction:column">
+          <p class="mute">SUV compacta · Híbrida o gasolina</p>
+          <h2 class="mn" style="font-size:72px;margin:10px 0 0">Corolla Cross</h2>
+          <div class="price"><b>Desde $139.900.000</b><span>Precio sugerido</span></div>
+          <p class="match">Cumple tus 2 prioridades</p>
+          <p class="rt">Por qué es para ti</p>
+          <ul class="rs">
+            <li>SUV de 1.620 mm de alto y 161 mm de altura al piso<span class="p">Pediste espacio</span></li>
+            <li>Versiones híbridas de 1.8 L<span class="p">Pediste híbrido</span></li>
+            <li>Transmisión automática en todas sus versiones<span class="p">Pediste comodidad</span></li>
+            <li>Mide 4.460 mm de largo: más corta que el Corolla<span class="p">Pediste ciudad</span></li>
+          </ul>
+          <span class="cmp on" style="margin-top:auto"><i></i>En tu comparación</span>
+        </div>
+      </div>
+
+      <p class="sec">Versiones y precios</p>
+      <div class="vt"><table>
+        <thead><tr><th>Versión</th><th>Motor, transmisión y tracción</th><th>Precio sugerido</th><th>Frente a tu presupuesto</th></tr></thead>
+        <tbody>
+          <tr><td><b>XEI 1.8 HEV</b></td><td>Híbrido 1.8 L · E-CVT · 4x2</td><td class="n">$139.900.000</td><td><span class="fit">Dentro de tu presupuesto</span></td></tr>
+          <tr><td><b>SEG 2.0 Gasolina</b></td><td>Gasolina 2.0 L · CVT 10 vel. · 4x2</td><td class="n">$150.500.000</td><td><span class="fit x">Se pasa $500.000 · no es híbrida</span></td></tr>
+          <tr><td><b>SEG 1.8 HEV</b></td><td>Híbrido 1.8 L · E-CVT · 4x2</td><td class="n">$156.900.000</td><td><span class="fit x">Se pasa $6.900.000</span></td></tr>
+        </tbody>
+      </table></div>
+
+      <p class="sec">Ficha técnica</p>
+      <dl class="specs">
+        <div class="spec"><dt>Puestos</dt><dd>5</dd></div>
+        <div class="spec"><dt>Motor</dt><dd>Híbrido 1.8 L o gasolina 2.0 L</dd></div>
+        <div class="spec"><dt>Potencia</dt><dd>121 hp híbrido · 169 hp gasolina</dd></div>
+        <div class="spec"><dt>Transmisión</dt><dd>E-CVT · CVT de 10 velocidades</dd></div>
+        <div class="spec"><dt>Tracción</dt><dd>Delantera (4x2)</dd></div>
+        <div class="spec"><dt>Largo</dt><dd>4.460 mm</dd></div>
+        <div class="spec"><dt>Ancho</dt><dd>1.825 mm</dd></div>
+        <div class="spec"><dt>Alto</dt><dd>1.620 mm</dd></div>
+        <div class="spec"><dt>Altura al piso</dt><dd>161 mm</dd></div>
+        <div class="spec"><dt>Bolsas de aire</dt><dd>7</dd></div>
+        <div class="spec"><dt>Capacidad de carga</dt><dd class="na">No disponible en la ficha oficial</dd></div>
+        <div class="spec"><dt>Baúl</dt><dd class="na">No disponible en la ficha oficial</dd></div>
+      </dl>
+      <p class="note">Datos de la ficha técnica oficial de Toyota Colombia. Lo que la ficha no trae, no lo calculamos ni lo suponemos.</p>
+
+      <div class="cta-band dark">
+        <div><h3 class="d2" style="font-size:32px;margin-bottom:8px">¿Te interesa la Corolla Cross?</h3><p style="color:var(--od2)">Cotízala o agenda una prueba de manejo en toyota.com.co. Se abre en una pestaña nueva.</p></div>
+        <div class="row"><span class="btn btn-o">Prueba de manejo ↗</span><span class="btn btn-p">Cotizar ↗</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+</section>
+
+<!-- ═══════════════ 13 · COMPARACIÓN ═══════════════ -->
+<section>
+<p class="fl">14 · Comparación</p>
+<div class="frame">
+  <header class="hdr"><b class="wm">TOYOTA</b><nav class="nav"><span>Vehículos</span><span class="on">Encuentra tu Toyota</span><span>Cotizador</span><span>Concesionarios</span></nav></header>
+  <section class="msec">
+    <div class="mod lt">
+      <span class="back">← Tus resultados</span>
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:40px">
+        <div><h2 class="d1" style="margin-bottom:14px">Compara tus opciones</h2><p class="lead mute">Las diferencias que importan para lo que pediste, con datos de la ficha técnica oficial.</p></div>
+        <span class="tgl"><i></i>Solo diferencias</span>
+      </div>
+      <table class="ct">
+        <thead><tr><th></th>
+          <th><div class="img" data-n="IMG 05">Corolla Cross</div><h3 class="mn">Corolla Cross</h3><span class="btn-t">Ver detalle</span></th>
+          <th><div class="img" data-n="IMG 03">Yaris HB</div><h3 class="mn">Yaris HB</h3><span class="btn-t">Ver detalle</span></th>
+          <th><div class="img" data-n="IMG 04">Corolla</div><h3 class="mn">Corolla</h3><span class="btn-t">Ver detalle</span></th>
+        </tr></thead>
+        <tbody>
+          <tr class="pr"><th>Tus prioridades</th><td>Espacio · Comodidad</td><td>Comodidad</td><td>Comodidad</td></tr>
+          <tr><th>Precio desde</th><td>$139.900.000</td><td class="best">$89.900.000</td><td>$109.900.000</td></tr>
+          <tr><th>Tipo</th><td class="best">SUV compacta</td><td>Hatchback</td><td>Sedán</td></tr>
+          <tr><th>Motor</th><td>Híbrido 1.8 L o gasolina 2.0 L</td><td>Híbrido 1.5 L</td><td>Híbrido 1.8 L</td></tr>
+          <tr><th>Potencia</th><td>121 hp híbrido · 169 hp gasolina</td><td>116 hp</td><td>121 hp</td></tr>
+          <tr><th>Largo</th><td>4.460 mm</td><td class="best">3.955 mm · el más corto</td><td>4.630 mm</td></tr>
+          <tr><th>Alto</th><td class="best">1.620 mm</td><td>1.520 mm</td><td>1.455 mm</td></tr>
+          <tr><th>Altura al piso</th><td class="best">161 mm</td><td>135 mm</td><td>148 mm</td></tr>
+          <tr><th>Capacidad de carga</th><td class="na">No disponible</td><td>450 kg</td><td>410 kg</td></tr>
+        </tbody>
+      </table>
+      <p class="legal">Ocultamos 4 filas iguales en los tres: puestos (5), tracción (delantera), bolsas de aire (7) y baúl (no disponible en ninguna ficha). <b style="color:#000">Mostrar todo</b></p>
+    </div>
+  </section>
+</div>
+</section>
+
+<!-- ═══════════════ 14 · ESTADO · CARGANDO RESULTADOS ═══════════════ -->
+<section>
+<p class="fl">15 · Estado <span>cargando resultados (skeleton)</span></p>
+<div class="frame">
+  <header class="hdr"><b class="wm">TOYOTA</b><nav class="nav"><span>Vehículos</span><span class="on">Encuentra tu Toyota</span><span>Cotizador</span><span>Concesionarios</span></nav></header>
+  <section class="msec">
+    <div class="mod lt">
+      <div class="rh">
+        <div>
+          <span class="eb" style="color:var(--red)">Tus resultados</span>
+          <div class="sk" style="height:56px;width:780px;margin:18px 0 20px"></div>
+          <div class="row" style="gap:8px"><span class="sk" style="width:88px;height:32px"></span><span class="sk" style="width:140px;height:32px"></span><span class="sk" style="width:64px;height:32px"></span><span class="sk" style="width:96px;height:32px"></span></div>
+        </div>
+        <span class="btn-t" style="opacity:.35">Cambiar respuestas</span>
+      </div>
+      <div class="feat" style="border-color:var(--line)">
+        <div class="rdr scan" style="min-height:560px"><div class="rtop"><span>Buscando</span><span>6 modelos</span></div><div class="car" style="border-color:rgba(255,255,255,.12)"><i></i><i></i><i></i><i></i></div><div class="sw"></div></div>
+        <div class="fb" style="gap:16px">
+          <div class="sk" style="height:30px;width:220px"></div>
+          <div class="sk" style="height:52px;width:70%;margin-top:8px"></div>
+          <div class="sk" style="height:24px;width:46%"></div>
+          <div class="sk" style="height:40px;width:52%;margin-bottom:12px"></div>
+          <div class="sk" style="height:18px;width:90%"></div><div class="sk" style="height:18px;width:84%"></div><div class="sk" style="height:18px;width:88%"></div>
+        </div>
+      </div>
+      <div class="alts"><div class="sk" style="height:420px"></div><div class="sk" style="height:420px"></div></div>
+      <p class="note" style="margin-top:24px">Se muestra solo si la respuesta tarda más de 400 ms. Después de 3 s se agrega: «Está tardando más de lo normal. Tus respuestas están guardadas.»</p>
+    </div>
+  </section>
+</div>
+</section>
+
+<!-- ═══════════════ 15 · ESTADO · SIN COINCIDENCIAS ═══════════════ -->
+<section>
+<p class="fl">16 · Estado <span>sin coincidencias</span></p>
+<div class="frame">
+  <header class="hdr"><b class="wm">TOYOTA</b><nav class="nav"><span>Vehículos</span><span class="on">Encuentra tu Toyota</span><span>Cotizador</span><span>Concesionarios</span></nav></header>
+  <section class="msec">
+    <div class="mod lt">
+      <div class="rh">
+        <div>
+          <span class="eb" style="color:var(--red)">Tus resultados</span>
+          <h2 class="d1" style="margin:18px 0 16px;max-width:15em">Aún no tenemos suficiente para recomendarte uno</h2>
+          <p class="lead mute" style="max-width:40em">Respondiste «Aún no lo sé» en casi todo, y está bien. Con una sola prioridad ya podemos ordenar los modelos para ti.</p>
+        </div>
+        <span class="btn-t">Cambiar respuestas</span>
+      </div>
+      <div style="background:#000;color:#fff;padding:40px 44px;display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;margin-bottom:56px" class="dark">
+        <div><h3 class="d2" style="font-size:32px;margin-bottom:10px">¿Qué te importa más?</h3><p class="note">Elige una y vemos tu recomendación.</p></div>
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div class="opts" style="grid-template-columns:repeat(4,1fr)">
+            <button class="opt" style="min-height:56px;font-size:16px;padding-left:48px"><span class="mk" style="left:16px;width:18px;height:18px;margin-top:-9px"></span>Espacio</button>
+            <button class="opt" style="min-height:56px;font-size:16px;padding-left:48px"><span class="mk" style="left:16px;width:18px;height:18px;margin-top:-9px"></span>Comodidad</button>
+            <button class="opt" style="min-height:56px;font-size:16px;padding-left:48px"><span class="mk" style="left:16px;width:18px;height:18px;margin-top:-9px"></span>Ahorro</button>
+            <button class="opt" style="min-height:56px;font-size:16px;padding-left:48px"><span class="mk" style="left:16px;width:18px;height:18px;margin-top:-9px"></span>Potencia</button>
+          </div>
+          <span class="btn btn-p" style="align-self:flex-start" disabled>Ver recomendación</span>
+        </div>
+      </div>
+      <div class="rdr rest" style="min-height:420px;margin:-24px 0 56px"><div class="rtop"><span>Sin primer lugar todavía</span><span>6 modelos</span></div><div class="car"><b>IMG 03 → 08</b><i></i><i></i><i></i><i></i>Pasa por los 6 modelos sin fijar ninguno</div><div class="sw"></div></div>
+      <h3 class="d3" style="margin-bottom:8px">Mientras tanto, los 6 modelos</h3>
+      <p class="note" style="margin-bottom:24px">De menor a mayor precio. Ninguno va primero porque todavía no sabemos qué buscas.</p>
+      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:16px">
+        <div><div class="img" data-n="IMG 03" style="aspect-ratio:4/3;margin-bottom:14px"></div><p style="font-weight:700;text-transform:uppercase">Yaris HB</p><p class="note">Desde $89.900.000</p></div>
+        <div><div class="img" data-n="IMG 04" style="aspect-ratio:4/3;margin-bottom:14px"></div><p style="font-weight:700;text-transform:uppercase">Corolla</p><p class="note">Desde $109.900.000</p></div>
+        <div><div class="img" data-n="IMG 05" style="aspect-ratio:4/3;margin-bottom:14px"></div><p style="font-weight:700;text-transform:uppercase">Corolla Cross</p><p class="note">Desde $139.900.000</p></div>
+        <div><div class="img" data-n="IMG 06" style="aspect-ratio:4/3;margin-bottom:14px"></div><p style="font-weight:700;text-transform:uppercase">Hilux</p><p class="note">Desde $196.500.000</p></div>
+        <div><div class="img" data-n="IMG 07" style="aspect-ratio:4/3;margin-bottom:14px"></div><p style="font-weight:700;text-transform:uppercase">RAV4</p><p class="note">Desde $207.500.000</p></div>
+        <div><div class="img" data-n="IMG 08" style="aspect-ratio:4/3;margin-bottom:14px"></div><p style="font-weight:700;text-transform:uppercase">Fortuner</p><p class="note">Desde $242.900.000</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+</section>
+
+<!-- ═══════════════ 16 · ESTADO · ERROR ═══════════════ -->
+<section>
+<p class="fl">17 · Estado <span>no se pudieron cargar los modelos</span></p>
+<div class="frame">
+  <header class="hdr"><b class="wm">TOYOTA</b><nav class="nav"><span>Vehículos</span><span class="on">Encuentra tu Toyota</span><span>Cotizador</span><span>Concesionarios</span></nav></header>
+  <section class="msec">
+    <div class="mod lt" style="min-height:720px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center">
+      <div>
+        <span class="eb" style="color:var(--gray)">Tus resultados</span>
+        <h2 class="d1" style="margin:18px 0 16px">No pudimos cargar los modelos</h2>
+        <p class="lead mute" style="margin-bottom:12px">Es un problema de conexión de nuestro lado, no de tus respuestas. Tus respuestas están guardadas.</p>
+        <p class="lead mute" style="margin-bottom:36px">Intenta de nuevo en un momento.</p>
+        <div class="row" style="gap:32px"><span class="btn btn-p">Intentar de nuevo</span><span class="btn-t">Ver catálogo en toyota.com.co ↗</span></div>
+      </div>
+      <div style="display:grid;gap:16px"><div class="rdr off" style="min-height:360px"><div class="rtop"><span>Sin conexión</span><span>—</span></div><div class="car"><b>IMG 05</b><i></i><i></i><i></i><i></i>Último modelo visto, en gris</div></div>
+      <div style="border:1px solid var(--line);padding:32px">
+        <p class="rt">Tu perfil sigue aquí</p>
+        <ul class="rs" style="margin-bottom:0">
+          <li>Ciudad · Viajes en familia · Carretera</li>
+          <li>3 a 5 personas · SUV · Híbrido</li>
+          <li>Espacio · Comodidad</li>
+          <li>$100 a $150 millones</li>
+        </ul>
+      </div></div>
+    </div>
+  </section>
+</div>
+</section>
+
+</div>
+</body>
+</html>

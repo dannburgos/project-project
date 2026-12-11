@@ -1,52 +1,62 @@
 import { toyotaAdvisorMessages as copy } from '../../messages';
 import { TOYOTA_SAMPLE_ANSWERS } from '../../toyota-questions';
 import { buildRecommendations } from '../../toyota-recommendation.util';
-import { getBudgetMax } from '../../toyota-score.util';
 import type { ToyotaAnswers } from '../../types/toyota-advisor.types';
 import { TaBoardFrame } from '../molecules/ta-board-frame';
 import { TaAnalysisScreen } from './ta-analysis-screen';
-import { TaClosestScreen } from './ta-closest-screen';
-import { TaCompareScreen } from './ta-compare-screen';
-import { TaDetailScreen } from './ta-detail-screen';
-import { TaNearScreen } from './ta-near-screen';
-import { TaResultScreen } from './ta-result-screen';
 import { TaHomeScreen } from './ta-home-screen';
 import { TaProfileScreen } from './ta-profile-screen';
 import { TaQuestionScreen } from './ta-question-screen';
+import { TaResultScreen } from './ta-result-screen';
 
-const SCREEN_HEIGHT = 900;
 const SAMPLE: ToyotaAnswers = TOYOTA_SAMPLE_ANSWERS;
 
-// Respuestas de la persona de ejemplo hasta cierta parte (incluida)
-function answersUpTo(partIds: readonly string[]): ToyotaAnswers {
-  return Object.fromEntries(partIds.map(id => [id, SAMPLE[id] ?? []]));
-}
+// La misma persona, ahora con presupuesto de $150 a $220 millones
+const SAMPLE_EDITED: ToyotaAnswers = { ...SAMPLE, budget: ['from150to220'] };
 
-const USE = ['use'];
-const CAR = [...USE, 'people', 'body', 'engine'];
-const PRIORITIES = [...CAR, 'priorities'];
-const BUDGET = [...PRIORITIES, 'budget'];
+const { frames } = copy.board;
 
-// Cada pantalla de la asesoría, con sus respuestas de ejemplo
-const QUESTION_FRAMES = [
-  { key: 'use', step: '02', answers: answersUpTo(USE) },
-  { key: 'car', step: '03', answers: answersUpTo(CAR) },
+// Las respuestas de cada pregunta del tablero
+const QUESTION_FRAMES: readonly {
+  key: keyof typeof frames;
+  questionId: string;
+  answers: ToyotaAnswers;
+}[] = [
   {
-    key: 'priorities',
-    step: '04',
+    key: 'useCity',
+    questionId: 'use',
+    answers: { use: ['city'] }
+  },
+  {
+    key: 'useFamily',
+    questionId: 'use',
+    answers: { use: SAMPLE.use }
+  },
+  {
+    key: 'car',
+    questionId: 'car',
     answers: {
-      ...answersUpTo(PRIORITIES),
-      priorities: ['space', 'saving', 'safety']
+      use: SAMPLE.use,
+      people: SAMPLE.people,
+      body: SAMPLE.body,
+      engine: SAMPLE.engine
     }
   },
-  { key: 'budget', step: '05', answers: answersUpTo(BUDGET) }
-] as const;
+  {
+    key: 'priorities',
+    questionId: 'priorities',
+    answers: { ...SAMPLE, budget: [] }
+  },
+  { key: 'budget', questionId: 'budget', answers: SAMPLE }
+];
 
-// Tablero de las pantallas de «Encuentra tu Toyota», a tamaño real y una
-// debajo de otra
+// Tablero de las 10 pantallas de «Encuentra tu Toyota», a tamaño real y una
+// debajo de otra, con la persona de ejemplo del caso
 export function TaBoard() {
-  const frames = copy.board.frames;
   const recommendations = buildRecommendations(SAMPLE);
+  const [featured] = recommendations;
+  let step = 0;
+  const nextStep = () => String(++step).padStart(2, '0');
 
   return (
     <main className="ta-board">
@@ -56,92 +66,34 @@ export function TaBoard() {
         <p className="ta-board__hint">{copy.board.hint}</p>
       </header>
       <ol className="ta-board__frames">
-        <TaBoardFrame
-          step="01"
-          title={frames.home.title}
-          note={frames.home.note}
-        >
+        <TaBoardFrame step={nextStep()} {...frames.home}>
           <TaHomeScreen />
         </TaBoardFrame>
 
         {QUESTION_FRAMES.map(frame => (
           <TaBoardFrame
             key={frame.key}
-            step={frame.step}
-            title={frames[frame.key].title}
-            note={frames[frame.key].note}
-            height={SCREEN_HEIGHT}
+            step={nextStep()}
+            {...frames[frame.key]}
           >
             <TaQuestionScreen
-              questionId={frame.key}
+              questionId={frame.questionId}
               initialAnswers={frame.answers}
             />
           </TaBoardFrame>
         ))}
 
-        <TaBoardFrame
-          step="06"
-          title={frames.profile.title}
-          note={frames.profile.note}
-          height={SCREEN_HEIGHT}
-        >
+        <TaBoardFrame step={nextStep()} {...frames.profile}>
           <TaProfileScreen answers={SAMPLE} />
         </TaBoardFrame>
-        <TaBoardFrame
-          step="07"
-          title={frames.edit.title}
-          note={frames.edit.note}
-          height={SCREEN_HEIGHT}
-        >
-          <TaProfileScreen answers={SAMPLE} editingPartId="priorities" />
+        <TaBoardFrame step={nextStep()} {...frames.edit}>
+          <TaProfileScreen answers={SAMPLE} editedAnswers={SAMPLE_EDITED} />
         </TaBoardFrame>
-        <TaBoardFrame
-          step="08"
-          title={frames.analysis.title}
-          note={frames.analysis.note}
-          height={SCREEN_HEIGHT}
-        >
-          <TaAnalysisScreen answers={SAMPLE} />
+        <TaBoardFrame step={nextStep()} {...frames.searching}>
+          <TaAnalysisScreen />
         </TaBoardFrame>
-        <TaBoardFrame
-          step="09"
-          title={frames.result.title}
-          note={frames.result.note}
-        >
-          <TaResultScreen answers={SAMPLE} recommendations={recommendations} />
-        </TaBoardFrame>
-        <TaBoardFrame
-          step="10"
-          title={frames.near.title}
-          note={frames.near.note}
-          height={SCREEN_HEIGHT}
-        >
-          <TaNearScreen />
-        </TaBoardFrame>
-        <TaBoardFrame
-          step="11"
-          title={frames.closest.title}
-          note={frames.closest.note}
-          height={SCREEN_HEIGHT}
-        >
-          <TaClosestScreen />
-        </TaBoardFrame>
-        <TaBoardFrame
-          step="12"
-          title={frames.detail.title}
-          note={frames.detail.note}
-        >
-          <TaDetailScreen
-            recommendation={recommendations[0]}
-            budgetMax={getBudgetMax(SAMPLE)}
-          />
-        </TaBoardFrame>
-        <TaBoardFrame
-          step="13"
-          title={frames.compare.title}
-          note={frames.compare.note}
-        >
-          <TaCompareScreen recommendations={recommendations} />
+        <TaBoardFrame step={nextStep()} {...frames.result}>
+          <TaResultScreen answers={SAMPLE} featured={featured} />
         </TaBoardFrame>
       </ol>
     </main>
