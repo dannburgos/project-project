@@ -21,7 +21,6 @@ export type ToyotaTag =
 
 export type ToyotaModelId =
   | 'yaris'
-  | 'corolla'
   | 'corollaCross'
   | 'rav4'
   | 'hilux'
@@ -44,6 +43,8 @@ export type ToyotaQuestionKind = 'single' | 'multiple' | 'upToThree';
 export type ToyotaAnswerOption = {
   id: string;
   label: string;
+  // Versión corta para el resumen de lo ya respondido
+  shortLabel?: string;
   // Icono del sistema de diseño (ver ToyotaIcon)
   icon?: string;
   // Etiqueta que suma esta respuesta; sin etiqueta no suma

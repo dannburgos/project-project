@@ -3,7 +3,7 @@ import type {
   ToyotaModel
 } from './types/toyota-advisor.types';
 
-// Los seis modelos del prototipo con su precio sugerido de entrada (Toyota
+// Los cinco modelos del prototipo con su precio sugerido de entrada (Toyota
 // Colombia, vigente del 1 al 30 de noviembre de 2026) y sus etiquetas, tal
 // como están en .claude/knowledge/toyota/ficha-datos-prototipo.md
 export const TOYOTA_MODELS: readonly ToyotaModel[] = [
@@ -16,16 +16,6 @@ export const TOYOTA_MODELS: readonly ToyotaModel[] = [
     engine: 'Híbrido 1.5 L',
     priceFrom: 89_900_000,
     tags: ['city', 'saving', 'comfort', 'car', 'hybrid']
-  },
-  {
-    id: 'corolla',
-    name: 'Corolla',
-    body: 'Sedán',
-    category: 'Automóvil',
-    seats: 5,
-    engine: 'Híbrido 1.8 L',
-    priceFrom: 109_900_000,
-    tags: ['city', 'saving', 'comfort', 'technology', 'car', 'hybrid']
   },
   {
     id: 'corollaCross',

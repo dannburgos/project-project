@@ -31,7 +31,8 @@
 @import './domains/sonopizza/sonopizza-orders.css';
 @import './domains/sonopizza/sonopizza-motion.css';
 @import './domains/toyota-advisor/ta-base.css';
-@import './domains/toyota-advisor/ta-home.css';
-@import './domains/toyota-advisor/ta-advisor.css';
-@import './domains/toyota-advisor/ta-profile.css';
+@import './domains/toyota-advisor/ta-radar.css';
+@import './domains/toyota-advisor/ta-loader.css';
+@import './domains/toyota-advisor/ta-panel.css';
 @import './domains/toyota-advisor/ta-result.css';
+@import './domains/toyota-advisor/ta-home.css';

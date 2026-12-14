@@ -10,21 +10,8 @@ const SEQUENCE_QUERY =
 // Qué tan rápido alcanza el avance mostrado al avance real del scroll: es la
 // constante de tiempo (ms). Menos es más pegado al scroll; más, más suave
 const FOLLOW_TIME_MS = 120;
-// Último tramo del recorrido en el que el movimiento frena hasta detenerse
-// (fracción del recorrido en la que empieza a frenar)
-const BRAKE_START = 0.72;
 
 type SequenceState = 'idle' | 'active' | 'done';
-
-// Frena el final: va a la misma velocidad del scroll hasta BRAKE_START y de
-// ahí desacelera hasta cero justo al llegar a 1, como un impulso que se
-// agota. La velocidad es continua en el cambio (sin tirón)
-function brake(progress: number) {
-  const norm = 1 - (1 - BRAKE_START) / 2;
-  if (progress <= BRAKE_START) return progress / norm;
-  const past = progress - BRAKE_START;
-  return (BRAKE_START + past - (past * past) / (2 * (1 - BRAKE_START))) / norm;
-}
 
 type StickySequenceOptions = {
   // Scroll de la pasarela, al final, en el que la pista ya llegó y se queda
@@ -39,8 +26,9 @@ type StickySequenceOptions = {
 // avance (0 a 1) se publica como --sequence-progress en la pasarela y el
 // estado como data-state, sin volver a pintar React.
 // El avance mostrado sigue al del scroll con un leve retraso (se suaviza en
-// cada cuadro), frena al final y se queda quieto durante holdDistance antes
-// de soltar la página.
+// cada cuadro) y va a la misma velocidad del scroll hasta el final, sin
+// frenar. Si se pide holdDistance, se queda quieto ese tramo antes de soltar
+// la página.
 // La pasarela es el elemento del ref; dentro va el escenario fijo, marcado
 // con data-sequence-stage.
 export function useStickySequence<T extends HTMLElement>({
@@ -98,7 +86,7 @@ export function useStickySequence<T extends HTMLElement>({
         return;
       }
       const raw = (stickyTop - runway.getBoundingClientRect().top) / moving;
-      target = brake(Math.min(1, Math.max(0, raw)));
+      target = Math.min(1, Math.max(0, raw));
       if (!frame) frame = requestAnimationFrame(step);
     };
 

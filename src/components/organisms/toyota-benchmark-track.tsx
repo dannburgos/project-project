@@ -10,9 +10,6 @@ import { useStickySequence } from '@/hooks/use-sticky-sequence';
 // Scroll de la página que dura el recorrido de la pista: unos 720 px por
 // referencia, para leer cada una con calma
 const DISTANCE_PER_REFERENCE_PX = 720;
-// Tramo final de scroll en el que la pista ya llegó y se queda quieta, antes de
-// soltar la página: marca el fin del recorrido
-const HOLD_DISTANCE_PX = 320;
 
 type ToyotaBenchmarkTrackProps = {
   // Título del módulo: va dentro del escenario fijo, para verse siempre con
@@ -26,19 +23,18 @@ type ToyotaBenchmarkTrackProps = {
 // Benchmark contado en horizontal (referencia: Later — Made You Look). El
 // título y la pista se quedan fijos en pantalla mientras la página baja y el
 // scroll recorre la pista de izquierda a derecha: cada marca es un capítulo
-// con su nombre girado como lomo, su captura y sus dos hallazgos. El marco de
+// con su nombre (girado como lomo; en celular, horizontal arriba), su captura y sus dos hallazgos. El marco de
 // la captura queda quieto en su panel y la foto se mueve por dentro; las notas
-// van fijas. Al final suelta la página. En celular (o con «reducir
-// movimiento») la pista se desliza con el dedo, sin fijarse.
+// van fijas. Al llegar a la última, suelta la página sin pausas. En celular las
+// marcas van una debajo de otra; con «reducir movimiento» (desde tableta) la
+// pista se desliza con el dedo, sin fijarse.
 export function ToyotaBenchmarkTrack({
   header,
   references,
   strengthLabel,
   opportunityLabel
 }: ToyotaBenchmarkTrackProps) {
-  const trackRef = useStickySequence<HTMLDivElement>({
-    holdDistance: HOLD_DISTANCE_PX
-  });
+  const trackRef = useStickySequence<HTMLDivElement>();
   const railRef = useHorizontalShift<HTMLOListElement>();
   const lastIndex = Math.max(1, references.length - 1);
 
@@ -48,7 +44,7 @@ export function ToyotaBenchmarkTrack({
       className="ty-track"
       style={
         {
-          '--sequence-distance': `${DISTANCE_PER_REFERENCE_PX * references.length + HOLD_DISTANCE_PX}px`
+          '--sequence-distance': `${DISTANCE_PER_REFERENCE_PX * references.length}px`
         } as CSSProperties
       }
     >

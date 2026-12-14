@@ -1,0 +1,253 @@
+/* El loader: 4 carros en líneas, 1,5 s cada uno (6 s el ciclo, igual que
+   LOADER_MS). El salto une un turno con el otro: en lo más alto el carro se
+   desarma y las piezas arman el siguiente mientras cae */
+.ta-loader {
+  @apply absolute top-1/2 left-1/2 w-[132%] -translate-1/2;
+}
+
+.ta-loader__scene {
+  @apply block h-auto w-full overflow-visible;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 6.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ta-loader__jump {
+  transform-box: view-box;
+  transform-origin: 400px 300px;
+  animation: ta-loader-jump 1.5s infinite;
+}
+
+.ta-loader__piece {
+  transform-box: fill-box;
+  transform-origin: center;
+  stroke-dasharray: 1 1;
+  animation: ta-loader-piece 6s infinite backwards;
+  animation-delay: calc(var(--turn) * 1.5s + var(--wait));
+}
+
+.ta-loader__piece--accent {
+  stroke: var(--ta-red);
+}
+
+.ta-loader__piece--patch {
+  fill: var(--ta-red);
+  stroke: var(--ta-red);
+  stroke-width: 8;
+  animation-name: ta-loader-patch;
+}
+
+/* El fondo tapa lo que queda detrás de la rueda */
+.ta-loader__piece--wheel {
+  stroke-dasharray: none;
+  animation-name: ta-loader-part;
+}
+
+.ta-loader__spin {
+  animation: ta-loader-spin 0.7s linear infinite;
+}
+
+.ta-loader__road {
+  stroke-dasharray: 250 34 70 26 150 40;
+  animation: ta-loader-road 1.1s linear infinite;
+}
+
+.ta-loader__road--near {
+  stroke-dasharray: 190 30 12 48;
+  animation-name: ta-loader-road-near;
+}
+
+.ta-loader__bump {
+  animation: ta-loader-bump 1.5s linear infinite reverse;
+}
+
+/* La tarjeta completa: animación arriba y frase abajo */
+.ta-panel.ta-panel--loader {
+  @apply grid-cols-1 p-5;
+}
+
+.ta-radar--loader {
+  @apply flex flex-col items-center justify-center gap-14 px-6 py-16;
+}
+
+.ta-radar--loader .ta-radar__car {
+  @apply relative inset-auto w-full max-w-[600px] translate-none;
+}
+
+.ta-radar--loader .ta-radar__bottom {
+  @apply static text-center;
+}
+
+.ta-radar--loader .ta-radar__text {
+  @apply m-0 max-w-none text-4xl leading-tight font-semibold text-balance;
+  color: #fff;
+}
+
+/* 0 % y 100 % son el punto más alto del salto */
+@keyframes ta-loader-jump {
+  0% {
+    transform: translateY(-22px) rotate(1deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+  }
+  26% {
+    transform: translateY(0);
+    animation-timing-function: ease-out;
+  }
+  32% {
+    transform: translateY(1px) scale(1.005, 0.98);
+    animation-timing-function: ease-out;
+  }
+  40% {
+    transform: translateY(-1.5px);
+  }
+  47%,
+  74% {
+    transform: translateY(0);
+  }
+  80% {
+    transform: translateY(1px) scale(1.005, 0.98);
+    animation-timing-function: cubic-bezier(0.1, 0.5, 0.5, 1);
+  }
+  100% {
+    transform: translateY(-22px) rotate(-1deg);
+  }
+}
+
+/* Una pieza: se traza mientras llega, y al salir se borra desde el otro lado */
+@keyframes ta-loader-piece {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 1;
+    transform: translate(var(--x), var(--y)) rotate(var(--angle));
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  1.2% {
+    opacity: 1;
+  }
+  8%,
+  20.5% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+    transform: none;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4);
+  }
+  24.5% {
+    opacity: 1;
+  }
+  25%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -1;
+    transform: translate(calc(var(--x) * -0.8), calc(var(--y) * -0.8))
+      rotate(calc(var(--angle) * -1));
+  }
+}
+
+/* Ruedas y manchas: llegan y crecen, sin trazarse */
+@keyframes ta-loader-part {
+  0% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) rotate(var(--angle)) scale(0.2);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  1.2% {
+    opacity: 1;
+  }
+  8%,
+  20.5% {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4);
+  }
+  25%,
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--x) * -0.8), calc(var(--y) * -0.8))
+      rotate(calc(var(--angle) * -1)) scale(0.2);
+  }
+}
+
+/* La mancha de color: llega de última y es la primera en irse */
+@keyframes ta-loader-patch {
+  0%,
+  5% {
+    opacity: 0;
+    transform: scale(0.3);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1.3);
+  }
+  10%,
+  20.5% {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: ease-in;
+  }
+  23.5%,
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--x) * -0.8), calc(var(--y) * -0.8))
+      rotate(calc(var(--angle) * -1)) scale(0.2);
+  }
+}
+
+@keyframes ta-loader-spin {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes ta-loader-road {
+  to {
+    stroke-dashoffset: 570px;
+  }
+}
+
+@keyframes ta-loader-road-near {
+  to {
+    stroke-dashoffset: 280px;
+  }
+}
+
+/* El tope del camino: pasa por debajo del carro justo cuando salta */
+@keyframes ta-loader-bump {
+  0% {
+    opacity: 1;
+    transform: translateX(400px);
+  }
+  30% {
+    opacity: 1;
+    transform: translateX(700px);
+  }
+  34% {
+    opacity: 0;
+    transform: translateX(730px);
+  }
+  34.1%,
+  66% {
+    opacity: 0;
+    transform: translateX(70px);
+  }
+  70% {
+    opacity: 1;
+    transform: translateX(100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(400px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ta-loader__jump,
+  .ta-loader__piece,
+  .ta-loader__spin,
+  .ta-loader__road {
+    animation: none;
+  }
+
+  .ta-loader__jump > g > g:not(:first-child),
+  .ta-loader__bump {
+    @apply hidden;
+  }
+}

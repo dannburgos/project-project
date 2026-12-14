@@ -41,6 +41,15 @@ export function ToyotaStack({ head, word, visual, cards }: ToyotaStackProps) {
           </p>
           <div className="ty-stack__frame">
             <ToyotaVisual visual={visual} className="ty-stack__visual" />
+            {/* Copia blanca de la palabra, dentro del marco: donde la foto se
+                ve, la palabra se lee en blanco; fuera, sigue en negro */}
+            <p
+              className="ty-stack__word ty-stack__word--over"
+              aria-hidden="true"
+              data-ty-word-over
+            >
+              {word}
+            </p>
           </div>
         </div>
         <ol className="ty-stack__list" aria-label={word}>

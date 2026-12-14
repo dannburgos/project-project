@@ -85,6 +85,9 @@ export function useProgressCar({
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (event.button !== 0) return;
+    // Sin esto el navegador empieza a seleccionar o arrastrar la página al
+    // mover, y corta el gesto
+    event.preventDefault();
     const car = event.currentTarget;
     car.setPointerCapture(event.pointerId);
     grabRef.current = event.clientX - car.getBoundingClientRect().left;
@@ -94,7 +97,8 @@ export function useProgressCar({
     window.dispatchEvent(new Event(SCROLL_LOCK_START_EVENT));
   };
 
-  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+  // Lleva el recorrido al punto de la línea donde está el cursor o el dedo
+  const followPointer = (event: PointerEvent<HTMLDivElement>) => {
     const road = roadRef.current;
     if (!isDraggingRef.current || !road) return;
     const rect = road.getBoundingClientRect();
@@ -106,6 +110,9 @@ export function useProgressCar({
 
   const handlePointerUp = (event: PointerEvent<HTMLDivElement>) => {
     if (!isDraggingRef.current) return;
+    // El auto queda justo donde se suelta, aunque el último movimiento no
+    // haya llegado (un gesto cancelado no trae una posición válida)
+    if (event.type === 'pointerup') followPointer(event);
     event.currentTarget.releasePointerCapture(event.pointerId);
     isDraggingRef.current = false;
     setIsDragging(false);
@@ -135,7 +142,7 @@ export function useProgressCar({
     marks,
     isDragging,
     handlePointerDown,
-    handlePointerMove,
+    handlePointerMove: followPointer,
     handlePointerUp,
     handleKeyDown
   };

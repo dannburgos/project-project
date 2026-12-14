@@ -21,8 +21,17 @@ export function ToyotaOpener({ opener }: ToyotaOpenerProps) {
         'ty-opener',
         opener.background.src && 'ty-opener--photo',
         opener.isBackgroundTall && 'ty-opener--tall',
-        opener.isBackgroundWide && 'ty-opener--wide'
+        opener.isBackgroundWide && 'ty-opener--wide',
+        opener.isBackgroundMirrored && 'ty-opener--mirror',
+        opener.isBackgroundInset && 'ty-opener--inset',
+        opener.isBackgroundFitted && 'ty-opener--fitted'
       )}
+      style={
+        {
+          '--opener-tone': opener.backgroundTone,
+          '--opener-focus': opener.backgroundFocus
+        } as CSSProperties
+      }
     >
       {/* La foto se recorre con el scroll (--pan de 0 a 1), más despacio que
           la página */}
@@ -35,12 +44,25 @@ export function ToyotaOpener({ opener }: ToyotaOpenerProps) {
 
       {/* El largo de la palabra ajusta su tamaño para que quepa en el ancho */}
       <p
-        className="ty-opener__word"
+        className={cn(
+          'ty-opener__word',
+          // Una frase larga no cabe en una línea en celular: va en dos
+          opener.word.includes(' ') && 'ty-opener__word--stacked'
+        )}
         style={{ '--word-chars': opener.word.length } as CSSProperties}
         aria-hidden="true"
       >
         {opener.word}
       </p>
+
+      {/* Solo en celular: retícula sobre la franja de la foto que se recoge
+          como una cortina con el scroll */}
+      <div className="ty-opener__curtain" aria-hidden="true">
+        <span className="ty-opener__pane" />
+        <span className="ty-opener__pane ty-opener__pane--right" />
+        <span className="ty-opener__pane ty-opener__pane--left" />
+        <span className="ty-opener__pane" />
+      </div>
 
       <div className="ty-opener__grid">
         <span className="ty-opener__cell ty-opener__cell--window" />
@@ -53,14 +75,22 @@ export function ToyotaOpener({ opener }: ToyotaOpenerProps) {
         </div>
 
         <div className="ty-opener__cell ty-opener__cell--solid ty-opener__cell--title">
-          {/* El nombre del capítulo ya está en la palabra gigante: aquí va
-              la pregunta que responde. El título real sigue diciendo el
-              nombre, para el lector de pantalla */}
+          {/* Sobre la pregunta del capítulo va el nombre del módulo (el mismo
+              de la palabra gigante); es también el título real para el
+              lector de pantalla */}
           <h2 className="ty-opener__title" data-ty-focus tabIndex={-1}>
-            {opener.kicker}
-            <span className="sr-only"> · {opener.word}</span>
+            {opener.word}
           </h2>
-          <p className="ty-opener__summary">{opener.summary}</p>
+          <p className="ty-opener__summary">
+            {opener.mobileSummary ? (
+              <>
+                <span className="md:hidden">{opener.mobileSummary}</span>
+                <span className="hidden md:inline">{opener.summary}</span>
+              </>
+            ) : (
+              opener.summary
+            )}
+          </p>
         </div>
         <div className="ty-opener__cell ty-opener__cell--media">
           <ToyotaVisual visual={opener.window} className="ty-opener__window" />

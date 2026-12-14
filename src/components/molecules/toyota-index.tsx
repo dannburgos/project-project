@@ -11,6 +11,10 @@ import { useCaseStoryCounter } from '@/hooks/use-case-story-counter';
 import { useProgressCar } from '@/hooks/use-progress-car';
 import { cn } from '@/lib/utils';
 
+// En la portada el auto aún no llega a ningún capítulo: así el nombre del
+// primero aparece cuando pasa por su hito, igual que los demás
+const COVER_SECTION = -1;
+
 type ToyotaIndexProps = {
   sections: readonly ToyotaSection[];
   labels: ToyotaLabels;
@@ -29,7 +33,7 @@ type ToyotaIndexProps = {
 // driveProgressCar.
 export function ToyotaIndex({ sections, labels, car }: ToyotaIndexProps) {
   const { ref, section, isOpen, handleToggle, handleJump } =
-    useCaseStoryCounter();
+    useCaseStoryCounter(COVER_SECTION);
   const {
     roadRef,
     marks,
@@ -86,7 +90,7 @@ export function ToyotaIndex({ sections, labels, car }: ToyotaIndexProps) {
           aria-label={labels.carControl}
           aria-valuemin={1}
           aria-valuemax={sections.length}
-          aria-valuenow={section + 1}
+          aria-valuenow={Math.max(section, 0) + 1}
           aria-valuetext={`${current.number} · ${current.name}`}
           className={cn(
             'ty-index__car',

@@ -26,14 +26,14 @@ export function ToyotaStrategy({
       <ToyotaOpener opener={strategy.opener} />
 
       {/* Propuesta de valor: la promesa en grande, los cinco cambios frente a
-          la experiencia tradicional y el canvas */}
+          la experiencia tradicional y una foto de la promesa */}
       <div className="ty-module">
         <p className="ty-promise" data-ty-mask>
           {value.promise}
         </p>
         <ToyotaShifts shifts={value.shifts} />
         <ToyotaVisual
-          visual={value.canvas}
+          visual={value.photo}
           className="ty-media ty-media--wide"
         />
       </div>

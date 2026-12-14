@@ -12,9 +12,11 @@ export const TOYOTA_MODEL_DETAILS: Readonly<
 > = {
   yaris: {
     id: 'yaris',
+    summary: 'Automóvil · Hatchback · Híbrido',
+    lineup: 'Automóvil · Hatchback · Híbrido',
     reasons: [
       {
-        text: 'Mide 3.955 mm de largo: el más compacto del catálogo',
+        text: 'Mide 3.955 mm de largo: el más compacto',
         tags: ['city']
       },
       { text: 'Motor híbrido de 1.5 L', tags: ['hybrid', 'saving'] },
@@ -22,6 +24,7 @@ export const TOYOTA_MODEL_DETAILS: Readonly<
       { text: 'Automóvil hatchback para 5 personas', tags: ['car'] },
       { text: SAFETY, tags: [] }
     ],
+    gap: 'No es SUV y tiene menos espacio que la Corolla Cross',
     versions: [
       {
         name: 'XL 1.5 HEV',
@@ -37,9 +40,9 @@ export const TOYOTA_MODEL_DETAILS: Readonly<
     specs: {
       seats: { text: '5', value: 5 },
       engine: { text: 'Híbrido 1.5 L' },
-      power: { text: '116 hp combinada', value: 116 },
+      power: { text: '116 hp', value: 116 },
       transmission: { text: 'Automática E-CVT' },
-      traction: { text: 'Delantera (2WD)' },
+      traction: { text: 'Delantera (4x2)' },
       length: { text: '3.955 mm', value: 3955 },
       width: { text: '1.745 mm', value: 1745 },
       height: { text: '1.520 mm', value: 1520 },
@@ -49,67 +52,21 @@ export const TOYOTA_MODEL_DETAILS: Readonly<
       trunk: {}
     }
   },
-  corolla: {
-    id: 'corolla',
-    reasons: [
-      {
-        text: 'Sedán de 4.630 mm de largo con tracción delantera',
-        tags: ['car']
-      },
-      { text: 'Motor híbrido de 1.8 L', tags: ['hybrid', 'saving'] },
-      { text: AUTO, tags: ['comfort'] },
-      {
-        text: 'Pantalla de 10" con CarPlay y Android Auto inalámbricos, según versión',
-        tags: ['technology']
-      },
-      { text: 'Sedán para 5 personas', tags: ['city'] },
-      { text: SAFETY, tags: [] }
-    ],
-    versions: [
-      {
-        name: 'XLI 1.8 HEV',
-        drivetrain: 'Híbrido 1.8 L · E-CVT · 4x2',
-        price: 109_900_000
-      },
-      {
-        name: 'XEI 1.8 HEV',
-        drivetrain: 'Híbrido 1.8 L · E-CVT · 4x2',
-        price: 122_200_000
-      },
-      {
-        name: 'SEG 1.8 HEV',
-        drivetrain: 'Híbrido 1.8 L · E-CVT · 4x2',
-        price: 135_200_000
-      }
-    ],
-    specs: {
-      seats: { text: '5', value: 5 },
-      engine: { text: 'Híbrido 1.8 L' },
-      power: { text: '121 hp combinada', value: 121 },
-      transmission: { text: 'Automática E-CVT' },
-      traction: { text: 'Delantera (2WD)' },
-      length: { text: '4.630 mm', value: 4630 },
-      width: { text: '1.780 mm', value: 1780 },
-      height: { text: '1.455 mm', value: 1455 },
-      clearance: { text: '148 mm', value: 148 },
-      airbags: { text: '7', value: 7 },
-      payload: { text: '410 kg', value: 410 },
-      trunk: {}
-    }
-  },
   corollaCross: {
     id: 'corollaCross',
+    summary: 'SUV compacta · Híbrida',
+    lineup: 'SUV compacta · Híbrida o gasolina',
     reasons: [
       {
-        text: 'SUV compacta para 5 personas, de 1.620 mm de alto',
+        text: 'SUV de 1.620 mm de alto y 161 mm de altura al piso',
         tags: ['space', 'suv']
       },
       { text: 'Versiones híbridas de 1.8 L', tags: ['hybrid', 'saving'] },
+      { text: AUTO, tags: ['comfort'] },
       {
-        text: 'Mide 4.460 mm de largo: más corta que el Corolla',
+        text: 'Mide 4.460 mm de largo: más corta que la RAV4',
         tags: ['city']
       },
-      { text: AUTO, tags: ['comfort'] },
       {
         text: 'Pantalla de 10" con CarPlay y Android Auto inalámbricos, según versión',
         tags: ['technology']
@@ -136,9 +93,9 @@ export const TOYOTA_MODEL_DETAILS: Readonly<
     specs: {
       seats: { text: '5', value: 5 },
       engine: { text: 'Híbrido 1.8 L o gasolina 2.0 L' },
-      power: { text: '121 hp híbrido o 169 hp gasolina', value: 169 },
-      transmission: { text: 'E-CVT (híbrido) o CVT 10 vel. (gasolina)' },
-      traction: { text: 'Delantera (2WD)' },
+      power: { text: '121 hp híbrido · 169 hp gasolina', value: 169 },
+      transmission: { text: 'E-CVT · CVT de 10 velocidades' },
+      traction: { text: 'Delantera (4x2)' },
       length: { text: '4.460 mm', value: 4460 },
       width: { text: '1.825 mm', value: 1825 },
       height: { text: '1.620 mm', value: 1620 },
@@ -150,6 +107,8 @@ export const TOYOTA_MODEL_DETAILS: Readonly<
   },
   rav4: {
     id: 'rav4',
+    summary: 'SUV mediana · Híbrida',
+    lineup: 'SUV mediana · Híbrida',
     reasons: [
       { text: 'SUV mediana de 4.600 mm de largo', tags: ['suv', 'space'] },
       { text: 'Motor híbrido de 2.5 L', tags: ['hybrid', 'saving'] },
@@ -191,6 +150,8 @@ export const TOYOTA_MODEL_DETAILS: Readonly<
   },
   hilux: {
     id: 'hilux',
+    summary: 'Pick-up · Doble cabina · Gasolina o diésel',
+    lineup: 'Pick-up · Doble cabina · Gasolina o diésel',
     reasons: [
       { text: 'Hasta 875 kg de capacidad de carga', tags: ['cargo'] },
       {
@@ -244,6 +205,8 @@ export const TOYOTA_MODEL_DETAILS: Readonly<
   },
   fortuner: {
     id: 'fortuner',
+    summary: 'SUV grande · 3 filas · Gasolina o diésel',
+    lineup: 'SUV grande · 3 filas · Gasolina o diésel',
     reasons: [
       {
         text: '7 puestos en 3 filas: el único del catálogo',

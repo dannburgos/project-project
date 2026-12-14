@@ -1,30 +1,29 @@
 'use client';
 
-import { ToyotaIcon } from '@/components/atoms/toyota-icon';
-import { cn } from '@/lib/utils';
 import { useAdvisorQuestion } from '../../hooks/use-advisor-question';
 import { toyotaAdvisorMessages as copy, fillTemplate } from '../../messages';
 import { TOYOTA_QUESTIONS } from '../../toyota-questions';
-import type { ToyotaAnswers } from '../../types/toyota-advisor.types';
-import { TaOptionTile } from '../atoms/ta-option-tile';
-import { TaBudgetPicker } from '../molecules/ta-budget-picker';
-import { TaConfigRow } from '../molecules/ta-config-row';
-import { TaScanner } from '../molecules/ta-scanner';
+import type {
+  ToyotaAnswers,
+  ToyotaQuestionPart
+} from '../../types/toyota-advisor.types';
+import { TaChipOption } from '../atoms/ta-chip-option';
+import { TaOption } from '../atoms/ta-option';
+import { TaBudgetRuler } from '../molecules/ta-budget-ruler';
+import { TaPrioritySlots } from '../molecules/ta-priority-slots';
+import { TaRadar } from '../molecules/ta-radar';
+import { TaSaid } from '../molecules/ta-said';
+import { TaSiteHeader } from '../molecules/ta-site-header';
 import { TaStepRail } from '../molecules/ta-step-rail';
-import { TaAdvisorBar } from '../molecules/ta-advisor-bar';
 
 type TaQuestionScreenProps = {
   questionId: string;
   initialAnswers: ToyotaAnswers;
 };
 
-const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'] as const;
-const QUOTA = [0, 1, 2] as const;
-
-// Una pregunta de la asesoría a pantalla completa (1440 × 900), en el panel
-// oscuro: arriba el avance; a la izquierda la pregunta y sus respuestas (en
-// tarjetas, en filas tipo configurador o sobre la regla de precios); a la
-// derecha el sistema mostrando qué entiende
+// Una pregunta de la asesoría en el panel oscuro: a la izquierda el avance,
+// la pregunta, sus respuestas y lo ya respondido; a la derecha el radar sin
+// adelantar ningún modelo
 export function TaQuestionScreen({
   questionId,
   initialAnswers
@@ -34,168 +33,155 @@ export function TaQuestionScreen({
     TOYOTA_QUESTIONS[0];
   const state = useAdvisorQuestion(question, initialAnswers);
   const advisor = copy.advisor;
-
   const [mainPart] = question.parts;
-  const isBudget = question.block === 'budget';
-  const isConfigurator = question.parts.length > 1;
-  const isMultiple = mainPart.kind !== 'single';
   const selected = state.getSelected(mainPart.id);
-  const isFull = state.isLimitReached(mainPart);
-  const answers = mainPart.options.filter(option => !option.isUnsure);
-  const unsure = mainPart.options.find(option => option.isUnsure);
-  const lastLetter = isConfigurator
-    ? undefined
-    : LETTERS[(isBudget ? 4 : answers.length) - 1];
+  const isFirst = question.number === 1;
+  const isLast = question.number === TOYOTA_QUESTIONS.length;
+
+  const counter = fillTemplate(advisor.counter, {
+    current: question.number,
+    total: TOYOTA_QUESTIONS.length,
+    block: question.isOptional
+      ? advisor.optional
+      : advisor.blocks[question.block]
+  });
+
+  const renderChips = (part: ToyotaQuestionPart, hideSelected = false) =>
+    part.options
+      .filter(option => !hideSelected || !selected.includes(option.id))
+      .map(option => (
+        <TaChipOption
+          key={option.id}
+          label={option.label}
+          isSoft={option.isUnsure}
+          isSelected={state.getSelected(part.id).includes(option.id)}
+          isDisabled={
+            state.isLimitReached(part) &&
+            !state.getSelected(part.id).includes(option.id)
+          }
+          onSelect={() => state.handleToggle(part, option.id)}
+        />
+      ));
 
   return (
-    <div className="ta-ask">
-      <TaAdvisorBar />
-      <TaStepRail blocks={state.rail.blocks} counter={state.rail.counter} />
-
-      <div className="ta-ask__body">
-        <section className="ta-ask__main">
-          <p className="ta-ask__block">
-            <span className="ta-ask__block-line" aria-hidden="true" />
-            {advisor.blocks[question.block]}
-            {question.isOptional && (
-              <span className="ta-ask__optional">{advisor.optional}</span>
-            )}
-          </p>
-          <h2 className="ta-ask__title">{question.title}</h2>
-          <div className="ta-ask__help">
-            {question.help && <span>{question.help}</span>}
-            {mainPart.kind === 'upToThree' && (
-              <span
-                className={cn('ta-ask__quota', isFull && 'ta-ask__quota--full')}
-              >
-                <span className="ta-ask__quota-pips" aria-hidden="true">
-                  {QUOTA.map(pip => (
-                    <span
-                      key={pip}
-                      className={cn(
-                        'ta-ask__pip',
-                        pip < selected.length && 'ta-ask__pip--on'
-                      )}
-                    />
-                  ))}
-                </span>
-                {fillTemplate(advisor.chosen, { count: selected.length })}
-              </span>
-            )}
-          </div>
-
-          {isBudget && (
-            <TaBudgetPicker
-              selectedId={selected[0]}
-              letters={LETTERS}
-              onSelect={optionId => state.handleToggle(mainPart, optionId)}
-            />
-          )}
-
-          {isConfigurator && (
-            <div className="ta-ask__config">
-              {question.parts.map((part, index) => (
-                <TaConfigRow
-                  key={part.id}
-                  part={part}
-                  index={index}
-                  selected={state.getSelected(part.id)}
-                  onToggle={optionId => state.handleToggle(part, optionId)}
-                />
-              ))}
-            </div>
-          )}
-
-          {!isBudget && !isConfigurator && (
-            <div
-              className={cn(
-                'ta-ask__options',
-                answers.length > 6 && 'ta-ask__options--dense',
-                mainPart.kind === 'multiple' && 'ta-ask__options--tall'
+    <div className="ta-screen">
+      <TaSiteHeader />
+      <section className="ta-msec">
+        <div className="ta-panel">
+          <div className="ta-panel__main">
+            <TaStepRail currentNumber={question.number} />
+            <span className="ta-eyebrow">{counter}</span>
+            <h3 className="ta-ask-title">
+              {question.title}
+              {question.help && (
+                <span className="ta-ask-title__help">{question.help}</span>
               )}
-              role={isMultiple ? 'group' : 'radiogroup'}
-            >
-              {answers.map((option, index) => {
-                const isOn = selected.includes(option.id);
-                return (
-                  <TaOptionTile
+            </h3>
+
+            {question.block === 'use' && (
+              <div className="ta-options" role="group">
+                {mainPart.options.map(option => (
+                  <TaOption
                     key={option.id}
                     label={option.label}
-                    letter={LETTERS[index]}
-                    icon={option.icon}
-                    isMultiple={isMultiple}
-                    isSelected={isOn}
-                    isDisabled={isFull && !isOn}
-                    scoreHint={
-                      option.tag ? `+1 ${copy.tags[option.tag]}` : undefined
-                    }
+                    isSoft={option.isUnsure}
+                    isSelected={selected.includes(option.id)}
                     onSelect={() => state.handleToggle(mainPart, option.id)}
                   />
+                ))}
+              </div>
+            )}
+
+            {question.block === 'car' &&
+              question.parts.map(part => {
+                const row =
+                  advisor.carRows[part.id as keyof typeof advisor.carRows];
+                return (
+                  <div key={part.id} className="ta-chip-row">
+                    <p>
+                      <b>{row.title}</b>
+                      {row.hint}
+                    </p>
+                    <div className="ta-chip-row__options" role="radiogroup">
+                      {renderChips(part)}
+                    </div>
+                  </div>
                 );
               })}
-            </div>
-          )}
 
-          {isFull && <p className="ta-ask__limit">{advisor.limitReached}</p>}
-
-          {unsure && !isConfigurator && (
-            <button
-              type="button"
-              className={cn(
-                'ta-ask__unsure',
-                selected.includes(unsure.id) && 'ta-ask__unsure--on'
-              )}
-              aria-pressed={selected.includes(unsure.id)}
-              onClick={() => state.handleToggle(mainPart, unsure.id)}
-            >
-              {unsure.label}
-            </button>
-          )}
-
-          <footer className="ta-ask__actions">
-            <button type="button" className="ta-button ta-button--ghost">
-              <ToyotaIcon name="arrow-left" className="size-5" />
-              {advisor.back}
-            </button>
-            <button
-              type="button"
-              className="ta-button ta-button--primary"
-              disabled={!state.canContinue}
-            >
-              {question.number === TOYOTA_QUESTIONS.length
-                ? advisor.toProfile
-                : advisor.next}
-              <ToyotaIcon
-                name="arrow-right"
-                className="ta-button__arrow size-5"
-              />
-            </button>
-            <span className="ta-ask__keys">
-              <kbd>
-                <ToyotaIcon name="enter" className="size-3.5" />
-              </kbd>
-              {advisor.keyHint}
-              {lastLetter && (
-                <>
-                  <span className="ta-ask__dot" aria-hidden="true" />
-                  {fillTemplate(advisor.letterHint, {
-                    first: LETTERS[0],
-                    last: lastLetter
+            {question.block === 'priorities' && (
+              <>
+                <TaPrioritySlots
+                  max={state.maxPriorities}
+                  chosen={selected.flatMap(id => {
+                    const option = mainPart.options.find(
+                      item => item.id === id
+                    );
+                    if (!option || option.isUnsure) return [];
+                    return [
+                      {
+                        id,
+                        label: option.label,
+                        hint: advisor.priorityHints[
+                          id as keyof typeof advisor.priorityHints
+                        ]
+                      }
+                    ];
                   })}
-                </>
-              )}
-            </span>
-          </footer>
-        </section>
+                />
+                <div className="ta-chip-row__options">
+                  {renderChips(mainPart, true)}
+                </div>
+              </>
+            )}
 
-        <TaScanner
-          tags={state.scanner.tags}
-          rows={state.scanner.rows}
-          maxPoints={state.scanner.maxPoints}
-          inPlay={state.scanner.inPlay}
-          notice={state.notice}
-        />
-      </div>
+            {question.block === 'budget' && (
+              <>
+                <TaBudgetRuler
+                  selectedId={selected[0]}
+                  onSelect={id => state.handleToggle(mainPart, id)}
+                />
+                <div>
+                  {mainPart.options
+                    .filter(option => option.isUnsure)
+                    .map(option => (
+                      <TaChipOption
+                        key={option.id}
+                        label={advisor.budgetNoSay}
+                        isSoft
+                        isSelected={selected.includes(option.id)}
+                        onSelect={() => state.handleToggle(mainPart, option.id)}
+                      />
+                    ))}
+                </div>
+              </>
+            )}
+
+            {state.said.length > 0 && <TaSaid items={state.said} />}
+
+            <footer className="ta-qfoot">
+              <button type="button" className="ta-text-button">
+                {isFirst ? advisor.home : advisor.back}
+              </button>
+              <button
+                type="button"
+                className="ta-btn ta-btn--primary"
+                disabled={!state.canContinue}
+              >
+                {isLast ? advisor.toProfile : advisor.next}
+              </button>
+            </footer>
+          </div>
+
+          <div className="ta-panel__side">
+            <TaRadar
+              mode="scan"
+              carCode={copy.visual.cycle.code}
+              carLabel={copy.visual.cycleScan}
+            />
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

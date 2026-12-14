@@ -1,28 +1,22 @@
-import { ToyotaCallout } from '@/components/molecules/toyota-callout';
 import { ToyotaCells } from '@/components/molecules/toyota-cells';
 import { ToyotaChapter } from '@/components/molecules/toyota-chapter';
 import { ToyotaChips } from '@/components/molecules/toyota-chips';
 import { ToyotaHead } from '@/components/molecules/toyota-head';
 import { ToyotaOpener } from '@/components/molecules/toyota-opener';
-import type {
-  ToyotaLabels,
-  ToyotaValidation as ToyotaValidationContent
-} from '@/content/toyota-story.types';
+import type { ToyotaValidation as ToyotaValidationContent } from '@/content/toyota-story.types';
 
 type ToyotaValidationProps = {
   index: number;
   label: string;
   validation: ToyotaValidationContent;
-  labels: ToyotaLabels;
 };
 
-// 06 · Validation & Learnings. Solo se completa con evidencia real: lo que
-// aún no se ha medido va como un espacio por completar.
+// 08 · Validation & Learnings. Aún no hay pruebas: presenta el plan, las metas
+// y las hipótesis. Los resultados solo se publican con evidencia real.
 export function ToyotaValidation({
   index,
   label,
-  validation,
-  labels
+  validation
 }: ToyotaValidationProps) {
   const { plan, next, closing } = validation;
 
@@ -37,10 +31,19 @@ export function ToyotaValidation({
         </p>
         <h4 className="ty-subtitle">{plan.tasksLabel}</h4>
         <ToyotaCells items={plan.tasks} columns={4} />
-        <ToyotaCallout
-          text={plan.pending}
-          label={labels.pending}
-          tone="pending"
+        <h4 className="ty-subtitle">{plan.participants.label}</h4>
+        <ToyotaCells items={plan.participants.items} columns={3} />
+        <h4 className="ty-subtitle">{plan.metrics.label}</h4>
+        <ToyotaCells
+          items={plan.metrics.items}
+          columns={3}
+          badge={plan.metrics.badge}
+        />
+        <h4 className="ty-subtitle">{plan.findings.label}</h4>
+        <ToyotaCells
+          items={plan.findings.items}
+          columns={2}
+          badge={plan.findings.badge}
         />
         <ToyotaChips items={next.steps} label={next.head.eyebrow} />
       </div>

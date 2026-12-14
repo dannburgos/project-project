@@ -39,6 +39,11 @@ export function ToyotaScrollGauge({
   label,
   className
 }: ToyotaScrollGaugeProps) {
+  // Dos líneas: todo menos la última palabra arriba y la última abajo
+  const words = label.split(' ');
+  const labelTail = words.pop();
+  const labelHead = words.join(' ');
+
   return (
     <div className={cn('ty-gauge', className)} aria-hidden="true" data-ty-hint>
       <svg className="ty-gauge__dial" viewBox="0 0 120 66">
@@ -69,7 +74,10 @@ export function ToyotaScrollGauge({
         </g>
         <rect className="ty-gauge__hub" x="55" y="55" width="10" height="10" />
       </svg>
-      <span className="ty-gauge__label">{label}</span>
+      <span className="ty-gauge__label">
+        <span>{labelHead}</span>
+        <span>{labelTail}</span>
+      </span>
     </div>
   );
 }

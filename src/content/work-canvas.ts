@@ -301,6 +301,9 @@ export const workCases: readonly WorkCase[] = [
       'Descubrimiento',
       'Estrategia',
       'Producto',
+      'Wireframes',
+      'Sistema de diseño',
+      'Prototipo',
       'Validación'
     ],
     frame: { x: 1070, y: 150, w: 440, h: 275 },

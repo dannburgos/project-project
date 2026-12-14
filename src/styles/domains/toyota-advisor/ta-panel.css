@@ -1,0 +1,404 @@
+/* El panel oscuro de la asesoría: preguntas, perfil, búsqueda y el inicio
+   del módulo en el home. A la izquierda la conversación, a la derecha el
+   radar */
+/* Todas las tarjetas de la dinámica miden lo mismo: se van a turnar en el
+   mismo espacio del home */
+.ta-panel,
+.ta-quest__panel {
+  @apply h-[600px];
+}
+
+.ta-panel {
+  @apply relative grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  background: #000;
+  color: #fff;
+}
+
+.ta-panel::before {
+  content: '';
+  @apply absolute inset-y-0 left-0 w-0.5;
+  background: var(--ta-red);
+}
+
+.ta-panel__main {
+  @apply flex min-h-0 flex-col px-12 pt-7 pb-6;
+}
+
+.ta-panel__side {
+  @apply flex min-h-0 py-5 pr-5;
+}
+
+.ta-panel__main .ta-eyebrow {
+  @apply mb-2.5;
+}
+
+/* ─── Avance ──────────────────────────────────────────────────────── */
+
+.ta-rail {
+  @apply mb-3 flex items-center gap-1.5;
+}
+
+.ta-rail__step i {
+  @apply block size-2.5;
+  border: 1.5px solid var(--ta-od3);
+}
+
+.ta-rail__step--done i {
+  @apply bg-white;
+  border-color: #fff;
+}
+
+.ta-rail__step--current i {
+  @apply w-6;
+  background: var(--ta-red);
+  border-color: var(--ta-red);
+}
+
+/* ─── Pregunta ────────────────────────────────────────────────────── */
+
+.ta-ask-title {
+  @apply mb-4 text-[34px] leading-[1.02] font-semibold tracking-[-0.005em];
+}
+
+.ta-ask-title--large {
+  @apply mb-3 text-[36px];
+}
+
+.ta-ask-title__help {
+  @apply mt-1.5 block text-lg font-light;
+  color: var(--ta-od2);
+}
+
+/* Respuestas en tarjeta */
+.ta-options {
+  @apply grid grid-cols-2 gap-2;
+}
+
+.ta-option {
+  @apply relative flex min-h-12 cursor-pointer items-center py-2 pr-4 pl-[54px] text-left text-base leading-[1.25];
+  border: 1px solid var(--ta-odl);
+  color: #fff;
+}
+
+.ta-option__mark {
+  @apply absolute top-1/2 left-[18px] -mt-2.5 size-5;
+  border: 1.5px solid var(--ta-od2);
+}
+
+.ta-option--on {
+  @apply bg-white;
+  border-color: #fff;
+  color: #000;
+}
+
+.ta-option--on .ta-option__mark {
+  background: var(--ta-red);
+  border-color: var(--ta-red);
+}
+
+.ta-option--on .ta-option__mark::after {
+  content: '';
+  @apply absolute top-px left-[5px] h-[11px] w-1.5 rotate-45;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+}
+
+.ta-option--soft {
+  border-style: dashed;
+}
+
+/* Versión compacta, en una fila de 4 (estado sin coincidencias) */
+
+/* Respuestas cortas en chip */
+.ta-chip-row {
+  @apply grid gap-1.5 py-2.5;
+  border-top: 1px solid var(--ta-odl2);
+}
+
+.ta-chip-row p {
+  @apply text-sm;
+  color: var(--ta-od3);
+}
+
+.ta-chip-row b {
+  @apply mr-1.5 text-base font-semibold;
+  color: #fff;
+}
+
+.ta-chip-row__options {
+  @apply flex flex-wrap gap-2;
+}
+
+.ta-chip-option {
+  @apply inline-flex h-10 cursor-pointer items-center gap-2 px-3.5 text-sm font-medium;
+  border: 1px solid var(--ta-odl);
+  color: #fff;
+}
+
+.ta-chip-option--on {
+  @apply bg-white;
+  border-color: #fff;
+  color: #000;
+}
+
+.ta-chip-option--on::before {
+  content: '';
+  @apply size-2.5;
+  background: var(--ta-red);
+}
+
+.ta-chip-option--soft {
+  border-style: dashed;
+}
+
+.ta-chip-option:disabled {
+  @apply cursor-not-allowed opacity-40;
+}
+
+/* Prioridades en casillas */
+.ta-slots {
+  @apply mb-4 grid grid-cols-3 gap-2;
+}
+
+.ta-slots__slot {
+  @apply flex min-h-[88px] flex-col justify-between bg-white p-3;
+  color: #000;
+}
+
+.ta-slots__slot::before {
+  content: '';
+  @apply size-2.5;
+  background: var(--ta-red);
+}
+
+.ta-slots__slot p {
+  @apply text-base font-bold;
+}
+
+.ta-slots__slot small {
+  @apply text-sm;
+  color: var(--ta-gray);
+}
+
+.ta-slots__slot--empty {
+  @apply justify-end bg-transparent;
+  border: 1.5px dashed var(--ta-odl);
+  color: var(--ta-od3);
+}
+
+.ta-slots__slot--empty::before {
+  @apply hidden;
+}
+
+.ta-slots__slot--empty p {
+  @apply text-sm font-normal;
+}
+
+/* Presupuesto sobre la regla */
+.ta-ruler {
+  @apply mb-3;
+}
+
+.ta-ruler__bands {
+  @apply grid grid-cols-4 gap-1;
+}
+
+.ta-ruler__band {
+  @apply flex min-h-[76px] cursor-pointer flex-col justify-between px-3 py-3 text-left text-base;
+  border: 1px solid var(--ta-odl);
+  color: #fff;
+}
+
+.ta-ruler__band small {
+  @apply text-sm;
+  color: var(--ta-od3);
+}
+
+.ta-ruler__band--on {
+  @apply bg-white;
+  border-color: #fff;
+  color: #000;
+}
+
+.ta-ruler__band--on small {
+  color: var(--ta-gray);
+}
+
+.ta-ruler__band--on::before {
+  content: '';
+  @apply mb-1.5 size-2.5;
+  background: var(--ta-red);
+}
+
+.ta-ruler__track {
+  @apply relative mt-3 mb-1 h-[68px];
+  border-top: 1px solid var(--ta-odl);
+}
+
+.ta-ruler__pin {
+  @apply absolute top-0 flex -translate-x-1/2 flex-col items-center gap-1.5 text-sm whitespace-nowrap;
+  left: var(--at);
+  color: var(--ta-od2);
+}
+
+.ta-ruler__pin::before {
+  content: '';
+  @apply h-3.5 w-px;
+  background: currentColor;
+}
+
+.ta-ruler__pin i {
+  @apply size-2.5 bg-white;
+}
+
+.ta-ruler__pin--out {
+  color: rgb(255 255 255 / 0.4);
+}
+
+.ta-ruler__pin--out i {
+  @apply bg-transparent;
+  border: 1.5px solid currentColor;
+}
+
+.ta-ruler__pin--low {
+  @apply top-8;
+}
+
+.ta-ruler__pin--low::before {
+  @apply h-0;
+}
+
+/* Lo ya respondido, como dato */
+.ta-said {
+  @apply mt-3 mb-2 flex flex-wrap gap-x-5 gap-y-1 pt-3;
+  border-top: 1px solid var(--ta-odl2);
+}
+
+.ta-said__item {
+  @apply inline-flex items-baseline gap-[9px] text-sm leading-[1.45];
+  color: var(--ta-od2);
+}
+
+.ta-said__item::before {
+  content: '';
+  @apply size-[5px] flex-none -translate-y-0.5 rounded-full;
+  background: var(--ta-red);
+}
+
+.ta-said__item b {
+  @apply font-semibold;
+  color: #fff;
+}
+
+.ta-said--light {
+  @apply m-0;
+  border-color: var(--ta-line2);
+}
+
+.ta-said--light .ta-said__item {
+  color: var(--ta-gray);
+}
+
+.ta-said--light .ta-said__item b {
+  color: #000;
+}
+
+/* Pie de la pregunta */
+.ta-qfoot {
+  @apply mt-auto flex items-center justify-between gap-4 pt-4;
+  border-top: 1px solid var(--ta-odl2);
+}
+
+.ta-qfoot--idle {
+  @apply opacity-35;
+}
+
+/* ─── Perfil ──────────────────────────────────────────────────────── */
+
+.ta-interp {
+  @apply mb-3 grid gap-1 px-4 py-2.5;
+  border: 1px dashed var(--ta-odl);
+}
+
+.ta-interp__head {
+  @apply flex items-center justify-between;
+}
+
+.ta-interp__text {
+  @apply text-base leading-[1.35] font-semibold;
+}
+
+.ta-profile {
+  @apply mb-2;
+  border-top: 1px solid var(--ta-odl2);
+}
+
+.ta-profile__row {
+  @apply grid items-baseline gap-4 py-1.5;
+  grid-template-columns: 150px 1fr auto;
+  border-bottom: 1px solid var(--ta-odl2);
+}
+
+.ta-profile__row--idle {
+  @apply opacity-45;
+}
+
+.ta-profile dt {
+  @apply text-sm font-semibold;
+  color: var(--ta-od3);
+}
+
+.ta-profile dd {
+  @apply text-base leading-[1.3] font-semibold;
+}
+
+.ta-profile dd small {
+  @apply mt-0.5 block text-sm font-normal;
+  color: var(--ta-od3);
+}
+
+.ta-profile .ta-text-button {
+  border-bottom-width: 1px;
+}
+
+.ta-profile__edit {
+  @apply -mx-4 mt-1 px-4 pt-2.5 pb-2.5;
+  background: rgb(255 255 255 / 0.07);
+  border-left: 2px solid var(--ta-red);
+}
+
+.ta-profile__edit dt {
+  @apply mb-1.5;
+  color: #fff;
+}
+
+.ta-profile__edit dd {
+  @apply mb-2 text-sm font-medium;
+}
+
+.ta-profile__edit-actions {
+  @apply flex items-center justify-between;
+}
+
+/* ─── Home ────────────────────────────────────────────────────────── */
+
+.ta-catalog-section {
+  @apply scroll-mt-10 px-[72px] py-[88px];
+}
+
+.ta-catalog-section__head {
+  @apply mb-9 flex items-end justify-between;
+}
+
+.ta-catalog {
+  @apply grid grid-cols-5 gap-4;
+}
+
+.ta-catalog__visual {
+  @apply mb-3.5 aspect-[4/3];
+}
+
+.ta-catalog__name {
+  @apply font-bold uppercase;
+}

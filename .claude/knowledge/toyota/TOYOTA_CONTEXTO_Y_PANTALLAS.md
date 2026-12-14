@@ -1,6 +1,6 @@
 # Toyota — Beyond the Model · Contexto del proyecto y pantallas
 
-Resumen de todo lo trabajado en el caso Toyota hasta el 1 de diciembre de 2026: qué es, cómo está el caso en el sitio y qué pantallas se definieron frente a las que se llegaron a construir. Sale de los documentos de esta carpeta, del código y del historial de git. El detalle completo sigue en los documentos de origen (ver sección 9).
+Resumen de todo lo trabajado en el caso Toyota hasta el 11 de diciembre de 2026: qué es, cómo está el caso en el sitio y qué pantallas se definieron frente a las que se llegaron a construir. Sale de los documentos de esta carpeta, del código y del historial de git. El detalle completo sigue en los documentos de origen (ver sección 9).
 
 ---
 
@@ -49,6 +49,7 @@ Resumen de todo lo trabajado en el caso Toyota hasta el 1 de diciembre de 2026: 
 | 24 nov 2026 | Capítulos reorganizados (de 6 a 5), contenido compactado, aperturas más cortas, pista horizontal del benchmark, bloque de la persona usuaria y sistema de diseño en hojas vivas |
 | 25 nov 2026 | Ajustes de aperturas, pilares y escala de texto; sistema de diseño simplificado (iconos y demos de movimiento); lógica con un ejemplo en vez de la matriz. **Prototipo «Encuentra tu Toyota»: tablero de 13 pantallas** (rama `feat/toyota-prototype`) |
 | 30 nov 2026 | El prototipo se une a `main`. Todo Toyota queda en `main` |
+| 1–11 dic 2026 | **Rediseño del prototipo** (rama `feat/toyota-prototype-adjustments`): el tablero pasa de 13 a **10 pantallas**. Se quitan las pantallas de detalle, comparación y las dos variantes de resultado; la comparación pasa a vivir dentro del Resultado. Home con banner de 750 px, tarjeta «dinámica» de 600 px de alto, radar sin textos y loader con 4 carros. Se ajusta al manual de marca (rojo #EB0A1E, titulares en mayúsculas en negrita, esquinas rectas). En el sitio, el flujo del capítulo 04 pasa a 8 pasos y se quita la hoja «Tarjeta de modelo» |
 
 ---
 
@@ -61,7 +62,7 @@ Resumen de todo lo trabajado en el caso Toyota hasta el 1 de diciembre de 2026: 
 | 01 | Contexto | ¿Qué es Beyond the Model y qué problema aborda? | Recorrido actual del sitio en 4 pasos · problema y oportunidad en dos recuadros · «Solución»: tres pilares sobre una foto larga de la Land Cruiser Prado |
 | 02 | Descubrimiento | — | Análisis de referentes en pista horizontal (Hyundai, Renault, Autocosmos, cada uno con su fortaleza, oportunidad y criterios) · definición del problema en 4 pasos · persona usuaria (foto, 4 segmentos, puntos de dolor como hipótesis y trabajo por hacer) |
 | 03 | Estrategia | La propuesta de valor y la estrategia de IA. | Promesa «Encuentra el Toyota que se adapta a tu vida.», tabla de cinco cambios (experiencia tradicional → Beyond the Model) y canvas · estrategia de IA en 4 capas con sus garantías |
-| 04 | Producto | La lógica, el flujo y el sistema de diseño del MVP. | Lógica de recomendación con un ejemplo en 3 pasos · flujo propuesto de 8 pasos con sus 6 etapas y salidas a Toyota · sistema de diseño en hojas vivas (5 fundamentos: Color, Tipografía, Iconos, Movimiento, Accesibilidad; 4 componentes: Botón, Etiqueta y opción, Panel de pregunta, Tarjeta de modelo) |
+| 04 | Producto | La lógica, el flujo y el sistema de diseño del MVP. | Lógica de recomendación con un ejemplo en 3 pasos · flujo propuesto de 8 pasos (Menú o Home, Inicio, Asesoría, Tu perfil, Búsqueda, Resultado, Comparación, Continuar en Toyota) con sus 6 etapas y salidas a Toyota · sistema de diseño en hojas vivas (5 fundamentos: Color, Tipografía, Iconos, Movimiento, Accesibilidad; 3 componentes: Botón, Etiqueta y opción, Panel de pregunta) |
 | 05 | Validación | — | Plan, criterios y tareas; resultados e iteraciones como «Por completar con evidencia real» · próximos pasos · aviso de concepto independiente |
 
 El caso pasó por varias rondas de recorte: hoy mide unas 25 pantallas de scroll a 1068 × 817 (empezó en 61).
@@ -113,33 +114,34 @@ Para el capítulo de experiencia del caso se pidió además una secuencia de 6 p
 
 ### 5.2 Lo que se construyó
 
-**Tablero del prototipo:** `/prototypes/toyota/board`. Son 13 pantallas de 1440 px de ancho, una debajo de otra, con la persona de ejemplo «Coincidencia total» (familia, ciudad y carretera, hasta $150 M, híbrido y SUV). Usan los datos reales del catálogo y la lógica de puntos real.
+**Tablero del prototipo:** `/prototypes/toyota/board`. Son 10 pantallas de 1440 px de ancho, una debajo de otra, con la persona de ejemplo «Coincidencia total» (familia, ciudad y carretera, hasta $150 M, híbrido y SUV). Usan los datos reales del catálogo y la lógica de puntos real.
 
-| # | Pantalla construida | Qué muestra | Estado |
-|---|---|---|---|
-| 1 | Home de Toyota | El módulo dentro del home: hero con recorte y atajo «¿No sabes cuál elegir?», marquesina, sección 01 con la retícula que se escanea (incluye el inicio del módulo y sus 3 pasos), catálogo de 6 modelos y pie | Construida. El «Inicio del módulo» quedó dentro del home, no como pantalla aparte |
-| 2 | Asesoría · Pregunta 1 | ¿Cómo te mueves? Varias opciones, cada una muestra qué suma | Construida |
-| 3 | Asesoría · Pregunta 2 | Personas, tipo y motor en tres filas, como un configurador | Construida |
-| 4 | Asesoría · Pregunta 3 | Prioridades (hasta 3). A la derecha, en vivo, qué suma cada respuesta y el ranking de los 6 modelos | Construida |
-| 5 | Asesoría · Pregunta 4 | Presupuesto sobre una regla con el precio real de cada modelo | Construida |
-| 6 | Tu perfil | Respuestas, lo que suma cada una y la lectura del sistema marcada como interpretación | Construida |
-| 7 | Tu perfil · Editando | Panel oscuro al costado con el efecto en el ranking antes de guardar | Construida. **Nueva**, no estaba definida |
-| 8 | Análisis | El perfil se cruza con los 6 modelos mientras una línea los recorre | Construida, **pendiente de aprobación** |
-| 9 | Resultado | Destacado Corolla Cross («Cumple 2 de tus 2 prioridades»), cada razón unida a la respuesta que la pidió; alternativas Yaris HB y Corolla con «Le falta»; barra de comparar fija | Construida |
-| 10 | Resultado · Se acercan | Fortuner y RAV4 enfrentados, con lo que cumple y lo que no | Construida (variante «Similar a tu perfil») |
-| 11 | Resultado · La opción más cercana | Fortuner sobre una barra de presupuesto con el exceso de $22.900.000 en rojo | Construida (variante «Con ventajas») |
-| 12 | Detalle del vehículo | Por qué es para ti, recorrido con 4 puntos sobre la foto unidos a las prioridades, versiones con tu presupuesto marcado, ficha técnica, foto de contexto y banda final | Construida |
-| 13 | Comparación | Columnas fijas, «Solo diferencias» encendido (oculta 4 filas iguales) y el mejor valor de cada fila en rojo | Construida |
+| # | Pantalla construida | Qué muestra |
+|---|---|---|
+| 01 | Home | Hero («Encuentra tu Toyota» sobre un banner de 750 px con el carro centrado), tarjeta «dinámica» de 600 px con el título y «Empezar asesoría», y catálogo en versión clara |
+| 02 | Pregunta 1 · «Día a día en ciudad» | ¿Cómo te mueves? Con una sola opción marcada |
+| 03 | Pregunta 1 · «Viajes en familia» | La misma pregunta al sumar una segunda opción |
+| 04 | Pregunta 2 | ¿Cómo te imaginas tu carro? Personas, tipo y motor en tres filas |
+| 05 | Pregunta 3 | Prioridades (hasta 3) en casillas |
+| 06 | Pregunta 4 | Presupuesto sobre una regla con el precio de cada modelo |
+| 07 | Tu perfil | Las respuestas y lo que suma cada una, con «Editar» |
+| 08 | Tu perfil · cambiando el presupuesto | La edición con el efecto en el radar |
+| 09 | Buscando tu Toyota | El loader pasa por 4 carros y entrega el resultado |
+| 10 | Resultado | La ganadora, sus razones y la comparación, en la misma página |
+
+En las preguntas, el radar de la derecha no lleva textos (se quitaron «3 elegidas», «5 modelos», «Va sumando», etc.). Todas las tarjetas «dinámicas» (home, preguntas, perfil, edición y loader) miden exactamente **600 px** de alto.
+
+**Pantallas que salieron:** Detalle del vehículo, Comparación como pantalla propia y las variantes «Se acercan» y «La opción más cercana». Sus componentes y su lógica auxiliar se borraron del dominio.
 
 **Interacción:** algunas pantallas tienen partes que responden, según el código: elegir opciones de las preguntas, editar el perfil, marcar modelos para comparar, la tabla de comparación y los puntos sobre la foto del detalle. Pero el tablero no es un recorrido navegable de una pantalla a otra: cada pantalla está fija en su momento del recorrido.
 
-**Imágenes del prototipo:** cada recurso visual es una caja gris con su rótulo. Todavía no hay fotos.
+**Imágenes del prototipo:** el home ya usa foto y el catálogo muestra los modelos. Los modelos se están reemplazando por imágenes realistas de un solo estilo (referencia: render mate gris sobre fondo oscuro con retícula y luz roja); los prompts están en `prompts-imagenes-modelos.md`.
 
 **Referencia visual:** la vitrina de Honda (panel oscuro con retícula técnica, tarjeta de producto con escenario gris y marquesina), llevada a la marca Toyota sin copiarla.
 
 ### 5.3 Las pantallas dentro del caso
 
-- El capítulo 05 «Experience Design» se fusionó con 04 Producto el 24 nov. Hoy el 04 cierra con el **sistema de diseño**, no con las pantallas.
+- El capítulo 05 «Experience Design» se fusionó con 04 Producto el 24 nov. Hoy el 04 cierra con el **sistema de diseño** y su flujo ya sigue las 10 pantallas del prototipo.
 - Las seis cajas grises de pantallas que hubo en el caso se quitaron el 24 nov. Quedó la idea de que, si se agregan capturas reales del prototipo, irían en otro módulo.
 - En Work, el frame de Toyota tiene la pestaña de prototipo que lleva al tablero.
 
@@ -157,21 +159,21 @@ Para el capítulo de experiencia del caso se pidió además una secuencia de 6 p
 | Fortuner | SUV grande · 3 filas | Gasolina 2.7 L o diésel 2.8 L | $242.900.000 | 7 |
 
 - **Fuente:** toyota.com.co y fichas técnicas oficiales, consultadas el 18 nov 2026. Los datos de la RAV4 vienen de Autocosmos y están marcados «por confirmar».
-- **Precios:** vigentes del 1 al 30 de noviembre de 2026, así que **ya vencieron** (hoy es 1 dic 2026).
+- **Precios:** vigentes del 1 al 30 de noviembre de 2026, así que **ya vencieron** (hoy es 11 dic 2026).
 - **Lógica:** cada respuesta suma etiquetas; solo entran los modelos cuyo precio «desde» no supera el presupuesto; se ordenan por puntos y, si empatan, gana el de menor precio. Se muestran 1 destacado y hasta 2 alternativas.
 
 ---
 
 ## 7. Pendientes
 
-1. **Análisis («Buscando tu Toyota»):** aprobarla o quitarla.
+1. ~~Análisis («Buscando tu Toyota»)~~: se quedó como pantalla 09, con el loader de 4 carros.
 2. **Validación:** probar el prototipo con personas o declarar la limitación en el caso; completar resultados e iteraciones solo con evidencia real.
 3. **Precios:** vencieron el 30 nov 2026. Actualizarlos o indicar la fecha de consulta en el caso y el prototipo.
 4. **RAV4:** confirmar medidas, potencia y altura al piso en la ficha oficial.
 5. **Baúl y consumo:** siguen sin dato oficial.
-6. **Prototipo:** hacerlo navegable de pantalla a pantalla, si se quiere un recorrido; hoy es un tablero.
-7. **Imágenes del prototipo:** reemplazar las cajas grises por fotografía con permiso de uso.
-8. **Pantallas en el caso:** decidir si se agregan capturas reales del prototipo y en qué módulo.
+6. **Prototipo:** hacerlo navegable de pantalla a pantalla, si se quiere un recorrido; hoy es un tablero estático de 10 pantallas.
+7. **Imágenes de los modelos:** elegir el estilo único, generar las imágenes de los 5 modelos y colocarlas en el prototipo.
+8. **Pantallas en el caso:** agregar las capturas del tablero en un módulo del capítulo 04, cuando existan las imágenes finales.
 9. **Tipografía:** usar Toyota Type en la versión final, si hay acceso.
 10. **Uso de marca:** mantener visible que es un concepto de portafolio, no un sitio oficial.
 11. **Fuentes de investigación secundaria:** verificarlas antes de citarlas.
@@ -187,7 +189,7 @@ Para el capítulo de experiencia del caso se pidió además una secuencia de 6 p
 | Movimiento del caso | `src/lib/case-story/toyota-motion.ts`, `src/lib/case-story/toyota-progress-car.ts`, `src/hooks/use-progress-car.ts`, `src/hooks/use-sticky-sequence.ts` |
 | Estilos del caso | `src/styles/components/organisms/toyota-story.css`, `src/styles/components/molecules/toyota-blocks.css`, `toyota-design.css` |
 | Prototipo | `src/domains/toyota-advisor/` (catálogo, preguntas, lógica de puntos, detalles por modelo, textos en `messages.ts`) |
-| Tablero | `src/app/(prototypes)/prototypes/toyota/board/page.tsx` → `ta-board.tsx` |
+| Tablero | `src/app/(prototypes)/prototypes/toyota/board/page.tsx` → `ta-board.tsx` (home, preguntas, perfil, análisis y resultado) |
 | Estilos del prototipo | `src/styles/domains/toyota-advisor/` |
 | Fotos | `public/toyota/fotos/` (publicadas) y `public/toyota/originales/` (solo local) |
 
@@ -203,5 +205,6 @@ Para el capítulo de experiencia del caso se pidió además una secuencia de 6 p
 | `ficha-datos-prototipo.md` | Datos, versiones y precios de los 6 modelos, rangos de presupuesto y vacíos de información |
 | `referencias-web.md` | Referentes web analizados y patrones de composición y movimiento |
 | `prototipo-encuentra-tu-toyota.html` | Primer prototipo en HTML; de ahí salieron los valores del sistema de diseño |
+| `prompts-imagenes-modelos.md` | Prompts para generar las imágenes realistas de los modelos |
 | `copy/` | Perfil de producto, terminología aprobada y registro de cambios del copy |
 | `TOYOTA_CONTEXTO_Y_PANTALLAS.md` | Este resumen |
