@@ -44,7 +44,7 @@ export function ToyotaDiscovery({
       {/* Usuario: la persona en un solo bloque, con su foto, sus segmentos,
           sus puntos de dolor y el trabajo que quiere lograr */}
       <div className="ty-module ty-module--spacious">
-        <ToyotaHead head={user.head} size="large" />
+        <ToyotaHead head={user.head} size="large" className="ty-head--user" />
         <ToyotaPersona user={user} />
       </div>
     </ToyotaChapter>

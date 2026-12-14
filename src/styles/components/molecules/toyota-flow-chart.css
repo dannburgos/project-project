@@ -1,0 +1,109 @@
+/* ─── Flujo en celular: diagrama vertical ─────────────────────────── */
+
+/* Bloques redondeados unidos con flechas, rombo para la decisión y bloques
+   grises para las salidas. El alto de los bloques es fijo para que el regreso
+   de la decisión caiga siempre en su sitio */
+.ty-chart {
+  @apply flex flex-col items-center md:hidden;
+  --chart-red: var(--ty-red);
+  --chart-line: #8a8a8a;
+}
+
+.ty-chart__block {
+  @apply flex w-full flex-col items-center;
+}
+
+.ty-chart__node {
+  @apply flex flex-col items-center justify-center rounded-xl px-3 text-center;
+  width: 200px;
+  height: 52px;
+  background: var(--chart-red);
+  color: var(--ty-white);
+}
+
+.ty-chart__node--highlight {
+  background: var(--ty-white);
+  color: var(--chart-red);
+}
+
+.ty-chart__label {
+  @apply leading-[1.2] font-semibold whitespace-nowrap;
+  font-size: 16px;
+}
+
+.ty-chart__note {
+  @apply text-xs leading-[1.3] opacity-90;
+}
+
+/* Flecha entre bloques */
+.ty-chart__arrow {
+  @apply relative block h-[18px] w-0.5 shrink-0;
+  background: var(--chart-line);
+}
+
+.ty-chart__arrow::after {
+  @apply absolute bottom-0.5 left-1/2 size-2 -translate-x-1/2 rotate-45 border-r-2 border-b-2 content-[''];
+  border-color: var(--chart-line);
+}
+
+.ty-chart__loop {
+  @apply relative flex w-full flex-col items-center;
+}
+
+.ty-chart__decision {
+  @apply flex items-center justify-center text-center text-sm leading-[1.2] font-semibold;
+  width: 140px;
+  height: 80px;
+  background: var(--ty-white);
+  color: #000;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.ty-chart__question {
+  max-width: 6em;
+}
+
+/* Trazo del «No»: sale del rombo y vuelve al paso anterior. Sus medidas
+   parten del centro del diagrama */
+.ty-chart__return {
+  @apply pointer-events-none absolute top-0 left-1/2 w-px overflow-visible;
+  height: 100%;
+  fill: none;
+  stroke: var(--chart-line);
+  stroke-width: 2px;
+}
+
+.ty-chart__answer {
+  @apply flex size-6 items-center justify-center rounded-full border-2 text-xs font-semibold;
+  border-color: #3fbf6a;
+  background: var(--ty-surface);
+  color: var(--ty-white);
+}
+
+.ty-chart__answer--no {
+  @apply absolute -translate-x-1/2 -translate-y-1/2;
+  top: 103px;
+  left: calc(50% + 135px);
+  border-color: var(--chart-red);
+}
+
+.ty-chart__exits-label {
+  @apply mt-2 text-xs;
+  color: var(--ty-muted);
+}
+
+/* La salida se abre en dos */
+.ty-chart__fork {
+  @apply relative mt-1.5 block h-4 w-1/2 border-x-2 border-t-2;
+  border-color: var(--chart-line);
+}
+
+.ty-chart__exits {
+  @apply grid w-full grid-cols-2 gap-3;
+}
+
+.ty-chart__end {
+  @apply flex min-h-11 items-center justify-center rounded-xl px-2 text-center text-sm leading-[1.2] font-semibold;
+  background: #5c5c5c;
+  color: var(--ty-white);
+}

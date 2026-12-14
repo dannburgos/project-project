@@ -139,6 +139,15 @@
   padding-bottom: 150px;
 }
 
+/* En celular, 24 px entre la portada y «Análisis de referentes», y 80 px
+   antes de «Definición del problema» */
+@media (max-width: 767px) {
+  .ty-module--bleed {
+    padding-top: 24px;
+    padding-bottom: 80px;
+  }
+}
+
 /* Módulo con 100 px de aire abajo (el problema, antes del usuario) */
 .ty-module--roomy {
   padding-bottom: 100px;
@@ -165,6 +174,32 @@
 
 .ty-module--blueprint > * {
   @apply relative;
+}
+
+/* Entre el final de cada módulo y la portada del siguiente, 150 px. El último
+   capítulo termina en su cierre, así que no entra */
+.ty-chapter > .ty-module:last-child,
+.ty-chapter > .ty-stack:last-child {
+  padding-bottom: 150px;
+}
+
+/* En celular son 80 px. Los pilares fijos ya traen unos 26 px de aire bajo su
+   texto, así que ponen el resto */
+@media (max-width: 767px) {
+  .ty-chapter > .ty-module:last-child,
+  .ty-chapter > .ty-stack:last-child {
+    padding-bottom: 80px;
+  }
+
+  .ty-chapter > .ty-stack[data-pinned]:last-child {
+    padding-bottom: 60px;
+  }
+}
+
+/* 30 px más de aire arriba y abajo del contenido */
+.ty-module.ty-module--blueprint {
+  padding-top: 30px;
+  padding-bottom: calc(var(--ty-module-space) + 30px);
 }
 
 /* ─── Índice del caso ─────────────────────────────────────────────── */
@@ -195,7 +230,9 @@
    por la que pasa el auto y de los globos de los hitos, para que nunca se
    crucen */
 .ty-index__compact {
-  @apply fixed right-4 bottom-18 z-40 md:right-6;
+  /* En celular no va: la línea del carro ya muestra el avance y sus marcas
+     llevan a cada capítulo */
+  @apply fixed right-6 bottom-18 z-40 hidden md:block;
 }
 
 .ty-index__toggle {
@@ -315,6 +352,12 @@
   transition: filter 200ms ease;
 }
 
+/* El gesto lo recibe siempre el auto: si cae sobre una de sus imágenes, el
+   navegador intenta arrastrarla como archivo y corta el arrastre */
+.ty-index__car * {
+  @apply pointer-events-none select-none;
+}
+
 .ty-index__car:focus-visible {
   outline: 2px solid var(--ty-red);
   outline-offset: 4px;
@@ -325,10 +368,17 @@
   filter: drop-shadow(0 6px 6px rgb(0 0 0 / 0.32));
 }
 
-.ty-index__car:hover:not(.ty-index__car--dragging) .ty-index__hint,
 .ty-index__car:focus-visible .ty-index__hint {
   @apply opacity-100;
   translate: calc(var(--bubble-at, 0) * (var(--car-width) - 100%)) 0;
+}
+
+/* Solo con cursor: con el dedo, el aviso se quedaba puesto después de soltar */
+@media (hover: hover) {
+  .ty-index__car:hover:not(.ty-index__car--dragging) .ty-index__hint {
+    @apply opacity-100;
+    translate: calc(var(--bubble-at, 0) * (var(--car-width) - 100%)) 0;
+  }
 }
 
 /* Al arrastrar no hay aviso; el aviso se alinea con el auto, no con la línea */
@@ -556,9 +606,9 @@
   @apply absolute inset-0;
 }
 
-/* Al empezar a crecer, la foto sube sobre el titular y la descripción (z-10)
-   y los deja detrás. El velocímetro queda siempre encima */
-.ty-cover__runway[data-grown] .ty-cover__frame {
+/* Capas fijas: la descripción (z-10) queda debajo de la foto, que la tapa al
+   crecer; el titular (z-30) y el velocímetro quedan siempre encima */
+.ty-cover__frame {
   @apply z-20;
 }
 
@@ -593,45 +643,38 @@
   @apply size-full;
 }
 
+/* La foto crece un poco desde el borde de abajo: así el techo de la cabina
+   sube hacia el titular sin dejar hueco abajo */
+.ty-cover__visual.ty-visual--image {
+  @apply origin-bottom scale-[1.08];
+}
+
+/* En celular, todo lo de la portada respeta el margen de la pantalla: la
+   tarjeta de la foto, el texto y la flecha de volver */
+@media (max-width: 767px) {
+  .ty-cover__frame {
+    --cover-side: var(--ty-gutter);
+  }
+
+  .ty-cover__intro {
+    right: var(--ty-gutter);
+  }
+
+  body:has(.ty-story) .wk-present-back {
+    @apply left-6;
+  }
+
+  body:has(.ty-story):has(.wk-present-back) .site-header__logo {
+    @apply left-20;
+  }
+}
+
 /* El letrero de la caja gris va arriba del centro, dentro de lo que se ve
    cuando la captura todavía es tarjeta (y lejos del titular) */
 .ty-cover__visual:not(.ty-visual--image) {
   @apply items-start justify-center text-center;
   padding-top: 24svh;
   padding-inline: 14%;
-}
-
-/* Los textos de la portada llevan una sombra suave: sobre fondo negro no se
-   nota y, cuando la foto crece detrás, mantiene la lectura aunque pase un
-   destello de luz. El titular suma un filo corto y oscuro pegado a la letra
-   (contraste) y un velo amplio, sin oscurecer la foto */
-.ty-cover__intro {
-  text-shadow:
-    0 1px 2px rgb(0 0 0 / 0.55),
-    0 4px 20px rgb(0 0 0 / 0.5);
-}
-
-.ty-cover__title {
-  text-shadow:
-    0 1px 2px rgb(0 0 0 / 0.65),
-    0 4px 14px rgb(0 0 0 / 0.5),
-    0 10px 40px rgb(0 0 0 / 0.45);
-}
-
-/* Un velo oscuro, suave y desenfocado detrás del titular: levanta el
-   contraste justo donde está el texto y deja el resto de la foto limpia. Sobre
-   el fondo negro del inicio no se nota */
-.ty-cover__title::before,
-.ty-cover__intro::before {
-  @apply pointer-events-none absolute -z-10 content-[''];
-  inset: -28px -56px -20px;
-  background: radial-gradient(
-    closest-side,
-    rgb(0 0 0 / 0.5),
-    rgb(0 0 0 / 0.28) 55%,
-    rgb(0 0 0 / 0)
-  );
-  filter: blur(8px);
 }
 
 /* Composición de la portada: la foto queda al centro como tarjeta, el titular
@@ -641,8 +684,10 @@
    Model». Al crecer la foto, los textos se quedan donde están */
 .ty-cover__title {
   --title-size: clamp(32px, 4.8vw, 88px);
-  @apply absolute z-10 flex w-max flex-col items-start gap-2 font-black uppercase;
-  top: 24svh;
+  @apply absolute z-30 flex w-max flex-col items-start gap-2 font-black uppercase;
+  /* Centrado en el cielo: entre el menú (9svh) y el techo de la cabina (30svh) */
+  top: 19.5svh;
+  @apply -translate-y-1/2;
   left: var(--ty-gutter);
   font-size: var(--title-size);
   line-height: 0.9;
@@ -665,9 +710,16 @@
   color: var(--ty-red);
 }
 
+/* En celular el proyecto va en dos renglones: «Beyond the» y «Model» */
+@media (max-width: 767px) {
+  .ty-cover__project {
+    @apply max-w-[8em] whitespace-normal;
+  }
+}
+
 /* Un solo párrafo con lo esencial, abajo a la izquierda */
 .ty-cover__intro {
-  @apply absolute z-10 max-w-md text-lg leading-[1.35] font-normal;
+  @apply absolute z-10 max-w-md text-[18px] leading-[1.35] font-normal md:text-lg;
   /* En celular va abajo a la izquierda y sube para no quedar bajo el botón
      del índice */
   bottom: 120px;
@@ -693,10 +745,18 @@
   bottom: 96px;
 }
 
+/* Centrado en altura entre el borde de la captura (tarjeta) y el de la
+   pantalla: la tarjeta deja 20svh abajo, así que el centro va a 10svh */
+@media (min-width: 768px) {
+  .ty-gauge.ty-cover__hint {
+    @apply translate-y-1/2;
+    bottom: 10svh;
+  }
+}
+
 @media (min-width: 1024px) {
   .ty-cover__hint {
     @apply right-auto left-1/2 -translate-x-1/2;
-    bottom: 12px;
   }
 
   /* Deja al menos 64 px de aire entre el texto y el medidor */
@@ -707,7 +767,8 @@
 
 .ty-gauge {
   --gauge: 0;
-  @apply flex flex-col items-center gap-2;
+  /* 10 % más pequeño, desde su centro: no cambia dónde queda */
+  @apply flex scale-90 flex-col items-center gap-2;
 }
 
 .ty-gauge__dial {
@@ -747,7 +808,7 @@
 }
 
 .ty-gauge__label {
-  @apply text-xs font-semibold tracking-[0.18em] whitespace-nowrap uppercase;
+  @apply flex flex-col items-center text-center text-xs font-semibold tracking-[0.18em] whitespace-nowrap uppercase;
   color: var(--ty-fg);
 }
 
@@ -769,7 +830,7 @@
 }
 
 .ty-cover__facts {
-  @apply mx-auto flex flex-col gap-10;
+  @apply mx-auto flex flex-col gap-6 md:gap-10;
   width: min(100% - var(--ty-gutter) * 2, var(--ty-content));
   /* 50 px más de fondo negro arriba y abajo de la ficha */
   padding-block: calc(var(--ty-module-space) + 50px);
@@ -788,7 +849,8 @@
 }
 
 .ty-facts__item {
-  @apply relative flex min-h-32 flex-col justify-between gap-6 border-r border-b p-6;
+  /* En celular van una debajo de otra: sin altura mínima y con poco aire */
+  @apply relative flex flex-col justify-start gap-2 border-r border-b px-6 py-4 md:min-h-32 md:gap-6 md:py-6;
   border-color: var(--ty-line);
 }
 
@@ -803,7 +865,7 @@
 }
 
 .ty-facts__value {
-  @apply text-lg leading-[1.2] font-semibold;
+  @apply text-[16px] leading-[1.2] font-semibold md:text-lg;
 }
 
 /* ─── Apertura de capítulo ────────────────────────────────────────── */
@@ -813,7 +875,12 @@
    son ventanas (referencias: Longbow y S-2K) */
 .ty-opener {
   --opener-gap: 16svh;
-  --opener-row: 21vw;
+  /* Casi cuadradas (21 % del ancho), pero sin pasar de 30 % del alto de la
+     pantalla: en ventanas bajas todo se veía demasiado grande */
+  --opener-row: min(21vw, 30svh);
+  /* Cuánto se recorre la foto de fondo con el scroll: una parte pequeña de
+     su recorrido total, alrededor del centro (1 = recorrido completo) */
+  --opener-drift: 0.12;
   @apply relative;
   /* El fondo y la palabra son fijos con margen negativo: sin recorte se
      quedarían pegados una pantalla más, encima de lo que sigue. clip no crea
@@ -836,15 +903,24 @@
    encabezado del sitio: abajo lo taparía la cuadrícula */
 /* Con foto: el punto de enfoque va un poco a la izquierda, donde está el
    protagonista, para que no se pierda al recortar en pantallas angostas.
-   La foto horizontal se amplía un poco y, con el scroll (--pan de 0 a 1),
-   se desliza de arriba hacia abajo por dentro del fondo, más lento que la
-   página. Sin scroll animado queda centrada */
+   La foto horizontal no se amplía: con el scroll (--pan de 0 a 1) sube por
+   dentro del fondo, mucho más lento que la página */
 .ty-opener__visual.ty-visual--image {
-  --opener-zoom: 1.3;
+  /* Margen de recorrido: la imagen es 180 px más alta que el fondo (sin
+     escalar) y con el scroll sube ese tramo por dentro */
+  --opener-zoom: 1;
+  --opener-travel: 180px;
+  height: calc(100cqh + var(--opener-travel));
   object-position: 35% 50%;
-  transform-origin: 35% 50%;
-  scale: var(--opener-zoom);
-  translate: 0 calc((0.5 - var(--pan, 0.5)) * (var(--opener-zoom) - 1) * 100cqh);
+  translate: 0 calc(var(--pan, 0.5) * var(--opener-travel) * -1);
+}
+
+/* Foto en espejo: se voltea de izquierda a derecha (el ancho de la escala va
+   en negativo) sin cambiar el zoom */
+.ty-opener--mirror .ty-opener__visual.ty-visual--image {
+  scale: calc(var(--opener-zoom) * -1) var(--opener-zoom);
+  object-position: 65% 50%;
+  transform-origin: 50% 50%;
 }
 
 /* Con una foto panorámica (más ancha que la pantalla) tampoco se amplía: se
@@ -852,16 +928,22 @@
    ya trae pavimento de sobra abajo, así que llena todo el fondo */
 .ty-opener--wide .ty-opener__visual.ty-visual--image {
   --opener-zoom: 1;
+  --opener-drift: 0.5;
   @apply h-full w-auto max-w-none min-w-full;
-  translate: calc(var(--pan, 0) * (100cqw - 100%)) 0;
+  translate: calc(
+      (0.5 + (var(--pan, 0) - 0.5) * var(--opener-drift)) * (100cqw - 100%)
+    )
+    0;
 }
 
 /* Con una foto vertical (más alta que la pantalla) no hace falta ampliar:
    se recorre entera, de arriba abajo */
 .ty-opener--tall .ty-opener__visual.ty-visual--image {
   --opener-zoom: 1;
+  --opener-drift: 0.18;
   @apply h-auto min-h-full w-full;
-  translate: 0 calc(var(--pan, 0) * (100cqh - 100%));
+  translate: 0
+    calc((0.5 + (var(--pan, 0) - 0.5) * var(--opener-drift)) * (100cqh - 100%));
 }
 
 .ty-opener__visual:not(.ty-visual--image) {
@@ -873,7 +955,11 @@
 /* Las palabras cortas usan el tamaño gigante; las largas (DESCUBRIMIENTO)
    bajan según su número de letras para no salirse de la pantalla */
 .ty-opener__word {
-  --word-size: min(var(--ty-display), calc(128vw / var(--word-chars, 8)));
+  --word-size: min(
+    var(--ty-display),
+    calc(128vw / var(--word-chars, 8)),
+    calc(var(--opener-row) * 0.67)
+  );
   @apply relative z-10 text-center font-black whitespace-nowrap uppercase;
   /* Parte a la altura de la primera fila de celdas; con el scroll se mueve de
      forma continua, más lento que la página (toyota-motion.ts) */
@@ -908,11 +994,11 @@
     grid-auto-rows: minmax(var(--opener-row), auto);
   }
 
-  /* La palabra queda a la altura de la primera fila de celdas */
+  /* La palabra queda quieta dentro de la franja de foto libre, arriba de las
+     celdas: su caja va de 12,6 % a 33 % del alto de la pantalla, sin bajar
+     debajo de las celdas ni salirse de esa franja */
   .ty-opener__word {
-    top: calc(
-      var(--opener-gap) + var(--opener-row) / 2 - var(--word-size) * 0.45
-    );
+    top: calc(var(--opener-gap) * 0.3);
   }
 }
 
@@ -925,6 +1011,15 @@
 .ty-opener__cell::after {
   @apply absolute -top-2 -left-[5px] z-10 text-xs leading-none content-['+'];
   color: var(--ty-fg);
+}
+
+/* Las celdas vacías son ventanas a la foto: sin líneas ni cruces encima */
+.ty-opener__cell--window {
+  @apply border-0;
+}
+
+.ty-opener__cell--window::after {
+  @apply hidden;
 }
 
 .ty-opener__cell--solid {
@@ -951,7 +1046,7 @@
 }
 
 .ty-opener__cell--number {
-  @apply z-10 flex items-end p-6;
+  @apply z-10 flex items-center p-6;
 }
 
 .ty-opener__number {
@@ -960,12 +1055,17 @@
   color: var(--ty-red);
 }
 
+/* En los capítulos oscuros la celda es negra: el número va en blanco */
+.ty-chapter--dark .ty-opener__number {
+  color: var(--ty-white);
+}
+
 .ty-opener__cell--title {
   @apply col-span-2 flex flex-col justify-center gap-4 p-6 md:p-10;
 }
 
 .ty-opener__title {
-  @apply text-xs font-semibold tracking-[0.14em] uppercase outline-none;
+  @apply text-xs font-bold tracking-[0.14em] uppercase outline-none;
   color: var(--ty-red);
 }
 
@@ -975,9 +1075,98 @@
   /* Subtítulo: la pregunta del capítulo siempre va en dos líneas en
      computador; el ancho en em sigue al tamaño del texto */
   max-width: 18em;
-  font-size: clamp(24px, 2.2vw, 32px);
+  font-size: clamp(24px, 2.6vw, 38px);
   line-height: 1.1;
   text-wrap: balance;
+}
+
+/* Portada con foto cuadrada sin ampliar (Wireframes y Sistema de diseño): la foto sube junto con
+   la cuadrícula en vez de quedarse fija, así que las celdas nunca se le montan.
+   El carro ocupa la franja del 42 % al 70 % de la altura: la de las dos
+   ventanas vacías de la izquierda */
+/* El azul va en toda la portada: la cuadrícula es un poco más alta que la
+   pantalla y, con el azul solo en el fondo, la última fila quedaba sin él */
+.ty-opener--inset {
+  background: var(--opener-tone, #040b18);
+}
+
+.ty-opener--inset .ty-opener__backdrop {
+  @apply relative;
+}
+
+/* Sobre el azul oscuro, las líneas y cruces de la cuadrícula parecen rayas
+   sueltas: estas portadas no las llevan */
+.ty-opener--inset .ty-opener__cell {
+  @apply border-0;
+}
+
+.ty-opener--inset .ty-opener__cell::after {
+  @apply hidden;
+}
+
+/* En celular no hay ventanas: la cuadrícula empieza debajo del carro */
+.ty-opener--inset .ty-opener__visual.ty-visual--image {
+  height: 100cqh;
+  object-fit: contain;
+  object-position: 0% 42%;
+  translate: none;
+  background: transparent;
+}
+
+.ty-opener--inset .ty-opener__grid {
+  margin-top: 62svh;
+}
+
+/* Desde tableta, el ancho se limita para que el carro no pase de la mitad */
+@media (min-width: 768px) {
+  .ty-opener--inset .ty-opener__visual.ty-visual--image {
+    width: min(100cqh, 64cqw);
+    mask-image: linear-gradient(90deg, #000 82%, transparent);
+  }
+
+  .ty-opener--inset .ty-opener__grid {
+    margin-top: var(--opener-gap);
+  }
+}
+
+/* Foto recortada a su protagonista (la camioneta desarmada): desde tableta
+   llena las dos ventanas de la izquierda. Las llantas quedan sobre la celda
+   del texto y el ancho se limita para que no suba hasta la palabra. Los bordes
+   se funden con el azul */
+@media (min-width: 768px) {
+  .ty-opener--inset.ty-opener--fitted .ty-opener__visual.ty-visual--image {
+    --fitted-width: min(
+      48cqw,
+      calc((var(--opener-row) + var(--opener-gap) * 0.2) * 2.1)
+    );
+    width: var(--fitted-width);
+    height: auto;
+    margin-left: 1cqw;
+    margin-top: calc(
+      var(--opener-gap) + var(--opener-row) - var(--fitted-width) * 0.512 - 12px
+    );
+    mask-image:
+      linear-gradient(90deg, transparent, #000 5%, #000 92%, transparent),
+      linear-gradient(transparent, #000 5%, #000 72%, transparent);
+    mask-composite: intersect;
+  }
+}
+
+/* La imagen vertical de las manos se ve completa dentro de su celda: los
+   lados se completan con el azul de la imagen y sus bordes se funden en él */
+.ty-opener--fitted .ty-opener__cell--media {
+  background: #00081e;
+}
+
+.ty-opener--fitted .ty-opener__cell--media .ty-opener__window {
+  @apply right-auto left-1/2 w-auto max-w-none -translate-x-1/2;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 14%,
+    #000 86%,
+    transparent
+  );
 }
 
 /* En celular, menos celdas: se quitan las que solo son ventana o relleno y
@@ -988,19 +1177,92 @@
     @apply hidden;
   }
 
-  .ty-opener__cell--number,
+  /* Sin la imagen pequeña: la foto de la franja basta */
   .ty-opener__cell--media {
-    @apply col-span-2;
+    @apply hidden;
+  }
+
+  /* Sin el número ni el antetítulo: la palabra gigante ya dice en qué módulo
+     va. El título sigue ahí para el lector de pantalla */
+  .ty-opener__cell--number {
+    @apply hidden;
+  }
+
+  .ty-opener__title {
+    @apply sr-only;
   }
 
   /* Filas a la medida de su contenido; la imagen guarda su proporción */
   .ty-opener__grid {
     grid-auto-rows: auto;
   }
+}
 
-  .ty-opener__cell--media {
-    @apply aspect-[16/10];
+/* En celular la foto no llena la pantalla (solo se veía una cuarta parte de
+   su ancho): es una franja 4:3 arriba, con la palabra sobre su borde de abajo
+   y la cuadrícula debajo. Va después de las variantes para ganarles */
+@media (max-width: 767px) {
+  .ty-opener .ty-opener__backdrop {
+    @apply relative mb-0;
+    height: 75vw;
   }
+
+  .ty-opener--photo .ty-opener__backdrop::after {
+    @apply absolute inset-x-0 bottom-0 h-2/5 content-[''];
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.55));
+  }
+
+  .ty-opener .ty-opener__visual.ty-visual--image {
+    height: 100%;
+    object-position: var(--opener-focus, 50% 50%);
+    translate: none;
+  }
+
+  /* La panorámica se recorre entera, de lado a lado, con el scroll */
+  .ty-opener.ty-opener--wide .ty-opener__visual.ty-visual--image {
+    translate: calc(var(--pan, 0.5) * (100cqw - 100%)) 0;
+  }
+
+  .ty-opener .ty-opener__word {
+    top: 0;
+    margin-top: calc(var(--word-size) * -0.9 - 12px);
+    margin-bottom: 12px;
+  }
+
+  .ty-opener .ty-opener__grid {
+    margin-top: 0;
+  }
+}
+
+/* Cortina de la franja en celular: cuatro celdas con líneas y cruces; las
+   dos sólidas tapan parte de la foto y de la palabra y, con el scroll
+   (--slide de 0 a 1), salen hacia los lados. Sin movimiento queda abierta */
+.ty-opener__curtain {
+  @apply pointer-events-none absolute inset-x-0 top-0 z-20 grid grid-cols-2 grid-rows-2 overflow-hidden md:hidden;
+  height: 75vw;
+}
+
+.ty-opener__pane {
+  @apply relative border-t border-l;
+  border-color: rgb(255 255 255 / 0.55);
+  opacity: calc(1 - var(--slide, 1));
+}
+
+.ty-opener__pane::after {
+  @apply absolute -top-2 -left-[5px] text-xs leading-none content-['+'];
+  color: var(--ty-white);
+}
+
+.ty-opener__pane--right,
+.ty-opener__pane--left {
+  background: var(--ty-surface);
+  border-color: var(--ty-line);
+  opacity: 1;
+  translate: calc(var(--slide, 1) * 101%) 0;
+}
+
+.ty-opener__pane--left {
+  translate: calc(var(--slide, 1) * -101%) 0;
 }
 
 /* ─── Usuario ───────────────────────────────────────────────────────── */
@@ -1069,7 +1331,10 @@
   }
 
   .ty-user__visual {
-    @apply aspect-auto h-full min-h-[420px];
+    /* Se estira con la fila y mide lo mismo que la columna de texto: sin
+       tamaño propio (contain), la foto no empuja la altura de la fila */
+    @apply aspect-auto h-auto min-h-[420px] self-stretch;
+    contain: size;
   }
 }
 
@@ -1097,6 +1362,11 @@
   @apply relative z-20 px-6 text-center font-black uppercase;
   font-size: var(--stack-word);
   line-height: 0.9;
+}
+
+/* La copia blanca solo se usa donde la palabra se cruza con la foto */
+.ty-stack__word--over {
+  @apply hidden;
 }
 
 .ty-stack__frame {
@@ -1169,10 +1439,19 @@
     @apply sticky top-0 z-20 self-start;
   }
 
-  /* La palabra va encima de la foto y es lo que queda fijo arriba */
+  /* La palabra es lo que queda fijo arriba. En negro va debajo de la foto;
+     donde la foto se ve, su copia blanca (dentro del marco) la reemplaza */
   .ty-stack__word {
-    @apply absolute inset-x-0;
+    @apply absolute inset-x-0 z-0;
     top: calc(var(--site-header-clearance) + 16px);
+  }
+
+  .ty-stack__word--over {
+    @apply absolute block;
+    inset-inline: auto;
+    left: calc((100% - 100vw) / 2);
+    width: 100vw;
+    color: var(--ty-white);
   }
 
   .ty-stack__frame {
@@ -1203,6 +1482,14 @@
     margin-bottom: 0;
   }
 
+  /* Pausa al final: el pilar 03 y la foto se quedan fijos medio marco más de
+     scroll antes de soltarse, para que el 03 se alcance a leer */
+  .ty-stack__list::after {
+    @apply block;
+    height: calc(var(--stack-frame-height) * 0.5);
+    content: '';
+  }
+
   .ty-stack__caption {
     @apply col-start-1 row-start-1 max-w-xs self-center justify-self-end;
   }
@@ -1212,9 +1499,146 @@
   }
 }
 
+/* Celular: el titular de la solución cabe en sus dos líneas y la palabra
+   gigante va más grande, una palabra por línea */
+@media (max-width: 767px) {
+  .ty-stack {
+    --stack-word: 21vw;
+  }
+
+  .ty-story .ty-head.ty-stack__head .ty-head__title {
+    font-size: 22px;
+    white-space: pre;
+  }
+}
+
+/* Celular con movimiento (data-pinned): como en computador, la foto se mete
+   bajo la palabra y el bloque queda fijo; los textos de los pilares se relevan
+   en el mismo lugar, debajo de la foto */
+@media (max-width: 767px) {
+  .ty-stack[data-pinned] {
+    --stack-word-top: calc(var(--site-header-clearance) + 4px);
+    --stack-frame-top: calc(var(--stack-word-top) + var(--stack-word) * 0.45);
+    --stack-frame-height: 46svh;
+    /* Lo que queda fijo mide hasta donde acaba el texto del pilar, no toda la
+       pantalla: así no sobra blanco al soltarse */
+    --stack-view: calc(
+      var(--stack-frame-top) + var(--stack-frame-height) + 180px
+    );
+  }
+
+  /* Cada pilar pide 45 svh de scroll */
+  .ty-stack[data-pinned] .ty-stack__body {
+    @apply grid;
+    height: 235svh;
+    /* La palabra va a --stack-word-top dentro del bloque: se sube eso para
+       que no quede un hueco bajo el titular */
+    margin-top: calc(8px - var(--stack-word-top));
+  }
+
+  .ty-stack[data-pinned] .ty-stack__pin,
+  .ty-stack[data-pinned] .ty-stack__list {
+    @apply sticky top-0 self-start;
+    height: var(--stack-view);
+    grid-area: 1 / 1;
+  }
+
+  .ty-stack[data-pinned] .ty-stack__word {
+    @apply absolute inset-x-0 z-0;
+    top: var(--stack-word-top);
+  }
+
+  /* El marco sube hasta el borde de arriba de la pantalla, por detrás de la
+     palabra; abajo corta en el mismo sitio. --cut es lo que aún no se ve por
+     arriba: al llegar, y mientras el titular sigue en pantalla */
+  .ty-stack[data-pinned] .ty-stack__frame {
+    @apply absolute top-0 left-1/2 m-0 aspect-auto;
+    width: calc(100% - var(--ty-gutter) * 2 - 80px);
+    height: calc(var(--stack-frame-top) + var(--stack-frame-height));
+    translate: -50% 0;
+    transform: none;
+    clip-path: inset(var(--cut, 0px) 0 0 0);
+  }
+
+  /* La copia blanca de la palabra, justo sobre la negra */
+  .ty-stack[data-pinned] .ty-stack__word--over {
+    @apply block;
+    top: var(--stack-word-top);
+    inset-inline: auto;
+    left: calc((100% - 100vw) / 2);
+    width: 100vw;
+    color: var(--ty-white);
+  }
+
+  .ty-stack[data-pinned] .ty-stack__list {
+    @apply z-20 pt-0;
+    width: 100%;
+  }
+
+  .ty-stack[data-pinned] .ty-stack__card {
+    @apply absolute inset-x-0;
+    top: calc(var(--stack-frame-top) + var(--stack-frame-height) + 20px);
+    padding-inline: var(--ty-gutter);
+  }
+
+  .ty-stack[data-pinned] .ty-stack__caption {
+    @apply gap-2;
+  }
+
+  /* Relevo de pilares: el número, el título y el texto entran desde abajo, uno
+     tras otro, y salen hacia arriba. data-past marca los que ya pasaron */
+  .ty-stack[data-pinned] .ty-stack__caption > * {
+    @apply opacity-0;
+    translate: 0 36px;
+    transition:
+      opacity calc(0.25s * var(--ty-pace, 1)) ease,
+      translate calc(0.35s * var(--ty-pace, 1)) cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .ty-stack[data-pinned] .ty-stack__card[data-past] .ty-stack__caption > * {
+    translate: 0 -28px;
+  }
+
+  .ty-stack[data-pinned] .ty-stack__card[data-active] .ty-stack__caption > * {
+    @apply opacity-100;
+    translate: 0 0;
+    transition:
+      opacity calc(0.45s * var(--ty-pace, 1)) ease
+        calc(var(--stack-delay, 0.12s) * var(--ty-pace, 1)),
+      translate calc(0.65s * var(--ty-pace, 1)) cubic-bezier(0.16, 1, 0.3, 1)
+        calc(var(--stack-delay, 0.12s) * var(--ty-pace, 1));
+  }
+
+  .ty-stack[data-pinned] .ty-stack__title {
+    --stack-delay: 0.19s;
+  }
+
+  .ty-stack[data-pinned] .ty-stack__text {
+    --stack-delay: 0.27s;
+  }
+
+  /* Trazo rojo junto al número: se dibuja al llegar el pilar */
+  .ty-stack[data-pinned] .ty-stack__number {
+    @apply flex items-center gap-3;
+  }
+
+  .ty-stack[data-pinned] .ty-stack__number::after {
+    @apply h-0.5 w-12 origin-left content-[''];
+    background: var(--ty-red);
+    scale: 0 1;
+    transition: scale calc(0.3s * var(--ty-pace, 1)) ease;
+  }
+
+  .ty-stack[data-pinned] .ty-stack__card[data-active] .ty-stack__number::after {
+    scale: 1 1;
+    transition: scale calc(0.7s * var(--ty-pace, 1))
+      cubic-bezier(0.16, 1, 0.3, 1) calc(0.3s * var(--ty-pace, 1));
+  }
+}
+
 /* ─── Pista horizontal del benchmark ──────────────────────────────── */
 
-/* En celular (y con «reducir movimiento») la pista se desliza con el dedo,
+/* Con «reducir movimiento» (desde tableta) la pista se desliza con el dedo,
    panel por panel */
 .ty-track {
   @apply relative;
@@ -1228,6 +1652,11 @@
 .ty-track__top {
   @apply mx-auto flex items-end justify-between gap-6;
   width: min(100% - var(--ty-gutter) * 2, var(--ty-content));
+}
+
+/* Título de la sección: 38 px fijos, como los demás títulos de cabecera */
+.ty-track__top .ty-head__title {
+  font-size: 38px;
 }
 
 .ty-track__progress {
@@ -1271,7 +1700,9 @@
 }
 
 .ty-track__name {
-  @apply text-2xl font-semibold;
+  /* El nombre visible es la palabra vertical de la izquierda; este título
+     queda solo para el lector de pantalla */
+  @apply sr-only;
 }
 
 /* Marco de la captura: su borde de abajo queda alineado con el de las notas.
@@ -1368,11 +1799,7 @@
   .ty-track__body {
     @apply grid h-full gap-x-8 gap-y-3;
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
-  }
-
-  .ty-track__name {
-    @apply col-span-2;
+    grid-template-rows: minmax(0, 1fr);
   }
 
   .ty-track__frame {
@@ -1399,6 +1826,39 @@
     /* Las dos notas van abajo, a ras con la foto, una sobre la otra */
     @apply gap-10 self-stretch;
     justify-content: flex-end;
+  }
+}
+
+/* Celular: las marcas van una debajo de otra, con su nombre horizontal
+   arriba, y se recorren con el scroll normal de la página */
+@media (max-width: 767px) {
+  .ty-track__viewport {
+    @apply overflow-visible;
+    scroll-snap-type: none;
+  }
+
+  .ty-track__rail {
+    @apply w-full flex-col gap-12;
+  }
+
+  .ty-track__panel {
+    @apply w-full flex-col gap-3 pt-4;
+  }
+
+  .ty-track__spine {
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: 18px;
+    line-height: 1.05;
+  }
+
+  .ty-track__note-label,
+  .ty-track__note-text {
+    font-size: 16px;
+  }
+
+  .ty-track__note-text {
+    @apply font-normal;
   }
 }
 
@@ -1429,5 +1889,102 @@
 
   .ty-cover__stage {
     @apply relative;
+  }
+}
+
+/* En celular, 16 px entre el titular de «Usuario» y su foto */
+@media (max-width: 767px) {
+  .ty-head--user + .ty-user {
+    margin-top: calc(16px - var(--ty-module-space));
+  }
+
+  .ty-user .ty-user__visual {
+    @apply aspect-auto object-cover;
+    height: 300px;
+    object-position: 50% 30%;
+  }
+}
+
+/* En celular, 80 px exactos entre los pasos del problema y «Usuario» */
+@media (max-width: 767px) {
+  .ty-story .ty-module.ty-module--roomy {
+    padding-bottom: 80px;
+  }
+
+  .ty-story .ty-head.ty-head--user {
+    padding-top: 0;
+  }
+}
+
+/* En celular, tamaños de «Quiénes son» */
+@media (max-width: 767px) {
+  .ty-story .ty-user .ty-user__segment-title {
+    font-size: 18px;
+  }
+
+  .ty-story .ty-user .ty-user__segment-text {
+    font-size: 16px;
+  }
+}
+
+/* En celular la palabra de todas las portadas mide 40 px */
+@media (max-width: 767px) {
+  .ty-story .ty-opener .ty-opener__word {
+    --word-size: 40px;
+  }
+}
+
+/* En celular, «Sistema de diseño» no cabe en una línea a 40 px: va en dos y
+   sube una línea más para quedar entera sobre la foto */
+@media (max-width: 767px) {
+  .ty-story .ty-opener .ty-opener__word.ty-opener__word--stacked {
+    @apply px-6 whitespace-normal;
+    margin-top: calc(var(--word-size) * -1.8 - 12px);
+  }
+}
+
+/* En celular, la lógica de recomendación va sin el párrafo */
+@media (max-width: 767px) {
+  .ty-story #toyota-3 .ty-opener + .ty-module .ty-body.ty-body--large {
+    @apply hidden;
+  }
+}
+
+/* En celular, la portada de Producto va sin la celda de la frase. Queda solo
+   para lectores de pantalla, porque lleva el título del capítulo */
+@media (max-width: 767px) {
+  .ty-story #toyota-3 .ty-opener .ty-opener__cell.ty-opener__cell--title {
+    @apply sr-only;
+  }
+}
+
+/* En celular, el sistema de diseño va claro (en computador sigue oscuro) */
+@media (max-width: 767px) {
+  .ty-story .ty-chapter[data-ty-mobile-world='light'] {
+    --ty-fg: var(--ty-black);
+    --ty-muted: var(--ty-gray);
+    --ty-line: rgb(0 0 0 / 0.16);
+    --ty-surface: var(--ty-white);
+    --ty-subtle: #f4f4f4;
+    --ty-placeholder: #e4e4e4;
+    --ty-placeholder-text: var(--ty-gray);
+    background: var(--ty-white);
+    color: var(--ty-fg);
+  }
+}
+
+/* En celular, el sistema de diseño va sin encabezado: la portada ya lo
+   nombra (queda para lectores de pantalla) */
+@media (max-width: 767px) {
+  .ty-story #toyota-5 .ty-module .ty-head {
+    @apply sr-only;
+  }
+}
+
+/* En celular, 36 px entre la portada del sistema de diseño y su menú (24 de
+   la portada y 12 del módulo) */
+@media (max-width: 767px) {
+  .ty-story #toyota-5 .ty-opener + .ty-module {
+    padding-top: 12px;
   }
 }

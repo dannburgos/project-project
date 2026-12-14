@@ -64,10 +64,10 @@ export type ToyotaStep = {
 // que se mueve más lento
 export type ToyotaOpener = {
   number: string;
-  // Rótulo corto sobre la pregunta del capítulo, por ejemplo «Capítulo 01»
-  kicker: string;
   word: string;
   summary: string;
+  // Frase distinta para celular, cuando allí el capítulo muestra menos
+  mobileSummary?: string;
   background: ToyotaVisual;
   // La foto de fondo es vertical (más alta que la pantalla): con el scroll se
   // recorre entera, de arriba abajo, sin acercarla
@@ -75,6 +75,18 @@ export type ToyotaOpener = {
   // La foto de fondo es panorámica (más ancha que la pantalla): con el scroll
   // se recorre de izquierda a derecha, sin acercarla
   isBackgroundWide?: boolean;
+  // La foto de fondo se muestra en espejo (de izquierda a derecha)
+  isBackgroundMirrored?: boolean;
+  // Foto cuadrada que no se amplía para llenar el ancho: va completa, a la
+  // izquierda, donde las celdas son ventanas y no tapan a su protagonista
+  isBackgroundInset?: boolean;
+  // Color del borde de esa foto, para que el resto de la portada continúe igual
+  backgroundTone?: string;
+  // En celular la foto es una franja 4:3: qué parte se muestra (object-position)
+  backgroundFocus?: string;
+  // Esa foto viene recortada a su protagonista: se ajusta al espacio libre de
+  // la cuadrícula
+  isBackgroundFitted?: boolean;
   window: ToyotaVisual;
 };
 
@@ -95,24 +107,6 @@ export type ToyotaBenchmarkReference = {
   visual: ToyotaVisual;
 };
 
-// Ejemplo de la regla de recomendación: respuestas, filtro de presupuesto y
-// orden por puntos
-export type ToyotaLogicExample = {
-  label: string;
-  answers: { title: string; tags: readonly string[] };
-  budget: { title: string; text: string };
-  ranking: {
-    title: string;
-    models: readonly {
-      name: string;
-      price: string;
-      points: string;
-      isWinner?: boolean;
-    }[];
-    note: string;
-  };
-};
-
 export type ToyotaLayer = {
   number: string;
   name: string;
@@ -128,11 +122,20 @@ export type ToyotaFlowStage = {
   isHighlight?: boolean;
 };
 
+// La decisión del diagrama de celular: tras el paso afterStep, «No» devuelve
+// al paso anterior
+export type ToyotaFlowDecision = {
+  afterStep: number;
+  question: string;
+  yes: string;
+  no: string;
+  retryText: string;
+};
+
 // Etiquetas compartidas por los capítulos
 export type ToyotaLabels = {
   navigation: string;
   menu: string;
-  pending: string;
   // El auto del avance: su nombre como control y la pista al pasarle el cursor
   carControl: string;
   carHint: string;
@@ -210,7 +213,7 @@ export type ToyotaStrategy = {
   value: {
     promise: string;
     shifts: ToyotaShiftSet;
-    canvas: ToyotaVisual;
+    photo: ToyotaVisual;
   };
   ai: {
     head: ToyotaHead;
@@ -218,14 +221,12 @@ export type ToyotaStrategy = {
   };
 };
 
-// 04 · Producto: lógica de recomendación, flujo (con sus variantes) y el
-// prototipo con su sistema visual
+// 04 · Producto: lógica de recomendación y flujo (con sus variantes)
 export type ToyotaProduct = {
   opener: ToyotaOpener;
   logic: {
     head: ToyotaHead;
     statement: string;
-    example: ToyotaLogicExample;
   };
   // El flujo como diagrama: el camino principal,
   // las salidas hacia Toyota y el resultado abierto en sus variantes. El paso
@@ -237,12 +238,30 @@ export type ToyotaProduct = {
     steps: readonly ToyotaStep[];
     exitsLabel: string;
     exits: readonly string[];
+    decision: ToyotaFlowDecision;
   };
-  // El sistema de diseño del prototipo
-  design: {
-    head: ToyotaHead;
-    system: ToyotaDesignSystem;
-  };
+};
+
+// 05 · Wireframes
+export type ToyotaWireframes = {
+  opener: ToyotaOpener;
+  head: ToyotaHead;
+  visual: ToyotaVisual;
+};
+
+// 06 · El sistema de diseño del prototipo
+export type ToyotaDesign = {
+  opener: ToyotaOpener;
+  head: ToyotaHead;
+  system: ToyotaDesignSystem;
+};
+
+// 07 · Prototipo: su espacio y el enlace a las pantallas
+export type ToyotaPrototype = {
+  opener: ToyotaOpener;
+  head: ToyotaHead;
+  visual: ToyotaVisual;
+  link: { label: string; href: string };
 };
 
 // Sistema de diseño interactivo: un índice de fundamentos y esenciales y una
@@ -324,7 +343,7 @@ export type ToyotaDesignSystem = {
   items: readonly ToyotaDesignItem[];
 };
 
-// 05 · Validation: solo con evidencia real
+// 08 · Validation: solo con evidencia real
 export type ToyotaValidation = {
   opener: ToyotaOpener;
   plan: {
@@ -332,7 +351,20 @@ export type ToyotaValidation = {
     statement: string;
     tasksLabel: string;
     tasks: readonly string[];
-    pending: string;
+    participants: {
+      label: string;
+      items: readonly ToyotaItem[];
+    };
+    metrics: {
+      label: string;
+      badge: string;
+      items: readonly ToyotaItem[];
+    };
+    findings: {
+      label: string;
+      badge: string;
+      items: readonly ToyotaItem[];
+    };
   };
   next: {
     head: ToyotaHead;
@@ -366,5 +398,8 @@ export type ToyotaStory = {
   discovery: ToyotaDiscovery;
   strategy: ToyotaStrategy;
   product: ToyotaProduct;
+  wireframes: ToyotaWireframes;
+  design: ToyotaDesign;
+  prototype: ToyotaPrototype;
   validation: ToyotaValidation;
 };

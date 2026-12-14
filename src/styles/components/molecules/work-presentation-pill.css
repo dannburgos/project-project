@@ -11,8 +11,8 @@
   display: none;
   align-items: center;
   gap: 4px;
-  height: 48px;
-  padding: 0 6px;
+  height: 40px;
+  padding: 0 4px;
   border-radius: 999px;
   background: #fff;
   color: #1e1e1e;
@@ -32,7 +32,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  height: 36px;
+  height: 32px;
   padding: 0 14px 0 10px;
   border-radius: 999px;
   font-weight: 500;
@@ -53,47 +53,10 @@
   translate: -2px 0;
 }
 
-.wk-present__case {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 10px;
-  border-left: 1px solid #e6e6e6;
-  white-space: nowrap;
-}
-
-.wk-present__case b {
-  color: #b3b3b3;
-  font-weight: 500;
-}
-
-.wk-present__ring {
-  width: 18px;
-  height: 18px;
-  margin: 0 4px;
-  rotate: -90deg;
-}
-
-.wk-present__ring circle {
-  fill: none;
-  stroke-width: 2.4;
-}
-
-.wk-present__ring-bg {
-  stroke: #e6e6e6;
-}
-
-.wk-present__ring-fill {
-  stroke: #f2541b;
-  stroke-linecap: round;
-  stroke-dasharray: 43.98;
-  stroke-dashoffset: 43.98;
-}
-
 .wk-present__you {
   display: grid;
   place-items: center;
-  height: 36px;
+  height: 32px;
   padding: 0 12px;
   border-radius: 999px;
   background: #f2541b;

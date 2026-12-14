@@ -28,13 +28,13 @@ export function ToyotaDesignSystem({ system }: ToyotaDesignSystemProps) {
     <div className="ty-ds">
       <nav className="ty-ds__index" aria-label={system.indexLabel}>
         {groups.map(({ label, group }) => (
-          <div key={group} className="ty-ds__group">
+          <div key={group} className="ty-ds__group" data-group={group}>
             <h4 className="ty-ds__group-label">{label}</h4>
             <ul className="ty-ds__list">
               {system.items
                 .filter(item => item.group === group)
                 .map(item => (
-                  <li key={item.id}>
+                  <li key={item.id} data-item={item.id}>
                     <button
                       type="button"
                       className={cn(

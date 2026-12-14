@@ -11,7 +11,15 @@ import {
   queryAll,
   watchCounterVisibility
 } from '@/lib/case-story/motion';
+import {
+  applyMobileWorlds,
+  driveMobileStack,
+  driveMobileSteps,
+  driveMobileLayers,
+  openCurtains
+} from '@/lib/case-story/toyota-mobile-motion';
 import { driveProgressCar } from '@/lib/case-story/toyota-progress-car';
+import { driveReveals } from '@/lib/case-story/toyota-reveal';
 
 // Movimiento del caso Toyota (scroll libre). Todo se arma desde el HTML con
 // data-ty-*, siguiendo los principios de movimiento del manual de Toyota:
@@ -28,9 +36,6 @@ import { driveProgressCar } from '@/lib/case-story/toyota-progress-car';
 // - speed: parallax suave (el fondo se mueve más lento)
 // Sin animación (reducir movimiento) todo queda visible tal cual.
 
-const EASE_OUT = 'power3.out';
-const EASE_IN_OUT = 'power3.inOut';
-const ENTER = 'top 85%';
 // Suavizado de las animaciones de la apertura ligadas al scroll (segundos que
 // tarda en alcanzar al scroll): el movimiento se ve fluido, sin saltos
 const SCRUB_SMOOTHING = 0.6;
@@ -38,15 +43,14 @@ const SCRUB_SMOOTHING = 0.6;
 // hasta el último píxel): se corta antes para que el suelo no ocupe tanto y
 // solo se vea la mitad del asfalto
 const STACK_DRIFT_END = 0.7;
-const CLIP_BELOW = 'inset(0% 0% 100% 0%)';
 // Las revelaciones ligadas al scroll terminan cuando la pieza ya se ve
 // completa y entera en la parte baja de la pantalla, no cuando llega al
 // centro: así, al subir a leer un módulo largo, ya está todo dibujado.
 // Si la pieza es más alta que media pantalla, termina cuando su borde de
-// arriba llega a un tercio de la pantalla, para que el módulo no salga antes.
+// arriba entra en el tercio de abajo, para que el módulo no salga antes.
 const SETTLE_START = 'top 96%';
 const SETTLE_END_LOW = 'bottom 90%';
-const SETTLE_END_TALL = 'top 34%';
+const SETTLE_END_TALL = 'top 70%';
 
 function settleEnd(element: Element) {
   return () =>
@@ -54,8 +58,6 @@ function settleEnd(element: Element) {
       ? SETTLE_END_TALL
       : SETTLE_END_LOW;
 }
-
-const CLIP_OPEN = 'inset(-12% -4% -12% -4%)';
 
 function pageTop(element: Element) {
   return element.getBoundingClientRect().top + window.scrollY;
@@ -104,7 +106,8 @@ function trackChapters(root: HTMLElement) {
           end: 'bottom center',
           onToggle: self => {
             if (!self.isActive) return;
-            announceSection(root, 0);
+            // -1: la portada va antes del primer capítulo
+            announceSection(root, -1);
             setWorld('dark');
           }
         })
@@ -185,61 +188,13 @@ function keepChapterSynced(root: HTMLElement) {
   };
 }
 
-function revealMasks(root: HTMLElement) {
-  queryAll(root, '[data-ty-mask]').forEach(element => {
-    gsap.fromTo(
-      element,
-      { yPercent: 32, clipPath: CLIP_BELOW },
-      {
-        yPercent: 0,
-        clipPath: CLIP_OPEN,
-        duration: 1.1,
-        ease: EASE_IN_OUT,
-        clearProps: 'clipPath',
-        scrollTrigger: { trigger: element, start: ENTER, once: true }
-      }
-    );
-  });
-}
-
-function revealRises(root: HTMLElement) {
-  const rises = queryAll(root, '[data-ty-rise]');
-  gsap.set(rises, { autoAlpha: 0, y: 40 });
-  ScrollTrigger.batch(rises, {
-    start: ENTER,
-    once: true,
-    onEnter: batch =>
-      gsap.to(batch, {
-        autoAlpha: 1,
-        y: 0,
-        duration: 1,
-        ease: EASE_OUT,
-        stagger: 0.08
-      })
-  });
-}
-
-// Las piezas de un grupo llegan una tras otra, como carros que llegan a su
-// destino (principio de escalonado del manual)
-function revealGroups(root: HTMLElement) {
-  queryAll(root, '[data-ty-group]').forEach(group => {
-    const items = queryAll(group, '[data-ty-item]');
-    if (items.length === 0) return;
-    gsap.from(items, {
-      y: 32,
-      autoAlpha: 0,
-      duration: 0.9,
-      ease: EASE_OUT,
-      stagger: 0.08,
-      scrollTrigger: { trigger: group, start: ENTER, once: true }
-    });
-  });
-}
-
 // La línea se dibuja mientras el recorrido cruza la pantalla. El CSS decide
 // si crece a lo ancho (computador) o a lo alto (celular) con --draw
 function drawLines(root: HTMLElement) {
+  const mobile = window.matchMedia('(max-width: 767px)').matches;
   queryAll(root, '[data-ty-line]').forEach(line => {
+    // En celular esta línea la dibuja driveMobileSteps
+    if (mobile && line.closest('.ty-steps--large')) return;
     const trigger = line.closest('[data-ty-group]') ?? line;
     gsap.fromTo(
       line,
@@ -258,28 +213,6 @@ function drawLines(root: HTMLElement) {
   });
 }
 
-// Las palabras marcadas con data-ty-accent se ponen rojas de una, todas a la
-// vez, cuando el titular llega a cierta altura de la pantalla (no se van
-// encendiendo poco a poco). Si el lector sube de nuevo, vuelven a su color.
-function igniteAccents(root: HTMLElement) {
-  queryAll(root, '.ty-head').forEach(head => {
-    const accents = queryAll(head, '[data-ty-accent]');
-    if (accents.length === 0) return;
-    const turnRed = gsap.to(accents, {
-      color: '#eb0a1e',
-      duration: 0.25,
-      ease: 'power1.out',
-      paused: true
-    });
-    ScrollTrigger.create({
-      trigger: head,
-      start: 'top 62%',
-      onEnter: () => turnRed.play(),
-      onLeaveBack: () => turnRed.reverse()
-    });
-  });
-}
-
 function fillWords(root: HTMLElement) {
   queryAll(root, '[data-ty-fill]').forEach(text => {
     gsap.from(queryAll(text, '.ty-fill__word'), {
@@ -288,10 +221,10 @@ function fillWords(root: HTMLElement) {
       ease: 'none',
       scrollTrigger: {
         trigger: text,
-        // Termina cuando el párrafo entero ya está en la parte de abajo de la
+        // Termina cuando el párrafo entra en el tercio de abajo de la
         // pantalla: al bajar a leerlo, todo está encendido
-        start: 'top 94%',
-        end: 'bottom 84%',
+        start: 'top bottom',
+        end: 'top 72%',
         scrub: true
       }
     });
@@ -324,33 +257,9 @@ function growCover(root: HTMLElement) {
       )
       .to(hint, { autoAlpha: 0, ease: 'none', duration: 0.25 }, 0.75);
   }
-  // La foto arranca debajo del texto (el titular y la descripción se
-  // sobreponen a su tarjeta). En cuanto empieza a crecer pasa por encima y
-  // el texto queda detrás: la foto lo tapa mientras se abre
-  ScrollTrigger.create({
-    trigger: runway,
-    start: 'top top',
-    end: 'bottom bottom',
-    onUpdate: self => {
-      runway.toggleAttribute('data-grown', self.progress > 0.02);
-    }
-  });
-  // El titular y la descripción se desvanecen en el primer tramo del
-  // crecimiento. Además de quedar detrás de la foto, así no asoman letras por
-  // los costados mientras la foto todavía no llega a los bordes
-  const texts = queryAll(runway, '.ty-cover__title, .ty-cover__intro');
-  if (texts.length > 0) {
-    gsap.to(texts, {
-      autoAlpha: 0,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: runway,
-        start: 'top top',
-        end: () => `+=${(runway.offsetHeight - window.innerHeight) * 0.4}`,
-        scrub: true
-      }
-    });
-  }
+  // El titular va siempre por encima de la foto y la descripción siempre
+  // por debajo (la foto la tapa al crecer): lo resuelve el CSS con z-index,
+  // sin desvanecer nada
   // Solo mueve --cover-grow: el CSS arma el recorte con los cuatro bordes a
   // la vez (y con la medida de la tarjeta de celular o de computador)
   gsap.fromTo(
@@ -416,6 +325,12 @@ function lastCardOffset(list: Element) {
   return pitch * (cards.length - 1);
 }
 
+// Scroll de pausa que el CSS deja al final de la lista (alto de su ::after):
+// el último pilar y la foto siguen fijos ese tramo antes de soltarse
+function holdAfterLastCard(list: Element) {
+  return parseFloat(getComputedStyle(list, '::after').height) || 0;
+}
+
 // La imagen larga de los pilares baja por dentro de su marco más lento que
 // el scroll. En computador recorre la imagen mientras el marco está fijo; en
 // columna, mientras el marco cruza la pantalla.
@@ -442,18 +357,20 @@ function driftStackImage(root: HTMLElement) {
     const list = stack.querySelector('.ty-stack__list');
     if (!frame || !list) return;
     media.add('(min-width: 1024px)', () => {
-      // Va desde que el bloque queda fijo hasta que el pilar 03 llega al 30 %
-      // de la pantalla: ahí la foto ya mostró todo el suelo y se queda quieta
-      // hasta que la página sigue
+      // Va desde que el bloque queda fijo hasta que el pilar 03 se suelta: la
+      // foto se mueve todo ese tiempo, más lenta que el scroll (incluida la
+      // pausa final con el 03 fijo) y recién ahí se queda quieta
       drift(
         list,
         frame,
         () => `top ${pinTop(stack)}px`,
-        () => `top+=${lastCardOffset(list)} 30%`,
+        () =>
+          `top+=${lastCardOffset(list) + holdAfterLastCard(list)} ${pinTop(stack)}px`,
         STACK_DRIFT_END
       );
     });
-    media.add('(max-width: 1023px)', () => {
+    // En celular la foto la mueve driveMobileStack
+    media.add('(min-width: 768px) and (max-width: 1023px)', () => {
       drift(frame, frame, 'top bottom', 'bottom top', STACK_DRIFT_END);
     });
   });
@@ -461,9 +378,10 @@ function driftStackImage(root: HTMLElement) {
 }
 
 // Llegada de los tres pilares, ligada al scroll y solo en computador: el
-// marco de la foto sube más rápido que el scroll desde más abajo, se abre de
-// abajo hacia arriba y pierde un zoom suave. Termina cuando la foto llega a su
-// lugar fijo, y desde ahí empieza la secuencia de pilares.
+// título entra solo y, con el scroll, el marco de la foto sube más rápido
+// que la página desde más abajo, se abre de abajo hacia arriba y pierde un
+// zoom suave. Termina cuando la foto llega a su lugar fijo, y desde ahí
+// empieza la secuencia de pilares.
 function enterStack(root: HTMLElement) {
   const media = gsap.matchMedia();
   media.add('(min-width: 1024px)', () => {
@@ -485,6 +403,16 @@ function enterStack(root: HTMLElement) {
         { y: 140, clipPath: 'inset(70% 0% 0% 0%)' },
         { y: 0, clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger }
       );
+      // La copia blanca de la palabra vive dentro del marco: se mueve al revés
+      // para quedar siempre encima de la palabra negra
+      const wordOver = frame.querySelector('[data-ty-word-over]');
+      if (wordOver) {
+        gsap.fromTo(
+          wordOver,
+          { y: -140 },
+          { y: 0, ease: 'none', scrollTrigger }
+        );
+      }
       // El zoom va en una variable de CSS (--zoom) y no con scale de GSAP:
       // GSAP convertiría el translate de la imagen en un valor fijo y la
       // imagen larga dejaría de bajar con el scroll
@@ -503,7 +431,8 @@ function enterStack(root: HTMLElement) {
 // En las aperturas, la celda sólida que tapa la palabra se desliza a la
 // derecha y se esconde detrás de la celda del número: abre una ventana a la
 // foto y la palabra se completa. Va ligada al scroll mientras la fila pasa
-// por la palabra. En celular esa celda no se muestra.
+// por la palabra. En celular esa celda no se muestra: hace lo mismo la
+// cortina sobre la franja de la foto (openCurtains).
 function slideOpenerCells(root: HTMLElement) {
   const media = gsap.matchMedia();
   media.add('(min-width: 768px)', () => {
@@ -519,8 +448,10 @@ function slideOpenerCells(root: HTMLElement) {
           ease: 'power2.inOut',
           scrollTrigger: {
             trigger: grid,
-            start: 'top 55%',
-            end: 'top 5%',
+            // Queda abierta, con la palabra a la vista, cuando la franja
+            // llega cerca de la mitad de la pantalla
+            start: 'top 90%',
+            end: 'top 48%',
             scrub: SCRUB_SMOOTHING
           }
         }
@@ -551,7 +482,7 @@ function parallax(root: HTMLElement) {
 }
 
 // La foto de fondo de cada apertura se recorre de forma continua mientras la
-// apertura cruza la pantalla, más lenta que el scroll de la página. El CSS
+// apertura está en pantalla, mucho más lenta que el scroll de la página. El CSS
 // convierte --pan (0 a 1) en el desplazamiento de la foto
 function panOpenerBackdrops(root: HTMLElement) {
   queryAll(root, '[data-ty-pan]').forEach(backdrop => {
@@ -563,37 +494,10 @@ function panOpenerBackdrops(root: HTMLElement) {
         ease: 'none',
         scrollTrigger: {
           trigger: backdrop.parentElement ?? backdrop,
-          start: 'top bottom',
-          end: 'bottom top',
+          // El recorrido se concentra en el tramo en que el fondo se ve
+          start: 'top 40%',
+          end: 'bottom 60%',
           scrub: SCRUB_SMOOTHING
-        }
-      }
-    );
-  });
-}
-
-// La palabra gigante de cada apertura se mueve de forma continua con el scroll
-// desde que la apertura aparece hasta que sale, a la mitad de la velocidad de
-// la página: así las celdas pasan por encima de ella, sin que se quede quieta
-// en ningún punto. El CSS la deja en su lugar de partida (sobre la primera
-// fila); aquí se mueve de -recorrido a +recorrido alrededor de ese lugar
-function driftOpenerWords(root: HTMLElement) {
-  queryAll(root, '.ty-opener').forEach(opener => {
-    const word = opener.querySelector('.ty-opener__word');
-    if (!word) return;
-    const travel = () => 0.25 * (window.innerHeight + opener.offsetHeight);
-    gsap.fromTo(
-      word,
-      { y: () => -travel() },
-      {
-        y: () => travel(),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: opener,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: SCRUB_SMOOTHING,
-          invalidateOnRefresh: true
         }
       }
     );
@@ -602,6 +506,7 @@ function driftOpenerWords(root: HTMLElement) {
 
 // Sin animación: solo el seguimiento de capítulos y saltos directos
 export function setupToyotaStatic(root: HTMLElement) {
+  const stopWorlds = applyMobileWorlds(root);
   const triggers = trackChapters(root);
   const stopSync = keepChapterSynced(root);
   const counter = watchCounterVisibility(root);
@@ -610,6 +515,7 @@ export function setupToyotaStatic(root: HTMLElement) {
   return () => {
     stopSync();
     stopCar();
+    stopWorlds();
     stopJumps();
     triggers.forEach(trigger => trigger.kill());
     counter.kill();
@@ -618,20 +524,22 @@ export function setupToyotaStatic(root: HTMLElement) {
 }
 
 export function setupToyotaMotion(root: HTMLElement) {
-  revealMasks(root);
-  revealRises(root);
-  revealGroups(root);
+  // Primero: cambia el alto de los pilares, y lo demás se mide después
+  const stopStack = driveMobileStack(root);
+  const stopWorlds = applyMobileWorlds(root);
+  const stopReveals = driveReveals(root);
   drawLines(root);
   fillWords(root);
-  igniteAccents(root);
   growCover(root);
   parallax(root);
   panOpenerBackdrops(root);
-  driftOpenerWords(root);
   const stack = fadeStackCaptions(root);
   const stackImage = driftStackImage(root);
   const stackEntrance = enterStack(root);
   const openerCells = slideOpenerCells(root);
+  const stopCurtains = openCurtains(root);
+  const stopSteps = driveMobileSteps(root);
+  const stopLayers = driveMobileLayers(root);
   const triggers = trackChapters(root);
   const stopSync = keepChapterSynced(root);
   const counter = watchCounterVisibility(root);
@@ -642,10 +550,16 @@ export function setupToyotaMotion(root: HTMLElement) {
   return () => {
     stopSync();
     stopCar();
+    stopWorlds();
     stack.revert();
     stackImage.revert();
     stackEntrance.revert();
     openerCells.revert();
+    stopReveals();
+    stopCurtains();
+    stopSteps();
+    stopLayers();
+    stopStack();
     stopJumps();
     triggers.forEach(trigger => trigger.kill());
     counter.kill();

@@ -216,7 +216,7 @@
 
 /* Color: cuatro bloques grandes */
 .ty-dsx-color {
-  @apply grid gap-3 sm:grid-cols-2 lg:grid-cols-4;
+  @apply grid grid-cols-2 gap-3 lg:grid-cols-4;
 }
 
 .ty-dsx-color__block {
@@ -613,4 +613,105 @@
 .ty-dsx-question__caption {
   @apply text-sm font-semibold;
   color: var(--ds-gray);
+}
+
+/* En celular el capítulo ya es claro: la hoja va sin su margen interior, a
+   todo el ancho, y los colores de a dos */
+@media (max-width: 767px) {
+  .ty-ds__sheet {
+    @apply p-0;
+  }
+
+  /* Solo muestran nombre y código: sin descripción ni copiar, así que no
+     responden al toque y toman el alto de su texto */
+  .ty-dsx-color__block {
+    @apply pointer-events-none h-auto p-4;
+  }
+
+  .ty-dsx-color__use,
+  .ty-dsx-color__copy {
+    @apply hidden;
+  }
+
+  .ty-dsx-color__name,
+  .ty-dsx-color__hex {
+    font-size: 16px;
+  }
+}
+
+/* En celular el menú va sin numeración y de tres por fila, con todas las
+   opciones del mismo alto */
+@media (max-width: 767px) {
+  .ty-ds__list {
+    @apply grid grid-cols-3;
+  }
+
+  .ty-ds__list > li {
+    @apply flex min-w-0;
+  }
+
+  .ty-ds__item {
+    @apply min-h-13 items-center justify-center px-1 text-center leading-[1.2];
+    font-size: 14px;
+  }
+
+  .ty-ds__number {
+    @apply hidden;
+  }
+
+  .ty-ds__item.ty-ds__item--on {
+    @apply font-bold;
+    background: var(--ty-red);
+    border-color: var(--ty-red);
+    color: var(--ty-white);
+  }
+}
+
+/* En celular los iconos van de cuatro por fila, con el nombre pequeño y
+   centrado */
+@media (max-width: 767px) {
+  .ty-dsx-icons__grid {
+    @apply grid-cols-4 gap-x-2 gap-y-3;
+  }
+
+  .ty-dsx-icons__tile {
+    @apply min-w-0 gap-1;
+  }
+
+  .ty-dsx-icons__art {
+    @apply h-16;
+  }
+
+  .ty-dsx-icons__name {
+    @apply text-center;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* En celular cada ficha lleva solo su nombre: el grupo ya está en el menú */
+@media (max-width: 767px) {
+  .ty-ds__spec-number {
+    @apply hidden;
+  }
+}
+
+/* En celular las demos de movimiento van más bajas y solo con su nombre */
+@media (max-width: 767px) {
+  .ty-dsx-motion__stage {
+    @apply h-24;
+  }
+
+  .ty-dsx-motion__spec {
+    @apply hidden;
+  }
+}
+
+/* En celular el sistema de diseño no muestra Accesibilidad ni el grupo de
+   componentes */
+@media (max-width: 767px) {
+  .ty-ds__list > li[data-item='access'],
+  .ty-ds__group[data-group='essential'] {
+    @apply hidden;
+  }
 }

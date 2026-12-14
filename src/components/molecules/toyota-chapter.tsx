@@ -7,6 +7,8 @@ export type ToyotaWorld = 'light' | 'dark';
 type ToyotaChapterProps = {
   index: number;
   world: ToyotaWorld;
+  // Mundo distinto solo en celular
+  mobileWorld?: ToyotaWorld;
   label: string;
   children: ReactNode;
 };
@@ -22,6 +24,7 @@ const WORLD_CLASS: Record<ToyotaWorld, string> = {
 export function ToyotaChapter({
   index,
   world,
+  mobileWorld,
   label,
   children
 }: ToyotaChapterProps) {
@@ -31,6 +34,8 @@ export function ToyotaChapter({
       className={cn('ty-chapter', WORLD_CLASS[world])}
       data-ty-chapter={index}
       data-ty-world={world}
+      data-ty-mobile-world={mobileWorld}
+      data-ty-desktop-world={mobileWorld && world}
       data-surface={world}
       aria-label={label}
     >
