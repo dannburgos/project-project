@@ -19,7 +19,6 @@ type UseWorkGenerationOptions = {
   // El frame visible de un caso (escritorio o celular)
   getFrame: (index: number) => HTMLElement | null;
   // Donde aterriza la miniatura que vuela al prompt
-  getChipSlot: () => HTMLElement | null;
   // Al elegir un caso, la cámara se acerca a su frame
   focusOn: (box: WorkBox) => Promise<void>;
   zoomInto: (box: WorkBox) => Promise<void>;
@@ -54,14 +53,19 @@ const isReducedMotion = () =>
 // Lo que tarda cada letra del prompt al escribirse tras un clic
 const TYPE_MS = 28;
 
-// El vuelo de la miniatura al prompt: duración y pasos de la curva
-const FLIGHT_MS = 720;
-const FLIGHT_STEPS = 24;
+// Lo que tarda el acercamiento de la cámara al abrir un caso (el mismo de
+// zoomInto en use-work-camera)
+const OPEN_ZOOM_MS = 720;
+
+// Al terminar de escribir: el botón se ilumina y se presiona antes de entrar
+const AUTO_READY_MS = 220;
+const AUTO_PRESS_MS = 170;
 
 export const getPromptParts = (verb: string, item: WorkCase) =>
   [
     { text: `${verb} `, isMark: false },
-    { text: item.name, isMark: true }
+    { text: item.name, isMark: true },
+    { text: `: ${item.brief}`, isMark: false }
   ] as const;
 
 // Generación de un caso, como si se le pidiera a una IA dentro de Figma: la
@@ -73,7 +77,6 @@ export function useWorkGeneration({
   cases,
   promptVerb,
   getFrame,
-  getChipSlot,
   focusOn,
   zoomInto,
   onGenerating,
@@ -88,7 +91,6 @@ export function useWorkGeneration({
   const [button, setButton] = useState<WorkButtonState>('idle');
   const [progress, setProgress] = useState(0);
   const [typed, setTyped] = useState(0);
-  const [hasChip, setHasChip] = useState(false);
   const [seen, setSeen] = useState<readonly number[]>(initialSeen);
   const [isOpening, setIsOpening] = useState(false);
   // Portadas reveladas: dejan de verse como wireframe
@@ -98,9 +100,9 @@ export function useWorkGeneration({
   const [rendering, setRendering] = useState<readonly number[]>([]);
 
   const runId = useRef(0);
+  const openRef = useRef<((index: number) => Promise<void>) | null>(null);
   const isFast = useRef(false);
   const pending = useRef(new Set<{ id: number; resolve: () => void }>());
-  const flight = useRef<Animation | null>(null);
   const jitter = useRef(
     cases.map(() => Array.from({ length: COLUMNS }, () => Math.random()))
   );
@@ -269,70 +271,6 @@ export function useWorkGeneration({
     setIsCascading(false);
   }, [paintReveal]);
 
-  // La miniatura del frame vuela en arco hasta el prompt
-  const flyChip = useCallback(
-    (index: number) =>
-      new Promise<void>(resolve => {
-        const frame = getFrame(index);
-        const art = frame?.querySelector<HTMLElement>(
-          '.wk-frame__fb > .wk-art, .wk-frame__fb > .wk-hero-shot'
-        );
-        // Donde aterriza: la miniatura del chip, con la misma forma del frame
-        const thumb =
-          getChipSlot()?.querySelector<HTMLElement>('[data-chip-thumb]');
-        if (!frame || !art || !thumb || isReducedMotion()) {
-          resolve();
-          return;
-        }
-        const from = art.getBoundingClientRect();
-        const to = thumb.getBoundingClientRect();
-        const isPhone = frame.classList.contains('wk-frame--phone');
-        const ghost = document.createElement('div');
-        ghost.className = isPhone ? 'wk-ghost wk-ghost--phone' : 'wk-ghost';
-        ghost.appendChild(art.cloneNode(true));
-        Object.assign(ghost.style, {
-          left: `${from.left}px`,
-          top: `${from.top}px`,
-          width: `${from.width}px`,
-          height: `${from.height}px`
-        });
-        document.body.appendChild(ghost);
-        // Misma forma de salida y de llegada: basta una escala pareja
-        const scale = to.width / from.width;
-        const endX = to.left - from.left;
-        const endY = to.top - from.top;
-        // Un salto suave: la miniatura sube un poco y cae en el chip por una
-        // curva continua, sin quiebres a mitad de camino
-        const lift = Math.min(endY, 0) - 90;
-        flight.current = ghost.animate(
-          Array.from({ length: FLIGHT_STEPS + 1 }, (_, step) => {
-            const t = step / FLIGHT_STEPS;
-            const k = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
-            const x = endX * k;
-            const y = 2 * (1 - k) * k * lift + k * k * endY;
-            const size = 1 + (scale - 1) * k;
-            const tilt = -5 * Math.sin(Math.PI * k);
-            return {
-              transform: `translate(${x}px, ${y}px) scale(${size}) rotate(${tilt}deg)`
-            };
-          }),
-          {
-            duration: FLIGHT_MS * speed,
-            easing: 'linear',
-            fill: 'forwards'
-          }
-        );
-        const done = () => {
-          ghost.remove();
-          flight.current = null;
-          resolve();
-        };
-        flight.current.onfinish = done;
-        flight.current.oncancel = done;
-      }),
-    [getFrame, getChipSlot, speed]
-  );
-
   const generate = useCallback(
     async (index: number, isInstant: boolean) => {
       const id = ++runId.current;
@@ -340,7 +278,6 @@ export function useWorkGeneration({
       // casos ya vistos; solo un segundo clic lo acelera
       isFast.current = false;
       flush();
-      flight.current?.cancel();
       const item = cases[index];
       // Si la cascada de entrada no había terminado, se completa de una vez
       completeCascade();
@@ -360,7 +297,6 @@ export function useWorkGeneration({
       setButton('idle');
       setProgress(0);
       setTyped(0);
-      setHasChip(false);
       if (!wasRevealed) paintReveal(index, 0);
       onGenerating?.(index);
 
@@ -369,9 +305,6 @@ export function useWorkGeneration({
         requestAnimationFrame(() => requestAnimationFrame(resolve))
       );
       if (id !== runId.current) return;
-      await flyChip(index);
-      if (id !== runId.current) return;
-      setHasChip(true);
       // Al aterrizar la miniatura, el prompt se escribe letra por letra
       // (también en los casos ya vistos). Un segundo clic lo completa de una
       // vez; luego el botón pasa directo a «Listo», sin carga
@@ -390,6 +323,21 @@ export function useWorkGeneration({
       if (id !== runId.current) return;
       setTyped(total);
       setProgress(1);
+      // Al terminar de escribir, el botón se presiona solo y entra al caso. Un
+      // caso en proceso no se puede abrir: ahí solo queda «Listo»
+      const canAutoOpen = Boolean(item.hero) && !item.isInProgress;
+      if (canAutoOpen) {
+        setButton('ready');
+        await new Promise(resolve =>
+          window.setTimeout(resolve, AUTO_READY_MS * speed)
+        );
+        if (id !== runId.current) return;
+        setButton('press');
+        await new Promise(resolve =>
+          window.setTimeout(resolve, AUTO_PRESS_MS * speed)
+        );
+        if (id !== runId.current) return;
+      }
       setButton('done');
       setPhase('ready');
       // Si la portada aún era wireframe (Nodus), se revela rápido de fondo
@@ -402,12 +350,12 @@ export function useWorkGeneration({
       }
       if (!wasSeen) setSeen(previous => [...previous, index]);
       onReady?.(index, !wasSeen && !isInstant);
+      if (canAutoOpen) void openRef.current?.(index);
     },
     [
       cases,
       completeCascade,
       flush,
-      flyChip,
       onGenerating,
       onReady,
       paintReveal,
@@ -509,17 +457,22 @@ export function useWorkGeneration({
       const item = cases[index];
       // La página del caso empieza a cargar ya, mientras la cámara se acerca
       router.prefetch(`/work/${item.slug}`);
-      await zoomInto(item.frame);
-      // El frame se vuelve la pantalla y, debajo, carga la página del caso
+      // La cámara se acerca y, a la vez, el frame se estira hasta ser la
+      // pantalla: un solo movimiento, sin pausa entre uno y otro
       const screen =
         getFrame(index)?.querySelector<HTMLElement>('.wk-frame__fb');
+      const stretch =
+        screen && item.hero
+          ? playOpenTransition({
+              frame: screen,
+              isPhone: item.kind === 'app',
+              mobileSrc: item.hero.mobile,
+              desktopSrc: item.hero.desktop,
+              duration: OPEN_ZOOM_MS
+            })
+          : Promise.resolve();
+      await Promise.all([zoomInto(item.frame), stretch]);
       if (screen && item.hero) {
-        await playOpenTransition({
-          frame: screen,
-          isPhone: item.kind === 'app',
-          mobileSrc: item.hero.mobile,
-          desktopSrc: item.hero.desktop
-        });
         // Por si la página tarda: la capa nunca se queda pegada
         window.setTimeout(() => releaseOpenTransition(0), 5000);
       }
@@ -528,12 +481,16 @@ export function useWorkGeneration({
     [cases, getFrame, isOpening, onBeforeOpen, router, zoomInto]
   );
 
+  // generate no puede llamar a open (se define después): lo alcanza por aquí
+  useEffect(() => {
+    openRef.current = open;
+  }, [open]);
+
   const select = useCallback(
     (index: number) => {
       if (selected === index && phase === 'gen') {
         isFast.current = true;
         flush();
-        flight.current?.finish();
         return;
       }
       if (selected === index && phase === 'ready') {
@@ -551,7 +508,6 @@ export function useWorkGeneration({
   const cancel = useCallback(() => {
     runId.current++;
     flush();
-    flight.current?.cancel();
     completeCascade();
     if (selected !== null && !revealedRef.current.includes(selected)) {
       resetReveal(selected);
@@ -561,7 +517,6 @@ export function useWorkGeneration({
     setButton('idle');
     setProgress(0);
     setTyped(0);
-    setHasChip(false);
   }, [completeCascade, flush, resetReveal, selected]);
 
   // Si la página se va, las animaciones pendientes se cortan
@@ -579,7 +534,6 @@ export function useWorkGeneration({
     button,
     progress,
     typed,
-    hasChip,
     seen,
     revealed,
     rendering,

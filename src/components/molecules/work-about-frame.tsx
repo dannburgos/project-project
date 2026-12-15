@@ -40,16 +40,10 @@ export function WorkAboutFrame({
       <span className="wk-frame__label">
         <Monitor aria-hidden="true" />
         {item.name}
-        <em>{item.category}</em>
       </span>
       <span className="wk-frame__stage">
         <span className="wk-frame__fb">
           <span className="wk-about__page">
-            <span className="wk-about__nav" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
             <span className="wk-about__body">
               <span className="wk-about__eyebrow">{item.eyebrow}</span>
               <span className="wk-about__title">{item.title}</span>

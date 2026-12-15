@@ -174,14 +174,6 @@ export function SonopizzaStory({ story }: SonopizzaStoryProps) {
               ))}
             </h1>
             <p className="sono-cover__tagline">{cover.tagline}</p>
-            <dl className="sono-facts">
-              {cover.facts.map(fact => (
-                <div key={fact.title}>
-                  <dt>{fact.title}</dt>
-                  <dd>{fact.text}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
           <img
             src={MASCOT_SRC}

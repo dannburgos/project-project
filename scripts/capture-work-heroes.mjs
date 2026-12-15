@@ -3,6 +3,9 @@
 //
 //   node scripts/capture-work-heroes.mjs            (todos los casos)
 //   node scripts/capture-work-heroes.mjs toyota     (solo uno)
+//   VIEW=mobile node scripts/capture-work-heroes.mjs sonopizza  (solo una vista)
+//   EXTRA_CSS='...' suma estilos solo para la foto (no cambia el caso)
+//   CLEAN=1 ...  esconde logo, menú, volver y contador para una portada limpia
 //
 // Abre Chrome sin ventana y le habla por su protocolo de depuración (no hace
 // falta instalar nada): simula cada pantalla, espera a que terminen las
@@ -31,6 +34,13 @@ const VIEWS = [
   { name: 'desktop', width: 1440, height: 900, scale: 1, isMobile: false },
   { name: 'mobile', width: 390, height: 844, scale: 2, isMobile: true }
 ];
+
+const onlyView = process.env.VIEW;
+const CLEAN_CSS =
+  '.site-header,.site-header__logo,.case-story__counter,.wk-present-back,.custom-cursor{visibility:hidden!important}';
+
+const SCROLLBAR_CSS =
+  'html{scrollbar-width:none!important}::-webkit-scrollbar{display:none!important}';
 
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -95,6 +105,7 @@ try {
 
   for (const slug of slugs) {
     for (const view of VIEWS) {
+      if (onlyView && view.name !== onlyView) continue;
       await cdp.send('Emulation.setDeviceMetricsOverride', {
         width: view.width,
         height: view.height,
@@ -108,6 +119,15 @@ try {
       await cdp.send('Page.navigate', { url: `${BASE_URL}/work/${slug}` });
       await loaded;
       await wait(SETTLE_MS);
+      // Sin barra de desplazamiento en la foto; con CLEAN también sin la
+      // interfaz del sitio
+      const css =
+        SCROLLBAR_CSS +
+        (process.env.CLEAN ? CLEAN_CSS + (process.env.EXTRA_CSS ?? '') : '');
+      await cdp.send('Runtime.evaluate', {
+        expression: `(()=>{const s=document.createElement('style');s.textContent=${JSON.stringify(css)};document.head.append(s)})()`
+      });
+      await wait(300);
       const { data } = await cdp.send('Page.captureScreenshot', {
         format: 'png'
       });

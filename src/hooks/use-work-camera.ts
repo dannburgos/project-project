@@ -3,6 +3,7 @@
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type RefObject
@@ -303,7 +304,7 @@ export function useWorkCamera({
   }, []);
 
   // Arrastre, rueda y ajuste inicial
-  useEffect(() => {
+  useLayoutEffect(() => {
     const vp = vpRef.current;
     if (!vp) return;
 
@@ -388,31 +389,19 @@ export function useWorkCamera({
     vp.addEventListener('wheel', handleWheel, { passive: false });
     window.addEventListener('resize', handleResize);
 
-    // Entrada: la cámara llega un poco lejos y se acomoda. Si se vuelve de un
-    // caso, queda de una vez donde estaba
-    const target = getFit();
-    if (initialCamera) {
-      cam.current = { ...initialCamera };
-      apply();
-    } else if (isReducedMotion()) {
-      cam.current = target;
-      apply();
-    } else {
-      cam.current = {
-        s: target.s * 0.92,
-        x: target.x + WORK_WORLD.w * target.s * 0.04,
-        y: target.y + WORK_WORLD.h * target.s * 0.04 + 20
-      };
-      apply();
-      void tween(target, 1100);
-    }
+    // Entrada: la cámara queda de una vez en su lugar y tamaño (o donde
+    // estaba, si se vuelve de un caso), sin acomodarse a la vista. El tablero
+    // permanece oculto hasta ese momento para que no se vea en otro zoom.
+    cam.current = initialCamera ? { ...initialCamera } : getFit();
+    apply();
+    vp.dataset.cameraReady = 'true';
 
     return () => {
       vp.removeEventListener('pointerdown', handlePointerDown);
       vp.removeEventListener('wheel', handleWheel);
       window.removeEventListener('resize', handleResize);
     };
-  }, [vpRef, apply, getFit, tween, zoomAt, initialCamera]);
+  }, [vpRef, apply, getFit, zoomAt, initialCamera]);
 
   return {
     zoom,

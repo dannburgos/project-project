@@ -16,12 +16,7 @@ export const sonopizzaStory: SonopizzaStory = {
   ],
   cover: {
     wordmark: ['SONO', 'PIZZA'],
-    tagline: 'Rediseño de la app móvil para pedir pizza',
-    facts: [
-      { title: 'Tipo', text: 'Proyecto conceptual de portafolio' },
-      { title: 'Plataforma', text: 'App móvil' },
-      { title: 'Alcance', text: 'Explorar, personalizar y revisar el pedido' }
-    ],
+    tagline: 'Rediseño de una app para armar tu pizza\ny pedirla sin enredos',
     photoLabel: 'Fotografía de pizza, vista cenital',
     mascotAlt: 'Mascota de Sonopizza comiendo una porción de pizza'
   },

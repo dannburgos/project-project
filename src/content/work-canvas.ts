@@ -10,7 +10,7 @@ import type {
 } from '@/content/work-canvas.types';
 
 // Tamaño del lienzo (mundo) en el que viven los frames
-export const WORK_WORLD = { w: 1600, h: 990 } as const;
+export const WORK_WORLD = { w: 1640, h: 990 } as const;
 
 // Los casos reales del portafolio como frames del archivo. Los datos salen de
 // cada caso; la cifra solo aparece cuando el caso tiene una real.
@@ -45,7 +45,7 @@ export const workCases: readonly WorkCase[] = [
       'Flujos',
       'Prototipo'
     ],
-    frame: { x: 630, y: 150, w: 130, h: 282 },
+    frame: { x: 670, y: 150, w: 130, h: 282 },
     hero: {
       desktop: '/work/heroes/planti-desktop.jpg',
       mobile: '/work/heroes/planti-mobile.jpg',
@@ -110,7 +110,7 @@ export const workCases: readonly WorkCase[] = [
       'Arquitectura',
       'Diseño'
     ],
-    frame: { x: 800, y: 150, w: 130, h: 282 },
+    frame: { x: 840, y: 150, w: 130, h: 282 },
     hero: {
       desktop: '/work/heroes/petride-desktop.jpg',
       mobile: '/work/heroes/petride-mobile.jpg',
@@ -191,85 +191,43 @@ export const workCases: readonly WorkCase[] = [
       'Sistema de diseño',
       'El producto en acción'
     ],
-    frame: { x: 630, y: 492, w: 130, h: 282 },
+    frame: { x: 670, y: 492, w: 130, h: 282 },
     hero: {
       desktop: '/work/heroes/sonopizza-desktop.jpg',
       mobile: '/work/heroes/sonopizza-mobile.jpg',
       wireframe: [
-        { x: 4, y: 2, w: 26, h: 5, tone: 'ui' },
-        { x: 84, y: 2.5, w: 12, h: 5.5, tone: 'dot' },
-        { x: 8, y: 9.5, w: 84, h: 1, tone: 'ui' },
         {
-          x: 8,
-          y: 13,
-          w: 62,
-          h: 8,
+          x: 0,
+          y: 46,
+          w: 100,
+          h: 54,
+          tone: 'image',
+          component: 'Imagen / Pizza'
+        },
+        { x: 0, y: 42, w: 100, h: 4, tone: 'ui' },
+        {
+          x: 7,
+          y: 8.3,
+          w: 69,
+          h: 7.4,
           tone: 'title',
           component: 'Título / Marca'
         },
         {
-          x: 8,
-          y: 22,
-          w: 62,
-          h: 8,
+          x: 7,
+          y: 17.2,
+          w: 69,
+          h: 7.4,
           tone: 'title',
           component: 'Título / Marca'
         },
-        { x: 8, y: 34, w: 42, h: 3, tone: 'text', component: 'Texto / Intro' },
-        { x: 8, y: 38, w: 42, h: 3, tone: 'text', component: 'Texto / Intro' },
-        { x: 8, y: 42, w: 42, h: 3, tone: 'text', component: 'Texto / Intro' },
-        { x: 8, y: 46, w: 30, h: 3, tone: 'text', component: 'Texto / Intro' },
-        { x: 8, y: 51, w: 62, h: 0.6, tone: 'ui' },
-        { x: 8, y: 54, w: 16, h: 1.4, tone: 'ui', component: 'Ficha / Datos' },
         {
-          x: 8,
-          y: 57,
-          w: 30,
-          h: 2.2,
-          tone: 'text',
-          component: 'Ficha / Datos'
-        },
-        {
-          x: 8,
-          y: 60,
-          w: 30,
-          h: 2.2,
-          tone: 'text',
-          component: 'Ficha / Datos'
-        },
-        { x: 8, y: 66, w: 20, h: 1.4, tone: 'ui', component: 'Ficha / Datos' },
-        {
-          x: 8,
-          y: 69,
-          w: 22,
-          h: 2.2,
-          tone: 'text',
-          component: 'Ficha / Datos'
-        },
-        { x: 8, y: 75, w: 14, h: 1.4, tone: 'ui', component: 'Ficha / Datos' },
-        {
-          x: 8,
-          y: 78,
-          w: 36,
-          h: 2.2,
-          tone: 'text',
-          component: 'Ficha / Datos'
-        },
-        {
-          x: 8,
-          y: 81,
-          w: 30,
-          h: 2.2,
-          tone: 'text',
-          component: 'Ficha / Datos'
-        },
-        {
-          x: 8,
-          y: 89,
-          w: 44,
-          h: 14,
-          tone: 'dot',
-          component: 'Mascota / Ilustración'
+          x: 6,
+          y: 31,
+          w: 60,
+          h: 30,
+          tone: 'image',
+          component: 'Imagen / Mascota'
         }
       ]
     },
@@ -306,7 +264,7 @@ export const workCases: readonly WorkCase[] = [
       'Prototipo',
       'Validación'
     ],
-    frame: { x: 1070, y: 150, w: 440, h: 275 },
+    frame: { x: 1130, y: 150, w: 400, h: 250 },
     hero: {
       desktop: '/work/heroes/toyota-desktop.jpg',
       mobile: '/work/heroes/toyota-mobile.jpg',
@@ -402,7 +360,7 @@ export const workCases: readonly WorkCase[] = [
       'Sistema',
       'Prototipo'
     ],
-    frame: { x: 800, y: 492, w: 130, h: 282 },
+    frame: { x: 840, y: 492, w: 130, h: 282 },
     hero: {
       desktop: '/work/heroes/qubo-pulso-desktop.jpg',
       mobile: '/work/heroes/qubo-pulso-mobile.jpg',
@@ -513,7 +471,7 @@ export const workCases: readonly WorkCase[] = [
       { name: 'Luz', hex: '#EDE6FF' }
     ],
     chapters: [],
-    frame: { x: 1070, y: 640, w: 400, h: 250 },
+    frame: { x: 1130, y: 580, w: 400, h: 250 },
     comments: ['Me gusta hacia dónde va', 'Pendiente de definir'],
     isInProgress: true
   }
@@ -526,7 +484,7 @@ export const workAbout: WorkAboutFrame = {
   name: 'Sobre mí',
   category: 'Página · Web',
   ariaLabel: 'Abrir la página Sobre mí',
-  frame: { x: 90, y: 150, w: 400, h: 250 },
+  frame: { x: 110, y: 150, w: 400, h: 250 },
   eyebrow: 'UX/UI & Product Designer',
   title: 'Diseño productos que parten de entender el problema.',
   text: 'He diseñado para fintech, e-commerce y agencias: de la investigación y los flujos al prototipo, los sistemas de diseño y el trabajo con desarrollo, con IA integrada al proceso.',
@@ -543,10 +501,10 @@ export const workAbout: WorkAboutFrame = {
 };
 
 export const workSections: readonly WorkSection[] = [
-  { label: 'Sobre mí', x: 40, y: 80, w: 500, h: 330 },
-  { label: 'Apps · Mobile', x: 580, y: 80, w: 400, h: 734 },
-  { label: 'Web · Desktop', x: 1020, y: 80, w: 540, h: 420 },
-  { label: 'En proceso', x: 1020, y: 570, w: 540, h: 360 }
+  { label: 'Sobre mí', x: 40, y: 80, w: 540, h: 360 },
+  { label: 'Apps · Mobile', x: 620, y: 80, w: 400, h: 734 },
+  { label: 'Web · Desktop', x: 1060, y: 80, w: 540, h: 360 },
+  { label: 'En proceso', x: 1060, y: 510, w: 540, h: 360 }
 ];
 
 // Conexiones entre frames (como las flechas de prototipo de Figma). Sin

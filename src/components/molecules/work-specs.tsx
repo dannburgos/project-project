@@ -137,12 +137,6 @@ export function WorkSpecs({
           />
         ) : (
           <div className="wk-specs__list">
-            {/* En la ficha la categoría va bajo el título, antes de la imagen */}
-            {isSheet && (
-              <span className="wk-specs__chip wk-specs__chip--inline">
-                {item.category}
-              </span>
-            )}
             <div className={rowClass(0)}>
               <div
                 className={cn(

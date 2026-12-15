@@ -4,11 +4,17 @@
 
 export type WorkCamera = { x: number; y: number; s: number };
 
+// Cuánto se movió cada sección del tablero (por su nombre), en px del mundo
+export type WorkSectionOffsets = Readonly<
+  Record<string, { x: number; y: number }>
+>;
+
 type WorkSession = {
   seen: readonly number[];
   revealed: readonly number[];
   hasCascaded: boolean;
   camera: WorkCamera | null;
+  sectionOffsets: WorkSectionOffsets;
   returnSlug: string | null;
   returnAt: number;
 };
@@ -22,6 +28,7 @@ const session: WorkSession = {
   revealed: [],
   hasCascaded: false,
   camera: null,
+  sectionOffsets: {},
   returnSlug: null,
   returnAt: 0
 };
@@ -49,6 +56,15 @@ export function hasWorkCascaded() {
 
 export function markWorkCascaded() {
   session.hasCascaded = true;
+}
+
+// Dónde dejó el usuario las secciones; al recargar vuelven a su lugar
+export function getWorkSectionOffsets() {
+  return session.sectionOffsets;
+}
+
+export function saveWorkSectionOffsets(offsets: WorkSectionOffsets) {
+  session.sectionOffsets = offsets;
 }
 
 export function saveWorkCamera(camera: WorkCamera) {
