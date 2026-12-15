@@ -63,7 +63,6 @@ export type SonopizzaStory = {
   cover: {
     wordmark: readonly string[];
     tagline: string;
-    facts: readonly SonoLabeledText[];
     photoLabel: string;
     mascotAlt: string;
   };
