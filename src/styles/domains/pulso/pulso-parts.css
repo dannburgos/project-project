@@ -1,0 +1,864 @@
+/* Prototipo de Pulso: piezas de la interfaz (tarjetas, filas, botones,
+   etiquetas, barras, controles y capas flotantes) */
+
+/* ---------- Tarjetas de vidrio con filo de luz ---------- */
+.pl-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--pl-border);
+  border-radius: 20px;
+  background: var(--pl-glass), rgb(39 44 42 / 0.66);
+  box-shadow:
+    var(--pl-edge),
+    0 8px 24px rgb(0 0 0 / 0.35);
+}
+
+.pl-card--offer {
+  border-color: rgb(85 211 150 / 0.32);
+  background: linear-gradient(
+    152deg,
+    rgb(111 224 168 / 0.26),
+    rgb(22 154 80 / 0.1) 48%,
+    rgb(39 44 42 / 0.72)
+  );
+  box-shadow:
+    var(--pl-edge),
+    0 10px 30px rgb(22 154 80 / 0.22);
+}
+
+.pl-card--block {
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--pl-glass), rgb(20 24 22 / 0.62);
+  box-shadow: var(--pl-edge);
+}
+
+.pl-card--kpi {
+  gap: 4px;
+}
+
+.pl-card > .pl-chip {
+  align-self: flex-start;
+}
+
+/* La tarjeta entera es un botón (el avance del crédito abre su detalle) */
+.pl-card-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+@keyframes pl-appear {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pl-card--appear {
+    animation: pl-appear 0.5s cubic-bezier(0, 0, 0.2, 1) both;
+  }
+}
+
+/* ---------- Filas ---------- */
+.pl-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 56px;
+}
+
+.pl-row + .pl-row {
+  border-top: 1px solid rgb(255 255 255 / 0.07);
+}
+
+.pl-row--plain,
+.pl-row--plain + .pl-row--plain {
+  border-top: 0;
+}
+
+.pl-row--short {
+  min-height: 24px;
+}
+
+.pl-row--tall {
+  min-height: 48px;
+}
+
+.pl-row__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.pl-row__aside {
+  text-align: right;
+}
+
+/* ---------- Ícono sobre cuadrado de vidrio ---------- */
+.pl-badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: var(--pl-mint);
+  background: linear-gradient(
+    150deg,
+    rgb(85 211 150 / 0.22),
+    rgb(85 211 150 / 0.05)
+  );
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+
+.pl-badge--amber {
+  color: var(--pl-alert);
+  background: linear-gradient(
+    150deg,
+    rgb(245 181 68 / 0.24),
+    rgb(245 181 68 / 0.05)
+  );
+}
+
+.pl-badge--error {
+  color: var(--pl-error);
+  background: linear-gradient(
+    150deg,
+    rgb(242 85 90 / 0.24),
+    rgb(242 85 90 / 0.05)
+  );
+}
+
+/* ---------- Etiquetas ---------- */
+.pl-chip {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--pl-border);
+  border-radius: 8px;
+  background: var(--pl-glass), rgb(20 24 22 / 0.7);
+  box-shadow: var(--pl-edge);
+  color: var(--pl-white);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.pl-chip--mint {
+  border-color: rgb(85 211 150 / 0.34);
+  background: linear-gradient(
+    140deg,
+    rgb(85 211 150 / 0.28),
+    rgb(85 211 150 / 0.1)
+  );
+  color: #8ceabb;
+}
+
+.pl-chip--amber {
+  border-color: rgb(245 181 68 / 0.34);
+  background: linear-gradient(
+    140deg,
+    rgb(245 181 68 / 0.26),
+    rgb(245 181 68 / 0.08)
+  );
+  color: #fbd38b;
+}
+
+.pl-chip--error {
+  border-color: rgb(242 85 90 / 0.34);
+  background: linear-gradient(
+    140deg,
+    rgb(242 85 90 / 0.24),
+    rgb(242 85 90 / 0.08)
+  );
+  color: #ff8a8e;
+}
+
+.pl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Monto rápido: un chip tocable de 48 px */
+.pl-chip--choice {
+  height: 48px;
+  border-radius: 12px;
+}
+
+.pl-chip--choice[aria-pressed='true'] {
+  border-color: rgb(85 211 150 / 0.5);
+  background: linear-gradient(
+    140deg,
+    rgb(85 211 150 / 0.22),
+    rgb(85 211 150 / 0.06)
+  );
+  color: #8ceabb;
+}
+
+/* ---------- Botones ---------- */
+.pl-button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 52px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  transition:
+    transform 0.16s,
+    box-shadow 0.16s;
+}
+
+.pl-button:active {
+  transform: scale(0.98);
+}
+
+.pl-button--primary {
+  background: var(--pl-gradient);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.3) inset,
+    0 8px 24px rgb(85 211 150 / 0.32);
+  color: #04140b;
+}
+
+.pl-button--secondary {
+  border: 1px solid var(--pl-border);
+  background: var(--pl-glass), rgb(20 24 22 / 0.6);
+  box-shadow: var(--pl-edge);
+  color: var(--pl-white);
+}
+
+.pl-button--text {
+  height: 48px;
+  background: transparent;
+  color: var(--pl-mint);
+}
+
+.pl-button--compact {
+  width: auto;
+  height: 48px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+.pl-button:disabled {
+  background: rgb(50 56 53 / 0.7);
+  box-shadow: var(--pl-edge);
+  color: var(--pl-mist);
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---------- Botón redondo de la barra superior ---------- */
+.pl-icon-button {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--pl-white);
+}
+
+.pl-icon-button--avatar {
+  background: var(--pl-gradient);
+  box-shadow:
+    0 2px 14px rgb(85 211 150 / 0.4),
+    inset 0 1px 0 rgb(255 255 255 / 0.35);
+  color: #04140b;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.pl-icon-button__dot {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #050807;
+  border-radius: 50%;
+  background: var(--pl-mint);
+  box-shadow: 0 0 8px rgb(85 211 150 / 0.9);
+}
+
+.pl-round-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--pl-border);
+  border-radius: 50%;
+  background: var(--pl-glass), rgb(50 56 53 / 0.6);
+  box-shadow: var(--pl-edge);
+  color: var(--pl-white);
+}
+
+/* ---------- Barra de avance ---------- */
+.pl-bar {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.08);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.5);
+}
+
+.pl-bar--thin {
+  width: 120px;
+  height: 8px;
+}
+
+.pl-bar__fill {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: var(--pl-gradient);
+  box-shadow: 0 0 12px rgb(85 211 150 / 0.55);
+  transition: width 0.7s cubic-bezier(0.45, 0, 0.15, 1);
+}
+
+/* ---------- Gráfico de la semana ---------- */
+.pl-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pl-chart__bars {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  height: 104px;
+  padding-top: 4px;
+}
+
+.pl-chart__bar {
+  flex: 1;
+  min-width: 0;
+  border-radius: 6px;
+  background: linear-gradient(
+    180deg,
+    rgb(133 235 183 / 0.5),
+    rgb(133 235 183 / 0.12)
+  );
+}
+
+.pl-chart__bar--now {
+  background: linear-gradient(180deg, #8ceabb, #169a50);
+  box-shadow: 0 0 18px rgb(85 211 150 / 0.55);
+}
+
+.pl-chart__bar--alert {
+  background: linear-gradient(180deg, #f8ce7d, #c98a14);
+  box-shadow: 0 0 18px rgb(245 181 68 / 0.5);
+}
+
+.pl-chart__days {
+  display: flex;
+  gap: 8px;
+}
+
+.pl-chart__days span {
+  flex: 1;
+  min-width: 0;
+  color: var(--pl-ash);
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+}
+
+/* ---------- Selector de monto ---------- */
+.pl-stepper {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.pl-range {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  appearance: none;
+  background: transparent;
+}
+
+.pl-range::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.1);
+}
+
+.pl-range::-moz-range-track {
+  height: 8px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.1);
+}
+
+.pl-range::-webkit-slider-thumb {
+  width: 28px;
+  height: 28px;
+  margin-top: -10px;
+  appearance: none;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pl-gradient);
+  box-shadow: 0 0 14px rgb(85 211 150 / 0.6);
+}
+
+.pl-range::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pl-mint);
+  box-shadow: 0 0 14px rgb(85 211 150 / 0.6);
+}
+
+/* ---------- Segmentado ---------- */
+.pl-segment {
+  display: flex;
+  padding: 4px;
+  border: 1px solid var(--pl-border);
+  border-radius: 999px;
+  background: rgb(10 15 12 / 0.6);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.4);
+}
+
+.pl-segment button {
+  flex: 1;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--pl-mist);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.pl-segment button[aria-pressed='true'] {
+  background: var(--pl-gradient);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 4px 16px rgb(85 211 150 / 0.3);
+  color: #04140b;
+}
+
+/* ---------- Venta partida entre el crédito y el comercio ---------- */
+.pl-split {
+  display: flex;
+  height: 16px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.08);
+}
+
+.pl-split__part {
+  display: block;
+  background: var(--pl-gradient);
+  box-shadow: 0 0 10px rgb(85 211 150 / 0.6);
+  transition: width 0.4s cubic-bezier(0.45, 0, 0.15, 1);
+}
+
+.pl-split__rest {
+  display: block;
+  flex: 1;
+  background: rgb(255 255 255 / 0.06);
+}
+
+/* ---------- Acordeón y consentimiento ---------- */
+.pl-accordion__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--pl-white);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.pl-accordion__panel {
+  margin: 0;
+  padding-bottom: 8px;
+  color: var(--pl-mist);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.pl-accordion--open .pl-icon {
+  rotate: 180deg;
+}
+
+.pl-check {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  min-height: 48px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.pl-check input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--pl-mint);
+}
+
+/* ---------- Opciones de ajuste ---------- */
+.pl-option {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--pl-border);
+  border-radius: 20px;
+  background: var(--pl-glass), rgb(39 44 42 / 0.66);
+  box-shadow: var(--pl-edge);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.pl-option--selected {
+  border-color: rgb(85 211 150 / 0.42);
+  background: linear-gradient(
+    152deg,
+    rgb(111 224 168 / 0.2),
+    rgb(22 154 80 / 0.06) 50%,
+    rgb(39 44 42 / 0.72)
+  );
+  box-shadow:
+    var(--pl-edge),
+    0 8px 26px rgb(22 154 80 / 0.2);
+}
+
+.pl-option:has(input:focus-visible) {
+  outline: 2px solid var(--pl-mint);
+  outline-offset: 2px;
+}
+
+.pl-option__head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.pl-option__head b {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.pl-option__radio {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--pl-ash);
+  border-radius: 50%;
+}
+
+.pl-option--selected .pl-option__radio {
+  border-color: var(--pl-mint);
+  box-shadow: 0 0 10px rgb(85 211 150 / 0.45);
+}
+
+.pl-option--selected .pl-option__radio::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--pl-mint);
+}
+
+.pl-compare {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 4px 12px;
+  align-items: center;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* Cada línea del comparador reparte sus tres celdas en las columnas */
+.pl-compare__line {
+  display: contents;
+}
+
+.pl-compare__head {
+  color: var(--pl-mist);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.pl-compare s {
+  color: var(--pl-ash);
+}
+
+.pl-compare strong {
+  font-weight: 500;
+}
+
+/* ---------- Cámara, QR e imágenes (cajas con rótulo) ---------- */
+.pl-camera {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 340px;
+  overflow: hidden;
+  border: 1px solid var(--pl-border);
+  border-radius: 16px;
+  background:
+    radial-gradient(
+      70% 60% at 50% 40%,
+      rgb(85 211 150 / 0.12),
+      rgb(85 211 150 / 0) 70%
+    ),
+    rgb(50 56 53 / 0.8);
+}
+
+.pl-camera__oval {
+  width: 200px;
+  height: 260px;
+  border: 3px dashed var(--pl-mint);
+  border-radius: 50%;
+  box-shadow:
+    0 0 30px rgb(85 211 150 / 0.3),
+    inset 0 0 30px rgb(85 211 150 / 0.12);
+}
+
+.pl-camera__caption {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  color: var(--pl-mist);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.pl-qr,
+.pl-image-box {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--pl-border);
+  color: var(--pl-mist);
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.pl-qr {
+  width: 220px;
+  height: 220px;
+  margin: 0 auto;
+  border-radius: 16px;
+  background: var(--pl-glass), rgb(50 56 53 / 0.8);
+  box-shadow: var(--pl-edge);
+}
+
+.pl-image-box {
+  padding: 16px;
+  border-radius: 16px;
+  background: rgb(50 56 53 / 0.8);
+}
+
+.pl-image-box--hero {
+  height: 180px;
+  background:
+    radial-gradient(
+      80% 70% at 50% 0%,
+      rgb(85 211 150 / 0.14),
+      rgb(85 211 150 / 0) 70%
+    ),
+    rgb(50 56 53 / 0.8);
+}
+
+/* ---------- Círculo de confirmación ---------- */
+.pl-ring {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--pl-gradient);
+  box-shadow:
+    0 0 36px rgb(85 211 150 / 0.45),
+    inset 0 1px 0 rgb(255 255 255 / 0.4);
+  color: #04140b;
+}
+
+.pl-ring .pl-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.pl-ring--error {
+  border: 1px solid rgb(242 85 90 / 0.45);
+  background: linear-gradient(
+    150deg,
+    rgb(242 85 90 / 0.26),
+    rgb(242 85 90 / 0.06)
+  );
+  box-shadow:
+    0 0 28px rgb(242 85 90 / 0.22),
+    inset 0 1px 0 rgb(255 255 255 / 0.14);
+  color: #ff8a8e;
+}
+
+@keyframes pl-pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pl-ring--pop {
+    animation: pl-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+}
+
+/* ---------- Capas flotantes: aviso ámbar, push y toast ---------- */
+.pl-banner {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 12px 12px 16px;
+  border: 1px solid rgb(245 181 68 / 0.36);
+  border-radius: 16px;
+  background: linear-gradient(
+    150deg,
+    rgb(245 181 68 / 0.2),
+    rgb(245 181 68 / 0.05) 60%,
+    rgb(39 44 42 / 0.6)
+  );
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+
+.pl-banner__text {
+  flex: 1;
+}
+
+.pl-push,
+.pl-toast {
+  border: 1px solid var(--pl-border);
+  background: var(--pl-glass), rgb(50 56 53 / 0.86);
+  backdrop-filter: blur(16px);
+  box-shadow:
+    var(--pl-edge),
+    0 12px 32px rgb(0 0 0 / 0.5);
+}
+
+.pl-push {
+  display: flex;
+  flex: none;
+  gap: 12px;
+  margin: 8px 16px 0;
+  padding: 12px 16px;
+  border-radius: 16px;
+}
+
+.pl-toast {
+  display: flex;
+  flex: none;
+  gap: 12px;
+  align-items: center;
+  min-height: 48px;
+  margin: 0 16px 8px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.pl-toast .pl-icon {
+  color: var(--pl-mint);
+}
+
+@keyframes pl-rise {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pl-toast {
+    animation: pl-rise 0.24s ease-out both;
+  }
+
+  .pl-push {
+    animation: pl-rise 0.4s ease-out both;
+  }
+}
+
+/* ---------- Barra de pestañas ---------- */
+.pl-tabs {
+  display: flex;
+  flex: none;
+  padding: 8px 12px;
+  border-top: 1px solid var(--pl-border);
+  background: linear-gradient(
+    180deg,
+    rgb(39 44 42 / 0.7),
+    rgb(10 15 12 / 0.92)
+  );
+  backdrop-filter: blur(16px);
+  box-shadow: var(--pl-edge);
+}
+
+.pl-tabs__tab {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  border: 0;
+  background: transparent;
+  color: var(--pl-mist);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.pl-tabs__tab--on {
+  color: var(--pl-mint);
+}
+
+.pl-tabs__tab--on .pl-icon {
+  filter: drop-shadow(0 0 6px rgb(85 211 150 / 0.6));
+}

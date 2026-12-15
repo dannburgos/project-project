@@ -7,6 +7,7 @@ import {
   Outfit,
   Poppins
 } from 'next/font/google';
+import localFont from 'next/font/local';
 
 import { CustomCursor } from '@/components/atoms/custom-cursor';
 import { cn } from '@/lib/utils';
@@ -53,6 +54,22 @@ const figtree = figtreeFont({
   weight: ['300', '400', '600', '700', '800', '900']
 });
 
+// Tipografía de Pulso: General Sans, la del sistema de diseño del caso
+const generalSans = localFont({
+  variable: '--font-pulso',
+  src: [
+    {
+      path: '../../fonts/general-sans/GeneralSans-Regular.woff2',
+      weight: '400'
+    },
+    {
+      path: '../../fonts/general-sans/GeneralSans-Medium.woff2',
+      weight: '500'
+    },
+    { path: '../../fonts/general-sans/GeneralSans-Bold.woff2', weight: '700' }
+  ]
+});
+
 export const metadata: Metadata = {
   robots: { index: false, follow: false }
 };
@@ -76,6 +93,7 @@ export default function PrototypesLayout({
           bowlbyOne.variable,
           dmSans.variable,
           figtree.variable,
+          generalSans.variable,
           'antialiased'
         )}
       >

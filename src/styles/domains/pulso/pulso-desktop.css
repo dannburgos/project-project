@@ -1,0 +1,92 @@
+/* Prototipo de Pulso: vista interna de Qubo (escritorio) */
+.pl-desktop {
+  display: flex;
+  flex: none;
+  width: 760px;
+  height: 520px;
+  overflow: hidden;
+  border: 1px solid #23312a;
+  border-radius: 16px;
+  background:
+    radial-gradient(
+      90% 60% at 80% -10%,
+      rgb(85 211 150 / 0.16),
+      rgb(85 211 150 / 0) 65%
+    ),
+    linear-gradient(180deg, #0a0f0c, #040605 60%);
+  box-shadow: 0 24px 60px rgb(4 6 5 / 0.45);
+}
+
+.pl-desktop__side {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 4px;
+  width: 168px;
+  padding: 16px 8px;
+  border-right: 1px solid var(--pl-border);
+  background: linear-gradient(180deg, rgb(39 44 42 / 0.7), rgb(20 24 22 / 0.5));
+}
+
+.pl-desktop__side b {
+  padding: 8px 12px 16px;
+  color: var(--pl-mint);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 26px;
+}
+
+.pl-desktop__link {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  color: var(--pl-mist);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.pl-desktop__link--on {
+  background: var(--pl-glass), rgb(50 56 53 / 0.9);
+  box-shadow: var(--pl-edge);
+  color: var(--pl-white);
+}
+
+.pl-desktop__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 24px;
+}
+
+.pl-desktop__kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pl-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.pl-table th {
+  padding: 8px 12px;
+  color: var(--pl-mist);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  text-align: left;
+}
+
+.pl-table td {
+  padding: 12px;
+  border-top: 1px solid rgb(255 255 255 / 0.07);
+}

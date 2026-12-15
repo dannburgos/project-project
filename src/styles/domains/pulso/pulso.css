@@ -1,0 +1,307 @@
+/* Prototipo de Pulso by Qubo Bank: tokens de la app (modo oscuro), el celular
+   de 360 × 800, la tipografía y la estructura común de cada pantalla */
+.pl-board,
+.pl-device,
+.pl-desktop {
+  --pl-mint: #55d396;
+  --pl-green: #169a50;
+  --pl-graphite: #272c2a;
+  --pl-black: #040605;
+  --pl-white: #fff;
+  --pl-mist: #a3ada8;
+  --pl-ash: #6b7570;
+  --pl-alert: #f5b544;
+  --pl-error: #f2555a;
+  --pl-gradient: linear-gradient(135deg, #6fe0a8, #169a50);
+  --pl-glass: linear-gradient(
+    158deg,
+    rgb(255 255 255 / 0.07),
+    rgb(255 255 255 / 0.015) 46%,
+    rgb(255 255 255 / 0)
+  );
+  --pl-edge: inset 0 1px 0 rgb(255 255 255 / 0.11);
+  --pl-border: rgb(255 255 255 / 0.09);
+  font-family: var(--font-pulso), 'DM Sans', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.pl-device,
+.pl-desktop {
+  color: var(--pl-white);
+  color-scheme: dark;
+}
+
+/* ---------- Celular ---------- */
+.pl-device {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 360px;
+  height: 800px;
+  overflow: hidden;
+  border-radius: 40px;
+  background:
+    radial-gradient(
+      135% 55% at 50% -12%,
+      rgb(85 211 150 / 0.26),
+      rgb(85 211 150 / 0) 62%
+    ),
+    radial-gradient(
+      95% 45% at 118% 108%,
+      rgb(22 154 80 / 0.26),
+      rgb(22 154 80 / 0) 70%
+    ),
+    linear-gradient(180deg, #0b1310, #040605 52%);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.1),
+    0 0 0 11px #0b100e,
+    0 0 0 12px #2c3a34,
+    0 32px 72px rgb(4 6 5 / 0.55);
+}
+
+/* Sin marco: solo la pantalla, para capturas o para el celular del caso */
+.pl-device--bare {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.pl-device__status {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 12px 24px 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.pl-device__island {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 104px;
+  height: 28px;
+  border-radius: 999px;
+  background: #010302;
+  translate: -50% 0;
+}
+
+.pl-device__icons {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.pl-device__icons svg {
+  width: 16px;
+  height: 16px;
+  fill: currentcolor;
+  stroke: none;
+}
+
+.pl-device__home {
+  display: grid;
+  flex: none;
+  place-items: center;
+  height: 28px;
+}
+
+.pl-device__home::after {
+  content: '';
+  width: 134px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.55);
+}
+
+/* ---------- Tipografía: cifra 40, título 28, subtítulo 20, cuerpo 16,
+   etiqueta 14 y nota 12 ---------- */
+.pl-text {
+  margin: 0;
+}
+
+.pl-text--figure {
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 44px;
+}
+
+.pl-text--title {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 32px;
+}
+
+.pl-text--subtitle {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 26px;
+}
+
+.pl-text--body {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.pl-text--label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.pl-text--note {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.pl-text--muted {
+  color: var(--pl-mist);
+}
+
+.pl-text--positive {
+  color: var(--pl-mint);
+  font-weight: 500;
+}
+
+.pl-text--alert {
+  color: var(--pl-alert);
+}
+
+.pl-text--tuck {
+  margin-top: -8px;
+}
+
+.pl-icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pl-icon--small {
+  width: 16px;
+  height: 16px;
+}
+
+.pl-visually-hidden {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Estructura de una pantalla ---------- */
+.pl-header {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  align-items: center;
+  min-height: 56px;
+  padding: 8px 20px 12px 12px;
+}
+
+.pl-header__title {
+  flex: 1;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 26px;
+}
+
+.pl-header__title:first-child {
+  padding-left: 8px;
+}
+
+.pl-header__title--brand {
+  color: var(--pl-mint);
+}
+
+.pl-header--home {
+  min-height: 72px;
+  padding: 12px 20px 20px;
+}
+
+.pl-header__actions {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.pl-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 0;
+  padding: 4px 20px 24px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.pl-body::-webkit-scrollbar {
+  display: none;
+}
+
+.pl-body--center {
+  justify-content: center;
+}
+
+.pl-body--list {
+  gap: 0;
+}
+
+.pl-footer {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 20px 8px;
+}
+
+.pl-footer__hint {
+  margin: 0;
+  color: var(--pl-mist);
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.pl-footer__hint--hidden {
+  visibility: hidden;
+}
+
+.pl-center {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  text-align: center;
+}
+
+.pl-center--top {
+  padding-top: 12px;
+}
+
+.pl-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+/* ---------- Escenario: el prototipo solo, o una pantalla suelta ---------- */
+.pl-stage {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 32px;
+  background: #f4f6f5;
+}

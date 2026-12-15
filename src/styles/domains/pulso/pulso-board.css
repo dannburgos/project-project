@@ -1,0 +1,145 @@
+/* Prototipo de Pulso: tablero de revisión (página clara, pantallas oscuras) */
+.pl-board {
+  min-height: 100svh;
+  background: #fff;
+  color: #141816;
+}
+
+.pl-board__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 24px 32px;
+  border-bottom: 1px solid #e3e7e5;
+}
+
+.pl-board__eyebrow {
+  color: #0f7a3f;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+
+.pl-board__title {
+  margin: 4px 0 0;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 32px;
+}
+
+.pl-board__hint {
+  max-width: 640px;
+  margin: 8px 0 0;
+  color: #4a5450;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.pl-board__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pl-board__group-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.pl-board__group-buttons button {
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid #c9d0cc;
+  border-radius: 999px;
+  background: #fff;
+  color: #141816;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.pl-board__group-buttons button[aria-pressed='true'] {
+  border-color: #141816;
+  background: #141816;
+  color: #fff;
+}
+
+.pl-board__scroll {
+  padding: 32px 32px 64px;
+  overflow-x: auto;
+}
+
+.pl-board__track {
+  display: flex;
+  gap: 88px;
+  width: max-content;
+}
+
+.pl-board__group {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pl-board__group-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 26px;
+}
+
+.pl-board__group-note {
+  max-width: 420px;
+  margin: 0;
+  color: #4a5450;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.pl-board__frames {
+  display: flex;
+  gap: 56px;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pl-board__frame {
+  flex: none;
+}
+
+.pl-board__caption {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.pl-board__caption b {
+  color: #0f7a3f;
+  font-weight: 500;
+}
+
+.pl-board__level {
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: #e4f6ec;
+  color: #0f6a38;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.pl-board__level--state {
+  background: #fdf0d6;
+  color: #7a4b00;
+}
