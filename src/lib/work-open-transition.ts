@@ -12,6 +12,8 @@ type OpenTransitionOptions = {
   isPhone: boolean;
   mobileSrc: string;
   desktopSrc: string;
+  // Lo que dura el acercamiento de la cámara: la capa lo acompaña
+  duration: number;
 };
 
 const EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
@@ -50,16 +52,27 @@ function getScreenRadius(frame: HTMLElement) {
   return radius * scale;
 }
 
-// Estira el frame hasta la pantalla y resuelve cuando ya la llena
+// La curva de la cámara del archivo (ver más abajo): la capa y la cámara se
+// mueven con el mismo ritmo
+const easeCamera = (k: number) =>
+  k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2;
+
+const mix = (from: number, to: number, k: number) => from + (to - from) * k;
+
+// El frame se vuelve la pantalla en un solo movimiento: mientras la cámara se
+// acerca, la capa persigue al frame en cada cuadro y se va estirando hasta
+// llenar la pantalla. Termina a la vez que la cámara, sin pausa entre una y
+// otra. Resuelve cuando ya la llena.
 export async function playOpenTransition({
   frame,
   isPhone,
   mobileSrc,
-  desktopSrc
+  desktopSrc,
+  duration
 }: OpenTransitionOptions) {
   current?.remove();
   const rect = frame.getBoundingClientRect();
-  const radius = `${getScreenRadius(frame)}px`;
+  const radius = getScreenRadius(frame);
   const layer = document.createElement('div');
   layer.className = 'wk-open';
   layer.setAttribute('aria-hidden', 'true');
@@ -68,7 +81,9 @@ export async function playOpenTransition({
     top: `${rect.top}px`,
     width: `${rect.width}px`,
     height: `${rect.height}px`,
-    borderRadius: radius
+    borderRadius: `${radius}px`,
+    // Hasta que la portada esté lista se ve el frame de abajo, que es igual
+    opacity: '0'
   });
   const desktop = createImage(
     desktopSrc,
@@ -83,14 +98,20 @@ export async function playOpenTransition({
   }
   document.body.appendChild(layer);
   current = layer;
-  await desktop.decode().catch(() => undefined);
+  const ready = desktop.decode().catch(() => undefined);
+  void ready.then(() => {
+    if (layer.isConnected) layer.style.opacity = '1';
+  });
 
+  const width = window.innerWidth;
+  const height = window.innerHeight;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    await ready;
     Object.assign(layer.style, {
       left: '0px',
       top: '0px',
-      width: '100vw',
-      height: '100vh',
+      width: `${width}px`,
+      height: `${height}px`,
       borderRadius: '0px'
     });
     mobile?.remove();
@@ -98,38 +119,36 @@ export async function playOpenTransition({
     return;
   }
 
-  // El frame se estira hasta la pantalla y los heroes se funden
-  const stretch = layer.animate(
-    [
-      {
-        left: `${rect.left}px`,
-        top: `${rect.top}px`,
-        width: `${rect.width}px`,
-        height: `${rect.height}px`,
-        borderRadius: radius
-      },
-      {
-        left: '0px',
-        top: '0px',
-        width: `${window.innerWidth}px`,
-        height: `${window.innerHeight}px`,
-        borderRadius: '0px'
+  await new Promise<void>(resolve => {
+    const start = performance.now();
+    const step = (now: number) => {
+      const k = Math.min(1, (now - start) / duration);
+      const e = easeCamera(k);
+      // El frame se mueve con la cámara: se mide en cada cuadro
+      const box = frame.getBoundingClientRect();
+      Object.assign(layer.style, {
+        left: `${mix(box.left, 0, e)}px`,
+        top: `${mix(box.top, 0, e)}px`,
+        width: `${mix(box.width, width, e)}px`,
+        height: `${mix(box.height, height, e)}px`,
+        borderRadius: `${mix(radius, 0, e)}px`
+      });
+      if (mobile) {
+        mobile.style.opacity = String(
+          Math.min(1, Math.max(0, 1 - (k - 0.15) / 0.6))
+        );
       }
-    ],
-    { duration: 820, easing: EASE, fill: 'forwards' }
-  );
-  mobile?.animate([{ opacity: 1 }, { opacity: 0 }], {
-    duration: 620,
-    delay: 160,
-    easing: EASE,
-    fill: 'forwards'
+      if (k < 1) requestAnimationFrame(step);
+      else resolve();
+    };
+    requestAnimationFrame(step);
   });
-  await stretch.finished;
+  await ready;
   showWaitingLater(layer);
 }
 
 // Cuando la página del caso ya está debajo, la capa se desvanece
-export function releaseOpenTransition(delay = 450) {
+export function releaseOpenTransition(delay = 150) {
   const layer = current;
   if (!layer) return;
   current = null;

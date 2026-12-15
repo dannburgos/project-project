@@ -480,6 +480,11 @@ html:has(.wk:hover) .custom-cursor {
   opacity: 0;
 }
 
+/* El tablero espera a que la cámara lo ubique: así nunca se ve en otro zoom */
+.wk-vp:not([data-camera-ready]) .wk-world {
+  visibility: hidden;
+}
+
 .wk-world {
   --inv: 1;
   position: absolute;
@@ -641,7 +646,7 @@ html:has(.wk:hover) .custom-cursor {
 /* Celular: el mismo trazo fino y la misma sombra del escritorio; solo
    cambian la forma y las esquinas, igual en todas las vistas */
 .wk-frame--phone .wk-frame__fb {
-  border-radius: 12px;
+  border-radius: 8px;
 }
 
 /* Al pasar el cursor, la card solo toma el trazo naranja */
@@ -680,30 +685,10 @@ html:has(.wk:hover) .custom-cursor {
   inset: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 34%;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   gap: 4cqw;
   padding: 4cqw 5cqw 5cqw;
   color: var(--wk-ink);
-}
-
-.wk-about__nav {
-  grid-column: 1 / -1;
-  display: flex;
-  gap: 2cqw;
-  justify-content: flex-end;
-}
-
-.wk-about__nav i {
-  width: 8cqw;
-  height: 1.6cqw;
-  border-radius: 1cqw;
-  background: var(--wk-line);
-}
-
-.wk-about__nav i:first-child {
-  margin-right: auto;
-  width: 6cqw;
-  background: var(--wk-ink);
 }
 
 .wk-about__body {
@@ -779,8 +764,8 @@ html:has(.wk:hover) .custom-cursor {
 .wk-frame__selection,
 .wk-frame__peer {
   position: absolute;
-  inset: calc(-5px * var(--inv));
-  border-radius: 2px;
+  inset: calc(-1.5px * var(--inv));
+  border-radius: calc(8px + 1.5px * var(--inv));
   pointer-events: none;
   opacity: 0;
   transition: opacity 200ms;
@@ -788,11 +773,6 @@ html:has(.wk:hover) .custom-cursor {
 
 .wk-frame__selection {
   border: calc(1.5px * var(--inv)) solid var(--wk-accent);
-}
-
-.wk-frame--phone .wk-frame__selection,
-.wk-frame--phone .wk-frame__peer {
-  border-radius: 16px;
 }
 
 .wk-frame--selected .wk-frame__selection {
@@ -2173,10 +2153,6 @@ html:has(.wk:hover) .custom-cursor {
   font-size: 12px;
 }
 
-.wk-specs__chapters li:nth-child(odd) {
-  background: var(--wk-bg);
-}
-
 .wk-specs__chapters b {
   color: var(--wk-accent);
   font-size: 10px;
@@ -2205,34 +2181,6 @@ html:has(.wk:hover) .custom-cursor {
   animation: wk-spin 3s linear infinite;
 }
 
-.wk-prompt__slot {
-  display: flex;
-  flex: none;
-  min-width: 0;
-}
-
-.wk-prompt__chip {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 3px;
-  border: 1px solid #ffd2bd;
-  border-radius: 6px;
-  background: var(--wk-accent-soft);
-  color: var(--wk-accent-3);
-  font-size: 11px;
-  font-weight: 500;
-  white-space: nowrap;
-  transition:
-    background 300ms,
-    border-color 300ms;
-}
-
-/* La miniatura aún vuela: el chip guarda su lugar sin verse */
-.wk-prompt__chip--pending {
-  visibility: hidden;
-}
-
 @keyframes wk-pop {
   from {
     opacity: 0;
@@ -2240,35 +2188,17 @@ html:has(.wk:hover) .custom-cursor {
   }
 }
 
-.wk-prompt__thumb {
-  position: relative;
-  flex: none;
-  width: 48px;
-  height: 30px;
-  overflow: hidden;
-  container-type: size;
-  border-radius: 4px;
-}
-
-/* En las apps la miniatura es un celular: misma forma que su frame */
-.wk-prompt__thumb--phone {
-  width: auto;
-  height: 32px;
-  aspect-ratio: 170 / 368;
-  border-radius: 4px;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12);
-}
-
 .wk-prompt__text {
   position: relative;
   flex: 1;
   min-width: 0;
-  display: -webkit-box;
+  display: block;
   overflow: hidden;
   font-size: 16px;
   line-height: 1.4;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  /* Una sola línea: si no cabe, termina en puntos suspensivos */
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .wk-prompt__text mark {
@@ -2424,24 +2354,6 @@ html:has(.wk:hover) .custom-cursor {
   rotate: 360deg;
 }
 
-.wk-ghost {
-  position: fixed;
-  z-index: 350;
-  overflow: hidden;
-  container-type: size;
-  border-radius: 8px;
-  pointer-events: none;
-  transform-origin: 0 0;
-  box-shadow:
-    0 0 0 1px rgb(0 0 0 / 0.08),
-    0 8px 24px rgb(0 0 0 / 0.18);
-}
-
-/* El celular vuela con sus esquinas redondeadas */
-.wk-ghost--phone {
-  border-radius: 12px;
-}
-
 /* ---------- Panel de specs ---------- */
 .wk-specs__discard {
   display: grid;
@@ -2531,7 +2443,7 @@ html:has(.wk:hover) .custom-cursor {
   width: 34%;
   overflow: hidden;
   container-type: size;
-  border-radius: 18px;
+  border-radius: 4px;
   box-shadow:
     0 0 0 1px rgb(0 0 0 / 0.1),
     0 14px 30px rgb(0 0 0 / 0.2);
@@ -2548,12 +2460,6 @@ html:has(.wk:hover) .custom-cursor {
   background: #fff;
   font-size: 10px;
   font-weight: 500;
-}
-
-.wk-specs__chip--inline {
-  position: static;
-  align-self: flex-start;
-  margin-bottom: -6px;
 }
 
 .wk-specs__title small {
@@ -3070,6 +2976,7 @@ html:has(.wk:hover) .custom-cursor {
 /* Imagen: la caja con la cruz de un marcador de imagen de Figma */
 .wk-wire__block--image {
   border-radius: 4px;
+  box-shadow: 0 0 0 1px #d4d4d4;
   background:
     linear-gradient(
       to top right,

@@ -4,10 +4,12 @@ import { Frame } from 'lucide-react';
 import {
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
-  type MouseEvent
+  type MouseEvent,
+  type PointerEvent as ReactPointerEvent
 } from 'react';
 
 import { getHeroPieces } from '@/components/atoms/work-hero';
@@ -23,7 +25,7 @@ import {
   WORK_WORLD,
   workAbout,
   workCanvasCopy as copy,
-  workCases as cases,
+  workCases as baseCases,
   workCollaborators as collaborators,
   workLinks,
   workSections
@@ -44,13 +46,16 @@ import {
 import {
   clearWorkReturn,
   getWorkRevealed,
+  getWorkSectionOffsets,
   getWorkSeen,
   hasWorkCascaded,
   markWorkCascaded,
   peekWorkReturn,
   saveWorkCamera,
   saveWorkRevealed,
-  saveWorkSeen
+  saveWorkSectionOffsets,
+  saveWorkSeen,
+  type WorkSectionOffsets
 } from '@/lib/work-session';
 
 // Lo que dura el zoom out al volver de un caso
@@ -68,11 +73,106 @@ const CASCADE_DELAY_MS = 800;
 const LAYERS_SPACE = 264;
 const COLLAPSED_LAYERS_SPACE = 16;
 
-// Ana y Leo también pasan por «Sobre mí» e invitan a verlo
-const PRESENCE_STOPS = [workAbout];
+// Mientras se arrastra, una sección no se mueve hasta que el puntero se
+// desplaza esto (px de pantalla): un clic sin querer no la mueve
+const SECTION_DRAG_THRESHOLD = 4;
+
+type Box = { x: number; y: number; w: number; h: number };
+
+// A qué sección del tablero pertenece un frame: la que contiene su centro
+function getSectionIndex(frame: Box) {
+  const cx = frame.x + frame.w / 2;
+  const cy = frame.y + frame.h / 2;
+  return workSections.findIndex(
+    section =>
+      cx >= section.x &&
+      cx <= section.x + section.w &&
+      cy >= section.y &&
+      cy <= section.y + section.h
+  );
+}
+
+const CASE_SECTIONS = baseCases.map(entry => getSectionIndex(entry.frame));
+const ABOUT_SECTION = getSectionIndex(workAbout.frame);
+
+const NO_OFFSET = { x: 0, y: 0 };
+
+// Aire mínimo entre secciones: a los lados poco; arriba y abajo un poco más,
+// porque ahí va la etiqueta de cada sección. Y cuánto se puede sacar una
+// sección del tablero al arrastrarla
+const SECTION_GAP = { x: 24, y: 40 };
+const BOARD_MARGIN = { x: 400, y: 300 };
+
+// El acomodo de una sección que se soltó encima de otra: suave y sin tirones.
+// Dura más cuanto más lejos va, y arranca y frena con calma
+const SECTION_SETTLE_EASE = 'cubic-bezier(0.45, 0, 0.15, 1)';
+const getSettleMs = (distance: number) =>
+  Math.round(420 + Math.min(480, distance * 0.9));
+
+const isOverlapping = (a: Box, b: Box) =>
+  a.x < b.x + b.w + SECTION_GAP.x &&
+  a.x + a.w + SECTION_GAP.x > b.x &&
+  a.y < b.y + b.h + SECTION_GAP.y &&
+  a.y + a.h + SECTION_GAP.y > b.y;
+
+// Si una sección quedó encima de otra, el lugar libre más cercano a donde
+// se soltó: pegada a un lado de alguna de las demás. Sin lugar, se queda donde
+// estaba.
+function settleSection(dropped: Box, others: Box[], fallback: Box) {
+  if (!others.some(other => isOverlapping(dropped, other))) {
+    return dropped;
+  }
+  const minX = -BOARD_MARGIN.x;
+  const maxX = WORK_WORLD.w + BOARD_MARGIN.x - dropped.w;
+  const minY = -BOARD_MARGIN.y;
+  const maxY = WORK_WORLD.h + BOARD_MARGIN.y - dropped.h;
+  const candidates = others.flatMap(other => [
+    { ...dropped, x: other.x - dropped.w - SECTION_GAP.x },
+    { ...dropped, x: other.x + other.w + SECTION_GAP.x },
+    { ...dropped, y: other.y - dropped.h - SECTION_GAP.y },
+    { ...dropped, y: other.y + other.h + SECTION_GAP.y }
+  ]);
+  const free = candidates.filter(
+    candidate =>
+      candidate.x >= minX &&
+      candidate.x <= maxX &&
+      candidate.y >= minY &&
+      candidate.y <= maxY &&
+      !others.some(other => isOverlapping(candidate, other))
+  );
+  if (free.length === 0) return fallback;
+  return free.reduce((best, candidate) =>
+    Math.hypot(candidate.x - dropped.x, candidate.y - dropped.y) <
+    Math.hypot(best.x - dropped.x, best.y - dropped.y)
+      ? candidate
+      : best
+  );
+}
+
+function shiftFrame<T extends { frame: Box }>(
+  entry: T,
+  sectionIndex: number,
+  offsets: WorkSectionOffsets
+): T {
+  const offset = offsets[workSections[sectionIndex]?.label] ?? NO_OFFSET;
+  if (!offset.x && !offset.y) return entry;
+  return {
+    ...entry,
+    frame: {
+      ...entry.frame,
+      x: entry.frame.x + offset.x,
+      y: entry.frame.y + offset.y
+    }
+  };
+}
 
 // Curva de una conexión entre dos frames, con su punto de salida y su flecha
-function linkPath(from: number, to: number, side: 'r' | 'b') {
+function linkPath(
+  cases: typeof baseCases,
+  from: number,
+  to: number,
+  side: 'r' | 'b'
+) {
   const A = cases[from].frame;
   const B = cases[to].frame;
   if (side === 'r') {
@@ -107,6 +207,25 @@ export function WorkCanvas() {
   const vpRef = useRef<HTMLDivElement>(null);
   const worldRef = useRef<HTMLDivElement>(null);
   const [tool, setTool] = useState<WorkTool>('move');
+  // Dónde dejó el usuario cada sección: se conserva al entrar a un caso y
+  // volver, pero no al recargar
+  const [offsets, setOffsets] = useState<WorkSectionOffsets>(
+    getWorkSectionOffsets
+  );
+  // Los frames con sus secciones movidas (todo lo demás parte de aquí)
+  const cases = useMemo(
+    () =>
+      baseCases.map((entry, index) =>
+        shiftFrame(entry, CASE_SECTIONS[index], offsets)
+      ),
+    [offsets]
+  );
+  const about = useMemo(
+    () => shiftFrame(workAbout, ABOUT_SECTION, offsets),
+    [offsets]
+  );
+  // Ana y Leo también pasan por «Sobre mí» e invitan a verlo
+  const presenceStops = useMemo(() => [about], [about]);
   const [isSpaceHand, setIsSpaceHand] = useState(false);
   const [hidden, setHidden] = useState<readonly number[]>([]);
   const [locked, setLocked] = useState<readonly number[]>([]);
@@ -146,14 +265,6 @@ export function WorkCanvas() {
     );
   }, []);
 
-  const getChipSlot = useCallback(() => {
-    const slots =
-      rootRef.current?.querySelectorAll<HTMLElement>('[data-chip-slot]');
-    return (
-      Array.from(slots ?? []).find(slot => slot.offsetParent !== null) ?? null
-    );
-  }, []);
-
   const [isBusy, setIsBusy] = useState(false);
   // La pieza del hero que se señala desde «Componentes»
   const [located, setLocated] = useState<string | null>(null);
@@ -165,7 +276,7 @@ export function WorkCanvas() {
   const presence = useWorkPresence({
     vpRef,
     cases,
-    extraStops: PRESENCE_STOPS,
+    extraStops: presenceStops,
     collaborators,
     hidden,
     isBusy,
@@ -177,7 +288,6 @@ export function WorkCanvas() {
     cases,
     promptVerb: copy.promptVerb,
     getFrame,
-    getChipSlot,
     focusOn: camera.focusOn,
     zoomInto: camera.zoomInto,
     initialSeen: getWorkSeen(),
@@ -252,7 +362,7 @@ export function WorkCanvas() {
         duration: RETURN_MS
       });
     });
-  }, [returning, getFrame, jumpTo, getZoomInto, restore]);
+  }, [returning, cases, getFrame, jumpTo, getZoomInto, restore]);
   const item = generation.selected !== null ? cases[generation.selected] : null;
   // La ficha sigue a la vista mientras sale por la derecha al cerrarse
   const sheet = useExitPresence(
@@ -262,7 +372,7 @@ export function WorkCanvas() {
 
   // Al ver todos los casos, un agradecimiento
   useEffect(() => {
-    if (seen.length !== cases.length) return;
+    if (seen.length !== baseCases.length) return;
     const timer = window.setTimeout(() => showToast(copy.toasts.allSeen), 1000);
     return () => window.clearTimeout(timer);
   }, [seen.length, showToast]);
@@ -397,6 +507,127 @@ export function WorkCanvas() {
     onChat: openChat
   });
 
+  // Con el cursor (la flecha), una sección se arrastra por el tablero y se
+  // lleva sus frames. Mientras se arrastra se mueven en el DOM y, al soltar,
+  // la posición queda guardada. Sin moverla de verdad, un clic no hace nada.
+  const handleSectionPointerDown = (
+    event: ReactPointerEvent<HTMLDivElement>,
+    sectionIndex: number
+  ) => {
+    if (tool !== 'move' || isSpaceHand || event.button !== 0) return;
+    const section = workSections[sectionIndex];
+    const base = offsets[section.label] ?? NO_OFFSET;
+    const start = camera.toWorld(event.clientX, event.clientY);
+    const startX = event.clientX;
+    const startY = event.clientY;
+    // Sin alejarse demasiado del tablero
+    const minX = -BOARD_MARGIN.x - section.x;
+    const maxX = WORK_WORLD.w + BOARD_MARGIN.x - section.x - section.w;
+    const minY = -BOARD_MARGIN.y - section.y;
+    const maxY = WORK_WORLD.h + BOARD_MARGIN.y - section.y - section.h;
+    const moving: HTMLElement[] = [event.currentTarget];
+    baseCases.forEach((_, index) => {
+      if (CASE_SECTIONS[index] !== sectionIndex) return;
+      const frame = getFrame(index);
+      if (frame) moving.push(frame);
+    });
+    if (ABOUT_SECTION === sectionIndex) {
+      const aboutFrame =
+        rootRef.current?.querySelector<HTMLElement>('.wk-about');
+      if (aboutFrame) moving.push(aboutFrame);
+    }
+    let current = base;
+    let hasMoved = false;
+    // Donde están las demás secciones, para acomodar la que se suelta encima
+    const others = workSections
+      .map((other, index) => ({
+        index,
+        x: other.x + (offsets[other.label]?.x ?? 0),
+        y: other.y + (offsets[other.label]?.y ?? 0),
+        w: other.w,
+        h: other.h
+      }))
+      .filter(other => other.index !== sectionIndex);
+    // Mientras se arrastra, la sección va por encima de las demás
+    moving.forEach(element => {
+      element.style.zIndex = '40';
+    });
+
+    const handleMove = (moveEvent: PointerEvent) => {
+      if (
+        !hasMoved &&
+        Math.hypot(moveEvent.clientX - startX, moveEvent.clientY - startY) <
+          SECTION_DRAG_THRESHOLD
+      ) {
+        return;
+      }
+      hasMoved = true;
+      const point = camera.toWorld(moveEvent.clientX, moveEvent.clientY);
+      current = {
+        x: Math.min(maxX, Math.max(minX, base.x + point.x - start.x)),
+        y: Math.min(maxY, Math.max(minY, base.y + point.y - start.y))
+      };
+      moving.forEach(element => {
+        element.style.translate = `${current.x - base.x}px ${current.y - base.y}px`;
+      });
+    };
+
+    const finish = (final: { x: number; y: number }) => {
+      moving.forEach(element => {
+        element.style.transition = '';
+        element.style.translate = '';
+        element.style.zIndex = '';
+      });
+      if (final.x === base.x && final.y === base.y) return;
+      const next = { ...offsets, [section.label]: final };
+      saveWorkSectionOffsets(next);
+      setOffsets(next);
+    };
+
+    const handleUp = () => {
+      window.removeEventListener('pointermove', handleMove);
+      window.removeEventListener('pointerup', handleUp);
+      window.removeEventListener('pointercancel', handleUp);
+      if (!hasMoved) {
+        moving.forEach(element => {
+          element.style.zIndex = '';
+        });
+        return;
+      }
+      // Si quedó encima de otra, se acomoda en el lugar libre más cercano
+      const rect = {
+        x: section.x + current.x,
+        y: section.y + current.y,
+        w: section.w,
+        h: section.h
+      };
+      const home = {
+        x: section.x + base.x,
+        y: section.y + base.y,
+        w: section.w,
+        h: section.h
+      };
+      const spot = settleSection(rect, others, home);
+      const final = { x: spot.x - section.x, y: spot.y - section.y };
+      if (final.x === current.x && final.y === current.y) {
+        finish(final);
+        return;
+      }
+      const settleMs = getSettleMs(
+        Math.hypot(final.x - current.x, final.y - current.y)
+      );
+      moving.forEach(element => {
+        element.style.transition = `translate ${settleMs}ms ${SECTION_SETTLE_EASE}`;
+        element.style.translate = `${final.x - base.x}px ${final.y - base.y}px`;
+      });
+      window.setTimeout(() => finish(final), settleMs + 30);
+    };
+
+    window.addEventListener('pointermove', handleMove);
+    window.addEventListener('pointerup', handleUp);
+    window.addEventListener('pointercancel', handleUp);
+  };
+
   const frameProps = (index: number) => {
     const entry = cases[index];
     const isWorking =
@@ -512,13 +743,17 @@ export function WorkCanvas() {
             className="wk-world"
             style={{ width: WORK_WORLD.w, height: WORK_WORLD.h }}
           >
-            {workSections.map(section => (
+            {workSections.map((section, sectionIndex) => (
               <div
                 key={section.label}
                 className="wk-section"
+                data-section={sectionIndex}
+                onPointerDown={event =>
+                  handleSectionPointerDown(event, sectionIndex)
+                }
                 style={{
-                  left: section.x,
-                  top: section.y,
+                  left: section.x + (offsets[section.label]?.x ?? 0),
+                  top: section.y + (offsets[section.label]?.y ?? 0),
                   width: section.w,
                   height: section.h
                 }}
@@ -537,7 +772,7 @@ export function WorkCanvas() {
               aria-hidden="true"
             >
               {workLinks.map(link => {
-                const path = linkPath(link.from, link.to, link.side);
+                const path = linkPath(cases, link.from, link.to, link.side);
                 return (
                   <g key={`${link.from}-${link.to}`}>
                     <circle cx={path.start.x} cy={path.start.y} r="4" />
@@ -548,7 +783,7 @@ export function WorkCanvas() {
               })}
             </svg>
 
-            <WorkAboutFrame item={workAbout} onClick={handleAboutClick} />
+            <WorkAboutFrame item={about} onClick={handleAboutClick} />
 
             {cases.map((entry, index) => (
               <WorkFrame key={entry.slug} {...frameProps(index)} />
@@ -639,7 +874,6 @@ export function WorkCanvas() {
               copy={copy}
               item={item}
               typed={generation.typed}
-              hasChip={generation.hasChip}
               button={generation.button}
               progress={generation.progress}
               isActive={generation.phase !== 'idle'}
@@ -710,7 +944,6 @@ export function WorkCanvas() {
           copy={copy}
           item={item}
           typed={generation.typed}
-          hasChip={generation.hasChip}
           button={generation.button}
           progress={generation.progress}
           isActive={generation.phase !== 'idle'}

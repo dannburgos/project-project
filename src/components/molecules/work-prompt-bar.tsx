@@ -1,7 +1,6 @@
 import { ArrowUpRight, Check, Sparkles } from 'lucide-react';
 import type { CSSProperties } from 'react';
 
-import { WorkCaseCover } from '@/components/atoms/work-hero';
 import type { WorkCanvasCopy, WorkCase } from '@/content/work-canvas.types';
 import type { WorkButtonState } from '@/hooks/use-work-generation';
 import { getPromptParts } from '@/hooks/use-work-generation';
@@ -11,7 +10,6 @@ type WorkPromptBarProps = {
   copy: WorkCanvasCopy;
   item: WorkCase | null;
   typed: number;
-  hasChip: boolean;
   button: WorkButtonState;
   progress: number;
   isActive: boolean;
@@ -31,7 +29,6 @@ export function WorkPromptBar({
   copy,
   item,
   typed,
-  hasChip,
   button,
   progress,
   isActive,
@@ -95,28 +92,6 @@ export function WorkPromptBar({
       data-wk-ui
     >
       <Sparkles className="wk-prompt__spark" aria-hidden="true" />
-      <span className="wk-prompt__slot" data-chip-slot>
-        {item && (
-          // Mientras la miniatura vuela, el chip ya ocupa su lugar (oculto)
-          // para que ella aterrice justo encima
-          <span
-            className={cn(
-              'wk-prompt__chip',
-              !hasChip && 'wk-prompt__chip--pending'
-            )}
-          >
-            <span
-              className={cn(
-                'wk-prompt__thumb',
-                item.kind === 'app' && 'wk-prompt__thumb--phone'
-              )}
-              data-chip-thumb
-            >
-              <WorkCaseCover item={item} />
-            </span>
-          </span>
-        )}
-      </span>
       <p className="wk-prompt__text" aria-live="polite">
         {/* El texto entero es un botón: cada clic sugiere otro caso al azar */}
         {onSuggest && !overrideText && (
