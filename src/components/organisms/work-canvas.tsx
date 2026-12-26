@@ -289,7 +289,6 @@ export function WorkCanvas() {
     promptVerb: copy.promptVerb,
     getFrame,
     focusOn: camera.focusOn,
-    zoomInto: camera.zoomInto,
     initialSeen: getWorkSeen(),
     initialRevealed: getWorkRevealed(),
     onBeforeOpen: () => saveWorkCamera(camera.getCamera()),

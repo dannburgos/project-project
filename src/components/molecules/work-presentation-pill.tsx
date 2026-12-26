@@ -11,6 +11,7 @@ import type {
   WorkPresentationCopy
 } from '@/content/work-canvas.types';
 import { useHideOnScrollDown } from '@/hooks/use-hide-on-scroll-down';
+import { useReloadToTop } from '@/hooks/use-reload-to-top';
 import { useSurfaceUnder } from '@/hooks/use-surface-under';
 import {
   playLeaveTransition,
@@ -50,6 +51,7 @@ export function WorkPresentationPill({
   copy
 }: WorkPresentationPillProps) {
   const router = useRouter();
+  useReloadToTop();
   // La flecha de celular se va al bajar y vuelve al subir, junto con el logo
   // y el menú del sitio
   const isBackHidden = useHideOnScrollDown(false);

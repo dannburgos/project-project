@@ -9,7 +9,7 @@ import {
   type RefObject
 } from 'react';
 
-import { WORK_WORLD } from '@/content/work-canvas';
+import { workSections } from '@/content/work-canvas';
 import type { WorkCamera } from '@/lib/work-session';
 import type { WorkBox } from '@/content/work-canvas.types';
 
@@ -41,6 +41,20 @@ type UseWorkCameraOptions = {
   // Lo que ocupa a la izquierda el panel de Capas
   leftSpace: number;
 };
+
+// El encuadre se ajusta a lo que hay dibujado (las secciones), no al lienzo
+// entero, para que los frames se vean lo más grandes posible
+const CONTENT = workSections.reduce(
+  (box, section) => ({
+    left: Math.min(box.left, section.x),
+    top: Math.min(box.top, section.y),
+    right: Math.max(box.right, section.x + section.w),
+    bottom: Math.max(box.bottom, section.y + section.h)
+  }),
+  { left: Infinity, top: Infinity, right: -Infinity, bottom: -Infinity }
+);
+const CONTENT_W = CONTENT.right - CONTENT.left;
+const CONTENT_H = CONTENT.bottom - CONTENT.top;
 
 const MIN_ZOOM = 0.2;
 const MAX_ZOOM = 3;
@@ -99,16 +113,16 @@ export function useWorkCamera({
     const freeHeight = vp.clientHeight - TOP_SPACE_PX - PROMPT_SPACE_PX;
     const s = clamp(
       Math.min(
-        (freeWidth - FIT_PAD_PX * 2) / WORK_WORLD.w,
-        (freeHeight - FIT_PAD_PX) / WORK_WORLD.h
+        (freeWidth - FIT_PAD_PX * 2) / CONTENT_W,
+        (freeHeight - FIT_PAD_PX) / CONTENT_H
       ),
       MIN_ZOOM,
       1.4
     );
     return {
       s,
-      x: leftRef.current + (freeWidth - WORK_WORLD.w * s) / 2,
-      y: TOP_SPACE_PX + (freeHeight - WORK_WORLD.h * s) / 2
+      x: leftRef.current + (freeWidth - CONTENT_W * s) / 2 - CONTENT.left * s,
+      y: TOP_SPACE_PX + (freeHeight - CONTENT_H * s) / 2 - CONTENT.top * s
     };
   }, [vpRef]);
 

@@ -779,31 +779,6 @@ html:has(.wk:hover) .custom-cursor {
   opacity: 1;
 }
 
-/* Mientras se genera: el borde de selección se vuelve punteado y corre */
-.wk-frame--working .wk-frame__selection {
-  border: 0;
-  background:
-    linear-gradient(90deg, var(--wk-accent) 50%, transparent 0) 0 0 /
-      calc(10px * var(--inv)) calc(1.5px * var(--inv)) repeat-x,
-    linear-gradient(90deg, var(--wk-accent) 50%, transparent 0) 0 100% /
-      calc(10px * var(--inv)) calc(1.5px * var(--inv)) repeat-x,
-    linear-gradient(0deg, var(--wk-accent) 50%, transparent 0) 0 0 /
-      calc(1.5px * var(--inv)) calc(10px * var(--inv)) repeat-y,
-    linear-gradient(0deg, var(--wk-accent) 50%, transparent 0) 100% 0 /
-      calc(1.5px * var(--inv)) calc(10px * var(--inv)) repeat-y;
-  animation: wk-ants 600ms linear infinite;
-}
-
-@keyframes wk-ants {
-  to {
-    background-position:
-      calc(10px * var(--inv)) 0,
-      calc(-10px * var(--inv)) 100%,
-      0 calc(-10px * var(--inv)),
-      100% calc(10px * var(--inv));
-  }
-}
-
 .wk-frame__peer {
   border: calc(1.5px * var(--inv)) solid var(--pc);
 }

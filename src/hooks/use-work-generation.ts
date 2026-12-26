@@ -3,11 +3,6 @@
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import {
-  playOpenTransition,
-  releaseOpenTransition
-} from '@/lib/work-open-transition';
-
 import type { WorkBox, WorkCase } from '@/content/work-canvas.types';
 
 export type WorkPhase = 'idle' | 'gen' | 'ready';
@@ -21,7 +16,6 @@ type UseWorkGenerationOptions = {
   // Donde aterriza la miniatura que vuela al prompt
   // Al elegir un caso, la cámara se acerca a su frame
   focusOn: (box: WorkBox) => Promise<void>;
-  zoomInto: (box: WorkBox) => Promise<void>;
   onGenerating?: (index: number) => void;
   onReady?: (index: number, isFirstTime: boolean) => void;
   // Justo antes de abrir un caso (para recordar la cámara)
@@ -51,11 +45,10 @@ const isReducedMotion = () =>
 // El texto completo del prompt de un caso, en tres partes: el verbo, el caso
 // (resaltado) y lo que hace
 // Lo que tarda cada letra del prompt al escribirse tras un clic
-const TYPE_MS = 28;
+const TYPE_MS = 55;
 
-// Lo que tarda el acercamiento de la cámara al abrir un caso (el mismo de
-// zoomInto en use-work-camera)
-const OPEN_ZOOM_MS = 720;
+// Pausa con el prompt ya escrito, antes de que el botón se presione y entre
+const PROMPT_PAUSE_MS = 1000;
 
 // Al terminar de escribir: el botón se ilumina y se presiona antes de entrar
 const AUTO_READY_MS = 220;
@@ -78,7 +71,6 @@ export function useWorkGeneration({
   promptVerb,
   getFrame,
   focusOn,
-  zoomInto,
   onGenerating,
   onReady,
   onBeforeOpen,
@@ -327,6 +319,8 @@ export function useWorkGeneration({
       // caso en proceso no se puede abrir: ahí solo queda «Listo»
       const canAutoOpen = Boolean(item.hero) && !item.isInProgress;
       if (canAutoOpen) {
+        await sleep(PROMPT_PAUSE_MS);
+        if (id !== runId.current) return;
         setButton('ready');
         await new Promise(resolve =>
           window.setTimeout(resolve, AUTO_READY_MS * speed)
@@ -361,6 +355,7 @@ export function useWorkGeneration({
       paintReveal,
       promptVerb,
       resetReveal,
+      sleep,
       speed,
       tween
     ]
@@ -455,30 +450,12 @@ export function useWorkGeneration({
       setIsOpening(true);
       onBeforeOpen?.(index);
       const item = cases[index];
-      // La página del caso empieza a cargar ya, mientras la cámara se acerca
-      router.prefetch(`/work/${item.slug}`);
-      // La cámara se acerca y, a la vez, el frame se estira hasta ser la
-      // pantalla: un solo movimiento, sin pausa entre uno y otro
-      const screen =
-        getFrame(index)?.querySelector<HTMLElement>('.wk-frame__fb');
-      const stretch =
-        screen && item.hero
-          ? playOpenTransition({
-              frame: screen,
-              isPhone: item.kind === 'app',
-              mobileSrc: item.hero.mobile,
-              desktopSrc: item.hero.desktop,
-              duration: OPEN_ZOOM_MS
-            })
-          : Promise.resolve();
-      await Promise.all([zoomInto(item.frame), stretch]);
-      if (screen && item.hero) {
-        // Por si la página tarda: la capa nunca se queda pegada
-        window.setTimeout(() => releaseOpenTransition(0), 5000);
-      }
+      // Entra directo: la página del caso se muestra ya en su vista final,
+      // sin acercamiento ni capa intermedia que luego tenga que cuadrar con
+      // la portada real
       router.push(`/work/${item.slug}`);
     },
-    [cases, getFrame, isOpening, onBeforeOpen, router, zoomInto]
+    [cases, isOpening, onBeforeOpen, router]
   );
 
   // generate no puede llamar a open (se define después): lo alcanza por aquí

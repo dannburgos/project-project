@@ -10,7 +10,7 @@ import type {
 } from '@/content/work-canvas.types';
 
 // Tamaño del lienzo (mundo) en el que viven los frames
-export const WORK_WORLD = { w: 1640, h: 990 } as const;
+export const WORK_WORLD = { w: 1500, h: 990 } as const;
 
 // Los casos reales del portafolio como frames del archivo. Los datos salen de
 // cada caso; la cifra solo aparece cuando el caso tiene una real.
@@ -45,7 +45,7 @@ export const workCases: readonly WorkCase[] = [
       'Flujos',
       'Prototipo'
     ],
-    frame: { x: 670, y: 150, w: 130, h: 282 },
+    frame: { x: 600, y: 150, w: 130, h: 282 },
     hero: {
       desktop: '/work/heroes/planti-desktop.jpg',
       mobile: '/work/heroes/planti-mobile.jpg',
@@ -110,7 +110,7 @@ export const workCases: readonly WorkCase[] = [
       'Arquitectura',
       'Diseño'
     ],
-    frame: { x: 840, y: 150, w: 130, h: 282 },
+    frame: { x: 770, y: 150, w: 130, h: 282 },
     hero: {
       desktop: '/work/heroes/petride-desktop.jpg',
       mobile: '/work/heroes/petride-mobile.jpg',
@@ -187,11 +187,12 @@ export const workCases: readonly WorkCase[] = [
       'Introducción',
       'El reto',
       'Lo que encontramos',
-      'La experiencia propuesta',
+      'El usuario',
+      'La estructura',
       'Sistema de diseño',
       'El producto en acción'
     ],
-    frame: { x: 670, y: 492, w: 130, h: 282 },
+    frame: { x: 600, y: 492, w: 130, h: 282 },
     hero: {
       desktop: '/work/heroes/sonopizza-desktop.jpg',
       mobile: '/work/heroes/sonopizza-mobile.jpg',
@@ -264,7 +265,7 @@ export const workCases: readonly WorkCase[] = [
       'Prototipo',
       'Validación'
     ],
-    frame: { x: 1130, y: 150, w: 400, h: 250 },
+    frame: { x: 990, y: 150, w: 400, h: 250 },
     hero: {
       desktop: '/work/heroes/toyota-desktop.jpg',
       mobile: '/work/heroes/toyota-mobile.jpg',
@@ -360,7 +361,7 @@ export const workCases: readonly WorkCase[] = [
       'Sistema',
       'Prototipo'
     ],
-    frame: { x: 840, y: 492, w: 130, h: 282 },
+    frame: { x: 770, y: 492, w: 130, h: 282 },
     hero: {
       desktop: '/work/heroes/qubo-pulso-desktop.jpg',
       mobile: '/work/heroes/qubo-pulso-mobile.jpg',
@@ -471,7 +472,7 @@ export const workCases: readonly WorkCase[] = [
       { name: 'Luz', hex: '#EDE6FF' }
     ],
     chapters: [],
-    frame: { x: 1130, y: 580, w: 400, h: 250 },
+    frame: { x: 990, y: 540, w: 400, h: 250 },
     comments: ['Me gusta hacia dónde va', 'Pendiente de definir'],
     isInProgress: true
   }
@@ -501,10 +502,10 @@ export const workAbout: WorkAboutFrame = {
 };
 
 export const workSections: readonly WorkSection[] = [
-  { label: 'Sobre mí', x: 40, y: 80, w: 540, h: 360 },
-  { label: 'Apps · Mobile', x: 620, y: 80, w: 400, h: 734 },
-  { label: 'Web · Desktop', x: 1060, y: 80, w: 540, h: 360 },
-  { label: 'En proceso', x: 1060, y: 510, w: 540, h: 360 }
+  { label: 'Sobre mí', x: 80, y: 80, w: 460, h: 360 },
+  { label: 'Apps · Mobile', x: 570, y: 80, w: 360, h: 734 },
+  { label: 'Web · Desktop', x: 960, y: 80, w: 460, h: 360 },
+  { label: 'En proceso', x: 960, y: 470, w: 460, h: 360 }
 ];
 
 // Conexiones entre frames (como las flechas de prototipo de Figma). Sin
