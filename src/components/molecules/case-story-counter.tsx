@@ -1,5 +1,7 @@
 'use client';
 
+import { EllipsisVertical } from 'lucide-react';
+
 import { siteContent } from '@/content/site';
 import { useCaseStoryCounter } from '@/hooks/use-case-story-counter';
 import { cn } from '@/lib/utils';
@@ -9,6 +11,9 @@ type CaseStoryCounterProps = {
   // Número de la primera sección: 1 en Planti; 0 en Sonopizza, donde la
   // portada es la 00 y cada módulo lleva su número del caso (01 · El reto)
   firstNumber?: number;
+  // En celular, en vez de la barra de arriba: un óvalo con tres puntos abajo a
+  // la derecha que abre las secciones
+  mobileMenu?: 'bar' | 'dots';
 };
 
 // Navegación del recorrido. En computador: siete cuadrados sobre la línea de
@@ -18,7 +23,8 @@ type CaseStoryCounterProps = {
 // abajo, que al tocarlo deja saltar a cualquiera.
 export function CaseStoryCounter({
   sections,
-  firstNumber = 1
+  firstNumber = 1,
+  mobileMenu = 'bar'
 }: CaseStoryCounterProps) {
   const formatNumber = (index: number) =>
     String(index + firstNumber).padStart(2, '0');
@@ -26,7 +32,14 @@ export function CaseStoryCounter({
     useCaseStoryCounter();
 
   return (
-    <div ref={ref} className="case-story__counter" data-counter>
+    <div
+      ref={ref}
+      className={cn(
+        'case-story__counter',
+        mobileMenu === 'dots' && 'case-story__counter--dots'
+      )}
+      data-counter
+    >
       <nav
         className="case-story__nodes"
         aria-label={siteContent.caseStudy.labels.storyNavigation}
@@ -58,29 +71,41 @@ export function CaseStoryCounter({
       </nav>
 
       <div className="case-story__counter-mobile">
-        <button
-          type="button"
-          className="case-story__counter-button"
-          aria-expanded={isOpen}
-          onClick={handleToggle}
-        >
-          <i className="case-story__counter-mark" aria-hidden="true" />
-          <span className="case-story__counter-label">
-            <b>{formatNumber(section)}</b> / {formatNumber(sections.length - 1)}{' '}
-            · {sections[section]}
-          </span>
-          <span className="case-story__counter-progress" aria-hidden="true">
-            {sections.map((name, index) => (
-              <i
-                key={name}
-                className={cn(
-                  'case-story__counter-step',
-                  index <= section && 'case-story__counter-step--reached'
-                )}
-              />
-            ))}
-          </span>
-        </button>
+        {mobileMenu === 'dots' ? (
+          <button
+            type="button"
+            className="case-story__dots"
+            aria-label={siteContent.caseStudy.labels.storyNavigation}
+            aria-expanded={isOpen}
+            onClick={handleToggle}
+          >
+            <EllipsisVertical aria-hidden="true" />
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="case-story__counter-button"
+            aria-expanded={isOpen}
+            onClick={handleToggle}
+          >
+            <i className="case-story__counter-mark" aria-hidden="true" />
+            <span className="case-story__counter-label">
+              <b>{formatNumber(section)}</b> /{' '}
+              {formatNumber(sections.length - 1)} · {sections[section]}
+            </span>
+            <span className="case-story__counter-progress" aria-hidden="true">
+              {sections.map((name, index) => (
+                <i
+                  key={name}
+                  className={cn(
+                    'case-story__counter-step',
+                    index <= section && 'case-story__counter-step--reached'
+                  )}
+                />
+              ))}
+            </span>
+          </button>
+        )}
         {isOpen && (
           <div className="case-story__jump">
             {sections.map((name, index) => (
@@ -88,6 +113,7 @@ export function CaseStoryCounter({
                 key={name}
                 type="button"
                 className="case-story__jump-item"
+                aria-current={index === section ? 'step' : undefined}
                 onClick={() => handleJump(index)}
               >
                 {formatNumber(index)} · {name}

@@ -7,6 +7,7 @@ import {
   Search,
   Smartphone,
   Target,
+  UserRound,
   type LucideIcon
 } from 'lucide-react';
 
@@ -20,12 +21,13 @@ type SonoRailNavProps = {
 };
 
 // Un ícono por sección, en el orden del caso: portada, el reto, lo que
-// encontramos, la experiencia propuesta, la exploración visual y el
+// encontramos, el usuario, la estructura, la exploración visual y el
 // producto en acción
 const SECTION_ICONS: readonly LucideIcon[] = [
   Pizza,
   Target,
   Search,
+  UserRound,
   Route,
   Palette,
   Smartphone

@@ -44,9 +44,22 @@
 }
 
 .sono-ds-intro__part {
-  @apply flex items-center gap-3 rounded-full bg-white px-5 py-3 text-lg font-semibold;
+  @apply rounded-full bg-white text-lg font-semibold;
   color: var(--sono-navy);
   box-shadow: var(--ds-shadow-soft);
+}
+
+.sono-ds-intro__link {
+  @apply flex cursor-pointer items-center gap-3 rounded-full px-5 py-3 transition-[scale] duration-200;
+}
+
+.sono-ds-intro__link:hover {
+  scale: 1.04;
+}
+
+.sono-ds-intro__link:focus-visible {
+  @apply outline-2 outline-offset-2;
+  outline-color: var(--sono-orange);
 }
 
 .sono-ds-intro__part b {
@@ -57,12 +70,16 @@
 
 /* Encabezado de cada parte: número condensado, nombre y para qué sirve */
 .sono-ds__part {
-  @apply flex flex-col gap-3;
+  @apply grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 gap-y-3;
 }
 
-.sono-ds__part-index {
-  @apply text-5xl leading-none;
-  font-family: var(--font-sono-condensed), sans-serif;
+/* El número y el título van en una línea; la bajada, si la hay, debajo */
+.sono-ds__part .sono-body {
+  @apply col-span-2;
+}
+
+/* El número usa la misma letra y tamaño del título; solo cambia el color */
+.sono-ds__part .sono-ds__part-index {
   color: var(--sono-orange);
 }
 
@@ -77,8 +94,126 @@
   box-shadow: var(--ds-shadow-soft);
 }
 
-.sono-ds--dark .sono-ds__sheet {
-  box-shadow: var(--ds-shadow-lift);
+/* Botones, pestañas y barra: en computador, tres en fila y de la misma
+   altura */
+.sono-ds__trio {
+  @apply col-span-full grid grid-cols-1 gap-6;
+}
+
+@media (min-width: 900px) {
+  .sono-ds__trio {
+    @apply grid-cols-3;
+  }
+
+  /* El fondo gris llena el alto de la hoja y su pieza queda centrada */
+  .sono-ds__trio .sono-ds__canvas {
+    @apply flex-1 content-center;
+  }
+
+  .sono-ds__trio .sono-ds__canvas--center {
+    @apply min-h-0 px-3;
+  }
+
+  .sono-ds__trio .sono-ds-nav__item {
+    @apply px-2;
+  }
+}
+
+/* Bordes y sombras: cuatro muestras en una fila, con el nombre debajo */
+.sono-ds__sheet .sono-ds-tokens:has(.sono-ds-token__shape--radius) {
+  @apply grid-cols-4 gap-2;
+}
+
+.sono-ds__sheet .sono-ds-tokens:has(.sono-ds-token__shape--shadow) {
+  @apply grid-cols-4 gap-3;
+}
+
+.sono-ds-token:has(.sono-ds-token__shape) {
+  @apply items-center text-center;
+}
+
+.sono-ds-token__shape.sono-ds-token__shape--radius,
+.sono-ds-token__shape.sono-ds-token__shape--shadow {
+  @apply mr-0 mb-2 h-12;
+}
+
+.sono-ds-token:has(.sono-ds-token__shape) .sono-ds-token__name {
+  @apply text-xs leading-4;
+}
+
+.sono-ds-token:has(.sono-ds-token__shape--radius) .sono-ds-token__value {
+  @apply block font-normal;
+}
+
+/* Bordes y sombras apilados junto al movimiento */
+.sono-ds__split {
+  @apply col-span-full grid grid-cols-1 gap-6;
+}
+
+@media (min-width: 900px) {
+  .sono-ds__split {
+    @apply grid-cols-2 grid-rows-[auto_auto];
+  }
+
+  .sono-ds__split > :last-child {
+    @apply col-start-2 row-span-2 row-start-1;
+  }
+
+  .sono-ds__split .sono-ds-token__shape {
+    @apply h-16;
+  }
+
+  .sono-ds__split .sono-ds-motion {
+    @apply flex-1 auto-rows-fr;
+  }
+
+  .sono-ds__split .sono-ds-motion__row {
+    @apply gap-2 p-2;
+  }
+
+  .sono-ds__split .sono-ds-motion__stage {
+    @apply h-auto min-h-20 flex-1;
+  }
+}
+
+/* En la documentación, botones, pestañas y buscador comparten tamaño (40 px
+   de alto, letra de 14 px). El prototipo conserva los suyos */
+.sono-ds__trio .sono-ds-button,
+.sono-ds__trio .sono-ds-tab,
+.sono-ds__trio .sono-ds-search {
+  @apply h-10 px-4 py-0 text-sm;
+}
+
+/* Componentes es una hoja puesta encima de la de Fundamentos: del mismo
+   blanco, con esquinas redondas y una sombra suave que la separa */
+.sono-ds.sono-ds--raised {
+  @apply rounded-t-4xl;
+  background: var(--sono-white);
+  box-shadow: 0 -12px 32px rgb(27 35 56 / 0.14);
+}
+
+.sono-free__area:has(> .sono-ds--raised) {
+  background: var(--sono-white);
+}
+
+/* En computador se deja ver el borde de la hoja por arriba */
+@media (min-width: 900px) {
+  .sono-ds.sono-ds--raised {
+    @apply mt-6;
+  }
+}
+
+/* Elementos de marca repite esa hoja solo en celular */
+@media (max-width: 899px) {
+  .sono-ds.sono-ds--raised-mobile {
+    @apply rounded-t-4xl;
+    background: var(--sono-white);
+    box-shadow: 0 -12px 32px rgb(27 35 56 / 0.14);
+  }
+
+  .sono-free__area:has(> .sono-ds--raised-mobile) {
+    background: var(--sono-white);
+  }
 }
 
 .sono-ds__sheet--wide {
@@ -120,7 +255,7 @@
 }
 
 .sono-ds-swatch {
-  @apply relative isolate flex min-h-44 flex-col justify-end gap-0.5 overflow-hidden rounded-2xl p-4;
+  @apply relative isolate flex min-h-44 flex-col justify-end gap-0.5 overflow-hidden rounded-2xl p-3;
   box-shadow: inset 0 0 0 2px rgb(0 43 143 / 0.08);
   color: var(--sono-white);
 }
@@ -141,27 +276,48 @@
   @apply text-sm;
 }
 
-.sono-ds-swatch__role {
-  @apply mt-1 text-xs leading-4 opacity-85;
-}
-
 /* Tipografía: las dos familias y la escala con una muestra de cada paso */
+/* La guía de las dos familias va como dos bloques de color, con sus letras
+   en grande */
 .sono-ds-families {
-  @apply flex flex-wrap gap-2;
+  @apply grid grid-cols-2 gap-3;
 }
 
 .sono-ds-families__item {
-  @apply flex items-baseline gap-2 rounded-full px-4 py-2;
-  background: var(--sono-white);
+  @apply flex items-center gap-4 rounded-2xl p-4;
+  background: var(--sono-royal);
+  color: var(--sono-white);
+}
+
+.sono-ds-families__item:nth-child(2) {
+  background: var(--sono-orange);
+}
+
+.sono-ds-families__specimen {
+  @apply shrink-0 text-4xl leading-none font-bold;
+}
+
+.sono-ds-families__item:first-child .sono-ds-families__specimen {
+  @apply font-normal;
+  font-family: var(--font-sono-display), sans-serif;
+}
+
+.sono-ds-families__text {
+  @apply flex min-w-0 flex-col;
 }
 
 .sono-ds-families__name {
-  @apply font-bold;
+  @apply text-lg leading-6 font-bold;
 }
 
 .sono-ds-families__use {
-  @apply text-sm;
-  color: rgb(27 35 56 / 0.62);
+  @apply text-sm leading-5;
+}
+
+@media (min-width: 900px) {
+  .sono-ds-families__use {
+    @apply text-base leading-[1.375rem];
+  }
 }
 
 .sono-ds-type {
@@ -222,32 +378,33 @@
 }
 
 /* Espaciado: cada valor con su barra a escala */
+/* Espaciado: la escala como cuadros a tamaño real, en cuatro columnas */
 .sono-ds-spacing {
-  @apply flex flex-col gap-3;
+  @apply grid grid-cols-4 gap-2;
 }
 
-.sono-ds-spacing__row {
-  @apply grid grid-cols-[52px_minmax(0,1fr)] items-center gap-3;
-}
-
-.sono-ds-spacing__value {
-  @apply text-sm font-bold;
-}
-
-.sono-ds-spacing__bar {
-  @apply h-3 w-full max-w-48;
-}
-
-.sono-ds-spacing__bar rect {
-  fill: var(--sono-orange);
-}
-
-/* Área táctil: el botón de 40 px dentro de su zona de 48 px, punteada */
-.sono-ds-touch {
-  @apply mt-auto flex items-center gap-4 rounded-2xl p-3;
+.sono-ds-spacing__item {
+  @apply flex flex-col items-center justify-end gap-2 rounded-2xl px-1 py-3;
   background: var(--sono-white);
 }
 
+.sono-ds-spacing__item--touch {
+  box-shadow: inset 0 0 0 2px var(--sono-orange);
+}
+
+.sono-ds-spacing__square {
+  @apply size-12;
+}
+
+.sono-ds-spacing__square rect {
+  fill: var(--sono-orange);
+}
+
+.sono-ds-spacing__value {
+  @apply text-xs font-bold whitespace-nowrap;
+}
+
+/* Área táctil: el botón de 40 px dentro de su zona de 48 px, punteada */
 .sono-ds-touch__area {
   @apply grid size-12 shrink-0 place-items-center rounded-full border-2 border-dashed;
   border-color: var(--sono-orange);
@@ -320,95 +477,120 @@
   @apply whitespace-nowrap;
 }
 
-.sono-ds-token__use {
-  @apply text-xs leading-4;
-  color: rgb(27 35 56 / 0.62);
-}
-
 /* Movimiento: cada fila muestra su curva al pasar el cursor o el foco */
 .sono-ds-motion {
-  @apply flex flex-col gap-2.5;
+  @apply grid grid-cols-2 gap-3;
 }
 
 .sono-ds-motion__row {
-  @apply grid w-full cursor-pointer grid-cols-[88px_minmax(0,1fr)] items-center gap-4 rounded-2xl border-2 border-transparent p-2.5 text-left transition-colors duration-200;
+  @apply flex size-full flex-col gap-3 rounded-2xl p-3;
   background: var(--sono-white);
   color: var(--ds-ink);
 }
 
-.sono-ds-motion__row:hover,
-.sono-ds-motion__row:focus-visible {
-  border-color: var(--sono-navy);
-}
-
-.sono-ds-motion__row:focus-visible {
-  @apply outline-2 outline-offset-2;
-  outline-color: var(--sono-orange);
-}
-
 .sono-ds-motion__stage {
-  @apply relative block h-12 overflow-hidden rounded-xl bg-white;
+  @apply relative block h-28 w-full overflow-hidden rounded-xl bg-white;
   box-shadow: inset 0 0 0 2px rgb(0 43 143 / 0.08);
 }
 
 .sono-ds-motion__text {
-  @apply flex min-w-0 flex-col;
+  @apply flex min-w-0 flex-col px-1;
 }
 
 .sono-ds-motion__actor {
-  @apply absolute top-1/2 left-3 -mt-3 block size-6 rounded-full;
+  @apply absolute top-1/2 left-1/2 -mt-6 -ml-6 block size-12 rounded-full;
   background: var(--ds-fill-orange);
   box-shadow: var(--ds-shadow-button);
 }
 
+.sono-ds-motion__text .sono-ds-token__value {
+  @apply font-normal;
+}
+
+/* Las muestras se repiten solas, en ciclos de 2 s. Cada gesto dura lo que
+   dice su ficha (300 ms son el 15 % del ciclo) y luego hace una pausa. El
+   estilo sin animar es el estado final de cada una */
+
 /* Entrar: sube y aparece */
 .sono-ds-motion__row--enter .sono-ds-motion__actor {
-  @apply left-1/2 -ml-3;
-  opacity: 0.2;
-  translate: 0 16px;
-  transition:
-    translate 300ms var(--ds-ease-out),
-    opacity 300ms var(--ds-ease-out);
+  animation: sono-ds-enter 2s infinite;
 }
 
 /* Rebote: crece pasándose un poco y vuelve */
 .sono-ds-motion__row--pop .sono-ds-motion__actor {
-  @apply left-1/2 -ml-3;
-  scale: 0.3;
-  transition: scale 400ms var(--ds-ease-back);
+  animation: sono-ds-pop 2s infinite;
 }
 
 /* Presionar: el botón se hunde y su sombra se acorta */
 .sono-ds-motion__row--press .sono-ds-motion__actor {
-  @apply left-1/2 -ml-7 w-14;
-  box-shadow: var(--ds-shadow-button);
-  transition:
-    translate 120ms var(--ds-ease-in),
-    box-shadow 120ms var(--ds-ease-in);
+  @apply -ml-10 w-20;
+  animation: sono-ds-press 2s infinite;
 }
 
 /* Deslizar: la píldora pasa de una pestaña a la otra */
 .sono-ds-motion__row--slide .sono-ds-motion__actor {
-  @apply w-8;
-  transition: translate 250ms var(--ds-ease-in-out);
+  @apply -ml-12;
+  animation: sono-ds-slide 2s infinite;
 }
 
-.sono-ds-motion__row--enter:is(:hover, :focus-visible) .sono-ds-motion__actor {
-  opacity: 1;
-  translate: 0 0;
+@keyframes sono-ds-enter {
+  0%,
+  25% {
+    opacity: 0.2;
+    translate: 0 32px;
+    animation-timing-function: var(--ds-ease-out);
+  }
+  40%,
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
-.sono-ds-motion__row--pop:is(:hover, :focus-visible) .sono-ds-motion__actor {
-  scale: 1;
+@keyframes sono-ds-pop {
+  0%,
+  25% {
+    scale: 0.3;
+    animation-timing-function: var(--ds-ease-back);
+  }
+  45%,
+  100% {
+    scale: 1;
+  }
 }
 
-.sono-ds-motion__row--press:is(:hover, :focus-visible) .sono-ds-motion__actor {
-  translate: 3px 3px;
-  box-shadow: 0 0 0 var(--sono-navy);
+@keyframes sono-ds-press {
+  0%,
+  30% {
+    translate: 0 0;
+    animation-timing-function: var(--ds-ease-in);
+  }
+  36%,
+  65% {
+    translate: 5px 5px;
+    box-shadow: 0 0 0 var(--sono-navy);
+  }
+  71%,
+  100% {
+    translate: 0 0;
+  }
 }
 
-.sono-ds-motion__row--slide:is(:hover, :focus-visible) .sono-ds-motion__actor {
-  translate: 36px 0;
+@keyframes sono-ds-slide {
+  0%,
+  20% {
+    translate: 0 0;
+    animation-timing-function: var(--ds-ease-in-out);
+  }
+  32.5%,
+  62.5% {
+    translate: 48px 0;
+    animation-timing-function: var(--ds-ease-in-out);
+  }
+  75%,
+  100% {
+    translate: 0 0;
+  }
 }
 
 /* Iconografía: cada ícono en su círculo con borde y sombra corrida */
@@ -563,37 +745,53 @@
 }
 
 /* Tarjeta de producto */
+/* Tarjeta de producto: la misma del menú del prototipo */
+.sono-ds-products {
+  @apply grid w-full grid-cols-1 gap-3;
+}
+
+@media (min-width: 900px) {
+  .sono-ds-products {
+    @apply grid-cols-2;
+  }
+}
+
 .sono-ds-product {
-  @apply flex w-full flex-col overflow-hidden rounded-3xl bg-white;
+  @apply relative flex w-full gap-3 rounded-3xl bg-white p-3;
   box-shadow: var(--ds-shadow-card);
 }
 
+.sono-ds-product__favorite {
+  @apply absolute top-4 right-4 size-5;
+  color: rgb(27 35 56 / 0.35);
+}
+
+.sono-ds-product__favorite--on {
+  color: var(--sono-orange);
+  fill: currentColor;
+}
+
 .sono-ds-product__media {
-  @apply relative grid place-items-center p-5;
+  @apply relative grid size-26 shrink-0 place-items-center self-start rounded-2xl;
   background: var(--ds-orange-tint);
 }
 
-.sono-ds-product__media .sono-pizza-art {
-  @apply size-28;
+.sono-ds-product__media img {
+  @apply size-24 object-contain;
 }
 
-.sono-ds-badge {
-  @apply absolute top-3 left-3 inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold;
-  background: var(--sono-navy);
-  color: var(--sono-white);
-}
-
-.sono-ds-badge svg {
-  @apply size-3.5;
-  color: var(--sono-orange-soft);
+.sono-ds-product__tag {
+  @apply absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full px-2 py-0.5 text-sm leading-5 font-bold tracking-[0.04em] whitespace-nowrap uppercase;
+  background: var(--sono-orange);
+  color: #fff;
 }
 
 .sono-ds-product__body {
-  @apply flex flex-col gap-1 p-4;
+  @apply flex min-w-0 flex-1 flex-col gap-1 py-1;
 }
 
 .sono-ds-product__name {
-  @apply text-lg leading-6 font-semibold;
+  @apply pr-8 text-base leading-5 font-bold;
 }
 
 .sono-ds-product__text {
@@ -602,11 +800,16 @@
 }
 
 .sono-ds-product__foot {
-  @apply mt-2 flex items-center justify-between gap-3;
+  @apply mt-auto flex items-end justify-between gap-2;
 }
 
 .sono-ds-product__price {
-  @apply text-lg font-bold;
+  @apply flex flex-col text-base leading-5 font-bold;
+}
+
+.sono-ds-product__price span {
+  @apply text-sm leading-5 font-semibold;
+  color: rgb(27 35 56 / 0.62);
 }
 
 .sono-ds-icon-button {
@@ -626,43 +829,71 @@
 }
 
 /* Producto en el carrito */
+/* Línea del carrito: la misma de "Tu pedido" en el prototipo */
 .sono-ds-cart-item {
-  @apply flex w-full items-center gap-3 rounded-2xl bg-white p-3;
+  @apply flex w-full gap-3 rounded-3xl bg-white p-3;
   box-shadow: var(--ds-shadow-soft);
 }
 
 .sono-ds-cart-item__thumb {
-  @apply grid size-16 shrink-0 place-items-center rounded-xl p-1.5;
+  @apply grid size-22 shrink-0 place-items-center self-center rounded-2xl;
   background: var(--ds-orange-tint);
 }
 
-.sono-ds-cart-item__thumb .sono-pizza-art {
-  @apply size-full;
+.sono-ds-cart-item__thumb img {
+  @apply size-20 object-contain;
 }
 
-.sono-ds-cart-item__info {
-  @apply flex min-w-0 flex-col;
+.sono-ds-cart-item__body {
+  @apply flex min-w-0 flex-1 flex-col gap-1.5;
+}
+
+.sono-ds-cart-item__head {
+  @apply flex items-start justify-between gap-2;
 }
 
 .sono-ds-cart-item__name {
-  @apply font-semibold;
-}
-
-.sono-ds-cart-item__detail {
-  @apply text-sm;
-  color: rgb(27 35 56 / 0.62);
-}
-
-.sono-ds-cart-item__price {
-  @apply font-bold;
+  @apply text-base leading-5 font-bold;
+  text-wrap: balance;
 }
 
 .sono-ds-cart-item__actions {
-  @apply flex w-full flex-wrap items-center gap-1;
+  @apply -mt-1 -mr-1 flex;
 }
 
-.sono-ds-cart-item__actions .sono-ds-stepper {
-  @apply mr-auto;
+.sono-ds-cart-item__actions button {
+  @apply grid size-9 cursor-pointer place-items-center rounded-full;
+  color: rgb(27 35 56 / 0.62);
+}
+
+.sono-ds-cart-item__actions svg {
+  @apply size-4.5;
+}
+
+.sono-ds-cart-item__chips {
+  @apply flex flex-wrap gap-2;
+}
+
+.sono-ds-cart-item__chips li {
+  @apply inline-flex h-6 items-center rounded-full px-2.5 text-sm font-semibold whitespace-nowrap;
+  background: var(--ds-orange-tint);
+}
+
+.sono-ds-cart-item__price {
+  @apply mt-auto text-2xl leading-8;
+  font-family: var(--font-sono-display), sans-serif;
+  color: var(--sono-navy);
+}
+
+.sono-ds-cart-more {
+  @apply flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl text-sm font-bold;
+  color: var(--sono-navy);
+  outline: 2px dashed rgb(0 43 143 / 0.25);
+  outline-offset: -2px;
+}
+
+.sono-ds-cart-more svg {
+  @apply size-4.5;
 }
 
 /* Contador de cantidad */
@@ -1106,6 +1337,35 @@
   fill: var(--sono-orange);
 }
 
+/* Computador: tipografía y espaciado comparten fila. La tipografía es más
+   baja (cada paso en una sola línea) y el espaciado se estira a su alto */
+@media (min-width: 900px) {
+  .sono-ds__sheet--main {
+    @apply col-span-2 gap-4;
+  }
+
+  .sono-ds__sheet--main .sono-ds-families__item {
+    @apply py-8;
+  }
+
+  .sono-ds__sheet--main .sono-ds-type__row {
+    @apply items-center py-4;
+  }
+
+  /* La muestra baja de línea antes que cortarse */
+  .sono-ds__sheet--main .sono-ds-type__sample {
+    @apply whitespace-normal;
+  }
+
+  .sono-ds__sheet--main .sono-ds-type__spec {
+    @apply flex-row flex-wrap items-baseline justify-end gap-x-2;
+  }
+
+  .sono-ds__sheet--main + .sono-ds__sheet .sono-ds-spacing {
+    @apply flex-1 auto-rows-fr grid-cols-2;
+  }
+}
+
 /* Computadores angostos: dos columnas */
 @media (max-width: 1279px) {
   .sono-ds__grid {
@@ -1117,17 +1377,52 @@
     @apply col-span-2;
   }
 
-  .sono-ds-swatches {
-    @apply grid-cols-4;
-  }
-
   .sono-ds-config {
     @apply grid-cols-1;
   }
 }
 
 /* Celular: una columna */
+@media (min-width: 900px) and (max-width: 1279px) {
+  .sono-ds__grid:has(> .sono-ds__sheet--main) {
+    @apply grid-cols-6;
+  }
+
+  .sono-ds__grid:has(> .sono-ds__sheet--main) > .sono-ds__sheet {
+    @apply col-span-3;
+  }
+
+  .sono-ds__grid:has(> .sono-ds__sheet--main) > .sono-ds__sheet--main {
+    @apply col-span-4;
+  }
+
+  .sono-ds__grid > .sono-ds__sheet--main + .sono-ds__sheet {
+    @apply col-span-2;
+  }
+
+  /* Movimiento queda solo en su fila: la ocupa completa */
+  .sono-ds__grid:has(> .sono-ds__sheet--main)
+    > .sono-ds__sheet:nth-last-child(2),
+  .sono-ds__grid:has(> .sono-ds__sheet--main) > .sono-ds__sheet--full {
+    @apply col-span-6;
+  }
+}
+
 @media (max-width: 899px) {
+  /* En celular la portada va sobre blanco, como el resto del sistema */
+  .sono-ds-intro.sono-view--blue {
+    background: var(--sono-white);
+    color: var(--sono-navy);
+    /* La parte que sigue ya deja los 60px: aquí no se suman otros, y se
+       descuenta el espacio de 20px que separa un bloque del otro */
+    @apply -mb-5 pb-0;
+  }
+
+  /* En celular la portada no lleva el índice de las tres partes */
+  .sono-ds-intro__parts {
+    @apply hidden;
+  }
+
   .sono-ds__grid {
     @apply grid-cols-1;
   }
@@ -1143,6 +1438,32 @@
 
   .sono-ds-swatches {
     @apply grid-cols-2;
+  }
+
+  .sono-ds-families {
+    @apply grid-cols-1;
+  }
+
+  /* En las tarjetas de movimiento el nombre y el tiempo caben en una línea */
+  .sono-ds-motion__text .sono-ds-token__name {
+    @apply text-xs;
+  }
+
+  .sono-ds-motion__text .sono-ds-token__value {
+    @apply whitespace-nowrap;
+  }
+
+  /* En celular la muestra va completa y su ficha debajo, en una línea */
+  .sono-ds-type__row {
+    @apply grid-cols-1 gap-1;
+  }
+
+  .sono-ds-type__spec {
+    @apply flex-row flex-wrap items-baseline justify-start gap-x-2 text-left text-xs;
+  }
+
+  .sono-ds-swatch {
+    @apply min-h-28 p-4;
   }
 
   .sono-ds-icons {
@@ -1161,9 +1482,69 @@
 /* Con "reducir movimiento" las muestras de movimiento y la carga se quedan
    quietas, en su estado final */
 @media (prefers-reduced-motion: reduce) {
-  .sono-ds-motion__actor,
+  .sono-ds-motion__row .sono-ds-motion__actor,
   .sono-ds-loader__slice {
     transition: none;
     animation: none;
+  }
+}
+
+/* En celular las piezas de producto y carrito siguen dentro de su hoja, como
+   en computador, un poco más compactas para que quepan */
+@media (max-width: 899px) {
+  .sono-ds__sheet:has(> .sono-ds__canvas--screen) {
+    @apply p-4;
+  }
+
+  .sono-ds__canvas.sono-ds__canvas--screen {
+    @apply p-2;
+  }
+
+  .sono-ds-product,
+  .sono-ds-cart-item {
+    @apply gap-2.5 p-2.5;
+  }
+
+  .sono-ds-product__media,
+  .sono-ds-cart-item__thumb {
+    @apply size-20;
+  }
+
+  .sono-ds-product__media img,
+  .sono-ds-cart-item__thumb img {
+    @apply size-18;
+  }
+
+  .sono-ds-product__tag {
+    @apply px-1.5 text-[0.625rem] leading-4;
+  }
+
+  .sono-ds-product__favorite {
+    @apply top-3 right-3;
+  }
+
+  .sono-ds-product__name,
+  .sono-ds-cart-item__name {
+    @apply pr-7 text-sm leading-5;
+  }
+
+  .sono-ds-cart-item__name {
+    @apply pr-0;
+  }
+
+  .sono-ds-product__text {
+    @apply text-xs leading-4;
+  }
+
+  .sono-ds-cart-item__chips {
+    @apply gap-1;
+  }
+
+  .sono-ds-cart-item__chips li {
+    @apply px-2 text-xs;
+  }
+
+  .sono-ds-cart-item__price {
+    @apply text-xl;
   }
 }

@@ -122,6 +122,14 @@
 .sono-rail__item--current {
   @apply px-2 py-3 opacity-100;
   color: var(--sono-navy);
+  /* El blanco también va en el propio botón: si la píldora que viaja no se
+     alcanza a pintar en algún navegador, la sección marcada se sigue viendo.
+     Entra cuando la píldora ya llegó, para no tapar su recorrido */
+  background: var(--sono-white);
+  transition:
+    opacity 300ms,
+    color 300ms,
+    background-color 200ms 500ms;
 }
 
 /* Onda blanca que sale del ícono al tocarlo */
@@ -166,7 +174,7 @@
 }
 
 .sono-rail__name {
-  @apply rotate-180 text-xs font-semibold tracking-[0.16em] whitespace-nowrap uppercase;
+  @apply rotate-180 text-xs font-bold tracking-[0.16em] whitespace-nowrap uppercase;
   writing-mode: vertical-rl;
 }
 
@@ -236,6 +244,11 @@
 
 .sono-display--md {
   font-size: clamp(28px, 2.8vw, 44px);
+}
+
+/* Respeta el salto de línea que viene en el texto */
+.sono-display--lines {
+  white-space: pre-line;
 }
 
 .sono-display--sm {
@@ -1373,7 +1386,7 @@
 
 /* Pantallas internas: 280 × 130, centradas bajo su pantalla madre */
 .sono-sitemap__node--detail,
-.sono-sitemap__node--custom,
+.sono-sitemap__node--checkout,
 .sono-sitemap__node--confirm {
   width: 20%;
   height: 19.697%;
@@ -1384,14 +1397,14 @@
   top: 48.485%;
 }
 
-.sono-sitemap__node--custom {
-  left: 40%;
-  top: 78.788%;
+.sono-sitemap__node--checkout {
+  left: 74.286%;
+  top: 48.485%;
 }
 
 .sono-sitemap__node--confirm {
   left: 74.286%;
-  top: 48.485%;
+  top: 78.788%;
 }
 
 .sono-sitemap__title {
@@ -2148,6 +2161,98 @@
   }
 }
 
+.sono-mobile-curtain {
+  @apply pointer-events-none fixed inset-0 z-30 hidden;
+  background: var(--sono-orange);
+}
+
+/* Celular: el reto llena la pantalla, con 24 px arriba y abajo. El titular
+   crece con el alto del teléfono y la tarjeta
+   naranja se queda con todo lo que sobra. En pantallas muy bajas crece en vez
+   de recortarse */
+@media (max-width: 899px) {
+  .sono-view.sono-challenge {
+    @apply flex h-auto min-h-svh flex-col justify-center gap-5 px-5 py-6;
+  }
+
+  .sono-challenge__header {
+    @apply gap-2;
+  }
+
+  .sono-challenge__title {
+    font-size: 28px;
+  }
+
+  .sono-challenge__context {
+    row-gap: 1.6svh;
+    @apply gap-x-0;
+  }
+
+  .sono-challenge .sono-block {
+    @apply gap-1;
+  }
+
+  .sono-challenge .sono-display--md {
+    font-size: 18px;
+  }
+
+  .sono-challenge .sono-body {
+    @apply text-base leading-[1.4];
+  }
+
+  .sono-challenge__card {
+    @apply flex-none gap-2 rounded-3xl p-4;
+  }
+
+  .sono-challenge .sono-statement--sm {
+    @apply text-base font-normal;
+  }
+
+  .sono-challenge__card .sono-columns--tight {
+    @apply mt-1 flex flex-col gap-2;
+  }
+
+  .sono-challenge__card .sono-block {
+    @apply gap-0.5;
+  }
+
+  .sono-challenge__scope {
+    @apply mt-1 max-w-none;
+  }
+
+  .sono-challenge__scope li {
+    @apply px-3 py-0 text-sm;
+  }
+}
+
+/* Teléfonos bajos: se aprietan los espacios, no las letras, para que el reto
+   siga cabiendo en una pantalla */
+@media (max-width: 899px) and (max-height: 720px) {
+  .sono-challenge__header {
+    @apply gap-0.5;
+  }
+
+  .sono-challenge__context {
+    row-gap: 4px;
+  }
+
+  .sono-challenge .sono-body {
+    @apply leading-[1.28];
+  }
+
+  .sono-challenge__card {
+    @apply gap-1;
+  }
+
+  .sono-challenge__card .sono-columns--tight {
+    @apply mt-2 gap-1;
+  }
+
+  .sono-challenge__scope {
+    @apply mt-0;
+  }
+}
+
 /* Persona: sus datos como stickers de la marca (inclinados, con ícono, que
    flotan suave y se enderezan al pasar el cursor) y su contexto en un globo
    que sale de la polaroid, con las frases clave resaltadas */
@@ -2356,12 +2461,837 @@
     width: var(--mascot);
     top: calc(59svh - var(--mascot) / 2);
   }
+}
 
-  /* En la portada no va la barra de secciones: aparece desde el capítulo 1 */
-  .sono-story
-    .case-story__counter:not(
-      :has(.case-story__counter-step--reached:nth-child(2))
+/* ─── Celular: 60 px arriba y abajo en cada módulo ────────────────── */
+
+/* Todos llevan lo mismo, sin estirarse a pantalla completa para que no sobre
+   aire. La portada y el reto llenan la pantalla y tienen su propio espacio */
+@media (max-width: 899px) {
+  .sono-view:not(.sono-cover, .sono-challenge, .sono-free) {
+    @apply min-h-0 py-15;
+  }
+
+  .sono-free__panel {
+    @apply py-15;
+  }
+
+  .sono-product__stage {
+    @apply py-0;
+  }
+}
+
+/* Celular: las pantallas actuales en un carrusel grande; la siguiente se asoma
+   por la derecha para que se note que hay más */
+@media (max-width: 899px) {
+  .sono-audit__screens {
+    @apply snap-x snap-mandatory scroll-px-5;
+  }
+
+  .sono-audit__screens .sono-phone {
+    @apply h-auto w-3/4 snap-start self-start;
+  }
+}
+
+/* ─── Benchmark por marca (solo celular) ──────────────────────────── */
+
+.sono-brands {
+  @apply hidden;
+}
+
+@media (max-width: 899px) {
+  .sono-benchmark > .sono-bench {
+    @apply hidden;
+  }
+
+  .sono-brands {
+    @apply flex w-full min-w-0 flex-col gap-3;
+  }
+
+  .sono-brands__tabs {
+    @apply grid grid-cols-3 gap-2;
+  }
+
+  .sono-brands__tab {
+    @apply rounded-full border px-2 py-2 text-sm font-semibold whitespace-nowrap;
+    border-color: var(--sono-navy);
+    color: var(--sono-navy);
+  }
+
+  .sono-brands__tab--active {
+    background: var(--sono-navy);
+    color: var(--sono-white);
+  }
+
+  /* Los paneles van de lado; la sombra de la tarjeta necesita aire */
+  .sono-brands__track {
+    @apply -mx-5 flex snap-x snap-mandatory items-start gap-0 overflow-x-auto overflow-y-hidden transition-[height] duration-300;
+    scrollbar-width: none;
+  }
+
+  .sono-brands__panel {
+    @apply flex w-full shrink-0 snap-start flex-col gap-4 px-5 pt-1;
+  }
+
+  .sono-brands__card {
+    @apply flex flex-col rounded-3xl border-2 bg-white px-3 pt-3 pb-3;
+    border-color: var(--sono-navy);
+  }
+
+  /* Lo que le funciona y lo que le cuesta, cada uno en su bloque */
+  .sono-brands__group {
+    @apply mt-3 flex flex-col gap-3 rounded-2xl border-l-4 px-4 py-5;
+  }
+
+  .sono-brands__group--strength {
+    background: #fff1e6;
+    border-color: var(--sono-orange);
+  }
+
+  .sono-brands__group--strength .sono-brands__verdict {
+    color: var(--sono-orange);
+  }
+
+  .sono-brands__group--friction {
+    background: #e8edf7;
+    border-color: var(--sono-navy);
+  }
+
+  .sono-brands__group dl {
+    @apply flex flex-col gap-3;
+  }
+
+  /* Jerarquía: bloque 18 px en letra de titulares, dato 16 px y aspecto
+     14 px */
+  .sono-brands__verdict {
+    font-family: var(--font-sono-display), sans-serif;
+    @apply text-lg leading-tight uppercase;
+  }
+
+  .sono-brands__row {
+    @apply flex flex-col gap-1;
+  }
+
+  .sono-brands__row .sono-bench__aspect {
+    @apply text-sm tracking-[0.08em];
+    color: var(--sono-navy);
+  }
+
+  .sono-brands__row dd {
+    @apply text-base leading-snug font-semibold;
+    color: rgb(0 43 143 / 0.7);
+  }
+
+  .sono-brands__take {
+    @apply flex flex-col gap-1 rounded-2xl px-4 py-3 text-base leading-snug font-semibold;
+    background: var(--sono-orange);
+    color: var(--sono-white);
+  }
+}
+
+/* Teléfonos bajos: la marca y lo que se le toma, en una sola pantalla */
+@media (max-width: 899px) and (max-height: 720px) {
+  .sono-brands {
+    @apply gap-2;
+  }
+
+  .sono-brands__tab {
+    @apply py-1.5;
+  }
+
+  .sono-brands__panel {
+    @apply gap-2;
+  }
+
+  .sono-brands__card {
+    @apply pt-2 pb-1;
+  }
+
+  .sono-brands__card .sono-bench__brand {
+    @apply pb-2;
+  }
+
+  .sono-brands__group {
+    @apply mt-2 gap-2 py-3;
+  }
+
+  .sono-brands__group dl {
+    @apply gap-2;
+  }
+
+  .sono-brands__row {
+    @apply gap-0;
+  }
+
+  .sono-brands__take {
+    @apply py-2 text-sm;
+  }
+}
+
+/* Persona en celular: nombre a 22 px */
+@media (max-width: 899px) {
+  .sono-persona__caption {
+    @apply text-[1.375rem];
+  }
+}
+
+/* Persona en celular: sus tres datos como etiquetas en una línea, sin ícono,
+   con borde azul sobre el fondo de la sección. El título de cada dato queda
+   solo para lectores de pantalla */
+@media (max-width: 899px) {
+  .sono-persona__stickers {
+    @apply flex justify-between gap-1.5;
+  }
+
+  .sono-persona__sticker {
+    @apply rounded-full border-2 bg-transparent px-3 py-1.5 whitespace-nowrap;
+    border-color: var(--sono-navy);
+    color: var(--sono-navy);
+    box-shadow: none;
+  }
+
+  .sono-persona__badge {
+    @apply hidden;
+  }
+
+  .sono-persona__fact-label {
+    @apply sr-only;
+  }
+
+  .sono-persona__fact-text {
+    @apply text-sm;
+  }
+
+  .sono-persona__bubble {
+    @apply p-4 text-lg;
+  }
+}
+
+/* Celular: todos los títulos de módulo miden 32px */
+@media (max-width: 899px) {
+  .sono-challenge__title,
+  .sono-display--xl,
+  .sono-display--lg,
+  .sono-persona .sono-display--md,
+  .sono-persona__header .sono-display,
+  .sono-journey .sono-display--md,
+  .sono-sitemap .sono-display--md,
+  .sono-flowmaps .sono-display--md,
+  .sono-bench__intro .sono-display--md {
+    font-size: 32px;
+  }
+}
+
+/* Persona en celular: la foto un poco más pequeña y centrada */
+@media (max-width: 899px) {
+  .sono-persona .sono-persona__card {
+    @apply w-64 justify-self-center px-4 pt-4 pb-5;
+  }
+}
+
+/* ─── Journey en celular: línea vertical y una tarjeta por etapa ──── */
+
+.sono-journey__rail {
+  @apply hidden;
+}
+
+@media (max-width: 899px) {
+  .sono-journey__rail {
+    @apply absolute inset-y-0 left-0 block w-1 rounded-full;
+    background: rgb(255 255 255 / 0.3);
+  }
+
+  .sono-journey__rail-fill {
+    @apply block size-full origin-top rounded-full;
+    background: var(--sono-white);
+  }
+
+  .sono-journey .sono-journey__stages {
+    @apply pl-6;
+  }
+
+  /* La etapa entera es la tarjeta: número y nombre arriba, detalle abajo */
+  .sono-journey .sono-journey__stages li {
+    @apply grid grid-cols-[auto_1fr] items-center gap-2 rounded-2xl border p-3;
+    background: rgb(255 255 255 / 0.14);
+    border-color: rgb(255 255 255 / 0.35);
+  }
+
+  /* Guion que une la línea con la tarjeta, a la altura del número */
+  .sono-journey .sono-journey__stages li::before {
+    @apply absolute top-7 -left-5 h-0.5 w-5 content-[''];
+    background: var(--sono-white);
+  }
+
+  .sono-journey .sono-journey__card {
+    @apply col-span-2 min-h-0 gap-2 border-0 bg-transparent p-0;
+  }
+
+  .sono-journey .sono-journey__row {
+    @apply gap-0;
+  }
+
+  .sono-journey .sono-journey__key {
+    @apply text-sm;
+  }
+
+  .sono-journey .sono-journey__row--friction {
+    @apply pt-2;
+  }
+
+  .sono-journey .sono-journey__row--opportunity {
+    @apply px-3 py-1.5;
+  }
+
+  /* A lo ancho de la tarjeta, la oportunidad no necesita partirse antes */
+  .sono-journey .sono-journey__row--opportunity .sono-journey__value {
+    @apply max-w-none;
+  }
+
+  .sono-journey .sono-journey__dot {
+    @apply size-8;
+  }
+
+  /* Mientras la línea no llega, el número va en blanco */
+  .sono-journey__dot {
+    @apply border-2;
+    border-color: var(--sono-navy);
+  }
+
+  .sono-journey__stages[data-growing]
+    li:not([data-reached])
+    .sono-journey__dot {
+    background: var(--sono-white);
+    border-color: var(--sono-white);
+    color: var(--sono-navy);
+  }
+}
+
+/* Celular: entre "Lo tomamos" y la foto de Persona, 60 px en total */
+@media (max-width: 899px) {
+  .sono-view.sono-benchmark:not(.sono-cover) {
+    @apply pb-7.5;
+  }
+
+  /* La foto va girada y sube unos 9 px sobre su caja: se compensan */
+  .sono-view.sono-persona:not(.sono-cover) {
+    @apply pt-9.75;
+  }
+}
+
+/* Celular: entre dos módulos del mismo color lo que se ve son 60 px en total
+   (30 y 30). Donde cambia el color, cada lado conserva sus 60 */
+@media (max-width: 899px) {
+  .sono-view.sono-audit:not(.sono-cover) {
+    @apply pb-7.5;
+  }
+
+  .sono-view.sono-benchmark:not(.sono-cover) {
+    @apply pt-7.5;
+  }
+
+  .sono-free__area:last-child > .sono-free__panel.sono-ds {
+    @apply pb-7.5;
+  }
+
+  .sono-view.sono-product:not(.sono-cover) {
+    @apply pt-7.5;
+  }
+}
+
+/* Celular: entre la tarjeta de El reto y "02" se ven 60 px. El reto sigue a
+   pantalla completa, con su contenido apoyado abajo */
+@media (max-width: 899px) {
+  .sono-view.sono-challenge:not(.sono-cover) {
+    @apply justify-end pb-7.5;
+  }
+
+  .sono-view.sono-audit:not(.sono-cover) {
+    @apply pt-7.5;
+  }
+}
+
+/* ─── Arquitectura en celular: el mismo mapa, como árbol ──────────── */
+
+/* Las secciones principales cuelgan de la app; sus pasos, corridos a la
+   derecha, cuelgan de su sección. El recorrido de compra lo marcan los
+   números, sin flechas. Todos llevan 2 px de borde para que las líneas calcen igual */
+@media (max-width: 899px) {
+  .sono-sitemap .sono-sitemap__canvas,
+  .sono-sitemap .sono-sitemap__nodes {
+    @apply gap-6;
+  }
+
+  .sono-sitemap .sono-sitemap__node {
+    @apply mr-1.5 ml-5 w-auto gap-2 rounded-2xl border-2 p-3;
+  }
+
+  .sono-sitemap .sono-sitemap__node--step,
+  .sono-sitemap .sono-sitemap__node--end {
+    @apply ml-11;
+  }
+
+  .sono-sitemap .sono-sitemap__node--nav,
+  .sono-sitemap .sono-sitemap__node--end {
+    box-shadow: 5px 5px 0 var(--sono-orange);
+  }
+
+  .sono-sitemap .sono-sitemap__node--end {
+    box-shadow: 5px 5px 0 var(--sono-navy);
+  }
+
+  .sono-sitemap .sono-sitemap__node--step {
+    box-shadow: 5px 5px 0 var(--sono-navy);
+  }
+
+  /* La app es la raíz del mapa: más alta, y la línea sale de debajo */
+  .sono-sitemap .sono-sitemap__root {
+    @apply h-12;
+  }
+
+  .sono-sitemap .sono-sitemap__nodes {
+    @apply pl-5;
+  }
+
+  /* Guion hacia la línea y tramo vertical del árbol */
+  .sono-sitemap__node::before,
+  .sono-sitemap__node::after {
+    @apply absolute content-[''];
+    --branch: rgb(0 43 143 / 0.55);
+  }
+
+  .sono-sitemap__node::before {
+    @apply top-5.5 -left-5.5 h-0.5 w-5.5;
+    background: var(--branch);
+  }
+
+  .sono-sitemap__node::after {
+    @apply -top-6.5 -bottom-0.5 -left-5.5 w-0.5;
+    background: var(--branch);
+  }
+
+  .sono-sitemap__node--step::before,
+  .sono-sitemap__node--end::before {
+    @apply -left-4.5 w-4.5;
+  }
+
+  /* En el paso del menú pasan dos líneas: la de la app y la de su sección */
+  .sono-sitemap__node--detail::after {
+    @apply -left-11.5 w-7.5;
+    background:
+      linear-gradient(var(--branch), var(--branch)) left top / 2px 100%
+        no-repeat,
+      linear-gradient(var(--branch), var(--branch)) right top / 2px 100%
+        no-repeat;
+  }
+
+  .sono-sitemap__node--detail::after {
+    background-size:
+      2px 100%,
+      2px 3.125rem;
+  }
+
+  /* Las líneas terminan en la última pantalla que cuelga de ellas */
+  .sono-sitemap__node--cart::after {
+    @apply bottom-auto h-12.5;
+  }
+
+  /* Bajo el carrito cuelgan el checkout y la confirmación: una sola línea */
+  .sono-sitemap__node--checkout::after,
+  .sono-sitemap__node--confirm::after {
+    @apply -left-4.5;
+  }
+
+  .sono-sitemap__node--confirm::after {
+    @apply bottom-auto h-12.5;
+  }
+}
+
+/* ─── Flujos en celular: tres tarjetas encadenadas, una abierta a la vez ─── */
+
+.sono-flowmap__toggle,
+.sono-flowmaps__lead {
+  @apply hidden;
+}
+
+@media (max-width: 899px) {
+  .sono-flowmaps .sono-flowmaps__lead {
+    @apply block text-base;
+    color: rgb(244 244 244 / 0.75);
+  }
+
+  .sono-flowmaps .sono-flowmaps__stage {
+    @apply flex flex-col gap-4;
+  }
+
+  .sono-flowmaps .sono-flowmap {
+    @apply relative inset-auto gap-0 rounded-3xl border-2 p-4 transition-colors duration-300;
+    border-color: rgb(244 244 244 / 0.4);
+    box-shadow: 5px 5px 0 var(--sono-orange);
+  }
+
+  .sono-flowmaps .sono-flowmap[data-open] {
+    border-color: var(--sono-orange);
+  }
+
+  .sono-flowmaps .sono-flowmap__intro {
+    @apply relative items-start gap-3 pr-10;
+  }
+
+  .sono-flowmaps .sono-flowmap__number {
+    @apply text-4xl;
+  }
+
+  .sono-flowmaps .sono-flowmap__title {
+    @apply text-lg leading-tight;
+  }
+
+  /* En celular la tarjeta lleva solo el número y el título */
+  .sono-flowmaps .sono-flowmap__goal {
+    @apply hidden;
+  }
+
+  /* El botón cubre todo el encabezado de la tarjeta */
+  .sono-flowmaps .sono-flowmap__toggle {
+    @apply absolute -inset-1 flex cursor-pointer items-start justify-end rounded-2xl;
+  }
+
+  .sono-flowmaps .sono-flowmap__toggle svg {
+    @apply size-8 rounded-full p-1.5;
+    background: var(--sono-orange);
+    color: var(--sono-white);
+  }
+
+  .sono-flowmaps .sono-flowmap__toggle:focus-visible {
+    @apply outline-2 outline-offset-2;
+    outline-color: var(--sono-orange);
+  }
+
+  /* El diagrama ancho es solo de computador; en celular va el vertical */
+  .sono-flowmaps .sono-flowmap__canvas {
+    @apply hidden;
+  }
+
+  /* El diagrama vertical se despliega animando el alto: la fila pasa de 0 a
+     su alto real */
+  .sono-flowmaps .sono-flowmap__body {
+    @apply grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 550ms cubic-bezier(0.33, 1, 0.68, 1);
+  }
+
+  .sono-flowmaps .sono-flowmap[data-open] .sono-flowmap__body {
+    grid-template-rows: 1fr;
+  }
+
+  /* El diagrama se desvanece mientras el alto se mueve: al cerrar sale antes
+     de que la tarjeta se encoja; al abrir entra cuando ya hay espacio */
+  .sono-flowmaps .sono-flowchart {
+    @apply opacity-0;
+    transition: opacity 200ms ease-out;
+  }
+
+  .sono-flowmaps .sono-flowmap[data-open] .sono-flowchart {
+    @apply opacity-100;
+    transition: opacity 350ms ease-out 150ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sono-flowmaps .sono-flowmap__body,
+    .sono-flowmaps .sono-flowchart {
+      transition: none;
+    }
+  }
+}
+
+/* ─── Flujos en celular: diagrama vertical dentro de cada panel ─── */
+
+.sono-flowmap__body {
+  @apply hidden;
+}
+
+@media (max-width: 899px) {
+  .sono-flowchart {
+    @apply flex min-h-0 flex-col overflow-hidden;
+    --line: rgb(244 244 244 / 0.75);
+  }
+
+  /* El espacio sobre el diagrama va dentro de él, para que cerrado no ocupe
+     nada */
+  .sono-flowchart__row:first-child {
+    @apply pt-5;
+  }
+
+  .sono-flowchart__cells {
+    @apply grid grid-cols-1 gap-3;
+  }
+
+  .sono-flowchart__cells[data-cols='2'] {
+    @apply grid-cols-2;
+  }
+
+  .sono-flowchart__node {
+    @apply flex w-full flex-col items-center justify-center gap-0.5 rounded-2xl px-3 py-3 text-center;
+  }
+
+  .sono-flowchart__label {
+    @apply text-sm leading-tight font-semibold;
+  }
+
+  .sono-flowchart__detail {
+    @apply text-xs leading-tight;
+    opacity: 0.85;
+  }
+
+  .sono-flowchart__node--start,
+  .sono-flowchart__node--end {
+    @apply mx-auto w-4/5 rounded-full;
+  }
+
+  .sono-flowchart__node--start {
+    background: var(--sono-white);
+    color: var(--sono-navy);
+  }
+
+  .sono-flowchart__node--end {
+    background: var(--sono-orange);
+    color: var(--sono-white);
+  }
+
+  .sono-flowchart__node--step {
+    background: var(--sono-white);
+    color: var(--sono-navy);
+    box-shadow: 4px 4px 0 var(--sono-orange);
+  }
+
+  .sono-flowchart__node--alt {
+    @apply border-2 border-dashed;
+    border-color: var(--sono-orange-soft);
+    background: var(--sono-dark);
+    color: var(--sono-orange-soft);
+  }
+
+  /* La decisión es un rombo: el contorno naranja y el relleno oscuro son dos
+     rombos, uno dentro del otro */
+  .sono-flowchart__node--decision {
+    @apply relative isolate mx-auto min-h-24 w-4/5 px-10;
+    color: var(--sono-white);
+  }
+
+  .sono-flowchart__node--decision::before,
+  .sono-flowchart__node--decision::after {
+    @apply absolute -z-10 content-[''];
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+
+  .sono-flowchart__node--decision::before {
+    @apply inset-0;
+    background: var(--sono-orange);
+  }
+
+  .sono-flowchart__node--decision::after {
+    inset: 3px 7px;
+    background: var(--sono-dark);
+  }
+
+  /* Conexión entre dos filas: tramos de línea con una punta de flecha al
+     final de los que entran en una pantalla */
+  .sono-flowchart__link {
+    @apply relative h-12 w-full;
+  }
+
+  .sono-flowchart__seg {
+    @apply absolute hidden;
+    border: 0 solid var(--line);
+  }
+
+  .sono-flowchart__seg--stem-top,
+  .sono-flowchart__seg--stem-bottom {
+    @apply left-1/2 w-0 border-l-2;
+    translate: -1px 0;
+  }
+
+  .sono-flowchart__seg--stem-top {
+    @apply top-0 h-1/2;
+  }
+
+  .sono-flowchart__seg--stem-bottom {
+    @apply bottom-0 h-1/2;
+  }
+
+  .sono-flowchart__seg--rail {
+    @apply top-1/2 right-1/4 left-1/4 h-0 border-t-2;
+    translate: 0 -1px;
+  }
+
+  .sono-flowchart__seg--leg-left,
+  .sono-flowchart__seg--leg-right {
+    @apply w-0 border-l-2;
+    translate: -1px 0;
+  }
+
+  .sono-flowchart__seg--leg-left {
+    @apply left-1/4;
+  }
+
+  .sono-flowchart__seg--leg-right {
+    @apply left-3/4;
+  }
+
+  /* Puntas de flecha */
+  .sono-flowchart__seg--stem-bottom::after,
+  .sono-flowchart__seg--leg-left::after,
+  .sono-flowchart__seg--leg-right::after {
+    @apply absolute -bottom-px hidden h-2 w-3 content-[''];
+    left: -7px;
+    background: var(--line);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+
+  /* recta: un tramo de arriba a abajo con flecha */
+  .sono-flowchart__link[data-shape='straight']
+    :is(.sono-flowchart__seg--stem-top, .sono-flowchart__seg--stem-bottom) {
+    @apply block;
+  }
+
+  .sono-flowchart__link[data-shape='straight']
+    .sono-flowchart__seg--stem-bottom::after {
+    @apply block;
+  }
+
+  /* bifurcación: baja, se abre en dos y cada rama entra con flecha */
+  .sono-flowchart__link[data-shape='fork']
+    :is(
+      .sono-flowchart__seg--stem-top,
+      .sono-flowchart__seg--rail,
+      .sono-flowchart__seg--leg-left,
+      .sono-flowchart__seg--leg-right
     ) {
-    @apply pointer-events-none opacity-0;
+    @apply block;
+  }
+
+  .sono-flowchart__link[data-shape='fork']
+    :is(.sono-flowchart__seg--leg-left, .sono-flowchart__seg--leg-right) {
+    @apply top-1/2 bottom-0;
+  }
+
+  .sono-flowchart__link[data-shape='fork']
+    :is(
+      .sono-flowchart__seg--leg-left,
+      .sono-flowchart__seg--leg-right
+    )::after {
+    @apply block;
+  }
+
+  /* unión: dos caminos que se juntan y siguen con una flecha */
+  .sono-flowchart__link[data-shape='merge']
+    :is(
+      .sono-flowchart__seg--leg-left,
+      .sono-flowchart__seg--leg-right,
+      .sono-flowchart__seg--rail,
+      .sono-flowchart__seg--stem-bottom
+    ),
+  .sono-flowchart__link[data-shape='merge-left']
+    :is(
+      .sono-flowchart__seg--leg-left,
+      .sono-flowchart__seg--rail,
+      .sono-flowchart__seg--stem-bottom
+    ) {
+    @apply block;
+  }
+
+  .sono-flowchart__link[data-shape='merge']
+    .sono-flowchart__seg--stem-bottom::after,
+  .sono-flowchart__link[data-shape='merge-left']
+    .sono-flowchart__seg--stem-bottom::after {
+    @apply block;
+  }
+
+  .sono-flowchart__link[data-shape='merge']
+    :is(.sono-flowchart__seg--leg-left, .sono-flowchart__seg--leg-right),
+  .sono-flowchart__link[data-shape='merge-left']
+    .sono-flowchart__seg--leg-left {
+    @apply top-0 bottom-1/2;
+  }
+
+  .sono-flowchart__link[data-shape='merge-left'] .sono-flowchart__seg--rail {
+    @apply right-1/2;
+  }
+
+  /* El camino alterno se dibuja punteado y en naranja suave */
+  .sono-flowchart__link[data-alt] .sono-flowchart__seg--leg-right {
+    @apply border-dashed;
+    border-color: var(--sono-orange-soft);
+  }
+
+  .sono-flowchart__link[data-alt] .sono-flowchart__seg--leg-right::after {
+    background: var(--sono-orange-soft);
+  }
+
+  /* Etiquetas de las ramas (Sí, No, o bien) */
+  .sono-flowchart__tag {
+    @apply absolute top-1/2 mt-1 text-xs leading-none font-bold;
+    color: var(--sono-orange-soft);
+  }
+
+  .sono-flowchart__tag--left {
+    @apply left-1/4 ml-2;
+  }
+
+  .sono-flowchart__tag--right {
+    @apply left-3/4 ml-2;
+  }
+
+  .sono-flowchart__tag--center {
+    @apply left-1/2 ml-2;
+  }
+}
+
+/* Celular: el fondo azul del producto llega de borde a borde. El aire lo pone
+   el escenario por dentro; por fuera quedan los 60 px con el módulo anterior */
+@media (max-width: 899px) {
+  .sono-view.sono-product:not(.sono-cover) {
+    @apply mt-7.5 p-0;
+  }
+
+  /* Teléfonos tan grandes como deja el ancho (sin pasarse del alto visible) y
+     40 px entre los puntos y el final de la sección */
+  .sono-product__stage {
+    @apply gap-6 px-5 pt-12 pb-6.75;
+    --phone-height: min(calc((100vw - 76px) * 844 / 390 + 20px), 86svh);
+  }
+
+  .sono-product__copy .sono-product__title {
+    font-size: 24px;
+    line-height: 1.1;
+  }
+
+  .sono-product__text {
+    display: none;
+  }
+
+  .sono-product__tags {
+    display: none;
+  }
+
+  .sono-fan {
+    @apply mb-16;
+  }
+
+  .sono-fan__stepper {
+    margin-top: 32px;
+  }
+
+  .sono-fan__dots {
+    @apply gap-1.5;
+  }
+
+  .sono-fan__dot {
+    @apply size-1.5;
+  }
+
+  /* Bajo los puntos no queda nada: el límite de la sección está a 40 px */
+  .sono-fan__count {
+    display: none;
   }
 }

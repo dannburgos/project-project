@@ -14,6 +14,8 @@ export const CLIP_SHOWN = 'inset(0% 0% 0% 0%)';
 // Señales entre el escenario y el contador
 export const STORY_SECTION_EVENT = 'case-story:section';
 export const STORY_JUMP_EVENT = 'case-story:jump';
+// Las píldoras de la portada de un sistema de diseño piden una de sus partes
+export const STORY_PART_EVENT = 'case-story:part';
 
 export const LINE_TEXT = '.story-line__text';
 export const LINE_BLOCK = '.story-line__block';

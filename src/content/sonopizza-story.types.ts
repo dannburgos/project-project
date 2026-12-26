@@ -29,6 +29,9 @@ export type SonoFlowNode = {
   label: string;
   detail?: string;
   kind: SonoFlowNodeKind;
+  // Cómo se llega a esta pantalla desde la anterior, si hay más de un camino
+  // ("Sí", "No", "o"); se ve en la lista de celular
+  branch?: string;
   // Centro y ancho de la pantalla en el lienzo (las píldoras de inicio y fin
   // son más angostas, así queda aire para las flechas)
   x: number;
@@ -137,11 +140,15 @@ export type SonopizzaStory = {
     navLabel: string;
     previousLabel: string;
     nextLabel: string;
+    // Textos de las tarjetas desplegables de celular
+    lead: string;
+    openLabel: string;
+    closeLabel: string;
     items: readonly SonoFlow[];
   };
-  // 04 · Sistema de diseño: fundamentos, componentes y elementos de marca
+  // 05 · Sistema de diseño: fundamentos, componentes y elementos de marca
   designSystem: SonoDesignSystem;
-  // 05 · El producto en acción: una escena por pantalla del prototipo
+  // 06 · El producto en acción: una escena por pantalla del prototipo
   // (referencia: motionin.design/gallery/marathon)
   product: {
     number: string;

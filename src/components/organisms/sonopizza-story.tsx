@@ -10,6 +10,7 @@ import {
 
 import { SonoArrowMarker } from '@/components/atoms/sono-arrow-marker';
 import { CaseStoryCounter } from '@/components/molecules/case-story-counter';
+import { SonoBenchmarkBrands } from '@/components/molecules/sono-benchmark-brands';
 import { SonoBenchmarkSlides } from '@/components/molecules/sono-benchmark-slides';
 import { SonoFlowMaps } from '@/components/molecules/sono-flow-maps';
 import { SonoJumpBand } from '@/components/molecules/sono-jump-band';
@@ -51,26 +52,26 @@ const MASCOT_SRC = '/sonopizza/mascot.webp';
 // Foto de la portada: la pizza cenital, cortada por el borde derecho
 const COVER_SRC = '/sonopizza/cover.webp';
 // Sitemap en un lienzo de 1400 × 660. Fila 1: la navegación principal
-// (Inicio, Menú y Carrito); debajo del menú, Detalle y Personalización, y
-// debajo del carrito, Confirmación. El árbol une la app con la navegación
-// principal; los saltos dibujan el flujo de compra (Inicio → Menú → Detalle →
-// Personalización → Carrito → Confirmación) y dejan aire de 12 unidades antes
+// (Inicio, Menú y Carrito); debajo del menú, la pantalla de la pizza, y
+// debajo del carrito, Checkout y Confirmación. El árbol une la app con la navegación
+// principal; los saltos dibujan el flujo de compra (Inicio → Menú → Elige tu pizza
+// → Carrito → Checkout → Confirmación) y dejan aire de 12 unidades antes
 // y después de cada tarjeta, contando su sombra
 const SITEMAP_TREE = 'M700 30 V100 M220 100 V78 H1180 V100';
 const SITEMAP_HOPS = [
   'M390 175 H534',
   'M700 270 V303',
-  'M700 470 V503',
-  'M860 585 H926 Q940 585 940 571 V189 Q940 175 954 175 H1013',
-  'M1180 270 V303'
+  'M860 385 H926 Q940 385 940 371 V189 Q940 175 954 175 H1013',
+  'M1180 270 V303',
+  'M1180 470 V503'
 ] as const;
 // Lugar de cada pantalla en el lienzo, en el orden del flujo de compra
 const SITEMAP_SLOTS = [
   'sono-sitemap__node--home',
   'sono-sitemap__node--menu',
   'sono-sitemap__node--detail',
-  'sono-sitemap__node--custom',
   'sono-sitemap__node--cart',
+  'sono-sitemap__node--checkout',
   'sono-sitemap__node--confirm'
 ] as const;
 const SITEMAP_KIND_CLASS: Record<SonoSiteNodeKind, string> = {
@@ -303,13 +304,14 @@ export function SonopizzaStory({ story }: SonopizzaStoryProps) {
         {/* 02.2 · Benchmark y hallazgos, en fondo claro: tres slides que se
             pasan con clic */}
         <div
-          className="sono-view sono-view--white"
+          className="sono-view sono-view--white sono-benchmark"
           data-sono-view
           data-enter="diagonal"
           data-section="2"
           data-surface="light"
         >
           <SonoBenchmarkSlides benchmark={benchmark} />
+          <SonoBenchmarkBrands benchmark={benchmark} />
         </div>
 
         {/* 03.2 · Persona */}
@@ -404,7 +406,10 @@ export function SonopizzaStory({ story }: SonopizzaStoryProps) {
           <p className="sono-eyebrow" data-sono-in="0">
             {journey.subtitle}
           </p>
-          <h2 className="sono-display sono-display--md" data-sono-in="0">
+          <h2
+            className="sono-display sono-display--md sono-display--lines"
+            data-sono-in="0"
+          >
             {journey.title}
           </h2>
           <div className="sono-journey__track">
@@ -425,6 +430,10 @@ export function SonopizzaStory({ story }: SonopizzaStoryProps) {
               aria-hidden="true"
               data-journey-marker
             />
+            {/* En celular la curva se cambia por una línea vertical */}
+            <span className="sono-journey__rail" aria-hidden="true">
+              <span className="sono-journey__rail-fill" data-journey-rail />
+            </span>
             <ol className="sono-journey__stages">
               {journey.stages.map((stage, index) => (
                 <li key={stage.name} data-journey-stage>
@@ -459,14 +468,14 @@ export function SonopizzaStory({ story }: SonopizzaStoryProps) {
         </div>
 
         {/* 03.4 · Arquitectura de información como sitemap: de la app
-            cuelga la navegación principal; bajo el menú, el detalle y la
-            personalización, y bajo el carrito, la confirmación. La línea
+            cuelga la navegación principal; bajo el menú, la pantalla de la
+            pizza, y bajo el carrito, el checkout y la confirmación. La línea
             naranja es el flujo de compra. Todo se revela a la vez */}
         <div
           className="sono-view sono-view--white sono-sitemap"
           data-sono-view
           data-enter="diagonal"
-          data-section="3"
+          data-section="4"
           data-surface="light"
           data-motion="architecture"
         >
@@ -537,14 +546,14 @@ export function SonopizzaStory({ story }: SonopizzaStoryProps) {
           className="sono-view sono-view--dark sono-flowmaps"
           data-sono-view
           data-enter="wipe"
-          data-section="3"
+          data-section="4"
           data-surface="dark"
           data-motion="flows"
         >
           <SonoFlowMaps flows={flows} />
         </div>
 
-        {/* 04 · Sistema de diseño: cuatro capítulos (portada, fundamentos,
+        {/* 05 · Sistema de diseño: cuatro capítulos (portada, fundamentos,
             componentes y elementos de marca) que entran de lado, como las
             demás escenas; cada uno se lee hacia abajo como una página y, al
             terminar el último, el siguiente gesto sigue al producto */}
@@ -552,20 +561,20 @@ export function SonopizzaStory({ story }: SonopizzaStoryProps) {
           className="sono-view sono-free"
           data-sono-view
           data-enter="diagonal"
-          data-section="4"
+          data-section="5"
           data-surface="dark"
           data-free-view
         >
           <SonoDesignSystem system={designSystem} />
         </div>
 
-        {/* 05 · El producto en acción: una sola escena con las nueve pantallas
+        {/* 06 · El producto en acción: una sola escena con las nueve pantallas
             en un abanico de teléfonos */}
         <div
           className="sono-view sono-product"
           data-sono-view
           data-enter="rise"
-          data-section="5"
+          data-section="6"
           data-surface="dark"
           data-motion="product"
         >
@@ -574,9 +583,26 @@ export function SonopizzaStory({ story }: SonopizzaStoryProps) {
 
         <SonoRailNav sections={story.sections} />
         <span className="sono-band" data-sono-band aria-hidden="true" />
-        <SonoJumpBand sections={story.sections} />
+        <SonoJumpBand
+          sections={story.sections}
+          parts={[
+            designSystem.parts.foundations,
+            designSystem.parts.components,
+            designSystem.parts.brand
+          ]}
+        />
       </section>
-      <CaseStoryCounter sections={story.sections} firstNumber={0} />
+      {/* Solo en celular: la franja naranja entre la portada y el reto */}
+      <span
+        className="sono-mobile-curtain"
+        data-challenge-curtain
+        aria-hidden="true"
+      />
+      <CaseStoryCounter
+        sections={story.sections}
+        firstNumber={0}
+        mobileMenu="dots"
+      />
     </div>
   );
 }

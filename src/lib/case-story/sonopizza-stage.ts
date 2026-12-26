@@ -1,6 +1,6 @@
 import { gsap } from 'gsap';
 
-import { queryAll } from '@/lib/case-story/motion';
+import { queryAll, STORY_PART_EVENT } from '@/lib/case-story/motion';
 import { addArchitectureMotion } from '@/lib/case-story/sonopizza-architecture';
 import { addAuditMotion } from '@/lib/case-story/sonopizza-audit';
 import {
@@ -40,6 +40,8 @@ import type { TimeRange } from '@/lib/case-story/sonopizza-scrub.types';
 // se sentían bruscos y rápidos
 const EASE_CUT = 'power3.inOut';
 const EASE_IN = 'power3.out';
+// Cada mitad de la franja naranja entre la portada y el reto (ida y vuelta)
+const BAND_SECONDS = 0.425;
 // El recorrido de las pantallas del abanico mide 2,2 alturas de ventana de
 // scroll: un gesto largo abre varias, sin pasar nueve veces el scroll
 const FAN_SCROLL_HEIGHTS = 2.2;
@@ -76,11 +78,11 @@ function addEnter(
       .fromTo(
         band,
         { scaleX: 0, transformOrigin: 'left center' },
-        { scaleX: 1, duration: 0.85, ease: EASE_CUT }
+        { scaleX: 1, duration: BAND_SECONDS, ease: EASE_CUT }
       )
       .set(view, { autoAlpha: 1 })
       .set(band, { transformOrigin: 'right center' })
-      .to(band, { scaleX: 0, duration: 0.85, ease: EASE_CUT });
+      .to(band, { scaleX: 0, duration: BAND_SECONDS, ease: EASE_CUT });
     return;
   }
   timeline.set(view, { autoAlpha: 1 });
@@ -88,7 +90,7 @@ function addEnter(
     timeline.fromTo(
       view,
       { clipPath: 'inset(0% 0% 0% 100%)' },
-      { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: EASE_CUT }
+      { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: EASE_CUT }
     );
     return;
   }
@@ -96,14 +98,14 @@ function addEnter(
     timeline.fromTo(
       view,
       { yPercent: 100 },
-      { yPercent: 0, duration: 1.5, ease: EASE_CUT }
+      { yPercent: 0, duration: 1.1, ease: EASE_CUT }
     );
     return;
   }
   timeline.fromTo(
     view,
     { clipPath: DIAGONAL_HIDDEN },
-    { clipPath: DIAGONAL_SHOWN, duration: 1.6, ease: EASE_CUT }
+    { clipPath: DIAGONAL_SHOWN, duration: 1.2, ease: EASE_CUT }
   );
 }
 
@@ -122,7 +124,7 @@ function addReveal(
       timeline.fromTo(
         piece,
         { xPercent: 140 },
-        { xPercent: 0, duration: 1.3, ease: EASE_IN },
+        { xPercent: 0, duration: 1, ease: EASE_IN },
         at
       );
     } else if (fx === 'pop') {
@@ -143,21 +145,21 @@ function addReveal(
       timeline.fromTo(
         piece,
         { autoAlpha: 1 },
-        { autoAlpha: 0, duration: 2, ease: 'power1.inOut' },
+        { autoAlpha: 0, duration: 1.4, ease: 'power1.inOut' },
         '<0.35'
       );
     } else if (fx === 'draw') {
       timeline.fromTo(
         piece,
         { strokeDashoffset: 1 },
-        { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut' },
+        { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut' },
         at
       );
     } else {
       timeline.fromTo(
         piece,
         { y: 40, autoAlpha: 0 },
-        { y: 0, autoAlpha: 1, duration: 1.1, ease: EASE_IN },
+        { y: 0, autoAlpha: 1, duration: 0.9, ease: EASE_IN },
         at
       );
     }
@@ -183,6 +185,8 @@ export function setupSonopizzaStage(root: HTMLElement) {
   const rests: TimeRange[] = [];
   // Tramos que se leen como una página (el área del sistema de diseño)
   const freeRanges: TimeRange[] = [];
+  // Dónde arranca cada capítulo de esas áreas (lo piden sus píldoras)
+  const chapterStarts: number[] = [];
   // Tramos que se pasan más ágiles (las pantallas del abanico)
   const fastRanges: TimeRange[] = [];
   // Cuánto tarda la línea de tiempo en recorrer un píxel de scroll
@@ -253,7 +257,7 @@ export function setupSonopizzaStage(root: HTMLElement) {
         const chapters = addFreeChapters(timeline, view, secondsPerPixel, {
           hidden: CHAPTER_HIDDEN,
           shown: CHAPTER_SHOWN,
-          duration: 1.8,
+          duration: 1.4,
           ease: EASE_CUT,
           hold: HOLD_SECONDS
         });
@@ -263,6 +267,7 @@ export function setupSonopizzaStage(root: HTMLElement) {
             end: chapter.rest.end
           });
           if (chapter.free) freeRanges.push(chapter.free);
+          chapterStarts.push(chapter.rest.start);
         });
         continue;
       }
@@ -333,7 +338,18 @@ export function setupSonopizzaStage(root: HTMLElement) {
   };
   productView?.addEventListener(FAN_GOTO_EVENT, handleFanGoTo);
 
+  // El primer capítulo es la portada: la parte 0 es el capítulo 1
+  const handlePart = (event: Event) => {
+    const part = (event as CustomEvent<number>).detail;
+    const start = chapterStarts[part + 1];
+    // Los títulos de las partes van después de los de las secciones
+    if (start !== undefined)
+      navigator.jumpToTime(start + REST_MARGIN, sectionNames.length + part);
+  };
+  root.addEventListener(STORY_PART_EVENT, handlePart);
+
   return () => {
+    root.removeEventListener(STORY_PART_EVENT, handlePart);
     productView?.removeEventListener(FAN_GOTO_EVENT, handleFanGoTo);
     navigator.teardown();
     free.teardown();

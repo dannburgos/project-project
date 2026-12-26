@@ -1,3 +1,6 @@
+'use client';
+
+import { useSonoDsPartJump } from '@/hooks/use-sono-ds-part-jump';
 import { SonoDsBrandElements } from '@/components/molecules/sono-ds-brand-elements';
 import { SonoDsComponents } from '@/components/molecules/sono-ds-components';
 import { SonoDsFoundations } from '@/components/molecules/sono-ds-foundations';
@@ -8,7 +11,7 @@ type SonoDsPartProps = {
   id: string;
   index: number;
   title: string;
-  lead: string;
+  lead?: string;
 };
 
 // Encabezado de cada parte del sistema: número, nombre y para qué sirve. En
@@ -16,13 +19,13 @@ type SonoDsPartProps = {
 function SonoDsPart({ id, index, title, lead }: SonoDsPartProps) {
   return (
     <header className="sono-ds__part" data-free-heading>
-      <span className="sono-ds__part-index">
+      <span className="sono-display sono-display--lg sono-ds__part-index">
         {formatSectionNumber(index, 1)}
       </span>
       <h3 id={id} className="sono-display sono-display--lg">
         {title}
       </h3>
-      <p className="sono-body">{lead}</p>
+      {lead && <p className="sono-body">{lead}</p>}
     </header>
   );
 }
@@ -40,6 +43,7 @@ type SonoDesignSystemProps = {
 export function SonoDesignSystem({ system }: SonoDesignSystemProps) {
   const { parts, foundations, components, brand } = system;
   const partNames = [parts.foundations, parts.components, parts.brand];
+  const handlePartJump = useSonoDsPartJump();
 
   return (
     <>
@@ -47,6 +51,7 @@ export function SonoDesignSystem({ system }: SonoDesignSystemProps) {
         <div
           className="sono-free__panel sono-view--blue sono-ds-intro"
           data-surface="dark"
+          data-surface-compact="light"
         >
           <p className="sono-opener" data-sono-in="0">
             <b>{system.number}</b> · {system.name}
@@ -65,8 +70,14 @@ export function SonoDesignSystem({ system }: SonoDesignSystemProps) {
                 data-sono-in="0"
                 data-sono-fx="pop"
               >
-                <b>{formatSectionNumber(index, 1)}</b>
-                {name}
+                <button
+                  type="button"
+                  className="sono-ds-intro__link"
+                  onClick={event => handlePartJump(event, index)}
+                >
+                  <b>{formatSectionNumber(index, 1)}</b>
+                  {name}
+                </button>
               </li>
             ))}
           </ol>
@@ -83,7 +94,6 @@ export function SonoDesignSystem({ system }: SonoDesignSystemProps) {
             id="sono-ds-foundations"
             index={0}
             title={parts.foundations}
-            lead={foundations.lead}
           />
           <SonoDsFoundations foundations={foundations} />
         </section>
@@ -91,8 +101,8 @@ export function SonoDesignSystem({ system }: SonoDesignSystemProps) {
 
       <div className="sono-free__area" data-free-scroll-area>
         <section
-          className="sono-free__panel sono-view--navy sono-ds sono-ds--dark"
-          data-surface="dark"
+          className="sono-free__panel sono-view--white sono-ds sono-ds--raised"
+          data-surface="light"
           aria-labelledby="sono-ds-components"
         >
           <SonoDsPart
@@ -107,7 +117,7 @@ export function SonoDesignSystem({ system }: SonoDesignSystemProps) {
 
       <div className="sono-free__area" data-free-scroll-area>
         <section
-          className="sono-free__panel sono-view--white sono-ds"
+          className="sono-free__panel sono-view--white sono-ds sono-ds--raised-mobile"
           data-surface="light"
           aria-labelledby="sono-ds-brand"
         >

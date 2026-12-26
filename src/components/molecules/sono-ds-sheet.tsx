@@ -3,10 +3,11 @@ import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
 // Ancho de la hoja en la grilla de tres columnas: dos columnas o todas
-type SonoDsSheetSpan = 'wide' | 'full';
+type SonoDsSheetSpan = 'wide' | 'full' | 'main';
 
 const SPAN_CLASS: Record<SonoDsSheetSpan, string> = {
   wide: 'sono-ds__sheet--wide',
+  main: 'sono-ds__sheet--main',
   full: 'sono-ds__sheet--full'
 };
 

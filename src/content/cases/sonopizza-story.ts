@@ -10,7 +10,8 @@ export const sonopizzaStory: SonopizzaStory = {
     'Introducción',
     'El reto',
     'Lo que encontramos',
-    'La experiencia propuesta',
+    'El usuario',
+    'La estructura',
     'Sistema de diseño',
     'El producto en acción'
   ],
@@ -26,11 +27,11 @@ export const sonopizzaStory: SonopizzaStory = {
     titleLines: ['Una nueva experiencia', 'para pedir pizza'],
     context: {
       title: 'Contexto',
-      text: 'Sonopizza ofrece variedad de productos y de personalización. Su app permite explorar el menú, consultar productos y armar pizzas con ingredientes y extras, y deja ver oportunidades para organizar mejor la información y acompañar las decisiones.'
+      text: 'Sonopizza permite explorar el menú y armar pizzas con ingredientes y extras. Con tantas opciones, la información necesita más orden para ayudar a decidir.'
     },
     opportunity: {
       title: 'Oportunidad',
-      text: 'Pedir pizza debería ser sencillo: encontrar lo que se antoja, entender las opciones y personalizar sin complicaciones.'
+      text: 'Que pedir pizza sea simple: encontrar el antojo, entender las opciones y personalizar sin enredos.'
     },
     // La tarjeta naranja: la meta, cómo se llega y qué abarca (sin repetir
     // "el reto", que ya nombra la sección)
@@ -277,7 +278,7 @@ export const sonopizzaStory: SonopizzaStory = {
   },
   journey: {
     subtitle: 'Customer Journey Map',
-    title: 'Del antojo al pedido',
+    title: 'Del antojo\nal pedido',
     rowLabels: {
       thought: 'Piensa',
       friction: 'Fricción',
@@ -324,32 +325,32 @@ export const sonopizzaStory: SonopizzaStory = {
       {
         title: 'Inicio',
         kind: 'nav',
-        items: ['Promociones', 'Destacados', 'Combos', 'Ir al menú']
+        items: ['Dirección', 'Búsqueda', 'Categorías', 'Destacada', 'Promos']
       },
       {
         title: 'Menú',
         kind: 'nav',
-        items: ['Pizzas', 'Mitad y mitad', 'Combos', 'Búsqueda']
+        items: ['Búsqueda y filtros', 'Favoritos', 'Precio desde']
       },
       {
-        title: 'Detalle',
+        title: 'Elige tu pizza',
         kind: 'step',
-        items: ['Foto', 'Ingredientes', 'Tamaños', 'Precio']
-      },
-      {
-        title: 'Personalización',
-        kind: 'step',
-        items: ['Tamaño', 'Ingredientes', 'Extras', 'Notas']
+        items: ['Tamaño', 'Salsa', 'Quitar', 'Extras', 'Total']
       },
       {
         title: 'Carrito',
         kind: 'nav',
-        items: ['Productos', 'Cantidades', 'Extras', 'Total']
+        items: ['Producto', 'Cupón', 'Resumen']
+      },
+      {
+        title: 'Checkout',
+        kind: 'step',
+        items: ['Entrega', 'Cuándo', 'Pago']
       },
       {
         title: 'Confirmación',
         kind: 'end',
-        items: ['Pedido confirmado']
+        items: ['Número', 'Tiempo', 'Seguimiento']
       }
     ]
   },
@@ -358,6 +359,9 @@ export const sonopizzaStory: SonopizzaStory = {
     navLabel: 'Flujos',
     previousLabel: 'Flujo anterior',
     nextLabel: 'Siguiente flujo',
+    lead: 'Tres recorridos que encadenan el pedido. Toca uno para ver sus pasos.',
+    openLabel: 'Ver los pasos de',
+    closeLabel: 'Ocultar los pasos de',
     items: [
       {
         number: '01',
@@ -487,6 +491,7 @@ export const sonopizzaStory: SonopizzaStory = {
               label: 'Falta el tamaño',
               detail: 'La app indica qué completar',
               kind: 'alt',
+              branch: 'Si falta',
               x: 409,
               y: 330,
               width: 200,
@@ -637,6 +642,7 @@ export const sonopizzaStory: SonopizzaStory = {
               label: 'Edita o elimina',
               detail: 'Personalización y cantidades',
               kind: 'alt',
+              branch: 'No',
               x: 592,
               y: 100,
               width: 200,
@@ -645,6 +651,7 @@ export const sonopizzaStory: SonopizzaStory = {
             {
               label: 'Revisa el total',
               kind: 'step',
+              branch: 'Sí',
               x: 838,
               y: 300,
               width: 180,
@@ -711,12 +718,12 @@ export const sonopizzaStory: SonopizzaStory = {
   },
   designSystem: sonopizzaDesignSystem,
   product: {
-    number: '05',
+    number: '06',
     name: 'El producto en acción',
     scenes: [
       {
         number: '01',
-        title: 'Lo más pedido',
+        title: 'Inicio: lo más pedido',
         text: 'Al abrir, la pizza favorita es la protagonista con un solo botón; debajo, las categorías y la promo de la semana, a un toque.',
         tone: 0,
         screen: { key: 'home', step: '01', label: 'Inicio' },
@@ -728,7 +735,7 @@ export const sonopizzaStory: SonopizzaStory = {
       },
       {
         number: '02',
-        title: 'Encuentra rápido',
+        title: 'Busca en el menú',
         text: 'Buscador y filtros por orden, ingredientes y tamaño, favoritos y tarjetas parejas con el precio desde.',
         tone: 0,
         screen: { key: 'menu', step: '02', label: 'Menú' },
@@ -740,7 +747,7 @@ export const sonopizzaStory: SonopizzaStory = {
       },
       {
         number: '03',
-        title: 'Siempre al tanto',
+        title: 'Avisos y promos',
         text: 'La campana reúne el estado del pedido, las promos y las novedades, con lo nuevo bien marcado.',
         tone: 0,
         screen: { key: 'notifications', step: '03', label: 'Notificaciones' },
@@ -752,7 +759,7 @@ export const sonopizzaStory: SonopizzaStory = {
       },
       {
         number: '04',
-        title: 'Hazla a tu gusto',
+        title: 'Arma tu pizza',
         text: 'Todo en una sola vista: primero lo obligatorio, el tamaño; después lo opcional, la salsa, qué quitar y los extras, cada uno con su costo.',
         tone: 1,
         screen: { key: 'product', step: '04', label: 'Elige tu pizza' },
@@ -764,7 +771,7 @@ export const sonopizzaStory: SonopizzaStory = {
       },
       {
         number: '05',
-        title: 'Tu pedido, claro',
+        title: 'Revisa tu carrito',
         text: 'El producto con su tamaño y extras, el cupón a la mano y un resumen con subtotal, domicilio y total.',
         tone: 2,
         screen: { key: 'cart', step: '05', label: 'Carrito' },
@@ -776,7 +783,7 @@ export const sonopizzaStory: SonopizzaStory = {
       },
       {
         number: '06',
-        title: 'Un solo paso',
+        title: 'Entrega y pago',
         text: 'Lo que pagas y lo que decides, en dos tarjetas: el producto con su domicilio, y la dirección, cuándo y cómo pagas.',
         tone: 2,
         screen: { key: 'checkout', step: '06', label: 'Checkout' },
@@ -788,7 +795,7 @@ export const sonopizzaStory: SonopizzaStory = {
       },
       {
         number: '07',
-        title: 'Pedido en marcha',
+        title: 'Pedido confirmado',
         text: 'Una confirmación clara: el número del pedido, cuánto demora y en qué paso va, con la mascota de la marca.',
         tone: 2,
         screen: { key: 'confirmed', step: '07', label: 'Pedido confirmado' },
@@ -800,7 +807,7 @@ export const sonopizzaStory: SonopizzaStory = {
       },
       {
         number: '08',
-        title: 'Sigue tu pizza',
+        title: 'Sigue tu pedido',
         text: 'Cuánto falta en grande, la pizza como reloj, el código de entrega y quién va en camino, sin mapa.',
         tone: 2,
         screen: { key: 'tracking', step: '08', label: 'Seguimiento' },
@@ -812,7 +819,7 @@ export const sonopizzaStory: SonopizzaStory = {
       },
       {
         number: '09',
-        title: 'Pídela otra vez',
+        title: 'Repite un pedido',
         text: 'El pedido en curso arriba y los anteriores debajo, cada uno con un botón para repetirlo con un toque.',
         tone: 2,
         screen: { key: 'orders', step: '09', label: 'Mis pedidos' },

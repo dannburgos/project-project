@@ -177,4 +177,31 @@
   .case-story__jump {
     @apply absolute top-full left-0 mt-2 w-[220px];
   }
+
+  /* Variante de tres puntos: sin barra arriba, un óvalo flotante abajo a la
+     derecha, con los puntos uno debajo del otro, cuya lista se abre hacia arriba */
+  .case-story .case-story__counter--dots {
+    @apply top-auto right-4 bottom-5 left-auto border-0 bg-transparent p-0;
+  }
+
+  .case-story__dots {
+    @apply relative grid h-12.5 w-8 cursor-pointer place-items-center rounded-full border shadow-lg;
+    background: #fff;
+    border-color: var(--sono-orange, var(--story-ink));
+    color: var(--story-ink);
+  }
+
+  /* Zona de toque un poco más ancha que el óvalo, para el dedo */
+  .case-story__dots::before {
+    @apply absolute -inset-x-1 inset-y-0 content-[''];
+  }
+
+  .case-story__counter--dots .case-story__jump {
+    @apply top-auto right-0 bottom-full left-auto mt-0 mb-3 overflow-hidden rounded-2xl shadow-lg;
+  }
+
+  .case-story__jump-item[aria-current='step'] {
+    @apply font-semibold;
+    background: var(--story-tone);
+  }
 }

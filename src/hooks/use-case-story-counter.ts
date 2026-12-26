@@ -23,6 +23,26 @@ export function useCaseStoryCounter(initialSection = 0) {
     return () => story.removeEventListener(STORY_SECTION_EVENT, handleSection);
   }, []);
 
+  // La lista abierta se cierra al tocar fuera o con Esc
+  useEffect(() => {
+    if (!isOpen) return;
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!ref.current?.contains(event.target as Node)) setIsOpen(false);
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      // Esc solo cierra la lista, sin salir además del caso
+      event.preventDefault();
+      setIsOpen(false);
+    };
+    window.addEventListener('pointerdown', handlePointerDown);
+    window.addEventListener('keydown', handleKeyDown, true);
+    return () => {
+      window.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener('keydown', handleKeyDown, true);
+    };
+  }, [isOpen]);
+
   const handleToggle = () => setIsOpen(current => !current);
 
   const handleJump = (index: number) => {

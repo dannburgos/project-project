@@ -1,4 +1,4 @@
-// Sistema de diseño de la app de Sonopizza (módulo 04 del caso): los
+// Sistema de diseño de la app de Sonopizza (módulo 05 del caso): los
 // fundamentos de la marca, los componentes que usan las pantallas clave de
 // los tres flujos y, al final, los elementos de marca hechos con partes de la
 // pizza. Los textos van aquí; los estilos salen de los mismos tokens.
@@ -6,8 +6,6 @@
 export type SonoDsSwatch = {
   name: string;
   hex: string;
-  // Para qué se usa en la interfaz
-  role: string;
 };
 
 export type SonoDsTypeId =
@@ -35,9 +33,11 @@ export type SonoDsRadiusId = 'small' | 'medium' | 'large' | 'pill';
 export type SonoDsShadowId = 'button' | 'card' | 'highlight' | 'sheet';
 export type SonoDsMotionId = 'enter' | 'pop' | 'press' | 'slide';
 
-export type SonoDsRadius = SonoDsToken & { id: SonoDsRadiusId };
-export type SonoDsShadow = SonoDsToken & { id: SonoDsShadowId };
-export type SonoDsMotion = SonoDsToken & { id: SonoDsMotionId };
+export type SonoDsRadius = Omit<SonoDsToken, 'use'> & { id: SonoDsRadiusId };
+export type SonoDsShadow = Omit<SonoDsToken, 'use' | 'value'> & {
+  id: SonoDsShadowId;
+};
+export type SonoDsMotion = Omit<SonoDsToken, 'use'> & { id: SonoDsMotionId };
 
 export type SonoDsIconId =
   | 'pizza'
@@ -116,20 +116,19 @@ export type SonoDesignSystem = {
     brand: string;
   };
   foundations: {
-    lead: string;
     color: {
       title: string;
-      note: string;
       swatches: readonly SonoDsSwatch[];
     };
     type: {
       title: string;
+      // Letras de muestra de cada familia
+      specimen: string;
       families: readonly SonoDsToken[];
       steps: readonly SonoDsTypeStep[];
     };
     spacing: {
       title: string;
-      note: string;
       // Con {value}: "{value} px"
       valueTemplate: string;
       values: readonly number[];
@@ -142,17 +141,14 @@ export type SonoDesignSystem = {
     };
     shadows: {
       title: string;
-      note: string;
       tokens: readonly SonoDsShadow[];
     };
     motion: {
       title: string;
-      note: string;
       tokens: readonly SonoDsMotion[];
     };
     icons: {
       title: string;
-      note: string;
       items: readonly SonoDsIcon[];
     };
   };
@@ -175,11 +171,17 @@ export type SonoDesignSystem = {
     };
     productCard: {
       title: string;
-      badge: string;
-      name: string;
-      text: string;
-      price: string;
-      addLabel: string;
+      fromLabel: string;
+      items: readonly {
+        id: string;
+        photo: string;
+        tag: string;
+        name: string;
+        text: string;
+        price: number;
+        isFavorite: boolean;
+        addLabel: string;
+      }[];
     };
     configurator: {
       title: string;
@@ -204,12 +206,14 @@ export type SonoDesignSystem = {
       chooseSizeLabel: string;
     };
     cartItem: {
+      photo: string;
       title: string;
       name: string;
-      detail: string;
+      details: readonly string[];
       unitPrice: number;
       editLabel: string;
       removeLabel: string;
+      moreLabel: string;
     };
     confirmation: {
       title: string;

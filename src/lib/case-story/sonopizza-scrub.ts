@@ -44,6 +44,13 @@ const FOLLOW_FAST = { lag: 0.15, maxSpeed: 2.8 };
 const FOLLOW_FREE = { lag: 0.2, maxSpeed: 24 };
 const ARRIVED = 0.0005;
 
+// Gestos encadenados: si llega otro giro mientras el escenario aún viaja a
+// una escena, no se espera a que termine; el viaje se acelera. Cada gesto
+// seguido suma un paso (la 2.ª escena a 2×, la 3.ª a 3×…) hasta el tope, y
+// vuelve a la velocidad de diseño cuando el escenario se detiene
+const CHAIN_BOOST_STEP = 1;
+const CHAIN_BOOST_MAX = 4;
+
 // Cuánto se espera sin scroll antes de terminar un corte a medias. Cuenta
 // desde el último movimiento de verdad: la cola del scroll suave (que se
 // arrastra de a 1 px durante más de un segundo) no lo aplaza
@@ -112,6 +119,8 @@ export function createScrubNavigator({
   let isFollowing = false;
   let isSnapping = false;
   let isJumping = false;
+  // Multiplicador de velocidad de los gestos encadenados (1: la de diseño)
+  let boost = 1;
   let lastY = window.scrollY;
   // Dónde empezó el gesto actual (null: no hay gesto en curso)
   let gestureStartY: number | null = null;
@@ -139,16 +148,16 @@ export function createScrubNavigator({
     const distance = Math.abs(to - from);
     if (isFast(to) && isFast(from))
       return {
-        duration: gsap.utils.clamp(0.5, 1.2, distance * 0.45),
+        duration: gsap.utils.clamp(0.5, 1.2, distance * 0.45) / boost,
         easing: easeOutCubic
       };
     // Hacia adelante, a su velocidad (sin pasar de 3,4 s); hacia atrás, un
     // poco más ligero, como deshacer
     return {
       duration:
-        to < from
+        (to < from
           ? gsap.utils.clamp(0.8, 2.2, distance * 0.65)
-          : gsap.utils.clamp(1.2, 3.4, distance),
+          : gsap.utils.clamp(1.2, 3.4, distance)) / boost,
       easing: linear
     };
   };
@@ -200,7 +209,8 @@ export function createScrubNavigator({
         ? FOLLOW_FAST
         : FOLLOW;
     const gap = target - shown;
-    const wanted = gsap.utils.clamp(-maxSpeed, maxSpeed, gap / lag);
+    const limit = isFree(shown) ? maxSpeed : maxSpeed * boost;
+    const wanted = gsap.utils.clamp(-limit, limit, gap / lag);
     velocity += (wanted - velocity) * (1 - Math.exp(-seconds / (lag / 4)));
     let next = shown + velocity * seconds;
     if ((target - next) * gap <= 0 || Math.abs(target - next) < ARRIVED) {
@@ -279,6 +289,7 @@ export function createScrubNavigator({
     isSnapping = true;
     const finish = () => {
       isSnapping = false;
+      boost = 1;
       gestureStartY = null;
       lastY = window.scrollY;
       window.clearTimeout(snapTimer);
@@ -424,6 +435,12 @@ export function createScrubNavigator({
     hasIntent = true;
     swallow();
     gestureStartY = null;
+    // Otro gesto en el mismo sentido sobre un viaje en curso: no espera, lo
+    // acelera
+    const isChaining = isSnapping && snapDirection === direction;
+    boost = isChaining
+      ? Math.min(CHAIN_BOOST_MAX, boost + CHAIN_BOOST_STEP)
+      : 1;
     // Si la escena está en su rato quieto, ese tramo se salta de una vez (en
     // él no se mueve nada): el corte hacia la vecina empieza en este cuadro
     let departure = time;
@@ -447,6 +464,7 @@ export function createScrubNavigator({
   const handleInput = () => {
     if (!isSnapping) return;
     isSnapping = false;
+    boost = 1;
     gestureStartY = null;
     lastY = window.scrollY;
     window.clearTimeout(snapTimer);
@@ -454,9 +472,8 @@ export function createScrubNavigator({
 
   // Salto desde el contador: directo a la sección, con la transición propia
   // del caso o, si no tiene, deslizando la página
-  const jumpTo = (step: number) => {
+  const jumpTo = (time: number, section: number, isForward: boolean) => {
     if (isJumping) return;
-    const time = stepRest[step] ?? 0;
     const end = () => {
       isJumping = false;
       jumping = null;
@@ -480,8 +497,8 @@ export function createScrubNavigator({
       return;
     }
     jumping = jumpTransition({
-      section: stepSection[step] ?? 0,
-      isForward: step > current,
+      section,
+      isForward,
       // Con la pantalla tapada, la página y el escenario quedan de una vez
       // en la sección nueva
       swap: () => {
@@ -496,8 +513,13 @@ export function createScrubNavigator({
 
   const handleJump = (event: Event) => {
     const section = (event as CustomEvent<number>).detail;
-    jumpTo(sectionStep[section] ?? 0);
+    const step = sectionStep[section] ?? 0;
+    jumpTo(stepRest[step] ?? 0, stepSection[step] ?? 0, step > current);
   };
+
+  // Salto a un momento cualquiera, con el título que la franja debe mostrar
+  const jumpToTime = (time: number, title: number) =>
+    jumpTo(time, title, time > shown);
 
   window.addEventListener('scroll', handleScroll, { passive: true });
   // En captura: decide antes que el scroll suave (Lenis), que escucha después
@@ -515,6 +537,7 @@ export function createScrubNavigator({
   return {
     // Para que el abanico del producto pueda pedir una pantalla
     scrollToTime,
+    jumpToTime,
     teardown: () => {
       jumping?.kill();
       stopFollowing();

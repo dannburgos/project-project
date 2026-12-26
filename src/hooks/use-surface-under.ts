@@ -42,7 +42,11 @@ export function useSurfaceUnder(
         // Lo primero que no sea el propio elemento ni lo que lo envuelve
         .find(item => !element.contains(item) && !item.contains(element))
         ?.closest('[data-surface]');
-      const value = surface?.getAttribute('data-surface');
+      // Hay fondos que cambian de tono en pantallas angostas
+      const isCompact = window.matchMedia('(max-width: 899px)').matches;
+      const value =
+        (isCompact && surface?.getAttribute('data-surface-compact')) ||
+        surface?.getAttribute('data-surface');
       setTone(value === 'dark' || value === 'light' ? value : null);
     };
     const schedule = () => {

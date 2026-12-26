@@ -4,7 +4,7 @@ import type { SonoDesignSystem } from '@/content/sonopizza-design-system.types';
 // de la marca; los precios y productos son de ejemplo para mostrar los
 // componentes funcionando.
 export const sonopizzaDesignSystem: SonoDesignSystem = {
-  number: '04',
+  number: '05',
   name: 'Sistema de diseño',
   title: 'Un sistema con sabor propio',
   lead: 'Los fundamentos de la marca, los componentes de las pantallas clave y los elementos que solo podrían ser de Sonopizza.',
@@ -14,22 +14,21 @@ export const sonopizzaDesignSystem: SonoDesignSystem = {
     brand: 'Elementos de marca'
   },
   foundations: {
-    lead: 'Color, tipografía, espacios, bordes, sombras, movimiento e íconos: la base de cada pantalla.',
     color: {
       title: 'Color',
-      note: 'Tres azules para la estructura, dos naranjas para la acción y blanco hueso y gris oscuro para el contraste.',
       swatches: [
-        { name: 'Navy Blue', hex: '#002B8F', role: 'Texto y estructura' },
-        { name: 'Royal Blue', hex: '#0D47C9', role: 'Fondos de marca' },
-        { name: 'Electric Blue', hex: '#2563EB', role: 'Enlaces y foco' },
-        { name: 'Bright Orange', hex: '#FF5A00', role: 'Acción principal' },
-        { name: 'Soft Orange', hex: '#FF7A1A', role: 'Acentos y degradados' },
-        { name: 'Off White', hex: '#F4F4F4', role: 'Fondo de la app' },
-        { name: 'Dark Gray', hex: '#1E1E1E', role: 'Superficies oscuras' }
+        { name: 'Navy Blue', hex: '#002B8F' },
+        { name: 'Royal Blue', hex: '#0D47C9' },
+        { name: 'Electric Blue', hex: '#2563EB' },
+        { name: 'Bright Orange', hex: '#FF5A00' },
+        { name: 'Soft Orange', hex: '#FF7A1A' },
+        { name: 'Off White', hex: '#F4F4F4' },
+        { name: 'Dark Gray', hex: '#1E1E1E' }
       ]
     },
     type: {
       title: 'Tipografía',
+      specimen: 'Aa',
       families: [
         {
           name: 'Bowlby One SC',
@@ -59,7 +58,7 @@ export const sonopizzaDesignSystem: SonoDesignSystem = {
           id: 'subtitle',
           name: 'Subtítulo',
           spec: 'DM Sans Semibold · 20/28',
-          sample: 'Pepperoni clásica'
+          sample: 'Pepperoni artesanal'
         },
         {
           id: 'body',
@@ -83,9 +82,8 @@ export const sonopizzaDesignSystem: SonoDesignSystem = {
     },
     spacing: {
       title: 'Espaciado',
-      note: 'Escala de 4 px para márgenes, separaciones y áreas táctiles.',
       valueTemplate: '{value} px',
-      touchLabel: 'Área táctil mínima: 48 × 48 px',
+      touchLabel: 'Táctil',
       values: [4, 8, 12, 16, 24, 32, 48]
     },
     radius: {
@@ -94,82 +92,65 @@ export const sonopizzaDesignSystem: SonoDesignSystem = {
         {
           id: 'small',
           name: 'S',
-          value: '8 px',
-          use: 'Etiquetas y miniaturas'
+          value: '8 px'
         },
-        { id: 'medium', name: 'M', value: '16 px', use: 'Campos y opciones' },
-        { id: 'large', name: 'L', value: '24 px', use: 'Tarjetas y hojas' },
+        { id: 'medium', name: 'M', value: '16 px' },
+        { id: 'large', name: 'L', value: '24 px' },
         {
           id: 'pill',
           name: 'Píldora',
-          value: '999 px',
-          use: 'Botones, chips y pestañas'
+          value: '999 px'
         }
       ]
     },
     shadows: {
       title: 'Sombras',
-      note: 'Suaves y difusas: las superficies flotan sin bordes gruesos. Los botones son planos, de un solo color, y lo elegido lleva un anillo naranja.',
       tokens: [
         {
           id: 'button',
-          name: 'Botón',
-          value: 'Color plano, sin sombra',
-          use: 'Botones y controles'
+          name: 'Botón'
         },
         {
           id: 'card',
-          name: 'Suave',
-          value: '0 · 8 · 24 · Navy 8 %',
-          use: 'Tarjetas, buscador y opciones'
+          name: 'Suave'
         },
         {
           id: 'highlight',
-          name: 'Elegido',
-          value: 'Anillo 2 px · Bright Orange',
-          use: 'Tamaño, resultado o filtro elegido'
+          name: 'Elegido'
         },
         {
           id: 'sheet',
-          name: 'Hoja',
-          value: '0 · −8 · 24 · Navy 16 %',
-          use: 'Hojas inferiores y carrito'
+          name: 'Hoja'
         }
       ]
     },
     motion: {
       title: 'Movimiento',
-      note: 'Pasa el cursor o el foco por cada fila para verlo.',
       tokens: [
         {
           id: 'enter',
           name: 'Entrar',
-          value: '300 ms · ease-out',
-          use: 'Pantallas y tarjetas'
+          value: '300 ms'
         },
         {
           id: 'pop',
           name: 'Rebote',
-          value: '400 ms · back-out',
-          use: 'Sellos, insignias y contador'
+          value: '400 ms'
         },
         {
           id: 'press',
           name: 'Presionar',
-          value: '120 ms · ease-in',
-          use: 'Botones'
+          value: '120 ms'
         },
         {
           id: 'slide',
           name: 'Deslizar',
-          value: '250 ms · ease-in-out',
-          use: 'Pestañas y hojas'
+          value: '250 ms'
         }
       ]
     },
     icons: {
       title: 'Iconografía',
-      note: 'Trazo de 2 px y puntas redondas, sobre un círculo blanco que flota con sombra suave.',
       items: [
         { id: 'home', name: 'Inicio' },
         { id: 'pizza', name: 'Menú' },
@@ -205,11 +186,29 @@ export const sonopizzaDesignSystem: SonoDesignSystem = {
     },
     productCard: {
       title: 'Tarjeta de producto',
-      badge: 'Más pedida',
-      name: 'Pepperoni clásica',
-      text: 'Salsa de tomate, mozzarella y pepperoni',
-      price: 'Desde $28.000',
-      addLabel: 'Agregar pepperoni clásica'
+      fromLabel: 'Desde',
+      items: [
+        {
+          id: 'pepperoni',
+          photo: '/sonopizza/app/pizza-pepperoni.webp',
+          tag: 'Más pedida',
+          name: 'Pepperoni artesanal',
+          text: 'Salsa de tomate, mozzarella y pepperoni crocante.',
+          price: 28000,
+          isFavorite: true,
+          addLabel: 'Agregar pepperoni artesanal'
+        },
+        {
+          id: 'veggie',
+          photo: '/sonopizza/app/pizza-veggie.webp',
+          tag: 'Nueva',
+          name: 'Vegetariana de la huerta',
+          text: 'Verduras frescas sobre salsa de tomate y mozzarella gratinada.',
+          price: 26000,
+          isFavorite: false,
+          addLabel: 'Agregar vegetariana de la huerta'
+        }
+      ]
     },
     configurator: {
       title: 'Personalización',
@@ -241,12 +240,14 @@ export const sonopizzaDesignSystem: SonoDesignSystem = {
       chooseSizeLabel: 'Elige un tamaño'
     },
     cartItem: {
+      photo: '/sonopizza/app/pizza-veggie.webp',
       title: 'Producto en el carrito',
-      name: 'Pepperoni clásica',
-      detail: 'Mediana · Doble queso',
-      unitPrice: 40000,
+      name: 'Vegetariana de la huerta',
+      details: ['Mediana', '+ Doble queso'],
+      unitPrice: 38000,
       editLabel: 'Editar',
-      removeLabel: 'Eliminar'
+      removeLabel: 'Eliminar',
+      moreLabel: 'Agregar algo más'
     },
     confirmation: {
       title: 'Confirmación',
@@ -312,7 +313,7 @@ export const sonopizzaDesignSystem: SonoDesignSystem = {
     ticket: {
       title: 'Tu pedido',
       lines: [
-        { name: 'Pepperoni clásica · Mediana', price: 36000 },
+        { name: 'Pepperoni artesanal · Mediana', price: 36000 },
         { name: 'Doble queso', price: 4000 },
         { name: 'Borde de queso', price: 6000 }
       ],

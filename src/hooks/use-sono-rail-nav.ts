@@ -36,7 +36,10 @@ export function useSonoRailNav() {
   const pillRef = useRef<HTMLSpanElement>(null);
   const isPlacedRef = useRef(false);
   const [pending, setPending] = useState<PendingJump | null>(null);
-  // Si el escenario ya cambió de sección, manda lo que diga el escenario
+  // Apenas el escenario cambia de sección, el toque queda resuelto y se
+  // olvida: si no, al volver a la sección desde la que se tocó, la barra
+  // marcaría otra vez la del toque
+  if (pending && pending.from !== section) setPending(null);
   const current =
     pending && pending.from === section ? pending.section : section;
 

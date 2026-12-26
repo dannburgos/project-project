@@ -1,7 +1,8 @@
 // Salto entre secciones del escenario de Sonopizza (desde el submenú o el
 // contador)
 export type StepJump = {
-  // Sección a la que se salta y si va hacia adelante en el recorrido
+  // Título que muestra la franja (el de la sección o el de una parte) y si el
+  // salto va hacia adelante en el recorrido
   section: number;
   isForward: boolean;
   // Deja el escenario en la sección nueva; se llama cuando la pantalla está
